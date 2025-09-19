@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ParqueDeAtracciones.WebApi", "ParqueDeAtracciones.WebApi\ParqueDeAtracciones.WebApi.csproj", "{B80AB3CB-D0BA-4454-A2C8-D73DA3738F28}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APITest", "APITest\APITest.csproj", "{60BA4813-65C8-49F3-A2C6-259FA0F6C8D1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B80AB3CB-D0BA-4454-A2C8-D73DA3738F28}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B80AB3CB-D0BA-4454-A2C8-D73DA3738F28}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B80AB3CB-D0BA-4454-A2C8-D73DA3738F28}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B80AB3CB-D0BA-4454-A2C8-D73DA3738F28}.Release|Any CPU.Build.0 = Release|Any CPU
+		{60BA4813-65C8-49F3-A2C6-259FA0F6C8D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{60BA4813-65C8-49F3-A2C6-259FA0F6C8D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{60BA4813-65C8-49F3-A2C6-259FA0F6C8D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{60BA4813-65C8-49F3-A2C6-259FA0F6C8D1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

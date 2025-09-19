@@ -1,0 +1,6 @@
+@ParqueDeAtracciones.WebApi_HostAddress = http://localhost:5082
+
+GET {{ParqueDeAtracciones.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
