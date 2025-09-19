@@ -43,4 +43,12 @@ public class AtraccionControllerTest
         var result = controllerResponde as ObjectResult;
         Assert.IsInstanceOfType(result, typeof(CreatedResult));
     }
+
+    [TestMethod]
+    public void EliminarAtraccion_LlamaCorrectamenteAlServicio_EntoncesRetornaEliminadoCorrectamente()
+    {
+        _atraccionMock.Setup(s => s.EliminarAtraccion(id));
+        var resp = _controllerAtraccion.EliminarAtraccion(id);
+        Assert.IsInstanceOfType(resp, typeof(NoContentResult));
+    }
 }
