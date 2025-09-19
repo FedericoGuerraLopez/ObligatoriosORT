@@ -1,12 +1,13 @@
+
 using API.Controllers;
 using Microsoft.AspNetCore.Mvc;
-using Model.Request;
-using Model.Response;
+using Modelos.Request;
+using Modelos.Response;
 using Moq;
 using Moq.Behaviors;
 using Servicios;
 
-namespace TestAPI;
+namespace APITest;
 
 [TestClass]
 public class AtraccionControllerTest
@@ -34,7 +35,7 @@ public class AtraccionControllerTest
     }
 
     [TestMethod]
-    public void AgregarAtraccionOk()
+    public void AgregarAtraccion_LlamaCorrectamenteAlServicio_EntoncesRetornaCreadoCorrectamente()
     {
         Guid ret = Guid.NewGuid();
         _atraccionMock.Setup(logic => logic.AgregarAtraccion(It.IsAny<AtraccionRequest>())).Returns(ret);

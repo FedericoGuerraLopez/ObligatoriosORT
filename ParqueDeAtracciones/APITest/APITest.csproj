@@ -21,4 +21,9 @@
         <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\ParqueDeAtracciones.WebApi\ParqueDeAtracciones.WebApi.csproj" />
+      <ProjectReference Include="..\Servicios\Servicios.csproj" />
+    </ItemGroup>
+
 </Project>
