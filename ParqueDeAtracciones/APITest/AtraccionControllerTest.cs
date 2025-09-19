@@ -15,6 +15,7 @@ public class AtraccionControllerTest
     private static Mock<IAtraccionServicio> _atraccionMock = new Mock<IAtraccionServicio>(MockBehavior.Strict);
     private AtraccionRequest _atraccion = null;
     private ControllerAtraccion _controllerAtraccion = new ControllerAtraccion(_atraccionMock.Object);
+    private AtraccionResponse _atraccionResponse = null;
 
     [TestInitialize]
     public void OnInitialized()
@@ -22,7 +23,7 @@ public class AtraccionControllerTest
         _atraccionMock = new Mock<IAtraccionServicio>(MockBehavior.Strict);
         _atraccion = new AtraccionRequest(){Nombre = "Subi baja supremo", Tipo = "subi baja", Descripcion = "supermo", CapacidadMaxima = 2, EdadMinima = 100 };
 
-        AtraccionResponse _atraccionResponse = new AtraccionResponse()
+        _atraccionResponse = new AtraccionResponse()
         {
             Nombre = "Subi baja supremo",
             Tipo = "subi baja",
@@ -51,5 +52,14 @@ public class AtraccionControllerTest
         _atraccionMock.Setup(s => s.EliminarAtraccion(borrar));
         var resp = _controllerAtraccion.EliminarAtraccion(borrar);
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));
+    }
+
+    [TestMethod]
+    public void ObtenerAtraccion_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
+    {
+        _atraccionMock.Setup(logic => logic.ObtenerAtraccion(It.IsAny<AtraccionRequest>())).Returns(_atraccionResponse);
+        var controllerResponde = _controllerAtraccion.ObtenerAtraccion(_atraccion);
+        var result = controllerResponde as ObjectResult;
+        Assert.IsInstanceOfType(result, typeof(OkObjectResult));
     }
 }
