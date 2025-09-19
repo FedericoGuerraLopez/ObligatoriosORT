@@ -47,8 +47,9 @@ public class AtraccionControllerTest
     [TestMethod]
     public void EliminarAtraccion_LlamaCorrectamenteAlServicio_EntoncesRetornaEliminadoCorrectamente()
     {
-        _atraccionMock.Setup(s => s.EliminarAtraccion(id));
-        var resp = _controllerAtraccion.EliminarAtraccion(id);
+        Guid borrar = Guid.NewGuid();
+        _atraccionMock.Setup(s => s.EliminarAtraccion(borrar));
+        var resp = _controllerAtraccion.EliminarAtraccion(borrar);
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));
     }
 }

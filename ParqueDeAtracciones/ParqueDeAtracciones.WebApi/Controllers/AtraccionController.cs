@@ -22,4 +22,11 @@ public class ControllerAtraccion : ControllerBase
         Guid id = _atraccionServicio.AgregarAtraccion(atraccion);
         return Created(string.Empty,id);
     }
+
+    [HttpDelete("{idAtraccion}")]
+    public IActionResult EliminarAtraccion([FromRoute]Guid idAtraccion)
+    {
+        _atraccionServicio.EliminarAtraccion(idAtraccion);
+        return NoContent();
+    }
 }
