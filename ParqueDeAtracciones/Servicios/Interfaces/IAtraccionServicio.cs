@@ -1,4 +1,6 @@
+using Dominio;
 using Modelos.Request;
+using Modelos.Response;
 
 namespace Servicios;
 
@@ -6,4 +8,5 @@ public interface IAtraccionServicio
 {
     public Guid AgregarAtraccion(AtraccionRequest atraccion);
     public void EliminarAtraccion(Guid idAtraccion);
+    public Atraccion ObtenerAtraccion(Guid idAtraccion);
 }

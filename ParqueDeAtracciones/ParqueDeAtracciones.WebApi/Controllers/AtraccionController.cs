@@ -1,6 +1,7 @@
 using System;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
+using Modelos.Response;
 using Servicios;
 
 namespace API.Controllers;
@@ -28,5 +29,12 @@ public class ControllerAtraccion : ControllerBase
     {
         _atraccionServicio.EliminarAtraccion(idAtraccion);
         return NoContent();
+    }
+
+    [HttpGet("{idAtraccion}")]
+    public IActionResult ObtenerAtraccion(Guid idAtraccion)
+    {
+        AtraccionResponse response = new AtraccionResponse(_atraccionServicio.ObtenerAtraccion(idAtraccion));
+        return Ok(response);
     }
 }

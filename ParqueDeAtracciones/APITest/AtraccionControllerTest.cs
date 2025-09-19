@@ -1,5 +1,5 @@
-
 using API.Controllers;
+using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
@@ -13,15 +13,16 @@ namespace APITest;
 public class AtraccionControllerTest
 {
     private static Mock<IAtraccionServicio> _atraccionMock = new Mock<IAtraccionServicio>(MockBehavior.Strict);
-    private AtraccionRequest _atraccion = null;
+    private AtraccionRequest _atraccionRequest = null;
     private ControllerAtraccion _controllerAtraccion = new ControllerAtraccion(_atraccionMock.Object);
     private AtraccionResponse _atraccionResponse = null;
+    private Atraccion _atraccion = null;
 
     [TestInitialize]
     public void OnInitialized()
     {
         _atraccionMock = new Mock<IAtraccionServicio>(MockBehavior.Strict);
-        _atraccion = new AtraccionRequest(){Nombre = "Subi baja supremo", Tipo = "subi baja", Descripcion = "supermo", CapacidadMaxima = 2, EdadMinima = 100 };
+        _atraccionRequest = new AtraccionRequest(){Nombre = "Subi baja supremo", Tipo = "subi baja", Descripcion = "supermo", CapacidadMaxima = 2, EdadMinima = 100 };
 
         _atraccionResponse = new AtraccionResponse()
         {
@@ -33,6 +34,8 @@ public class AtraccionControllerTest
             FechaCreado = DateTime.Today,
         };
         _controllerAtraccion = new ControllerAtraccion(_atraccionMock.Object);
+
+        _atraccion = new Atraccion();
     }
 
     [TestMethod]
@@ -40,7 +43,7 @@ public class AtraccionControllerTest
     {
         Guid ret = Guid.NewGuid();
         _atraccionMock.Setup(logic => logic.AgregarAtraccion(It.IsAny<AtraccionRequest>())).Returns(ret);
-        var controllerResponde = _controllerAtraccion.AgregarAtraccion(_atraccion);
+        var controllerResponde = _controllerAtraccion.AgregarAtraccion(_atraccionRequest);
         var result = controllerResponde as ObjectResult;
         Assert.IsInstanceOfType(result, typeof(CreatedResult));
     }
@@ -55,10 +58,11 @@ public class AtraccionControllerTest
     }
 
     [TestMethod]
-    public void ObtenerAtraccion_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
+    public void ObtenerAtraccionPorID_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
-        _atraccionMock.Setup(logic => logic.ObtenerAtraccion(It.IsAny<AtraccionRequest>())).Returns(_atraccionResponse);
-        var controllerResponde = _controllerAtraccion.ObtenerAtraccion(_atraccion);
+        Guid id = Guid.NewGuid();
+        _atraccionMock.Setup(logic => logic.ObtenerAtraccion(It.IsAny<Guid>())).Returns(_atraccion);
+        var controllerResponde = _controllerAtraccion.ObtenerAtraccion(id);
         var result = controllerResponde as ObjectResult;
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
     }
