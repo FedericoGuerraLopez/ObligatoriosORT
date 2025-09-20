@@ -12,4 +12,5 @@ public class AtraccionResponse
     public int CapacidadMaxima { get; set; }
     public int EdadMinima { get; set; }
     public DateTime FechaCreado { get; set; }
+    public int AforoActual { get; set; }
 }

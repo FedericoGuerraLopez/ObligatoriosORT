@@ -22,7 +22,7 @@ public class AtraccionControllerTest
     public void OnInitialized()
     {
         _atraccionMock = new Mock<IAtraccionServicio>(MockBehavior.Strict);
-        _atraccionRequest = new AtraccionRequest(){Nombre = "Subi baja supremo", Tipo = "subi baja", Descripcion = "supermo", CapacidadMaxima = 2, EdadMinima = 100 };
+        _atraccionRequest = new AtraccionRequest(){Nombre = "Subi baja supremo", Tipo = "subi baja", Descripcion = "supermo", CapacidadMaxima = 2, EdadMinima = 100, AforoActual = 0};
 
         _atraccionResponse = new AtraccionResponse()
         {
@@ -32,6 +32,7 @@ public class AtraccionControllerTest
             CapacidadMaxima = 2,
             EdadMinima = 100,
             FechaCreado = DateTime.Today,
+            AforoActual = 0,
         };
         _controllerAtraccion = new ControllerAtraccion(_atraccionMock.Object);
 
@@ -84,5 +85,11 @@ public class AtraccionControllerTest
         _atraccionMock.Setup(logic => logic.ModificarAtraccion(id,_atraccionRequest));
         var controllerResponde = _controllerAtraccion.ActualizarAtraccion(id,_atraccionRequest);
         Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
+    }
+
+    [TestMethod]
+    public void ObtenerAforoActualAtraccionPorId_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
+    {
+        throw new NotImplementedException();
     }
 }

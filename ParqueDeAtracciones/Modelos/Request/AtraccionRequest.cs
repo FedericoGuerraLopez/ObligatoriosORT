@@ -7,4 +7,5 @@ public class AtraccionRequest
     public string? Descripcion { get; set; }
     public int CapacidadMaxima { get; set; }
     public int EdadMinima { get; set; }
+    public int AforoActual { get; set; }
 }
