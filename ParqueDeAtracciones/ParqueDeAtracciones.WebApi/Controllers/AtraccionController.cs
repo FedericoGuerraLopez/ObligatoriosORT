@@ -37,4 +37,11 @@ public class ControllerAtraccion : ControllerBase
         AtraccionResponse response = new AtraccionResponse(_atraccionServicio.ObtenerAtraccion(idAtraccion));
         return Ok(response);
     }
+
+    [HttpGet]
+    public IActionResult ObtenerAtracciones()
+    {
+        List <AtraccionResponse> response = _atraccionServicio.ObtenerAtracciones();
+        return Ok(response);
+    }
 }

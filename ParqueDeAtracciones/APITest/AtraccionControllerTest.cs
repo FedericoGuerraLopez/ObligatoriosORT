@@ -17,7 +17,7 @@ public class AtraccionControllerTest
     private ControllerAtraccion _controllerAtraccion = new ControllerAtraccion(_atraccionMock.Object);
     private AtraccionResponse _atraccionResponse = null;
     private Atraccion _atraccion = null;
-
+    private List<AtraccionResponse> _atracciones = null;
     [TestInitialize]
     public void OnInitialized()
     {
@@ -36,6 +36,7 @@ public class AtraccionControllerTest
         _controllerAtraccion = new ControllerAtraccion(_atraccionMock.Object);
 
         _atraccion = new Atraccion();
+        _atracciones = new List<AtraccionResponse>();
     }
 
     [TestMethod]
@@ -70,6 +71,9 @@ public class AtraccionControllerTest
     [TestMethod]
     public void ObtenerAtracciones_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
-        throw new NotImplementedException();
+        _atraccionMock.Setup(logic => logic.ObtenerAtracciones()).Returns(_atracciones);
+        var controllerResponde = _controllerAtraccion.ObtenerAtracciones();
+        var result = controllerResponde as ObjectResult;
+        Assert.IsInstanceOfType(result, typeof(OkObjectResult));
     }
 }
