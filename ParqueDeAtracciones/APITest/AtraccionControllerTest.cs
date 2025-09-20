@@ -102,7 +102,6 @@ public class AtraccionControllerTest
         _atraccionMock.Verify(s => s.ObtenerAforoActual(id), Times.Once);
     }
 
-
     [TestMethod]
     public void ObtenerCapacidadRestantePorAtraccionPorId_LLamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
@@ -112,6 +111,6 @@ public class AtraccionControllerTest
         var ok = response as OkObjectResult;
         Assert.IsNotNull(ok);
         Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
-        Assert.AreEqual(2, ok.Value); 
+        Assert.AreEqual(2, ok.Value);
     }
 }

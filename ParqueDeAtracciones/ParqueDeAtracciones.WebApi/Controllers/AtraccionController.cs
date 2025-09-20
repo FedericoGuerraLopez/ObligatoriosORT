@@ -58,4 +58,12 @@ public class ControllerAtraccion : ControllerBase
         var aforo = (_atraccionServicio.ObtenerAforoActual(idAtraccion));
         return Ok(aforo);
     }
+
+    [HttpGet("{idAtraccion:guid}/capacidadRestante-actual")]
+
+    public IActionResult ObtenerCapacidadRestanteActual([FromRoute] Guid idAtraccion)
+    {
+        var capacidadRestante = _atraccionServicio.ObtenerCapacidadRestanteActual(idAtraccion);
+        return Ok(capacidadRestante);
+    }
 }

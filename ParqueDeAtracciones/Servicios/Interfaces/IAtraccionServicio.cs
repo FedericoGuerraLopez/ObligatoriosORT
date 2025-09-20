@@ -12,4 +12,5 @@ public interface IAtraccionServicio
     public int ObtenerAforoActual(Guid idAtraccion);
     public List<AtraccionResponse> ObtenerAtracciones();
     public void ModificarAtraccion(Guid id,AtraccionRequest atraccion);
+    public int ObtenerCapacidadRestanteActual(Guid id);
 }
