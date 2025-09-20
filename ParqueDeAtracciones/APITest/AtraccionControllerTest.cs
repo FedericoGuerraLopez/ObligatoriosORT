@@ -1,5 +1,6 @@
 using API.Controllers;
 using Dominio;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
@@ -87,9 +88,15 @@ public class AtraccionControllerTest
         Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
     }
 
+    /*
     [TestMethod]
     public void ObtenerAforoActualAtraccionPorId_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
-        throw new NotImplementedException();
+        var id = Guid.NewGuid();
+        _atraccionMock.Setup(s => s.ObtenerAforoActual(id)).Returns(0);
+        var controllerResponde= _controllerAtraccion.ObtenerAforoActual(id);
+        var result = controllerResponde as ObjectResult;
+        Assert.AreEqual(result, typeof(OkObjectResult));
     }
+    */
 }

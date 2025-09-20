@@ -51,4 +51,11 @@ public class ControllerAtraccion : ControllerBase
         _atraccionServicio.ModificarAtraccion(idAtraccion, atraccion);
         return NoContent();
     }
+
+    [HttpGet("{idAtraccion:guid}/aforo-actual")]
+    public IActionResult ObtenerAforoActual([FromRoute] Guid idAtraccion)
+    {
+        var aforo = (_atraccionServicio.ObtenerAforoActual(idAtraccion));
+        return Ok(aforo);
+    }
 }
