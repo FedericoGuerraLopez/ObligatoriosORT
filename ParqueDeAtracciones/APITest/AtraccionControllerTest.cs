@@ -76,4 +76,10 @@ public class AtraccionControllerTest
         var result = controllerResponde as ObjectResult;
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
     }
+
+    [TestMethod]
+    public void ModificarAtracciones_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
