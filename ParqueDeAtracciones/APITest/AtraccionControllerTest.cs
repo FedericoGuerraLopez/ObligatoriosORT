@@ -88,15 +88,19 @@ public class AtraccionControllerTest
         Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
     }
 
-    /*
     [TestMethod]
     public void ObtenerAforoActualAtraccionPorId_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
         var id = Guid.NewGuid();
         _atraccionMock.Setup(s => s.ObtenerAforoActual(id)).Returns(0);
-        var controllerResponde= _controllerAtraccion.ObtenerAforoActual(id);
-        var result = controllerResponde as ObjectResult;
-        Assert.AreEqual(result, typeof(OkObjectResult));
+
+        var response = _controllerAtraccion.ObtenerAforoActual(id);
+
+        // Si el método devuelve IActionResult
+        var ok = response as OkObjectResult;
+        Assert.IsNotNull(ok);
+        Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
+        Assert.AreEqual(0, ok.Value);
+        _atraccionMock.Verify(s => s.ObtenerAforoActual(id), Times.Once);
     }
-    */
 }
