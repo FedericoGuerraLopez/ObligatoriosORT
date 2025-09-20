@@ -80,6 +80,9 @@ public class AtraccionControllerTest
     [TestMethod]
     public void ModificarAtracciones_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
-        throw new NotImplementedException();
+        Guid id = Guid.NewGuid();
+        _atraccionMock.Setup(logic => logic.ModificarAtraccion(id,_atraccionRequest));
+        var controllerResponde = _controllerAtraccion.ActualizarAtraccion(id,_atraccionRequest);
+        Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
     }
 }

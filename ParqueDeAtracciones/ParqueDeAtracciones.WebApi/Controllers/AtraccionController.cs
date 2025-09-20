@@ -44,4 +44,11 @@ public class ControllerAtraccion : ControllerBase
         List <AtraccionResponse> response = _atraccionServicio.ObtenerAtracciones();
         return Ok(response);
     }
+
+    [HttpPut("{idAtraccion}")]
+    public IActionResult ActualizarAtraccion(Guid idAtraccion, [FromBody] AtraccionRequest atraccion)
+    {
+        _atraccionServicio.ModificarAtraccion(idAtraccion, atraccion);
+        return NoContent();
+    }
 }

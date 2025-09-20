@@ -10,4 +10,5 @@ public interface IAtraccionServicio
     public void EliminarAtraccion(Guid idAtraccion);
     public Atraccion ObtenerAtraccion(Guid idAtraccion);
     public List<AtraccionResponse> ObtenerAtracciones();
+    public void ModificarAtraccion(Guid id,AtraccionRequest atraccion);
 }
