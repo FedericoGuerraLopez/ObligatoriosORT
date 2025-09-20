@@ -95,12 +95,23 @@ public class AtraccionControllerTest
         _atraccionMock.Setup(s => s.ObtenerAforoActual(id)).Returns(0);
 
         var response = _controllerAtraccion.ObtenerAforoActual(id);
-
-        // Si el método devuelve IActionResult
         var ok = response as OkObjectResult;
         Assert.IsNotNull(ok);
         Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
         Assert.AreEqual(0, ok.Value);
         _atraccionMock.Verify(s => s.ObtenerAforoActual(id), Times.Once);
+    }
+
+
+    [TestMethod]
+    public void ObtenerCapacidadRestantePorAtraccionPorId_LLamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
+    {
+        var id = Guid.NewGuid();
+        _atraccionMock.Setup(s => s.ObtenerCapacidadRestanteActual(id)).Returns(2);
+        IActionResult response = _controllerAtraccion.ObtenerCapacidadRestanteActual(id);
+        var ok = response as OkObjectResult;
+        Assert.IsNotNull(ok);
+        Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
+        Assert.AreEqual(2, ok.Value); 
     }
 }
