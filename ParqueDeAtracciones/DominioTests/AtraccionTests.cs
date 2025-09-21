@@ -79,4 +79,10 @@ public class AtraccionTests
         Atraccion atraccion = new Atraccion();
         atraccion.Descripcion = null;
     }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoDescripcionNoEsNula_EntoncesSeAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
