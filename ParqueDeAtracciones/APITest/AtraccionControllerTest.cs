@@ -141,6 +141,7 @@ public class AtraccionControllerTest
     public void EliminarIncidenciaPorID_LlamaCorrectamenteAlSevicio_EntoncesRetornaCorrectamente()
     {
         var id = Guid.NewGuid();
+
         _atraccionMock.Setup(s => s.EliminarIncidenciaPorID(id));
 
         var resp = _controllerAtraccion.EliminarIncidenciaPorID(id);
