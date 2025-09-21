@@ -73,8 +73,10 @@ public class AtraccionTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
     public void NuevaAtraccion_CuandoDescripcionEsNula_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = new Atraccion();
+        atraccion.Descripcion = null;
     }
 }

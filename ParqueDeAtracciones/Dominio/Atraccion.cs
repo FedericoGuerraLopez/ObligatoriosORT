@@ -5,17 +5,22 @@ public class Atraccion
     private string _nombre;
     private int _edadMinima;
     private int _capacidadMaxima;
+    private string _descripcion;
 
     public Atraccion()
     {
         _nombre = "Atraccion1";
+        _descripcion = "Descripcion1";
         _edadMinima = 15;
+        _capacidadMaxima = 15;
     }
 
-    public Atraccion(string nombre, int edadMinima)
+    public Atraccion(string nombre, int edadMinima, int capacidadMaxima, string descripcion)
     {
         _nombre = "Atraccion1";
         _edadMinima = edadMinima;
+        _capacidadMaxima = capacidadMaxima;
+        _descripcion = descripcion;
     }
 
     public string Nombre
@@ -29,6 +34,20 @@ public class Atraccion
             }
 
             _nombre = value;
+        }
+    }
+
+    public string Descripcion
+    {
+        get => _descripcion;
+        set
+        {
+            if(string.IsNullOrEmpty(value))
+            {
+                throw new ArgumentNullException("La descripcion no puede ser nula ni vacia.");
+            }
+
+            _descripcion = value;
         }
     }
 
