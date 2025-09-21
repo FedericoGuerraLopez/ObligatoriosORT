@@ -149,4 +149,10 @@ public class AtraccionTests
         Assert.AreEqual(descripcionAtraccion, atraccion.Descripcion);
         Assert.AreEqual(cantidadIncidenciasAtraccion, atraccion.CantidadIncidencias);
     }
+
+    [TestMethod]
+        public void NuevaAtraccion_CuandoSeAsignaId_EntoncesSeAsignaCorrectamente()
+        {
+            throw new NotImplementedException();
+        }
 }
