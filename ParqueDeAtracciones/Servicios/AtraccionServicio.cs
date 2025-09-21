@@ -34,10 +34,9 @@ public class AtraccionServicio : IAtraccionServicio
         return ObtenerAtraccion(idAtraccion).AforoActual;
     }
 
-    public List<AtraccionResponse> ObtenerAtracciones()
+    public List<Atraccion> ObtenerAtracciones()
     {
-        // TODO: lógica para listar atracciones
-        return new List<AtraccionResponse>();
+        return _atraccionRepo.ObtenerAtracciones();
     }
 
     public void ModificarAtraccion(Guid id, AtraccionRequest atraccion)

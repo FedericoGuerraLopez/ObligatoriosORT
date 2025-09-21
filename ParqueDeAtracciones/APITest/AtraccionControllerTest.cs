@@ -18,7 +18,8 @@ public class AtraccionControllerTest
     private ControllerAtraccion _controllerAtraccion = new ControllerAtraccion(_atraccionMock.Object);
     private AtraccionResponse _atraccionResponse = null;
     private Atraccion _atraccion = null;
-    private List<AtraccionResponse> _atracciones = null;
+    private List<AtraccionResponse> _atraccionesResponses = null;
+    private List<Atraccion> _atracciones = null;
     [TestInitialize]
     public void OnInitialized()
     {
@@ -38,7 +39,8 @@ public class AtraccionControllerTest
         _controllerAtraccion = new ControllerAtraccion(_atraccionMock.Object);
 
         _atraccion = new Atraccion();
-        _atracciones = new List<AtraccionResponse>();
+        _atraccionesResponses = new List<AtraccionResponse>();
+        _atracciones = new List<Atraccion>();
     }
 
     [TestMethod]
