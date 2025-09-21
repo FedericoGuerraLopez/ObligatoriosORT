@@ -4,6 +4,7 @@ public class Atraccion
 {
     private string _nombre;
     private int _edadMinima;
+    private int _capacidadMaxima;
 
     public Atraccion()
     {
@@ -44,6 +45,20 @@ public class Atraccion
             if(value > 100)
             {
                 throw new ArgumentException("La edad tiene que ser menor a 100");
+            }
+
+            _edadMinima = value;
+        }
+    }
+
+    public int CapacidadMaxima
+    {
+        get => _capacidadMaxima;
+        set
+        {
+            if(value < 1)
+            {
+                throw new ArgumentException("La capacidad maxima tiene que ser mayor 0");
             }
 
             _edadMinima = value;

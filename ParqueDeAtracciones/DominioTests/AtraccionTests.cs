@@ -56,8 +56,10 @@ public class AtraccionTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void NuevaAtraccion_CuandoCapacidadMaximaEsMenorAUno_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = new Atraccion();
+        atraccion.CapacidadMaxima = 0;
     }
 }
