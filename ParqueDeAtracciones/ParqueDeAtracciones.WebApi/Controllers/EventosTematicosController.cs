@@ -21,4 +21,12 @@ public class EventosTematicosController : ControllerBase
         Guid id = _eventosTematicosServicio.AgregarEventoTematico(atraccion);
         return Created(string.Empty,id);
     }
+
+    [HttpDelete("{idEvento}")]
+
+    public IActionResult EliminarEventoTematico([FromRoute] Guid idEvento)
+    {
+        _eventosTematicosServicio.EliminarEventoTematico(idEvento);
+        return NoContent();
+    }
 }

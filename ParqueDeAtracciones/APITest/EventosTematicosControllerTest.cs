@@ -42,7 +42,7 @@ public class EventosTematicosControllerTest
     public void BorrarEventoTematico_LlamaCorrectamenteAlServicio_SeBorroCorrectamente()
     {
         Guid borrar = Guid.NewGuid();
-        _eventosTematicosController.Setup(s => s.EliminarEventoTematico(borrar));
+        _eventosTematicosMock.Setup(s => s.EliminarEventoTematico(borrar));
         var resp = _eventosTematicosController.EliminarEventoTematico(borrar);
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));
     }
