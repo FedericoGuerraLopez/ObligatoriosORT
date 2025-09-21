@@ -126,6 +126,9 @@ public class AtraccionTests
     [TestMethod]
     public void NuevaAtraccion_CuandoElTipoEsUnaDeLasOpcionesValidas_EntoncesAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = new Atraccion();
+        var tipoEsperado = "Montaña rusa";
+        atraccion.Tipo = tipoEsperado;
+        Assert.AreEqual(atraccion.Tipo, tipoEsperado);
     }
 }
