@@ -159,9 +159,15 @@ public class AtraccionTests
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
-    public void NuevaAtraccion_CuandoSeAsignaAforoActualMenorACero_EntoncesSeAsignaCorrectamente()
+    public void NuevaAtraccion_CuandoSeAsignaAforoActualMenorACero_EntoncesLanzaExcepcion()
     {
         Atraccion atraccion = new Atraccion();
         atraccion.AforoActual = -1;
+    }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoSeAsignaAforoActualMayorACapacidadMaxima_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
     }
 }
