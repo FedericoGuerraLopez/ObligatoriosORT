@@ -113,4 +113,10 @@ public class AtraccionTests
         Atraccion atraccion = new Atraccion();
         atraccion.Tipo = null;
     }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoElTipoNoEsUnaDeLasOpcionesValidas_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
