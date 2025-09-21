@@ -127,12 +127,23 @@ public class AtraccionControllerTest
     }
 
     [TestMethod]
-    public void AgregarIncidenciaPorID_LlamaCorrectamenteALServicio_EntoncesRetornaCorrectamente()
+    public void AgregarIncidenciaPorID_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
         var id = Guid.NewGuid();
         _atraccionMock.Setup(s => s.AgregarIncidenciaPorID(id));
 
         var resp = _controllerAtraccion.AgregarIncidenciaPorID(id);
+
+        Assert.IsInstanceOfType(resp, typeof(NoContentResult));
+    }
+
+    [TestMethod]
+    public void EliminarIncidenciaPorID_LlamaCorrectamenteAlSevicio_EntoncesRetornaCorrectamente()
+    {
+        var id = Guid.NewGuid();
+        _atraccionMock.Setup(s => s.EliminarIncidenciaPorID(id));
+
+        var resp = _controllerAtraccion.EliminarIncidenciaPorID(id);
 
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));
     }

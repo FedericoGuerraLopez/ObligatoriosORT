@@ -15,4 +15,5 @@ public interface IAtraccionServicio
     public int ObtenerCapacidadRestanteActual(Guid id);
     public int ObtenerCantidadDeIncidencias(Guid id);
     public void AgregarIncidenciaPorID(Guid id);
+    public void EliminarIncidenciaPorID(Guid id);
 }

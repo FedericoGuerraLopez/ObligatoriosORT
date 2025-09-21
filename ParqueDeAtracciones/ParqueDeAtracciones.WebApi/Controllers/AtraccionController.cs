@@ -80,4 +80,11 @@ public class ControllerAtraccion : ControllerBase
         _atraccionServicio.AgregarIncidenciaPorID(idAtraccion);
         return NoContent();
     }
+
+    [HttpPut("{idAtraccion:guid}/eliminar-incidencias")]
+    public IActionResult EliminarIncidenciaPorID([FromRoute] Guid idAtraccion)
+    {
+        _atraccionServicio.EliminarIncidenciaPorID(idAtraccion);
+        return NoContent();
+    }
 }
