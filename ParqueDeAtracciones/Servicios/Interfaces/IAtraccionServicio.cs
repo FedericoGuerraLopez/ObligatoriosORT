@@ -6,7 +6,7 @@ namespace Servicios;
 
 public interface IAtraccionServicio
 {
-    public Guid AgregarAtraccion(AtraccionRequest atraccion);
+    public Guid AgregarAtraccion(Atraccion atraccion);
     public void EliminarAtraccion(Guid idAtraccion);
     public Atraccion ObtenerAtraccion(Guid idAtraccion);
     public int ObtenerAforoActual(Guid idAtraccion);

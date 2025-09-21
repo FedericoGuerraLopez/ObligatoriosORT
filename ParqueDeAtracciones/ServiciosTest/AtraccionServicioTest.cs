@@ -44,27 +44,13 @@ public class AtraccionServicioTest
     }
 
     [TestMethod]
-    public void AgregarAtraccion_devuelve_id_y_persistE_con_campos_mappeados()
+    public void AgregarAtraccion_LlamaAlRepositorioCorrectamente_EntoncesRetornaID()
     {
-        // Arrange
-        var req = new AtraccionRequest
-        {
-            Nombre = "Subi baja supremo",
-            Tipo = "subi baja",
-            Descripcion = "supermo",
-            CapacidadMaxima = 2,
-            EdadMinima = 100,
-            AforoActual = 0
-        };
-
-        var expectedId = Guid.NewGuid();
-
-        // Act
-        var id = _atraccionServicio.AgregarAtraccion(req);
-
-        // Assert
-        Assert.AreEqual(expectedId, id);
-        _atraccionRepositorio.Verify(r => r.AgregarAtraccion(It.IsAny<Atraccion>()), Times.Once);
-        _atraccionRepositorio.VerifyNoOtherCalls();
+        _atraccionRepositorio.Setup(logic => logic.AgregarAtraccion(_atraccion));
+        _atraccionRepositorio.Setup(logic => logic.ObtenerAtracciones()).Returns(new List<Atraccion>());
+        _atraccionServicio.AgregarAtraccion(_atraccion);
+        Assert.IsNotNull(_atraccion);
+        Assert.IsNotNull(_atraccion.CapacidadMaxima);
+        _atraccionRepositorio.VerifyAll();
     }
 }

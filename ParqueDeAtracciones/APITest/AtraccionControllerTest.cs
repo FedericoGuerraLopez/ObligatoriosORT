@@ -45,7 +45,7 @@ public class AtraccionControllerTest
     public void AgregarAtraccion_LlamaCorrectamenteAlServicio_EntoncesRetornaCreadoCorrectamente()
     {
         Guid ret = Guid.NewGuid();
-        _atraccionMock.Setup(logic => logic.AgregarAtraccion(It.IsAny<AtraccionRequest>())).Returns(ret);
+        _atraccionMock.Setup(logic => logic.AgregarAtraccion(It.IsAny<Atraccion>())).Returns(ret);
         var controllerResponde = _controllerAtraccion.AgregarAtraccion(_atraccionRequest);
         var result = controllerResponde as ObjectResult;
         Assert.IsInstanceOfType(result, typeof(CreatedResult));

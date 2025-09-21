@@ -3,11 +3,11 @@ namespace Dominio;
 public class Atraccion
 {
     private Guid? _id;
-    private string _nombre;
-    private string _tipo;
+    private string? _nombre;
+    private string? _tipo;
     private int _edadMinima;
     private int _capacidadMaxima;
-    private string _descripcion;
+    private string? _descripcion;
     private int _cantidadIncidencias;
 
     public Atraccion()
@@ -20,7 +20,7 @@ public class Atraccion
         _cantidadIncidencias = 0;
     }
 
-    public Atraccion(string nombre, string tipo, int edadMinima, int capacidadMaxima, string descripcion, int cantidadIncidencias)
+    public Atraccion(string? nombre, string? tipo, int edadMinima, int capacidadMaxima, string? descripcion, int cantidadIncidencias)
     {
         _id = Guid.NewGuid();
         _nombre = nombre;

@@ -14,9 +14,9 @@ public class AtraccionServicio : IAtraccionServicio
         _atraccionRepo = atraccionRepo;
     }
 
-    public Guid AgregarAtraccion(AtraccionRequest atraccion)
+    public Guid AgregarAtraccion(Atraccion atraccion)
     {
-        // implementación real o mock:
+        _atraccionRepo.AgregarAtraccion(atraccion);
         return Guid.NewGuid();
     }
 

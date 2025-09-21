@@ -1,3 +1,6 @@
+using System.Numerics;
+using Dominio;
+
 namespace Modelos.Request;
 
 public class AtraccionRequest
@@ -9,4 +12,6 @@ public class AtraccionRequest
     public int EdadMinima { get; set; }
     public int AforoActual { get; set; }
     public int CantIncidencias { get; set; }
+
+    public Atraccion ToEntity() => new Atraccion(Nombre,Tipo,EdadMinima,CapacidadMaxima,Descripcion,CantIncidencias);
 }

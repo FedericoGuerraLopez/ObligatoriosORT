@@ -20,7 +20,7 @@ public class ControllerAtraccion : ControllerBase
     [HttpPost]
     public IActionResult AgregarAtraccion(AtraccionRequest atraccion)
     {
-        Guid id = _atraccionServicio.AgregarAtraccion(atraccion);
+        Guid id = _atraccionServicio.AgregarAtraccion(atraccion.ToEntity());
         return Created(string.Empty,id);
     }
 
