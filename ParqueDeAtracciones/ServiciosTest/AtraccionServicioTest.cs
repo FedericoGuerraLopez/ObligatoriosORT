@@ -44,13 +44,13 @@ public class AtraccionServicioTest
     }
 
     [TestMethod]
-    public void AgregarAtraccion_LlamaAlRepositorioCorrectamente_EntoncesRetornaID()
+    public void AgregarAtraccion_LlamaAlRepositorioCorrectamente_EntoncesRetornaAtraccionCorrespondiente()
     {
-        _atraccionRepositorio.Setup(logic => logic.AgregarAtraccion(_atraccion));
-        _atraccionRepositorio.Setup(logic => logic.ObtenerAtracciones()).Returns(new List<Atraccion>());
-        _atraccionServicio.AgregarAtraccion(_atraccion);
-        Assert.IsNotNull(_atraccion);
-        Assert.IsNotNull(_atraccion.CapacidadMaxima);
-        _atraccionRepositorio.VerifyAll();
+        var expectedId = Guid.NewGuid();
+        _atraccionRepositorio.Setup(r => r.AgregarAtraccion(_atraccion)).Returns(expectedId);
+        var id = _atraccionServicio.AgregarAtraccion(_atraccion);
+        Assert.AreEqual(expectedId, id);
+        _atraccionRepositorio.Verify(r => r.AgregarAtraccion(It.IsAny<Atraccion>()), Times.Once);
+        _atraccionRepositorio.VerifyNoOtherCalls();
     }
 }

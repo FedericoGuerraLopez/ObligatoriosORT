@@ -16,8 +16,7 @@ public class AtraccionServicio : IAtraccionServicio
 
     public Guid AgregarAtraccion(Atraccion atraccion)
     {
-        _atraccionRepo.AgregarAtraccion(atraccion);
-        return Guid.NewGuid();
+        return _atraccionRepo.AgregarAtraccion(atraccion);
     }
 
     public void EliminarAtraccion(Guid idAtraccion)
