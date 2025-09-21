@@ -9,4 +9,6 @@ public interface IEventosTematicosServicio
     public void EliminarEventoTematico(Guid idEvento);
 
     public EventosTematicos ObtenerEventoTematico(Guid idEvento);
+
+    public List<EventosTematicos> ObtenerTodosLosEventosTematicos();
 }

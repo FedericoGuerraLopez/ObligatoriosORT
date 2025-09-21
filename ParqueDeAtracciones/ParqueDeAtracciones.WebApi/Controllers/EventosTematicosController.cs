@@ -1,3 +1,4 @@
+using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
@@ -35,6 +36,13 @@ public class EventosTematicosController : ControllerBase
     public IActionResult ObtenerEventoTematico(Guid idEvento)
     {
         EventosTematicosResponse response = new EventosTematicosResponse(_eventosTematicosServicio.ObtenerEventoTematico(idEvento));
+        return Ok(response);
+    }
+
+    [HttpGet]
+    public IActionResult ObtenerTodosLosEventosTematicos()
+    {
+        List <EventosTematicos> response = _eventosTematicosServicio.ObtenerTodosLosEventosTematicos();
         return Ok(response);
     }
 }

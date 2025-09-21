@@ -27,7 +27,6 @@ public class EventosTematicosControllerTest
         _eventosTematicosController = new EventosTematicosController(_eventosTematicosMock.Object);
         _eventosTematico = new EventosTematicos();
         _eventosTematicos = new List<EventosTematicos>();
-        
     }
 
     [TestMethod]
