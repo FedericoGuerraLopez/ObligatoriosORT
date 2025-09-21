@@ -118,8 +118,8 @@ public class AtraccionControllerTest
     public void ObtenerIncidenciasDeAtraccionPorID_LLamaCorrectamenteALServicio_EntoncesRetornaCorrectamente()
     {
         var id = Guid.NewGuid();
-        _atraccionMock.Setup(s => s.ObtenerCapacidadRestanteActual(id)).Returns(2);
-        IActionResult response = _controllerAtraccion.ObtenerCapacidadRestanteActual(id);
+        _atraccionMock.Setup(s => s.ObtenerCantidadDeIncidencias(id)).Returns(0);
+        IActionResult response = _controllerAtraccion.ObtenerCantIncidencias(id);
         var ok = response as OkObjectResult;
         Assert.IsNotNull(ok);
         Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
