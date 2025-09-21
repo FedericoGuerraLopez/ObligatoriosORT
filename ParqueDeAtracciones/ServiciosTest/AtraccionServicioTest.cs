@@ -62,4 +62,14 @@ public class AtraccionServicioTest
         _atraccionRepositorio.Verify(r => r.EliminarAtraccion(idEliminar), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    public void ObtenerAtraccion_LlamaAlRepositorioCorrectamente_RetornaAtraccion()
+    {
+        var idAtraccion = Guid.NewGuid();
+        _atraccionRepositorio.Setup(logic => logic.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
+        _atraccionServicio.ObtenerAtraccion(idAtraccion);
+        _atraccionRepositorio.Verify(repo => repo.ObtenerAtraccion(idAtraccion), Times.Once);
+        _atraccionRepositorio.VerifyNoOtherCalls();
+    }
 }

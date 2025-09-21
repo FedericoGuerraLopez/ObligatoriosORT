@@ -26,7 +26,6 @@ public class AtraccionServicio : IAtraccionServicio
 
     public Atraccion ObtenerAtraccion(Guid idAtraccion)
     {
-        // TODO: lógica para devolver atracción
         return new Atraccion();
     }
 
