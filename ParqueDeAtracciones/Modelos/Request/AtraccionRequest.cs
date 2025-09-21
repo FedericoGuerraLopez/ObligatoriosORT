@@ -8,4 +8,5 @@ public class AtraccionRequest
     public int CapacidadMaxima { get; set; }
     public int EdadMinima { get; set; }
     public int AforoActual { get; set; }
+    public int CantIncidencias { get; set; }
 }

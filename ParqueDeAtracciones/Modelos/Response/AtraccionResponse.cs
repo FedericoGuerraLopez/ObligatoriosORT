@@ -13,4 +13,5 @@ public class AtraccionResponse
     public int EdadMinima { get; set; }
     public DateTime FechaCreado { get; set; }
     public int AforoActual { get; set; }
+    public int CantIncidencias { get; set; }
 }

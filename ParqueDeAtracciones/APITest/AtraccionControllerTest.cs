@@ -113,4 +113,16 @@ public class AtraccionControllerTest
         Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
         Assert.AreEqual(2, ok.Value);
     }
+
+    [TestMethod]
+    public void ObtenerIncidenciasDeAtraccionPorID_LLamaCorrectamenteALServicio_EntoncesRetornaCorrectamente()
+    {
+        var id = Guid.NewGuid();
+        _atraccionMock.Setup(s => s.ObtenerCapacidadRestanteActual(id)).Returns(2);
+        IActionResult response = _controllerAtraccion.ObtenerCapacidadRestanteActual(id);
+        var ok = response as OkObjectResult;
+        Assert.IsNotNull(ok);
+        Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
+        Assert.AreEqual(0, ok.Value);
+    }
 }
