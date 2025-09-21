@@ -62,4 +62,10 @@ public class AtraccionTests
         Atraccion atraccion = new Atraccion();
         atraccion.CapacidadMaxima = 0;
     }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoCapacidadMaximaEsUnValorValido_EntoncesSeAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
