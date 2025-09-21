@@ -1,5 +1,16 @@
-namespace API.Controllers;
+using Microsoft.AspNetCore.Mvc;
+using Servicios;
 
-public class EventosTematicosController
+namespace API.Controllers;
+[ApiController]
+
+[Route("[controller]")]
+public class EventosTematicosController : ControllerBase
 {
+    private readonly IEventosTematicosServicio _eventosTematicosServicio;
+
+    public EventosTematicosController(IEventosTematicosServicio eventosTematicosServicio)
+    {
+        _eventosTematicosServicio = eventosTematicosServicio;
+    }
 }
