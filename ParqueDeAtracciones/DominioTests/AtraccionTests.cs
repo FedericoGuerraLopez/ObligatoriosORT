@@ -19,4 +19,10 @@ public class AtraccionTests
         Atraccion atraccion = new Atraccion();
         atraccion.Nombre = null;
     }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoNombreEsValido_EntoncesSeAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
