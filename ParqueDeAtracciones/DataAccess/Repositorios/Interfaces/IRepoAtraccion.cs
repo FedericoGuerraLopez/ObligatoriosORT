@@ -1,0 +1,9 @@
+using Dominio;
+
+namespace DataAccess.Repositorios.Interfaces;
+
+public interface IRepoAtraccion
+{
+    public Guid AgregarAtraccion(Atraccion atraccion);
+    public List<Atraccion> ObtenerAtracciones();
+}
