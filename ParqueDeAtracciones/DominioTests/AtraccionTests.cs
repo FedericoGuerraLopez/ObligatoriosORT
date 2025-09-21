@@ -83,6 +83,9 @@ public class AtraccionTests
     [TestMethod]
     public void NuevaAtraccion_CuandoDescripcionNoEsNula_EntoncesSeAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = new Atraccion();
+        var descripcionEsperada = "CopaLibertadores";
+        atraccion.Descripcion = descripcionEsperada;
+        Assert.AreEqual(atraccion.Descripcion, descripcionEsperada);
     }
 }
