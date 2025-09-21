@@ -96,4 +96,10 @@ public class AtraccionTests
         Atraccion atraccion = new Atraccion();
         atraccion.CantidadIncidencias = -1;
     }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoLaCantidadDeIncidenciasEsMayorACero_EntoncesSeAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
