@@ -51,6 +51,15 @@ public class AtraccionServicioTest
         var id = _atraccionServicio.AgregarAtraccion(_atraccion);
         Assert.AreEqual(expectedId, id);
         _atraccionRepositorio.Verify(r => r.AgregarAtraccion(It.IsAny<Atraccion>()), Times.Once);
+    }
+
+    [TestMethod]
+    public void EliminarAtraccion_LlamaAlRepositorioCorrectamente()
+    {
+        var idEliminar = Guid.NewGuid();
+        _atraccionRepositorio.Setup(logic => logic.EliminarAtraccion(idEliminar));
+        _atraccionServicio.EliminarAtraccion(idEliminar);
+        _atraccionRepositorio.Verify(r => r.EliminarAtraccion(idEliminar), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
     }
 }
