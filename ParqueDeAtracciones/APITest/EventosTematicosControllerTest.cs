@@ -16,6 +16,7 @@ public class EventosTematicosControllerTest
     private EventosTematicosController _eventosTematicosController = null;
     private EventosTematicosResponse _eventosTematicosResponse = null;
     private EventosTematicos _eventosTematico = null;
+    private List <EventosTematicos> _eventosTematicos = null;
 
     [TestInitialize]
     public void Inicializar()
@@ -25,6 +26,8 @@ public class EventosTematicosControllerTest
         _eventosTematicosResponse = new EventosTematicosResponse();
         _eventosTematicosController = new EventosTematicosController(_eventosTematicosMock.Object);
         _eventosTematico = new EventosTematicos();
+        _eventosTematicos = new List<EventosTematicos>();
+        
     }
 
     [TestMethod]
@@ -54,6 +57,16 @@ public class EventosTematicosControllerTest
         Guid id = Guid.NewGuid();
         _eventosTematicosMock.Setup(logic => logic.ObtenerEventoTematico(It.IsAny<Guid>())).Returns(_eventosTematico);
         var controllerResponde = _eventosTematicosController.ObtenerEventoTematico(id);
+        var result = controllerResponde as ObjectResult;
+        Assert.IsInstanceOfType(result, typeof(OkObjectResult));
+    }
+
+    [TestMethod]
+
+    public void ObtenerTodosLosEventosTematicos_LlamaCorrectamente_EntoncesRetornaCorrectamente()
+    {
+        _eventosTematicosMock.Setup(logic => logic.ObtenerTodosLosEventosTematicos()).Returns(_eventosTematicos);
+        var controllerResponde = _eventosTematicosController.ObtenerTodosLosEventosTematicos();
         var result = controllerResponde as ObjectResult;
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
     }
