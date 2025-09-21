@@ -3,6 +3,7 @@ namespace Dominio;
 public class Atraccion
 {
     private string _nombre;
+    private string _tipo;
     private int _edadMinima;
     private int _capacidadMaxima;
     private string _descripcion;
@@ -11,15 +12,17 @@ public class Atraccion
     public Atraccion()
     {
         _nombre = "Atraccion1";
+        _tipo = "Tipo1";
         _descripcion = "Descripcion1";
         _edadMinima = 15;
         _capacidadMaxima = 15;
         _cantidadIncidencias = 0;
     }
 
-    public Atraccion(string nombre, int edadMinima, int capacidadMaxima, string descripcion, int cantidadIncidencias)
+    public Atraccion(string nombre, string tipo, int edadMinima, int capacidadMaxima, string descripcion, int cantidadIncidencias)
     {
-        _nombre = "Atraccion1";
+        _nombre = nombre;
+        _tipo = tipo;
         _edadMinima = edadMinima;
         _capacidadMaxima = capacidadMaxima;
         _descripcion = descripcion;
@@ -37,6 +40,20 @@ public class Atraccion
             }
 
             _nombre = value;
+        }
+    }
+
+    public string Tipo
+    {
+        get => _tipo;
+        set
+        {
+            if(string.IsNullOrEmpty(value))
+            {
+                throw new ArgumentNullException("El tipo no puede ser nulo ni vacio.");
+            }
+
+            _tipo = value;
         }
     }
 
