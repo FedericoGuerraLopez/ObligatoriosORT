@@ -45,4 +45,10 @@ public class AtraccionTests
         atraccion.EdadMinima = edadEsperada;
         Assert.AreEqual(atraccion.EdadMinima, edadEsperada);
     }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoEdadMinimaEsMayorACien_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
