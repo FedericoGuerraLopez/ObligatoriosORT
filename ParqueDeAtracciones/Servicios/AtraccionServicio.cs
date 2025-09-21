@@ -31,8 +31,7 @@ public class AtraccionServicio : IAtraccionServicio
 
     public int ObtenerAforoActual(Guid idAtraccion)
     {
-        // TODO: lógica para calcular aforo
-        return 0;
+        return ObtenerAtraccion(idAtraccion).AforoActual;
     }
 
     public List<AtraccionResponse> ObtenerAtracciones()

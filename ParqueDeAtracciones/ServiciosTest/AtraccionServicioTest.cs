@@ -73,15 +73,12 @@ public class AtraccionServicioTest
         _atraccionRepositorio.VerifyNoOtherCalls();
     }
 
-    /*[TestMethod]
-    public void ObtenerAforoActual_LlamaAlRepositorioCOrrectamente_RetornaAtraccion()
+    [TestMethod]
+    public void ObtenerAforoActual_LlamaAlRepositorioCorrectamente_RetornaAtraccion()
     {
         var idAtraccion = Guid.NewGuid();
-        _atraccionRepositorio.Setup(logic => logic.ObtenerAforoAtraccion(idAtraccion));
+        _atraccionRepositorio.Setup(logic => logic.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
         var resultado = _atraccionServicio.ObtenerAforoActual(idAtraccion);
-        Assert.AreEqual(resultado, 15);
-        _atraccionRepositorio.Verify(repo => repo.ObtenerAforoAtraccion(idAtraccion), Times.Once);
-        _atraccionRepositorio.VerifyNoOtherCalls();
+        Assert.AreEqual(resultado, 5);
     }
-    */
 }
