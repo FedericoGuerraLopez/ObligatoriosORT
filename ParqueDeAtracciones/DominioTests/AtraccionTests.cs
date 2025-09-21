@@ -151,8 +151,9 @@ public class AtraccionTests
     }
 
     [TestMethod]
-        public void NuevaAtraccion_CuandoSeAsignaId_EntoncesSeAsignaCorrectamente()
-        {
-            throw new NotImplementedException();
-        }
+    public void NuevaAtraccion_CuandoSeAsignaId_EntoncesSeAsignaCorrectamente()
+    {
+        var atraccion = new Atraccion("Superman", "Montaña rusa", 18, 30, "Velocidad extrema", 0);
+        Assert.AreNotEqual(Guid.Empty, atraccion.Id);
+    }
 }
