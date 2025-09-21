@@ -90,8 +90,10 @@ public class AtraccionTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void NuevaAtraccion_CuandoLaCantidadDeIncidenciasEsMenorACero_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = new Atraccion();
+        atraccion.CantidadIncidencias = -1;
     }
 }

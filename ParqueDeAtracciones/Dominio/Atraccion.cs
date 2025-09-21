@@ -6,6 +6,7 @@ public class Atraccion
     private int _edadMinima;
     private int _capacidadMaxima;
     private string _descripcion;
+    private int _cantidadIncidencias;
 
     public Atraccion()
     {
@@ -13,14 +14,16 @@ public class Atraccion
         _descripcion = "Descripcion1";
         _edadMinima = 15;
         _capacidadMaxima = 15;
+        _cantidadIncidencias = 0;
     }
 
-    public Atraccion(string nombre, int edadMinima, int capacidadMaxima, string descripcion)
+    public Atraccion(string nombre, int edadMinima, int capacidadMaxima, string descripcion, int cantidadIncidencias)
     {
         _nombre = "Atraccion1";
         _edadMinima = edadMinima;
         _capacidadMaxima = capacidadMaxima;
         _descripcion = descripcion;
+        _cantidadIncidencias = cantidadIncidencias;
     }
 
     public string Nombre
@@ -81,6 +84,20 @@ public class Atraccion
             }
 
             _capacidadMaxima = value;
+        }
+    }
+
+    public int CantidadIncidencias
+    {
+        get => _cantidadIncidencias;
+        set
+        {
+            if(value < 0)
+            {
+                throw new ArgumentException("La cantidad de incidencias no puede ser menor a 0");
+            }
+
+            _cantidadIncidencias = value;
         }
     }
 }
