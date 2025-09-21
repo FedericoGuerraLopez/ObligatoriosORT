@@ -105,4 +105,10 @@ public class AtraccionTests
         atraccion.CantidadIncidencias = cantidadIncidenciasEsperada;
         Assert.AreEqual(atraccion.CantidadIncidencias, cantidadIncidenciasEsperada);
     }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoElTipoEsNulo_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
