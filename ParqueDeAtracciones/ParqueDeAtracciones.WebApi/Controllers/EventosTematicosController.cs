@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Modelos.Request;
 using Servicios;
 
 namespace API.Controllers;
@@ -12,5 +13,12 @@ public class EventosTematicosController : ControllerBase
     public EventosTematicosController(IEventosTematicosServicio eventosTematicosServicio)
     {
         _eventosTematicosServicio = eventosTematicosServicio;
+    }
+
+    [HttpPost]
+    public IActionResult AgregarEventoTematico(EventosTematicosRequest atraccion)
+    {
+        Guid id = _eventosTematicosServicio.AgregarEventoTematico(atraccion);
+        return Created(string.Empty,id);
     }
 }
