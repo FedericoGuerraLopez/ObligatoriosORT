@@ -132,9 +132,9 @@ public class Atraccion
                 throw new ArgumentException("El aforo actual no puede ser menor a 0");
             }
 
-            if(value < _cantidadIncidencias)
+            if(value > _capacidadMaxima)
             {
-                throw new AggregateException("el aforo no puede ser mayor a la capacidad maxima");
+                throw new ArgumentException("el aforo no puede ser mayor a la capacidad maxima");
             }
 
             _aforoActual = value;

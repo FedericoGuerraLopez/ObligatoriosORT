@@ -166,8 +166,13 @@ public class AtraccionTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void NuevaAtraccion_CuandoSeAsignaAforoActualMayorACapacidadMaxima_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = new Atraccion();
+        var cantMaxima = 10;
+        var aforo = 11;
+        atraccion.CapacidadMaxima = cantMaxima;
+        atraccion.AforoActual = aforo;
     }
 }
