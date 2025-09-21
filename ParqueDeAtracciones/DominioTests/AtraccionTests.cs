@@ -36,4 +36,10 @@ public class AtraccionTests
         Atraccion atraccion = new Atraccion();
         atraccion.EdadMinima = 0;
     }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoEdadMinimaEsUnValorValido_EntoncesSeAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
