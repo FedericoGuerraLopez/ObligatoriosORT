@@ -11,4 +11,10 @@ public class AtraccionTests
         Atraccion atraccion = new Atraccion();
         Assert.IsNotNull(atraccion);
     }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoNombreNoEsNulo_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
