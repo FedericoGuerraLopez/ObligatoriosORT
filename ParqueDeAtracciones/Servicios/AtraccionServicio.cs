@@ -21,7 +21,7 @@ public class AtraccionServicio : IAtraccionServicio
 
     public void EliminarAtraccion(Guid idAtraccion)
     {
-        // TODO: lógica de borrado
+        _atraccionRepo.EliminarAtraccion(idAtraccion);
     }
 
     public Atraccion ObtenerAtraccion(Guid idAtraccion)
