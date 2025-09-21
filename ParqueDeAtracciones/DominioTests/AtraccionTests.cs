@@ -47,8 +47,11 @@ public class AtraccionTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void NuevaAtraccion_CuandoEdadMinimaEsMayorACien_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = new Atraccion();
+        var edadEsperada = 101;
+        atraccion.EdadMinima = edadEsperada;
     }
 }
