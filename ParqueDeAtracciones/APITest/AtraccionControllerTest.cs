@@ -154,7 +154,7 @@ public class AtraccionControllerTest
     {
         Guid id = Guid.NewGuid();
         _atraccionMock.Setup(logic => logic.ModificarAforoActual(id,_atraccionRequest));
-        var controllerResponde = _controllerAtraccion.ModificarAforoActual(id,_atraccionRequest);
+        var controllerResponde = _controllerAtraccion.ModificarAforoAtraccionPorID(id,_atraccionRequest);
         Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
     }
 }
