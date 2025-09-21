@@ -1,5 +1,6 @@
 using API.Controllers;
 using Dominio;
+using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
 using Moq;
@@ -24,5 +25,15 @@ public class EventosTematicosControllerTest
         _eventosTematicosResponse = new EventosTematicosResponse();
         _eventosTematicosController = new EventosTematicosController(_eventosTematicosMock.Object);
         _eventosTematico = new EventosTematicos();
+    }
+
+    [TestMethod]
+    public void AgregarEventosTematico_LlamaCorrectamenteAlServicio_SeAgregaCorrectamente()
+    {
+        Guid ret = Guid.NewGuid();
+        _eventosTematicosMock.Setup(logic => logic.AgregarEventoTematico(It.IsAny<EventosTematicosRequest>())).Returns(ret);
+        var controllerResponde = _eventosTematicosController.AgregarEventoTematico(_eventosTematicosRequest);
+        var result = controllerResponde as ObjectResult;
+        Assert.IsInstanceOfType(result, typeof(CreatedResult));
     }
 }
