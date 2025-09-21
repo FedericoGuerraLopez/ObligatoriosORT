@@ -122,4 +122,10 @@ public class AtraccionTests
         var tipoAAsignar = "bmw";
         atraccion.Tipo = tipoAAsignar;
     }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoElTipoEsUnaDeLasOpcionesValidas_EntoncesAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
