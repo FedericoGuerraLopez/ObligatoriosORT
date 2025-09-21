@@ -54,4 +54,10 @@ public class AtraccionTests
         var edadEsperada = 101;
         atraccion.EdadMinima = edadEsperada;
     }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoCapacidadMaximaEsMenorAUno_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }

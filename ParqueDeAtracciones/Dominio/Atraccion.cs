@@ -11,9 +11,10 @@ public class Atraccion
         _edadMinima = 15;
     }
 
-    public Atraccion(string nombre)
+    public Atraccion(string nombre, int edadMinima)
     {
         _nombre = "Atraccion1";
+        _edadMinima = edadMinima;
     }
 
     public string Nombre
