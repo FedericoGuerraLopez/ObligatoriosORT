@@ -130,9 +130,10 @@ public class AtraccionControllerTest
     public void AgregarIncidenciaPorID_LlamaCorrectamenteALServicio_EntoncesRetornaCorrectamente()
     {
         var id = Guid.NewGuid();
-        _atraccionMock.Setup(s => s.AgregarIncidenciaPorID(id)).Returns(1);
-        IActionResult response = _controllerAtraccion.AgregarIncidenciaPorID(id);
-        var ok = response as OkObjectResult;
-        Assert.AreEqual(1, ok.Value);
+        _atraccionMock.Setup(s => s.AgregarIncidenciaPorID(id));
+
+        var resp = _controllerAtraccion.AgregarIncidenciaPorID(id);
+
+        Assert.IsInstanceOfType(resp, typeof(NoContentResult));
     }
 }

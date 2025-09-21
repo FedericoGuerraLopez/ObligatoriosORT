@@ -73,4 +73,11 @@ public class ControllerAtraccion : ControllerBase
         var cantIncidencias = _atraccionServicio.ObtenerCantidadDeIncidencias(idAtraccion);
         return Ok(cantIncidencias);
     }
+
+    [HttpPut("{idAtraccion:guid}/agregar-incidencias")]
+    public IActionResult AgregarIncidenciaPorID([FromRoute] Guid idAtraccion)
+    {
+        _atraccionServicio.AgregarIncidenciaPorID(idAtraccion);
+        return NoContent();
+    }
 }
