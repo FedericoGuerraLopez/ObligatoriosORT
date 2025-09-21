@@ -40,6 +40,9 @@ public class AtraccionTests
     [TestMethod]
     public void NuevaAtraccion_CuandoEdadMinimaEsUnValorValido_EntoncesSeAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = new Atraccion();
+        var edadEsperada = 76;
+        atraccion.EdadMinima = edadEsperada;
+        Assert.AreEqual(atraccion.EdadMinima, edadEsperada);
     }
 }
