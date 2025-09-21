@@ -125,4 +125,14 @@ public class AtraccionControllerTest
         Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
         Assert.AreEqual(0, ok.Value);
     }
+
+    [TestMethod]
+    public void AgregarIncidenciaPorID_LlamaCorrectamenteALServicio_EntoncesRetornaCorrectamente()
+    {
+        var id = Guid.NewGuid();
+        _atraccionMock.Setup(s => s.AgregarIncidenciaPorID(id)).Returns(1);
+        IActionResult response = _controllerAtraccion.AgregarIncidenciaPorID(id);
+        var ok = response as OkObjectResult;
+        Assert.AreEqual(1, ok.Value);
+    }
 }
