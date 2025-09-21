@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
+using Modelos.Response;
 using Servicios;
 
 namespace API.Controllers;
@@ -28,5 +29,12 @@ public class EventosTematicosController : ControllerBase
     {
         _eventosTematicosServicio.EliminarEventoTematico(idEvento);
         return NoContent();
+    }
+
+    [HttpGet("{idEvento}")]
+    public IActionResult ObtenerEventoTematico(Guid idEvento)
+    {
+        EventosTematicosResponse response = new EventosTematicosResponse(_eventosTematicosServicio.ObtenerEventoTematico(idEvento));
+        return Ok(response);
     }
 }
