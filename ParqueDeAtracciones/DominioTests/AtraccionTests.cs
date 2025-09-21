@@ -115,8 +115,11 @@ public class AtraccionTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void NuevaAtraccion_CuandoElTipoNoEsUnaDeLasOpcionesValidas_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = new Atraccion();
+        var tipoAAsignar = "bmw";
+        atraccion.Tipo = tipoAAsignar;
     }
 }

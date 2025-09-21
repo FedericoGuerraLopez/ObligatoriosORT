@@ -53,6 +53,12 @@ public class Atraccion
                 throw new ArgumentNullException("El tipo no puede ser nulo ni vacio.");
             }
 
+            var tiposPosibles = new[] { "Montaña rusa", "Simulador", "Espectaculo", "Zona interactiva" };
+            if(!tiposPosibles.Contains(value))
+            {
+                throw new ArgumentException("El tipo no puede ser uno distinto a: Montaña rusa, Simulador, Espectaculo, Zona interactiva.");
+            }
+
             _tipo = value;
         }
     }
