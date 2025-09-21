@@ -46,4 +46,15 @@ public class EventosTematicosControllerTest
         var resp = _eventosTematicosController.EliminarEventoTematico(borrar);
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));
     }
+
+    [TestMethod]
+
+    public void ObtenerEventoTematicoPorID_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
+    {
+        Guid id = Guid.NewGuid();
+        _eventosTematicosMock.Setup(logic => logic.ObtenerEventoTematico(It.IsAny<Guid>())).Returns(_eventosTematico);
+        var controllerResponde = _eventosTematicosController.ObtenerEventoTematico(id);
+        var result = controllerResponde as ObjectResult;
+        Assert.IsInstanceOfType(result, typeof(OkObjectResult));
+    }
 }
