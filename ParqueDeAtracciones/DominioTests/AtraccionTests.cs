@@ -135,6 +135,18 @@ public class AtraccionTests
     [TestMethod]
     public void NuevaAtraccion_CuandoConstructorRecibeParametros_EntoncesCreaYAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        var nombreAtraccion = "Gusanito loco";
+        var tipoAtraccion = "Montaña rusa";
+        var edadMinimaAtraccion = 8;
+        var capacidadMaximaAtraccion = 16;
+        var descripcionAtraccion = "La mejor atraccion del pais";
+        var cantidadIncidenciasAtraccion = 0;
+        Atraccion atraccion = new Atraccion(nombreAtraccion, tipoAtraccion, edadMinimaAtraccion, capacidadMaximaAtraccion, descripcionAtraccion, cantidadIncidenciasAtraccion);
+        Assert.AreEqual(nombreAtraccion, atraccion.Nombre);
+        Assert.AreEqual(tipoAtraccion, atraccion.Tipo);
+        Assert.AreEqual(edadMinimaAtraccion, atraccion.EdadMinima);
+        Assert.AreEqual(capacidadMaximaAtraccion, atraccion.CapacidadMaxima);
+        Assert.AreEqual(descripcionAtraccion, atraccion.Descripcion);
+        Assert.AreEqual(cantidadIncidenciasAtraccion, atraccion.CantidadIncidencias);
     }
 }
