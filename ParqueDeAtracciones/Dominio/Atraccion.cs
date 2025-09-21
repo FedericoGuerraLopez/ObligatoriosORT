@@ -12,7 +12,7 @@ public class Atraccion
     public Atraccion()
     {
         _nombre = "Atraccion1";
-        _tipo = "Tipo1";
+        _tipo = "Montaña rusa";
         _descripcion = "Descripcion1";
         _edadMinima = 15;
         _capacidadMaxima = 15;

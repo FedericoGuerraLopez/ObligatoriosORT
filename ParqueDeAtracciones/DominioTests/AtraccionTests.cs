@@ -131,4 +131,10 @@ public class AtraccionTests
         atraccion.Tipo = tipoEsperado;
         Assert.AreEqual(atraccion.Tipo, tipoEsperado);
     }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoConstructorRecibeParametros_EntoncesCreaYAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
