@@ -179,6 +179,9 @@ public class AtraccionTests
     [TestMethod]
     public void NuevaAtraccion_CuandoSeAsignaAforoActualValorValido_EntoncesSeAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = new Atraccion();
+        var aforo = 11;
+        atraccion.AforoActual = aforo;
+        Assert.AreEqual(aforo, atraccion.AforoActual);
     }
 }
