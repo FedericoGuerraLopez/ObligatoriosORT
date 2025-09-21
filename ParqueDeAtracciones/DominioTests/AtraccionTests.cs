@@ -88,4 +88,10 @@ public class AtraccionTests
         atraccion.Descripcion = descripcionEsperada;
         Assert.AreEqual(atraccion.Descripcion, descripcionEsperada);
     }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoLaCantidadDeIncidenciasEsMenorACero_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
