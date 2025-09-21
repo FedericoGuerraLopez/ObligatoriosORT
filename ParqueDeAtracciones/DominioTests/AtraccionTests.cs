@@ -175,4 +175,10 @@ public class AtraccionTests
         atraccion.CapacidadMaxima = cantMaxima;
         atraccion.AforoActual = aforo;
     }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoSeAsignaAforoActualValorValido_EntoncesSeAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
