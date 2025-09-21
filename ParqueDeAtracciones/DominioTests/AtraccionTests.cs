@@ -71,4 +71,10 @@ public class AtraccionTests
         atraccion.CapacidadMaxima = CapacidadMaximaEsperada;
         Assert.AreEqual(atraccion.CapacidadMaxima, CapacidadMaximaEsperada);
     }
+
+    [TestMethod]
+    public void NuevaAtraccion_CuandoDescripcionEsNula_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
