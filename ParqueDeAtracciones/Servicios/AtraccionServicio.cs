@@ -26,7 +26,7 @@ public class AtraccionServicio : IAtraccionServicio
 
     public Atraccion ObtenerAtraccion(Guid idAtraccion)
     {
-        return new Atraccion();
+        return _atraccionRepo.ObtenerAtraccion(idAtraccion);
     }
 
     public int ObtenerAforoActual(Guid idAtraccion)
