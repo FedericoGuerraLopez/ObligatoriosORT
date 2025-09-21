@@ -16,4 +16,5 @@ public interface IAtraccionServicio
     public int ObtenerCantidadDeIncidencias(Guid id);
     public void AgregarIncidenciaPorID(Guid id);
     public void EliminarIncidenciaPorID(Guid id);
+    public void ModificarAforoActual(Guid id, AtraccionRequest atraccion);
 }
