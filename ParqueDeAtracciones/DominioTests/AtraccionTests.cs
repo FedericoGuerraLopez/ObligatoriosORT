@@ -23,6 +23,9 @@ public class AtraccionTests
     [TestMethod]
     public void NuevaAtraccion_CuandoNombreEsValido_EntoncesSeAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = new Atraccion();
+        var nombreEsperado = "KekeAlmeida";
+        atraccion.Nombre = "KekeAlmeida";
+        Assert.AreEqual(atraccion.Nombre, nombreEsperado);
     }
 }
