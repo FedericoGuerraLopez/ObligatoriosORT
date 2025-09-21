@@ -3,10 +3,12 @@ namespace Dominio;
 public class Atraccion
 {
     private string _nombre;
+    private int _edadMinima;
 
     public Atraccion()
     {
         _nombre = "Atraccion1";
+        _edadMinima = 15;
     }
 
     public Atraccion(string nombre)
@@ -25,6 +27,20 @@ public class Atraccion
             }
 
             _nombre = value;
+        }
+    }
+
+    public int EdadMinima
+    {
+        get => _edadMinima;
+        set
+        {
+            if(value <= 0)
+            {
+                throw new ArgumentException("La edad tiene que ser mayor a 0");
+            }
+
+            _edadMinima = value;
         }
     }
 }

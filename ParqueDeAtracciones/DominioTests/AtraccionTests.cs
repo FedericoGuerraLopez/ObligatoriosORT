@@ -28,10 +28,12 @@ public class AtraccionTests
         atraccion.Nombre = "KekeAlmeida";
         Assert.AreEqual(atraccion.Nombre, nombreEsperado);
     }
-    
+
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void NuevaAtraccion_CuandoEdadMinimaEsMenorOIgualACero_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = new Atraccion();
+        atraccion.EdadMinima = 0;
     }
 }
