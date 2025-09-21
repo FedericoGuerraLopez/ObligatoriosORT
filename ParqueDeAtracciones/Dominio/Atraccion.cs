@@ -7,26 +7,30 @@ public class Atraccion
     private string? _tipo;
     private int _edadMinima;
     private int _capacidadMaxima;
+    private int _aforoActual;
     private string? _descripcion;
     private int _cantidadIncidencias;
 
     public Atraccion()
     {
+        _id = Guid.NewGuid();
         _nombre = "Atraccion1";
         _tipo = "Montaña rusa";
         _descripcion = "Descripcion1";
         _edadMinima = 15;
         _capacidadMaxima = 15;
+        _aforoActual = 5;
         _cantidadIncidencias = 0;
     }
 
-    public Atraccion(string? nombre, string? tipo, int edadMinima, int capacidadMaxima, string? descripcion, int cantidadIncidencias)
+    public Atraccion(string? nombre, string? tipo, int edadMinima,int aforoActual, int capacidadMaxima, string? descripcion, int cantidadIncidencias)
     {
         _id = Guid.NewGuid();
         _nombre = nombre;
         _tipo = tipo;
         _edadMinima = edadMinima;
         _capacidadMaxima = capacidadMaxima;
+        _aforoActual = aforoActual;
         _descripcion = descripcion;
         _cantidadIncidencias = cantidadIncidencias;
     }
@@ -115,6 +119,20 @@ public class Atraccion
             }
 
             _capacidadMaxima = value;
+        }
+    }
+
+    public int AforoActual
+    {
+        get => _aforoActual;
+        set
+        {
+            if(value < 0)
+            {
+                throw new ArgumentException("El aforo actual no puede ser menor a 0");
+            }
+
+            _aforoActual = value;
         }
     }
 

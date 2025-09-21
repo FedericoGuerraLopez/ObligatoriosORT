@@ -141,7 +141,7 @@ public class AtraccionTests
         var capacidadMaximaAtraccion = 16;
         var descripcionAtraccion = "La mejor atraccion del pais";
         var cantidadIncidenciasAtraccion = 0;
-        Atraccion atraccion = new Atraccion(nombreAtraccion, tipoAtraccion, edadMinimaAtraccion, capacidadMaximaAtraccion, descripcionAtraccion, cantidadIncidenciasAtraccion);
+        Atraccion atraccion = new Atraccion(nombreAtraccion, tipoAtraccion, edadMinimaAtraccion,11, capacidadMaximaAtraccion, descripcionAtraccion, cantidadIncidenciasAtraccion);
         Assert.AreEqual(nombreAtraccion, atraccion.Nombre);
         Assert.AreEqual(tipoAtraccion, atraccion.Tipo);
         Assert.AreEqual(edadMinimaAtraccion, atraccion.EdadMinima);
@@ -153,13 +153,15 @@ public class AtraccionTests
     [TestMethod]
     public void NuevaAtraccion_CuandoSeAsignaId_EntoncesSeAsignaCorrectamente()
     {
-        var atraccion = new Atraccion("Superman", "Montaña rusa", 18, 30, "Velocidad extrema", 0);
+        var atraccion = new Atraccion("Superman", "Montaña rusa", 18, 22, 30, "Velocidad extrema", 0);
         Assert.AreNotEqual(Guid.Empty, atraccion.Id);
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void NuevaAtraccion_CuandoSeAsignaAforoActualMenorACero_EntoncesSeAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = new Atraccion();
+        atraccion.AforoActual = -1;
     }
 }

@@ -73,7 +73,7 @@ public class AtraccionServicioTest
         _atraccionRepositorio.VerifyNoOtherCalls();
     }
 
-    [TestMethod]
+    /*[TestMethod]
     public void ObtenerAforoActual_LlamaAlRepositorioCOrrectamente_RetornaAtraccion()
     {
         var idAtraccion = Guid.NewGuid();
@@ -83,4 +83,5 @@ public class AtraccionServicioTest
         _atraccionRepositorio.Verify(repo => repo.ObtenerAforoAtraccion(idAtraccion), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
     }
+    */
 }

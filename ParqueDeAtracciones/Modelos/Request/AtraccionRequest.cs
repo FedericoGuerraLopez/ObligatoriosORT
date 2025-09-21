@@ -13,5 +13,5 @@ public class AtraccionRequest
     public int AforoActual { get; set; }
     public int CantIncidencias { get; set; }
 
-    public Atraccion ToEntity() => new Atraccion(Nombre,Tipo,EdadMinima,CapacidadMaxima,Descripcion,CantIncidencias);
+    public Atraccion ToEntity() => new Atraccion(Nombre,Tipo,EdadMinima,1,CapacidadMaxima,Descripcion,CantIncidencias);
 }
