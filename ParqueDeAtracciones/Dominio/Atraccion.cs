@@ -61,7 +61,7 @@ public class Atraccion
                 throw new ArgumentException("La capacidad maxima tiene que ser mayor 0");
             }
 
-            _edadMinima = value;
+            _capacidadMaxima = value;
         }
     }
 }

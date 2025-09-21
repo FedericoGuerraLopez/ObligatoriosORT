@@ -66,6 +66,9 @@ public class AtraccionTests
     [TestMethod]
     public void NuevaAtraccion_CuandoCapacidadMaximaEsUnValorValido_EntoncesSeAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = new Atraccion();
+        var CapacidadMaximaEsperada = 99;
+        atraccion.CapacidadMaxima = CapacidadMaximaEsperada;
+        Assert.AreEqual(atraccion.CapacidadMaxima, CapacidadMaximaEsperada);
     }
 }
