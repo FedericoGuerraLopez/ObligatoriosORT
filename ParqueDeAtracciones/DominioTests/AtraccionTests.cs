@@ -100,6 +100,9 @@ public class AtraccionTests
     [TestMethod]
     public void NuevaAtraccion_CuandoLaCantidadDeIncidenciasEsMayorACero_EntoncesSeAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = new Atraccion();
+        var cantidadIncidenciasEsperada = 1899;
+        atraccion.CantidadIncidencias = cantidadIncidenciasEsperada;
+        Assert.AreEqual(atraccion.CantidadIncidencias, cantidadIncidenciasEsperada);
     }
 }
