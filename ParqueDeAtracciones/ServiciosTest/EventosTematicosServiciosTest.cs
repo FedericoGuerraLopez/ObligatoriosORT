@@ -72,4 +72,12 @@ public class EventosTematicosServiciosTest
         Assert.AreEqual(_eventosTematico.Nombre, resultado.First().Nombre);
         _eventosTematicosMock.Verify(r => r.ObtenerTodosLosEventosTematicos(), Times.Once);
     }
+
+    [TestMethod]
+    public void AgregarEventoTematico_CuandoEsNull_TiraExcepcionArgumentNullException()
+    {
+        Assert.ThrowsException<ArgumentNullException>(
+            () => _eventosTematicosServicio.AgregarEventoTematico(null));
+        _eventosTematicosMock.Verify(r => r.AgregarEventoTematico(It.IsAny<EventoTematico>()), Times.Never);
+    }
 }
