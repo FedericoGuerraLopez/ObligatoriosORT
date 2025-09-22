@@ -60,4 +60,16 @@ public class EventosTematicosServiciosTest
         _eventosTematicosMock.Verify(repo => repo.ObtenerEventoTematico(id), Times.Once);
         _eventosTematicosMock.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    public void ObtenerTodosLosEventosTematicos_LLamaARepoCorrectamente_SeObtienenCorrectamente()
+    {
+        var idEvento = Guid.NewGuid();
+        _eventosTematicosMock.Setup(logic => logic.ObtenerTodosLosEventosTematicos()).Returns(new List<EventoTematico>(){ _eventosTematico });
+        var resultado = _eventosTematicosServicio.ObtenerTodosLosEventosTematicos();
+        Assert.IsNotNull(resultado);
+        Assert.AreEqual(1, resultado.Count);
+        Assert.AreEqual(_eventosTematico.Nombre, resultado.First().Nombre);
+        _eventosTematicosMock.Verify(r => r.ObtenerTodosLosEventosTematicos(), Times.Once);
+    }
 }
