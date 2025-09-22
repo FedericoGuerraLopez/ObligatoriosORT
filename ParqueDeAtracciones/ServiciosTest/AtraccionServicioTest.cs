@@ -137,7 +137,7 @@ public class AtraccionServicioTest
         _atraccionRepositorio.Setup(logic => logic.ObtenerAtracciones()).Returns(new List<Atraccion>());
         var resultado = _atraccionServicio.ObtenerAtracciones();
         Assert.IsNotNull(resultado);
-        Assert.AreEqual(1, resultado.Count);
+        Assert.AreEqual(0, resultado.Count);
         _atraccionRepositorio.Verify(r => r.ObtenerAtracciones(), Times.Once);
     }
 
