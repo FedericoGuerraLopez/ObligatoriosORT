@@ -62,6 +62,20 @@ public class AtraccionServicioTest
     }
 
     [TestMethod]
+    public void AgregarAtraccion_CuandoElNombreYaEstaEnUso_TiraArgumentException()
+    {
+        _atraccionRepositorio
+            .Setup(r => r.NombreEnUso(_atraccion.Nombre))
+            .Returns(true);
+        var ex = Assert.ThrowsException<ArgumentException>(
+            () => _atraccionServicio.AgregarAtraccion(_atraccion)
+        );
+        _atraccionRepositorio.Verify(r => r.AgregarAtraccion(It.IsAny<Atraccion>()), Times.Never);
+        _atraccionRepositorio.Verify(r => r.NombreEnUso(_atraccion.Nombre), Times.Once);
+        _atraccionRepositorio.VerifyNoOtherCalls();
+    }
+
+    [TestMethod]
     public void EliminarAtraccion_LlamaAlRepositorioCorrectamente()
     {
         var idEliminar = Guid.NewGuid();

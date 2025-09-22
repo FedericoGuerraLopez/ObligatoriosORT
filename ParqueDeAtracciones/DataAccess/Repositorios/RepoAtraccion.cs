@@ -13,4 +13,9 @@ public abstract class RepoAtraccion : IRepoAtraccion
     {
         return new Atraccion();
     }
+
+    public bool NombreEnUso(string nombreEnUso)
+    {
+        return true;
+    }
 }
