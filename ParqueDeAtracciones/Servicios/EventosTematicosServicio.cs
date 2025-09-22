@@ -30,6 +30,6 @@ public class EventosTematicosServicio : IEventosTematicosServicio
 
     public List<EventoTematico> ObtenerTodosLosEventosTematicos()
     {
-        throw new NotImplementedException();
+       return _repoEventoTematico.ObtenerTodosLosEventosTematicos();
     }
 }

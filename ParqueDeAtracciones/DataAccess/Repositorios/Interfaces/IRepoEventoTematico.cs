@@ -11,5 +11,7 @@ public interface IRepoEventoTematico
 
     public EventoTematico ObtenerEventoTematico(Guid idEvento);
 
+    public List<EventoTematico> ObtenerTodosLosEventosTematicos();
+
     public bool NombreEnUso(string nombre);
 }
