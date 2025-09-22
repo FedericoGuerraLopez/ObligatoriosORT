@@ -66,4 +66,13 @@ public class EventoTematico
             _aforo = value;
         }
     }
+
+    public int CostoAdicional
+    {
+        get => _costoAdicional;
+        set
+        {
+            _costoAdicional = value;
+        }
+    }
 }
