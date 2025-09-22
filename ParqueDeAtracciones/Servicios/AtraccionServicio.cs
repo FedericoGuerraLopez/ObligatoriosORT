@@ -62,7 +62,7 @@ public class AtraccionServicio : IAtraccionServicio
 
     public void EliminarIncidenciaPorID(Guid id)
     {
-        // TODO
+        _atraccionRepo.ObtenerAtraccion(id).CantidadIncidencias--;
     }
 
     public void ModificarAforoActual(Guid id, AtraccionRequest atraccion)
