@@ -1,5 +1,7 @@
 
 
+using Dominio;
+
 namespace DominioTests;
 
 [TestClass]
