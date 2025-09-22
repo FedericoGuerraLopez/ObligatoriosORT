@@ -80,4 +80,18 @@ public class EventosTematicosServiciosTest
             () => _eventosTematicosServicio.AgregarEventoTematico(null));
         _eventosTematicosMock.Verify(r => r.AgregarEventoTematico(It.IsAny<EventoTematico>()), Times.Never);
     }
+
+    [TestMethod]
+    public void AgregarAtraccion_CuandoElNombreYaEstaEnUso_TiraArgumentException()
+    {
+        _eventosTematicosMock
+            .Setup(r => r.NombreEnUso(_eventosTematico.Nombre))
+            .Returns(true);
+        var ex = Assert.ThrowsException<ArgumentException>(
+            () => _eventosTematicosServicio.AgregarEventoTematico(_eventosTematico)
+        );
+        _eventosTematicosMock.Verify(r => r.AgregarEventoTematico(It.IsAny<EventoTematico>()), Times.Never);
+        _eventosTematicosMock.Verify(r => r.NombreEnUso(_eventosTematico.Nombre), Times.Once);
+        _eventosTematicosMock.VerifyNoOtherCalls();
+    }
 }
