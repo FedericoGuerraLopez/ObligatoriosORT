@@ -39,4 +39,14 @@ public class EventosTematicosServiciosTest
         Assert.AreEqual(expectedId, id);
         _eventosTematicosMock.Verify(r => r.AgregarEventoTematico(It.IsAny<EventoTematico>()), Times.Once);
     }
+
+    [TestMethod]
+    public void EliminarEventoTematico_LlamaARepoCorrectamente_SeEliminaCorrectamente()
+    {
+        var idEliminar = Guid.NewGuid();
+        _eventosTematicosMock.Setup(logic => logic.EliminarEventoTematico(idEliminar));
+        _eventosTematicosServicio.EliminarEventoTematico(idEliminar);
+        _eventosTematicosMock.Verify(r => r.EliminarEventoTematico(idEliminar), Times.Once);
+        _eventosTematicosMock.VerifyNoOtherCalls();
+    }
 }
