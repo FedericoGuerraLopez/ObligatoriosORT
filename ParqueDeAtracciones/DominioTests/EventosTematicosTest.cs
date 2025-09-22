@@ -66,4 +66,13 @@ public class EventosTematicosTest
         evento.AgregarAtraccion(atraccion);
         Assert.IsTrue(evento.Atracciones.Contains(atraccion));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void ListaDeAtraccion_AgregarCuandoEsNulo_LanzaExcepcion()
+    {
+        var evento = new EventoTematico();
+        Atraccion atraccion = null;
+        evento.AgregarAtraccion(atraccion);
+    }
 }
