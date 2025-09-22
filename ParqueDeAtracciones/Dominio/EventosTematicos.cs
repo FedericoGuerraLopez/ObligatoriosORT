@@ -10,7 +10,7 @@ public class EventoTematico
 
     private int _aforo;
 
-    private int _CostoAdicional;
+    private int _costoAdicional;
 
     private List<Atraccion>? _atracciones;
 
@@ -20,7 +20,7 @@ public class EventoTematico
         _nombre = "humo de ruglio";
         _fechaHora = DateTime.Now;
         _aforo = 1;
-        _CostoAdicional = 200;
+        _costoAdicional = 200;
         _atracciones = new List<Atraccion>();
     }
 
@@ -31,7 +31,7 @@ public class EventoTematico
         _nombre = nombre;
         _fechaHora = fechaHora;
         _aforo = aforo;
-        _CostoAdicional = costoAdicional;
+        _costoAdicional = costoAdicional;
         _atracciones = atracciones;
     }
 

@@ -15,6 +15,11 @@ public class EventosTematicosServicio : IEventosTematicosServicio
 
     public Guid AgregarEventoTematico(EventoTematico eventosTematicosRequest)
     {
+        if(eventosTematicosRequest.Nombre == string.Empty)
+        {
+            throw new ArgumentNullException();
+        }
+
         ArgumentNullException.ThrowIfNull(eventosTematicosRequest);
         if(_repoEventoTematico.NombreEnUso(eventosTematicosRequest.Nombre))
         {

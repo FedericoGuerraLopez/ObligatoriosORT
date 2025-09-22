@@ -13,4 +13,12 @@ public class EventosTematicosTest
         EventoTematico evento = new EventoTematico();
         Assert.IsNotNull(evento);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void NuevoEventoTematico_CuandoNombreEsNulo_EntoncesLanzaExcepcion()
+    {
+        var evento= new EventoTematico();
+        evento.Nombre = null!;
+    }
 }
