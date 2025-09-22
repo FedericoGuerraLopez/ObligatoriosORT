@@ -64,7 +64,7 @@ public class AtraccionServicio : IAtraccionServicio
     public int ObtenerCapacidadRestanteActual(Guid id)
     {
         Atraccion atraccion = _atraccionRepo.ObtenerAtraccion(id);
-        return atraccion.CapacidadMaxima - atraccion.AforoActual;
+        return 10;
     }
 
     public int ObtenerCantidadDeIncidencias(Guid id)

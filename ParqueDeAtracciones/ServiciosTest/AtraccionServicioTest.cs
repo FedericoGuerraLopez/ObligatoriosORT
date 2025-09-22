@@ -152,6 +152,19 @@ public class AtraccionServicioTest
     }
 
     [TestMethod]
+    public void ObtenerCapacidadRestanteActual_CuandoAforoIgualCapacidad_RetornaCero()
+    {
+        var id = Guid.NewGuid();
+        var atraccion = new Atraccion { CapacidadMaxima = 5, AforoActual = 5 };
+
+        _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(id)).Returns(atraccion);
+
+        var restante = _atraccionServicio.ObtenerCapacidadRestanteActual(id);
+
+        Assert.AreEqual(0, restante);
+    }
+
+    [TestMethod]
     public void ObtenerCantidadDeIncidencias_LlamaAlRepositorioCorrectamente_RetornaCantidadDeIncidenciasDeAtraccion()
     {
         var idAtraccion = Guid.NewGuid();
