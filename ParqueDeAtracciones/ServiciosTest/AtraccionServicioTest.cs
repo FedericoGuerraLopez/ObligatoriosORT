@@ -300,7 +300,7 @@ public class AtraccionServicioTest
         {
             Id = id,
             Nombre = "Viejo nombre",
-            Tipo = "viejo tipo",
+            Tipo = "Simulador",
             Descripcion = "desc vieja",
             CapacidadMaxima = 10,
             EdadMinima = 5,
@@ -310,7 +310,7 @@ public class AtraccionServicioTest
         var nueva = new Atraccion
         {
             Nombre = "Nuevo nombre",
-            Tipo = "nuevo tipo",
+            Tipo = "Montaña rusa",
             Descripcion = "desc nueva",
             CapacidadMaxima = 20,
             EdadMinima = 8,

@@ -59,6 +59,13 @@ public class AtraccionServicio : IAtraccionServicio
     public void ModificarAtraccion(Guid idAtraccion, Atraccion atraccionCopiar)
     {
         Atraccion atraccion = _atraccionRepo.ObtenerAtraccion(idAtraccion) ?? throw new KeyNotFoundException();
+        atraccion.Nombre = atraccionCopiar.Nombre;
+        atraccion.Descripcion = atraccionCopiar.Descripcion;
+        atraccion.AforoActual = atraccionCopiar.AforoActual;
+        atraccion.CantidadIncidencias = atraccionCopiar.CantidadIncidencias;
+        atraccion.CapacidadMaxima = atraccionCopiar.CapacidadMaxima;
+        atraccion.Tipo = atraccionCopiar.Tipo;
+        atraccion.EdadMinima = atraccionCopiar.EdadMinima;
     }
 
     public int ObtenerCapacidadRestanteActual(Guid id)
