@@ -214,6 +214,20 @@ public class AtraccionServicioTest
     }
 
     [TestMethod]
+    public void AgregarIncidenciaPorID_SiNoExisteAtraccion_TiraExcepcion()
+    {
+        var idAtraccion = Guid.NewGuid();
+
+        _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
+
+        Assert.ThrowsException<KeyNotFoundException>(
+            () => _atraccionServicio.AgregarIncidenciaPorID(idAtraccion));
+
+        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
+        _atraccionRepositorio.VerifyNoOtherCalls();
+    }
+
+    [TestMethod]
     public void EliminarIncidenciaPorID_LlamaAlRepositorioCorerctamente_DecrementaCorrectamenteLaIncidenciaDeAtraccion()
     {
         var idAtraccion = Guid.NewGuid();
