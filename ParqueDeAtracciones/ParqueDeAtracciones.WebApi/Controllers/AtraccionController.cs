@@ -91,7 +91,7 @@ public class ControllerAtraccion : ControllerBase
     [HttpPut("{idAtraccion:guid}/modificar-incidencia")]
     public IActionResult ModificarAforoAtraccionPorID([FromRoute] Guid idAtraccion, [FromBody] AtraccionRequest atraccion)
     {
-        _atraccionServicio.ModificarAforoActual(idAtraccion,atraccion.ToEntity());
+        _atraccionServicio.ModificarAforoActual(idAtraccion, atraccion.ToEntity());
         return NoContent();
     }
 }

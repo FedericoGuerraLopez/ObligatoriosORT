@@ -155,8 +155,11 @@ public class AtraccionControllerTest
     public void ModificarAforoActual_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
         Guid id = Guid.NewGuid();
-        _atraccionMock.Setup(logic => logic.ModificarAforoActual(id,_atraccionRequest.ToEntity()));
-        var controllerResponde = _controllerAtraccion.ModificarAforoAtraccionPorID(id,_atraccionRequest);
-        Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
+        _atraccionMock.Setup(s => s.ModificarAforoActual(id, It.IsAny<Atraccion>())).Verifiable();
+
+        var resp = _controllerAtraccion.ModificarAforoAtraccionPorID(id, _atraccionRequest);
+
+        Assert.IsInstanceOfType(resp, typeof(NoContentResult));
+        _atraccionMock.Verify(s => s.ModificarAforoActual(id, It.IsAny<Atraccion>()), Times.Once);
     }
 }

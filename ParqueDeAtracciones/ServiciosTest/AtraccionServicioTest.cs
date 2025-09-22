@@ -272,9 +272,9 @@ public class AtraccionServicioTest
         var aforoAntesDeModificar = _atraccion.AforoActual;
         _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
 
-        var resultado = _atraccionServicio.ModificarAforoActual(idAtraccion, atraccionNuevoAforo);
-        Assert.AreEqual(10,resultado);
-        Assert.AreNotEqual(resultado,aforoAntesDeModificar);
+        _atraccionServicio.ModificarAforoActual(idAtraccion, atraccionNuevoAforo);
+        Assert.AreEqual(10, _atraccion.AforoActual);
+        Assert.AreNotEqual(_atraccion.AforoActual, aforoAntesDeModificar);
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
     }

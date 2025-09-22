@@ -88,5 +88,6 @@ public class AtraccionServicio : IAtraccionServicio
     public void ModificarAforoActual(Guid id, Atraccion atraccionCopiar)
     {
         Atraccion atraccion = _atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
+        atraccion.AforoActual = atraccionCopiar.AforoActual;
     }
 }
