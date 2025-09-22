@@ -38,4 +38,13 @@ public class EventosTematicosTest
         evento.FechaHora = DateTime.Today;
         Assert.AreEqual(evento.FechaHora, DateTime.Today);
     }
+
+    [TestMethod]
+
+    public void AforoActual_Esvalido_SeAgrega_SeCreaCorrectamente()
+    {
+        var evento = new EventoTematico();
+        evento.Aforo = 5;
+        Assert.AreEqual(evento.Aforo, 5);
+    }
 }
