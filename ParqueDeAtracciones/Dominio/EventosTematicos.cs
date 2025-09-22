@@ -85,4 +85,9 @@ public class EventoTematico
         ArgumentNullException.ThrowIfNull(atraccion);
         _atracciones.Add(atraccion);
     }
+
+    public bool ListaAtraccionesEsVacia()
+    {
+        return _atracciones.Count == 0;
+    }
 }
