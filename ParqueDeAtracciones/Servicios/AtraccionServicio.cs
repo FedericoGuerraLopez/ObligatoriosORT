@@ -37,7 +37,13 @@ public class AtraccionServicio : IAtraccionServicio
 
     public Atraccion ObtenerAtraccion(Guid idAtraccion)
     {
-        return _atraccionRepo.ObtenerAtraccion(idAtraccion);
+        Atraccion? atraccion = _atraccionRepo.ObtenerAtraccion(idAtraccion);
+        if(atraccion == null)
+        {
+            throw new KeyNotFoundException();
+        }
+
+        return atraccion;
     }
 
     public int ObtenerAforoActual(Guid idAtraccion)
