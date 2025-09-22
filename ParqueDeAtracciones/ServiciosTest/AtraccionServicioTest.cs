@@ -93,4 +93,14 @@ public class AtraccionServicioTest
         Assert.AreEqual(_atraccion.Nombre, resultado.First().Nombre);
         _atraccionRepositorio.Verify(r => r.ObtenerAtracciones(), Times.Once);
     }
+
+    [TestMethod]
+    public void ObtenerCapacidadRestante_LlamaAlRepositorioCorrectamente_RetornaCapacidadRestanteDeAtraccion()
+    {
+        var idAtraccion = Guid.NewGuid();
+        _atraccionRepositorio.Setup(logic => logic.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
+        var resultado = _atraccionServicio.ObtenerCapacidadRestanteActual(idAtraccion);
+        Assert.AreEqual(resultado, 10);
+        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
+    }
 }
