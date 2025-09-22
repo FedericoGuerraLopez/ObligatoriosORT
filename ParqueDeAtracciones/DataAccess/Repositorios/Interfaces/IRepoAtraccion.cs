@@ -7,6 +7,6 @@ public interface IRepoAtraccion
     public Guid AgregarAtraccion(Atraccion atraccion);
     public List<Atraccion> ObtenerAtracciones();
     public void EliminarAtraccion(Guid idAtraccion);
-    public Atraccion ObtenerAtraccion(Guid idAtraccion);
+    public Atraccion? ObtenerAtraccion(Guid idAtraccion);
     public bool NombreEnUso(string nombreEnUso);
 }
