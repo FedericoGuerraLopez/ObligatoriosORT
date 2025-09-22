@@ -85,8 +85,8 @@ public class AtraccionServicio : IAtraccionServicio
         atraccion.CantidadIncidencias--;
     }
 
-    public void ModificarAforoActual(Guid id, Atraccion atraccion)
+    public void ModificarAforoActual(Guid id, Atraccion atraccionCopiar)
     {
-        // TODO
+        Atraccion atraccion = _atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
     }
 }
