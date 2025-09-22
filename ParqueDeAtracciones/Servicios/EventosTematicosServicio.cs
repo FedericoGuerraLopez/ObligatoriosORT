@@ -1,5 +1,35 @@
+using DataAccess.Repositorios.Interfaces;
+using Dominio;
+using Modelos.Request;
+
 namespace Servicios;
 
-public class EventosTematicosServicio
+public class EventosTematicosServicio : IEventosTematicosServicio
 {
+    private readonly IRepoEventoTematico _repoEventoTematico;
+
+    public EventosTematicosServicio(IRepoEventoTematico repoEventoTematico)
+    {
+        _repoEventoTematico = repoEventoTematico;
+    }
+
+    public Guid AgregarEventoTematico(EventosTematicosRequest eventosTematicosRequest)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void EliminarEventoTematico(Guid idEvento)
+    {
+        throw new NotImplementedException();
+    }
+
+    public EventoTematico ObtenerEventoTematico(Guid idEvento)
+    {
+        throw new NotImplementedException();
+    }
+
+    public List<EventoTematico> ObtenerTodosLosEventosTematicos()
+    {
+        throw new NotImplementedException();
+    }
 }
