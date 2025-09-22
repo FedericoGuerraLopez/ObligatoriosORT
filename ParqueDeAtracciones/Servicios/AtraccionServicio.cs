@@ -17,6 +17,11 @@ public class AtraccionServicio : IAtraccionServicio
     public Guid AgregarAtraccion(Atraccion atraccion)
     {
         ArgumentNullException.ThrowIfNull(atraccion);
+        if(atraccion.Nombre.Equals(string.Empty))
+        {
+            throw new ArgumentException("El nombre no puede ser vacio");
+        }
+
         if(_atraccionRepo.NombreEnUso(atraccion.Nombre))
         {
             throw new ArgumentException("El nombre ya esta en uso");
