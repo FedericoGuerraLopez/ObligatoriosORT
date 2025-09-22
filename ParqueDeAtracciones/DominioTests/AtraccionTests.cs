@@ -17,7 +17,7 @@ public class AtraccionTests
     public void NuevaAtraccion_CuandoNombreEsNulo_EntoncesLanzaExcepcion()
     {
         Atraccion atraccion = new Atraccion();
-        atraccion.Nombre = null;
+        atraccion.Nombre = null!;
     }
 
     [TestMethod]
@@ -67,9 +67,9 @@ public class AtraccionTests
     public void NuevaAtraccion_CuandoCapacidadMaximaEsUnValorValido_EntoncesSeAsignaCorrectamente()
     {
         Atraccion atraccion = new Atraccion();
-        var CapacidadMaximaEsperada = 99;
-        atraccion.CapacidadMaxima = CapacidadMaximaEsperada;
-        Assert.AreEqual(atraccion.CapacidadMaxima, CapacidadMaximaEsperada);
+        var capacidadMaximaEsperada = 99;
+        atraccion.CapacidadMaxima = capacidadMaximaEsperada;
+        Assert.AreEqual(atraccion.CapacidadMaxima, capacidadMaximaEsperada);
     }
 
     [TestMethod]
@@ -77,7 +77,7 @@ public class AtraccionTests
     public void NuevaAtraccion_CuandoDescripcionEsNula_EntoncesLanzaExcepcion()
     {
         Atraccion atraccion = new Atraccion();
-        atraccion.Descripcion = null;
+        atraccion.Descripcion = null!;
     }
 
     [TestMethod]
@@ -111,14 +111,14 @@ public class AtraccionTests
     public void NuevaAtraccion_CuandoElTipoEsNulo_EntoncesLanzaExcepcion()
     {
         Atraccion atraccion = new Atraccion();
-        atraccion.Tipo = null;
+        atraccion.Tipo = null!;
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void NuevaAtraccion_CuandoElTipoNoEsUnaDeLasOpcionesValidas_EntoncesLanzaExcepcion()
     {
-        Atraccion atraccion = new Atraccion();
+        var atraccion = new Atraccion();
         var tipoAAsignar = "bmw";
         atraccion.Tipo = tipoAAsignar;
     }
@@ -126,7 +126,7 @@ public class AtraccionTests
     [TestMethod]
     public void NuevaAtraccion_CuandoElTipoEsUnaDeLasOpcionesValidas_EntoncesAsignaCorrectamente()
     {
-        Atraccion atraccion = new Atraccion();
+        var atraccion = new Atraccion();
         var tipoEsperado = "Montaña rusa";
         atraccion.Tipo = tipoEsperado;
         Assert.AreEqual(atraccion.Tipo, tipoEsperado);
@@ -141,7 +141,7 @@ public class AtraccionTests
         var capacidadMaximaAtraccion = 16;
         var descripcionAtraccion = "La mejor atraccion del pais";
         var cantidadIncidenciasAtraccion = 0;
-        Atraccion atraccion = new Atraccion(nombreAtraccion, tipoAtraccion, edadMinimaAtraccion,11, capacidadMaximaAtraccion, descripcionAtraccion, cantidadIncidenciasAtraccion);
+        var atraccion = new Atraccion(nombreAtraccion, tipoAtraccion, edadMinimaAtraccion, 11, capacidadMaximaAtraccion, descripcionAtraccion, cantidadIncidenciasAtraccion);
         Assert.AreEqual(nombreAtraccion, atraccion.Nombre);
         Assert.AreEqual(tipoAtraccion, atraccion.Tipo);
         Assert.AreEqual(edadMinimaAtraccion, atraccion.EdadMinima);
@@ -161,7 +161,7 @@ public class AtraccionTests
     [ExpectedException(typeof(ArgumentException))]
     public void NuevaAtraccion_CuandoSeAsignaAforoActualMenorACero_EntoncesLanzaExcepcion()
     {
-        Atraccion atraccion = new Atraccion();
+        var atraccion = new Atraccion();
         atraccion.AforoActual = -1;
     }
 
@@ -169,7 +169,7 @@ public class AtraccionTests
     [ExpectedException(typeof(ArgumentException))]
     public void NuevaAtraccion_CuandoSeAsignaAforoActualMayorACapacidadMaxima_EntoncesLanzaExcepcion()
     {
-        Atraccion atraccion = new Atraccion();
+        var atraccion = new Atraccion();
         var cantMaxima = 10;
         var aforo = 11;
         atraccion.CapacidadMaxima = cantMaxima;
@@ -179,7 +179,7 @@ public class AtraccionTests
     [TestMethod]
     public void NuevaAtraccion_CuandoSeAsignaAforoActualValorValido_EntoncesSeAsignaCorrectamente()
     {
-        Atraccion atraccion = new Atraccion();
+        var atraccion = new Atraccion();
         var aforo = 11;
         atraccion.AforoActual = aforo;
         Assert.AreEqual(aforo, atraccion.AforoActual);
