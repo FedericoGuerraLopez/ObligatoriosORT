@@ -290,4 +290,43 @@ public class AtraccionServicioTest
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    public void ModificarAtraccion_LlamaCorrectamenteAlRepositorio_ModificaCorrectamenteLosDatos()
+    {
+        var id = Guid.NewGuid();
+
+        var existente = new Atraccion
+        {
+            Id = id,
+            Nombre = "Viejo nombre",
+            Tipo = "viejo tipo",
+            Descripcion = "desc vieja",
+            CapacidadMaxima = 10,
+            EdadMinima = 5,
+            AforoActual = 2
+        };
+
+        var nueva = new Atraccion
+        {
+            Nombre = "Nuevo nombre",
+            Tipo = "nuevo tipo",
+            Descripcion = "desc nueva",
+            CapacidadMaxima = 20,
+            EdadMinima = 8,
+            AforoActual = 3
+        };
+
+        _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(id)).Returns(existente);
+        _atraccionServicio.ModificarAtraccion(id, nueva);
+        Assert.AreEqual(nueva.Nombre, existente.Nombre);
+        Assert.AreEqual(nueva.Tipo, existente.Tipo);
+        Assert.AreEqual(nueva.Descripcion, existente.Descripcion);
+        Assert.AreEqual(nueva.CapacidadMaxima, existente.CapacidadMaxima);
+        Assert.AreEqual(nueva.EdadMinima, existente.EdadMinima);
+        Assert.AreEqual(nueva.AforoActual, existente.AforoActual);
+
+        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(id), Times.Once);
+        _atraccionRepositorio.VerifyNoOtherCalls();
+    }
 }
