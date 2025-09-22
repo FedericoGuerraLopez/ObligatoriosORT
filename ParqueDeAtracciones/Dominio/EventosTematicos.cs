@@ -57,4 +57,13 @@ public class EventoTematico
             _fechaHora = value;
         }
     }
+
+    public int Aforo
+    {
+        get => _aforo;
+        set
+        {
+            _aforo = value;
+        }
+    }
 }

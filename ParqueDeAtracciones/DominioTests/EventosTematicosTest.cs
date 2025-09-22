@@ -41,7 +41,7 @@ public class EventosTematicosTest
 
     [TestMethod]
 
-    public void AforoActual_Esvalido_SeAgrega_SeCreaCorrectamente()
+    public void AforoActual_Esvalido_SeAgrega_SeSeteaCorrectamente()
     {
         var evento = new EventoTematico();
         evento.Aforo = 5;
