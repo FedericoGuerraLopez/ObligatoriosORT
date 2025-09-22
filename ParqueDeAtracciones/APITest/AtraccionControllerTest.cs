@@ -1,11 +1,8 @@
-using API.Controllers;
 using Dominio;
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
-using Modelos.Response;
 using Moq;
-using Moq.Behaviors;
+using ParqueDeAtracciones.WebApi.Controllers;
 using Servicios;
 
 namespace APITest;
@@ -16,30 +13,16 @@ public class AtraccionControllerTest
     private static Mock<IAtraccionServicio> _atraccionMock = new Mock<IAtraccionServicio>(MockBehavior.Strict);
     private AtraccionRequest _atraccionRequest = null!;
     private ControllerAtraccion _controllerAtraccion = new ControllerAtraccion(_atraccionMock.Object);
-    private AtraccionResponse _atraccionResponse = null!;
     private Atraccion _atraccion = null!;
-    private List<AtraccionResponse> _atraccionesResponses = null!;
     private List<Atraccion> _atracciones = null!;
     [TestInitialize]
     public void OnInitialized()
     {
         _atraccionMock = new Mock<IAtraccionServicio>(MockBehavior.Strict);
-        _atraccionRequest = new AtraccionRequest { Nombre = "Subi baja supremo", Tipo = "subi baja", Descripcion = "supermo", CapacidadMaxima = 2, EdadMinima = 100, AforoActual = 0};
-
-        _atraccionResponse = new AtraccionResponse()
-        {
-            Nombre = "Subi baja supremo",
-            Tipo = "subi baja",
-            Descripcion = "supermo",
-            CapacidadMaxima = 2,
-            EdadMinima = 100,
-            FechaCreado = DateTime.Today,
-            AforoActual = 0,
-        };
+        _atraccionRequest = new AtraccionRequest { Nombre = "Subi baja supremo", Tipo = "subi baja", Descripcion = "supermo", CapacidadMaxima = 2, EdadMinima = 100, AforoActual = 0 };
         _controllerAtraccion = new ControllerAtraccion(_atraccionMock.Object);
 
         _atraccion = new Atraccion();
-        _atraccionesResponses = new List<AtraccionResponse>();
         _atracciones = new List<Atraccion>();
     }
 

@@ -1,10 +1,9 @@
-using System;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
 using Servicios;
 
-namespace API.Controllers;
+namespace ParqueDeAtracciones.WebApi.Controllers;
 [ApiController]
 
 [Route("[controller]")]
@@ -21,7 +20,7 @@ public class ControllerAtraccion : ControllerBase
     public IActionResult AgregarAtraccion(AtraccionRequest atraccion)
     {
         Guid id = _atraccionServicio.AgregarAtraccion(atraccion.ToEntity());
-        return Created(string.Empty,id);
+        return Created(string.Empty, id);
     }
 
     [HttpDelete("{idAtraccion}")]
@@ -41,7 +40,7 @@ public class ControllerAtraccion : ControllerBase
     [HttpGet]
     public IActionResult ObtenerAtracciones()
     {
-        List <AtraccionResponse> response = _atraccionServicio.ObtenerAtracciones().ConvertAll(atraccion => new AtraccionResponse(atraccion));
+        List<AtraccionResponse> response = _atraccionServicio.ObtenerAtracciones().ConvertAll(atraccion => new AtraccionResponse(atraccion));
         return Ok(response);
     }
 
@@ -55,7 +54,7 @@ public class ControllerAtraccion : ControllerBase
     [HttpGet("{idAtraccion:guid}/aforo-actual")]
     public IActionResult ObtenerAforoActual([FromRoute] Guid idAtraccion)
     {
-        var aforo = (_atraccionServicio.ObtenerAforoActual(idAtraccion));
+        var aforo = _atraccionServicio.ObtenerAforoActual(idAtraccion);
         return Ok(aforo);
     }
 
