@@ -17,6 +17,10 @@ public class AtraccionServicio : IAtraccionServicio
     public Guid AgregarAtraccion(Atraccion atraccion)
     {
         ArgumentNullException.ThrowIfNull(atraccion);
+        if(_atraccionRepo.NombreEnUso(atraccion.Nombre))
+        {
+            throw new ArgumentException("El nombre ya esta en uso");
+        }
 
         return _atraccionRepo.AgregarAtraccion(atraccion);
     }
