@@ -23,7 +23,7 @@ public class Atraccion
         _cantidadIncidencias = 0;
     }
 
-    public Atraccion(string? nombre, string? tipo, int edadMinima,int aforoActual, int capacidadMaxima, string? descripcion, int cantidadIncidencias)
+    public Atraccion(string? nombre, string? tipo, int edadMinima, int aforoActual, int capacidadMaxima, string? descripcion, int cantidadIncidencias)
     {
         _id = Guid.NewGuid();
         _nombre = nombre;
@@ -37,7 +37,7 @@ public class Atraccion
 
     public Guid Id
     {
-        get => (Guid)_id;
+        get => (Guid)_id!;
         set => _id = value;
     }
 

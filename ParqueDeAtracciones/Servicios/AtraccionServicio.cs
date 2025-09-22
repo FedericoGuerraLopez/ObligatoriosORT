@@ -77,7 +77,7 @@ public class AtraccionServicio : IAtraccionServicio
     public int ObtenerCantidadDeIncidencias(Guid id)
     {
         Atraccion atraccion = _atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
-        return atraccion.CapacidadMaxima - atraccion.AforoActual;
+        return atraccion.CantidadIncidencias;
     }
 
     public void AgregarIncidenciaPorID(Guid id)

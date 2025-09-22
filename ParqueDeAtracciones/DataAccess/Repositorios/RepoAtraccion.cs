@@ -7,7 +7,9 @@ public abstract class RepoAtraccion : IRepoAtraccion
 {
     public abstract Guid AgregarAtraccion(Atraccion atraccion);
     public abstract List<Atraccion> ObtenerAtracciones();
-    public void EliminarAtraccion(Guid idAtraccion){}
+    public void EliminarAtraccion(Guid idAtraccion)
+    {
+    }
 
     public Atraccion? ObtenerAtraccion(Guid idAtraccion)
     {

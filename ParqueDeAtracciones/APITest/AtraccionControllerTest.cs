@@ -14,17 +14,17 @@ namespace APITest;
 public class AtraccionControllerTest
 {
     private static Mock<IAtraccionServicio> _atraccionMock = new Mock<IAtraccionServicio>(MockBehavior.Strict);
-    private AtraccionRequest _atraccionRequest = null;
+    private AtraccionRequest _atraccionRequest = null!;
     private ControllerAtraccion _controllerAtraccion = new ControllerAtraccion(_atraccionMock.Object);
-    private AtraccionResponse _atraccionResponse = null;
-    private Atraccion _atraccion = null;
-    private List<AtraccionResponse> _atraccionesResponses = null;
-    private List<Atraccion> _atracciones = null;
+    private AtraccionResponse _atraccionResponse = null!;
+    private Atraccion _atraccion = null!;
+    private List<AtraccionResponse> _atraccionesResponses = null!;
+    private List<Atraccion> _atracciones = null!;
     [TestInitialize]
     public void OnInitialized()
     {
         _atraccionMock = new Mock<IAtraccionServicio>(MockBehavior.Strict);
-        _atraccionRequest = new AtraccionRequest(){Nombre = "Subi baja supremo", Tipo = "subi baja", Descripcion = "supermo", CapacidadMaxima = 2, EdadMinima = 100, AforoActual = 0};
+        _atraccionRequest = new AtraccionRequest { Nombre = "Subi baja supremo", Tipo = "subi baja", Descripcion = "supermo", CapacidadMaxima = 2, EdadMinima = 100, AforoActual = 0};
 
         _atraccionResponse = new AtraccionResponse()
         {
@@ -86,7 +86,7 @@ public class AtraccionControllerTest
     {
         Guid id = Guid.NewGuid();
         _atraccionMock.Setup(s => s.ModificarAtraccion(id, It.IsAny<Atraccion>())).Verifiable();
-        var controllerResponde = _controllerAtraccion.ActualizarAtraccion(id,_atraccionRequest);
+        var controllerResponde = _controllerAtraccion.ActualizarAtraccion(id, _atraccionRequest);
         Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
     }
 
