@@ -251,4 +251,16 @@ public class AtraccionServicioTest
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    public void ModificarAforoActual_SiNoExisteAtraccion_TiraExcepcion()
+    {
+        var idAtraccion = Guid.NewGuid();
+        _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
+        Assert.ThrowsException<KeyNotFoundException>(
+            () => _atraccionServicio.ModificarAforoActual(idAtraccion,_atraccion));
+
+        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
+        _atraccionRepositorio.VerifyNoOtherCalls();
+    }
 }

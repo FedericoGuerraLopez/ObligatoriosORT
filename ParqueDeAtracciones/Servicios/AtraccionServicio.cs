@@ -85,7 +85,7 @@ public class AtraccionServicio : IAtraccionServicio
         atraccion.CantidadIncidencias--;
     }
 
-    public void ModificarAforoActual(Guid id, AtraccionRequest atraccion)
+    public void ModificarAforoActual(Guid id, Atraccion atraccion)
     {
         // TODO
     }
