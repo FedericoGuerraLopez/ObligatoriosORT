@@ -21,4 +21,12 @@ public class EventosTematicosTest
         var evento= new EventoTematico();
         evento.Nombre = null!;
     }
+
+    [TestMethod]
+    public void NuevoEventoTematico_CuandoNombreEsCorrecto_SeAsignaCorrectamente()
+    {
+        var evento = new EventoTematico();
+        evento.Nombre = "evento A";
+        Assert.AreEqual(evento.Nombre, "evento A");
+    }
 }
