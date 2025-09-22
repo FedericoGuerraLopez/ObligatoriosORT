@@ -63,13 +63,14 @@ public class AtraccionServicio : IAtraccionServicio
 
     public int ObtenerCapacidadRestanteActual(Guid id)
     {
-        Atraccion atraccion = _atraccionRepo.ObtenerAtraccion(id) ?? throw new InvalidOperationException();
+        Atraccion atraccion = _atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
         return atraccion.CapacidadMaxima - atraccion.AforoActual;
     }
 
     public int ObtenerCantidadDeIncidencias(Guid id)
     {
-        return _atraccionRepo.ObtenerAtraccion(id).CantidadIncidencias;
+        Atraccion atraccion = _atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
+        return atraccion.CapacidadMaxima - atraccion.AforoActual;
     }
 
     public void AgregarIncidenciaPorID(Guid id)
