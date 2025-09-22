@@ -85,7 +85,7 @@ public class AtraccionControllerTest
     public void ModificarAtracciones_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
         Guid id = Guid.NewGuid();
-        _atraccionMock.Setup(logic => logic.ModificarAtraccion(id,_atraccionRequest));
+        _atraccionMock.Setup(s => s.ModificarAtraccion(id, It.IsAny<Atraccion>())).Verifiable();
         var controllerResponde = _controllerAtraccion.ActualizarAtraccion(id,_atraccionRequest);
         Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
     }

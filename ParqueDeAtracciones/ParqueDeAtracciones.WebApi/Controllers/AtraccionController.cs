@@ -48,7 +48,7 @@ public class ControllerAtraccion : ControllerBase
     [HttpPut("{idAtraccion}")]
     public IActionResult ActualizarAtraccion(Guid idAtraccion, [FromBody] AtraccionRequest atraccion)
     {
-        _atraccionServicio.ModificarAtraccion(idAtraccion, atraccion);
+        _atraccionServicio.ModificarAtraccion(idAtraccion, atraccion.ToEntity());
         return NoContent();
     }
 

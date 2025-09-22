@@ -56,7 +56,7 @@ public class AtraccionServicio : IAtraccionServicio
         return _atraccionRepo.ObtenerAtracciones();
     }
 
-    public void ModificarAtraccion(Guid id, AtraccionRequest atraccion)
+    public void ModificarAtraccion(Guid id, Atraccion atraccionCopiar)
     {
         // TODO
     }
