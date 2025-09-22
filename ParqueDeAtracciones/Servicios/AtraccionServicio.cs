@@ -63,7 +63,7 @@ public class AtraccionServicio : IAtraccionServicio
 
     public int ObtenerCapacidadRestanteActual(Guid id)
     {
-        Atraccion atraccion = _atraccionRepo.ObtenerAtraccion(id);
+        Atraccion atraccion = _atraccionRepo.ObtenerAtraccion(id) ?? throw new InvalidOperationException();
         return atraccion.CapacidadMaxima - atraccion.AforoActual;
     }
 

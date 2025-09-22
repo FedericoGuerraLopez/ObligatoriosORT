@@ -47,6 +47,7 @@ public class AtraccionServicioTest
     public void AgregarAtraccion_LlamaAlRepositorioCorrectamente_EntoncesRetornaAtraccionCorrespondiente()
     {
         var expectedId = Guid.NewGuid();
+        _atraccionRepositorio.Setup(r => r.NombreEnUso(_atraccion.Nombre)).Returns(false);
         _atraccionRepositorio.Setup(r => r.AgregarAtraccion(_atraccion)).Returns(expectedId);
         var id = _atraccionServicio.AgregarAtraccion(_atraccion);
         Assert.AreEqual(expectedId, id);
