@@ -43,12 +43,13 @@ public class Atraccion
 
     public string Nombre
     {
-        get => _nombre;
+        get => _nombre!;
         set
         {
             if(string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException("El nombre no puede ser nulo ni vacio.");
+                var mensaje = "El nombre no puede ser nulo ni vacio.";
+                throw new ArgumentNullException(mensaje);
             }
 
             _nombre = value;
@@ -57,12 +58,13 @@ public class Atraccion
 
     public string Tipo
     {
-        get => _tipo;
+        get => _tipo!;
         set
         {
             if(string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException("El tipo no puede ser nulo ni vacio.");
+                var mensaje = "El tipo no puede ser nulo ni vacio.";
+                throw new ArgumentNullException(mensaje);
             }
 
             var tiposPosibles = new[] { "Montaña rusa", "Simulador", "Espectaculo", "Zona interactiva" };
@@ -77,12 +79,13 @@ public class Atraccion
 
     public string Descripcion
     {
-        get => _descripcion;
+        get => _descripcion!;
         set
         {
             if(string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException("La descripcion no puede ser nula ni vacia.");
+                var mensaje = "La descripcion no puede ser nula ni vacia.";
+                throw new ArgumentNullException(mensaje);
             }
 
             _descripcion = value;

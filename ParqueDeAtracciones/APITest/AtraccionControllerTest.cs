@@ -55,7 +55,7 @@ public class AtraccionControllerTest
     [TestMethod]
     public void ObtenerAtracciones_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
-        _atraccionMock.Setup(logic => logic.ObtenerAtracciones()).Returns(new List<Atraccion> { _atraccion });
+        _atraccionMock.Setup(logic => logic.ObtenerAtracciones()).Returns([_atraccion]);
         var controllerResponde = _controllerAtraccion.ObtenerAtracciones();
         var result = controllerResponde;
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));

@@ -98,7 +98,7 @@ public class AtraccionServicioTest
     [TestMethod]
     public void ObtenerAtracciones_LlamaAlRepositorioCorrectamente_RetornaAtracciones()
     {
-        _atraccionRepositorio.Setup(logic => logic.ObtenerAtracciones()).Returns(new List<Atraccion>() { _atraccion });
+        _atraccionRepositorio.Setup(logic => logic.ObtenerAtracciones()).Returns([_atraccion]);
         var resultado = _atraccionServicio.ObtenerAtracciones();
         Assert.IsNotNull(resultado);
         Assert.AreEqual(1, resultado.Count);
@@ -109,7 +109,7 @@ public class AtraccionServicioTest
     [TestMethod]
     public void ObtenerAtracciones_CuandoNoHayAtracciones_RetornaListaVacia()
     {
-        _atraccionRepositorio.Setup(logic => logic.ObtenerAtracciones()).Returns(new List<Atraccion>());
+        _atraccionRepositorio.Setup(logic => logic.ObtenerAtracciones()).Returns([]);
         var resultado = _atraccionServicio.ObtenerAtracciones();
         Assert.IsNotNull(resultado);
         Assert.AreEqual(0, resultado.Count);
