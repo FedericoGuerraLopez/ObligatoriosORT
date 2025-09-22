@@ -28,4 +28,15 @@ public class EventosTematicosServiciosTest
         _eventosTematico = new EventoTematico();
         _eventosTematicos = new List<EventoTematico>();
     }
+
+    [TestMethod]
+
+    public void AgregarEventoTematico_LlamaARepoCorrectamente_SeAgregaCorrectamente()
+    {
+        var expectedId = Guid.NewGuid();
+        _eventosTematicosMock.Setup(r => r.AgregarEventoTematico(_eventosTematico)).Returns(expectedId);
+        var id = _eventosTematicosServicio.AgregarEventoTematico(_eventosTematicosRequest);
+        Assert.AreEqual(expectedId, id);
+        _eventosTematicosMock.Verify(r => r.AgregarEventoTematico(It.IsAny<Atraccion>()), Times.Once);
+    }
 }
