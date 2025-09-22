@@ -94,4 +94,14 @@ public class EventosTematicosServiciosTest
         _eventosTematicosMock.Verify(r => r.NombreEnUso(_eventosTematico.Nombre), Times.Once);
         _eventosTematicosMock.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+
+    public void AgregarAtraccion_CuandoElNombreEsVacio_TiraArgumentException()
+    {
+        _eventosTematico.Nombre = string.Empty;
+        Assert.ThrowsException<ArgumentNullException>(
+            () => _eventosTematicosServicio.AgregarEventoTematico(_eventosTematico));
+        _eventosTematicosMock.Verify(r => r.AgregarEventoTematico(It.IsAny<EventoTematico>()), Times.Never);
+    }
 }
