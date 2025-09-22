@@ -1,5 +1,5 @@
 namespace Dominio;
 
-public class EventosTematicos
+public class EventoTematico
 {
 }

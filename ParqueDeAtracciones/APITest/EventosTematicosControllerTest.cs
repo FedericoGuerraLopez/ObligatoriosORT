@@ -15,8 +15,8 @@ public class EventosTematicosControllerTest
     private EventosTematicosRequest _eventosTematicosRequest = null;
     private EventosTematicosController _eventosTematicosController = null;
     private EventosTematicosResponse _eventosTematicosResponse = null;
-    private EventosTematicos _eventosTematico = null;
-    private List <EventosTematicos> _eventosTematicos = null;
+    private EventoTematico _eventosTematico = null;
+    private List <EventoTematico> _eventosTematicos = null;
 
     [TestInitialize]
     public void Inicializar()
@@ -25,8 +25,8 @@ public class EventosTematicosControllerTest
         _eventosTematicosRequest = new EventosTematicosRequest();
         _eventosTematicosResponse = new EventosTematicosResponse();
         _eventosTematicosController = new EventosTematicosController(_eventosTematicosMock.Object);
-        _eventosTematico = new EventosTematicos();
-        _eventosTematicos = new List<EventosTematicos>();
+        _eventosTematico = new EventoTematico();
+        _eventosTematicos = new List<EventoTematico>();
     }
 
     [TestMethod]

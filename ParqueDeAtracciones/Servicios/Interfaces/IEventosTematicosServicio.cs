@@ -8,7 +8,7 @@ public interface IEventosTematicosServicio
     public Guid AgregarEventoTematico(EventosTematicosRequest eventosTematicosRequest);
     public void EliminarEventoTematico(Guid idEvento);
 
-    public EventosTematicos ObtenerEventoTematico(Guid idEvento);
+    public EventoTematico ObtenerEventoTematico(Guid idEvento);
 
-    public List<EventosTematicos> ObtenerTodosLosEventosTematicos();
+    public List<EventoTematico> ObtenerTodosLosEventosTematicos();
 }

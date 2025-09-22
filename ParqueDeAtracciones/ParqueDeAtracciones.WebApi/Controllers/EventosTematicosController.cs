@@ -42,7 +42,7 @@ public class EventosTematicosController : ControllerBase
     [HttpGet]
     public IActionResult ObtenerTodosLosEventosTematicos()
     {
-        List <EventosTematicos> response = _eventosTematicosServicio.ObtenerTodosLosEventosTematicos();
+        List <EventoTematico> response = _eventosTematicosServicio.ObtenerTodosLosEventosTematicos();
         return Ok(response);
     }
 }

@@ -4,7 +4,7 @@ namespace Modelos.Response;
 
 public class EventosTematicosResponse
 {
-    public EventosTematicosResponse(EventosTematicos obtenerEventoTematico)
+    public EventosTematicosResponse(EventoTematico obtenerEventoTematico)
     {
     }
 
