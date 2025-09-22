@@ -75,4 +75,12 @@ public class EventosTematicosTest
         Atraccion atraccion = null;
         evento.AgregarAtraccion(atraccion!);
     }
+
+    [TestMethod]
+
+    public void NuevoEventoTematico_SiConstructorNoEsNulo_EntoncesEsCreado()
+    {
+        EventoTematico evento = new EventoTematico("eventoEspecial",DateTime.Now,5,200);
+        Assert.IsNotNull(evento);
+    }
 }

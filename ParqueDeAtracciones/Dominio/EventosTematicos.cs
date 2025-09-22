@@ -2,8 +2,6 @@ namespace Dominio;
 
 public class EventoTematico
 {
-    private Guid _eventoId;
-
     private string _nombre;
 
     private DateTime _fechaHora;
@@ -16,7 +14,6 @@ public class EventoTematico
 
     public EventoTematico()
     {
-        Guid eventoId = Guid.NewGuid();
         _nombre = "humo de ruglio";
         _fechaHora = DateTime.Now;
         _aforo = 1;
@@ -24,15 +21,13 @@ public class EventoTematico
         _atracciones = new List<Atraccion>();
     }
 
-    public EventoTematico(Guid eventoId, string nombre, DateTime fechaHora, int aforo, int costoAdicional,
-        List<Atraccion>? atracciones)
+    public EventoTematico(string nombre, DateTime fechaHora, int aforo, int costoAdicional)
     {
-        _eventoId = eventoId;
         _nombre = nombre;
         _fechaHora = fechaHora;
         _aforo = aforo;
         _costoAdicional = costoAdicional;
-        _atracciones = atracciones;
+        _atracciones = new List<Atraccion>();
     }
 
     public string Nombre
