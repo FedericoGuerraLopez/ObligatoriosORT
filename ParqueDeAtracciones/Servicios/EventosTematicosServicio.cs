@@ -25,7 +25,7 @@ public class EventosTematicosServicio : IEventosTematicosServicio
 
     public EventoTematico ObtenerEventoTematico(Guid idEvento)
     {
-        throw new NotImplementedException();
+       return _repoEventoTematico.ObtenerEventoTematico(idEvento);
     }
 
     public List<EventoTematico> ObtenerTodosLosEventosTematicos()
