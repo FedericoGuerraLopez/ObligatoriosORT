@@ -49,4 +49,15 @@ public class EventosTematicosServiciosTest
         _eventosTematicosMock.Verify(r => r.EliminarEventoTematico(idEliminar), Times.Once);
         _eventosTematicosMock.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+
+    public void ObtenerEventoTematico_LLamaARepo_SeEliminarCorrectamente()
+    {
+        var id = Guid.NewGuid();
+        _eventosTematicosMock.Setup(logic => logic.ObtenerEventoTematico(id)).Returns(_eventosTematico);
+        _eventosTematicosServicio.ObtenerEventoTematico(id);
+        _eventosTematicosMock.Verify(repo => repo.ObtenerEventoTematico(id), Times.Once);
+        _eventosTematicosMock.VerifyNoOtherCalls();
+    }
 }
