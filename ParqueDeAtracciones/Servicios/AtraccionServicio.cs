@@ -16,6 +16,8 @@ public class AtraccionServicio : IAtraccionServicio
 
     public Guid AgregarAtraccion(Atraccion atraccion)
     {
+        ArgumentNullException.ThrowIfNull(atraccion);
+
         return _atraccionRepo.AgregarAtraccion(atraccion);
     }
 

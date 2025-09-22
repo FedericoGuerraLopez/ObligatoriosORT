@@ -56,10 +56,9 @@ public class AtraccionServicioTest
     [TestMethod]
     public void AgregarAtraccion_CuandoAtraccionEsNull_TiraExcepcionArgumentNullException()
     {
-        var expectedId = Guid.NewGuid();
-        _atraccionRepositorio.Setup(r => r.AgregarAtraccion(null))
-            .Throws(new ArgumentNullException("La atraccion no puede ser nula"));
-        var id = _atraccionServicio.AgregarAtraccion(null);
+        Assert.ThrowsException<ArgumentNullException>(
+            () => _atraccionServicio.AgregarAtraccion(null));
+        _atraccionRepositorio.Verify(r => r.AgregarAtraccion(It.IsAny<Atraccion>()), Times.Never);
     }
 
     [TestMethod]
