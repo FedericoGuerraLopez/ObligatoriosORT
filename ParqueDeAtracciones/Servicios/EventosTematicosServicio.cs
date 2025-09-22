@@ -13,9 +13,9 @@ public class EventosTematicosServicio : IEventosTematicosServicio
         _repoEventoTematico = repoEventoTematico;
     }
 
-    public Guid AgregarEventoTematico(EventosTematicosRequest eventosTematicosRequest)
+    public Guid AgregarEventoTematico(EventoTematico eventosTematicosRequest)
     {
-        throw new NotImplementedException();
+        return _repoEventoTematico.AgregarEventoTematico(eventosTematicosRequest);
     }
 
     public void EliminarEventoTematico(Guid idEvento)

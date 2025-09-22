@@ -22,7 +22,7 @@ public class EventosTematicosServiciosTest
     public void Inicializar()
     {
         _eventosTematicosMock = new Mock<IRepoEventoTematico>(MockBehavior.Strict);
-        _eventosTematicosRequest = new EventosTematicosRequest();
+        _eventosTematicosRequest = new EventosTematicosRequest("evento1",DateTime.Now, 3,5,null);
         _eventosTematicosResponse = new EventosTematicosResponse();
         _eventosTematicosServicio = new EventosTematicosServicio(_eventosTematicosMock.Object);
         _eventosTematico = new EventoTematico();
@@ -35,8 +35,8 @@ public class EventosTematicosServiciosTest
     {
         var expectedId = Guid.NewGuid();
         _eventosTematicosMock.Setup(r => r.AgregarEventoTematico(_eventosTematico)).Returns(expectedId);
-        var id = _eventosTematicosServicio.AgregarEventoTematico(_eventosTematicosRequest);
+        var id = _eventosTematicosServicio.AgregarEventoTematico(_eventosTematico);
         Assert.AreEqual(expectedId, id);
-        _eventosTematicosMock.Verify(r => r.AgregarEventoTematico(It.IsAny<Atraccion>()), Times.Once);
+        _eventosTematicosMock.Verify(r => r.AgregarEventoTematico(It.IsAny<EventoTematico>()), Times.Once);
     }
 }

@@ -5,7 +5,7 @@ namespace Servicios;
 
 public interface IEventosTematicosServicio
 {
-    public Guid AgregarEventoTematico(EventosTematicosRequest eventosTematicosRequest);
+    public Guid AgregarEventoTematico(EventoTematico eventosTematicosRequest);
     public void EliminarEventoTematico(Guid idEvento);
 
     public EventoTematico ObtenerEventoTematico(Guid idEvento);

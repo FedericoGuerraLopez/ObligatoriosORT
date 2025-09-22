@@ -22,7 +22,7 @@ public class EventosTematicosControllerTest
     public void Inicializar()
     {
         _eventosTematicosMock = new Mock<IEventosTematicosServicio>(MockBehavior.Strict);
-        _eventosTematicosRequest = new EventosTematicosRequest();
+        _eventosTematicosRequest = new EventosTematicosRequest("evento1",DateTime.Now, 3,5,null);
         _eventosTematicosResponse = new EventosTematicosResponse();
         _eventosTematicosController = new EventosTematicosController(_eventosTematicosMock.Object);
         _eventosTematico = new EventoTematico();
@@ -33,7 +33,7 @@ public class EventosTematicosControllerTest
     public void AgregarEventosTematico_LlamaCorrectamenteAlServicio_SeAgregaCorrectamente()
     {
         Guid ret = Guid.NewGuid();
-        _eventosTematicosMock.Setup(logic => logic.AgregarEventoTematico(It.IsAny<EventosTematicosRequest>())).Returns(ret);
+        _eventosTematicosMock.Setup(logic => logic.AgregarEventoTematico(It.IsAny<EventoTematico>())).Returns(ret);
         var controllerResponde = _eventosTematicosController.AgregarEventoTematico(_eventosTematicosRequest);
         var result = controllerResponde as ObjectResult;
         Assert.IsInstanceOfType(result, typeof(CreatedResult));

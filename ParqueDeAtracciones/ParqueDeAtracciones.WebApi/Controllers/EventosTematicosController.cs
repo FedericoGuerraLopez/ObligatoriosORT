@@ -20,7 +20,7 @@ public class EventosTematicosController : ControllerBase
     [HttpPost]
     public IActionResult AgregarEventoTematico(EventosTematicosRequest atraccion)
     {
-        Guid id = _eventosTematicosServicio.AgregarEventoTematico(atraccion);
+        Guid id = _eventosTematicosServicio.AgregarEventoTematico(atraccion.ToEntity());
         return Created(string.Empty,id);
     }
 
