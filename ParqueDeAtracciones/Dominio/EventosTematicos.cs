@@ -75,4 +75,18 @@ public class EventoTematico
             _costoAdicional = value;
         }
     }
+
+    public List<Atraccion> Atracciones
+    {
+        get => _atracciones;
+        set
+        {
+            _atracciones = value;
+        }
+    }
+
+    public void AgregarAtraccion(Atraccion atraccion)
+    {
+        _atracciones.Add(atraccion);
+    }
 }
