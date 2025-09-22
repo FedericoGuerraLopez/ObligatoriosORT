@@ -29,4 +29,13 @@ public class EventosTematicosTest
         evento.Nombre = "evento A";
         Assert.AreEqual(evento.Nombre, "evento A");
     }
+
+    [TestMethod]
+
+    public void FechaHora_CumpleFormato_SeCreaCorrectamente()
+    {
+        var evento = new EventoTematico();
+        evento.FechaHora = DateTime.Now;
+        Assert.AreEqual(evento.FechaHora, DateTime.Now);
+    }
 }
