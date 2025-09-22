@@ -24,7 +24,7 @@ public class ControllerAtraccion : ControllerBase
     }
 
     [HttpDelete("{idAtraccion}")]
-    public IActionResult EliminarAtraccion([FromRoute]Guid idAtraccion)
+    public IActionResult EliminarAtraccion([FromRoute] Guid idAtraccion)
     {
         _atraccionServicio.EliminarAtraccion(idAtraccion);
         return NoContent();

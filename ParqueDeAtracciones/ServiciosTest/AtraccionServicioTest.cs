@@ -1,7 +1,5 @@
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
-using Modelos.Request;
-using Modelos.Response;
 using Moq;
 using Servicios;
 
@@ -13,8 +11,6 @@ public class AtraccionServicioTest
     private static Mock<IRepoAtraccion> _atraccionRepositorio = null!;
     private AtraccionServicio _atraccionServicio = null!;
     private Atraccion _atraccion = null!;
-    private AtraccionResponse _atraccionResponse = null!;
-    private AtraccionRequest _atraccionRequest = null!;
 
     [TestInitialize]
     public void OnInitialized()
@@ -22,25 +18,6 @@ public class AtraccionServicioTest
         _atraccionRepositorio = new Mock<IRepoAtraccion>(MockBehavior.Strict);
         _atraccionServicio = new AtraccionServicio(_atraccionRepositorio.Object);
         _atraccion = new Atraccion();
-        _atraccionResponse = new AtraccionResponse()
-        {
-            Nombre = "Subi baja supremo",
-            Tipo = "subi baja",
-            Descripcion = "supermo",
-            CapacidadMaxima = 2,
-            EdadMinima = 100,
-            FechaCreado = DateTime.Today,
-            AforoActual = 0,
-        };
-        _atraccionRequest = new AtraccionRequest()
-        {
-            Nombre = "Subi baja supremo",
-            Tipo = "subi baja",
-            Descripcion = "supermo",
-            CapacidadMaxima = 2,
-            EdadMinima = 100,
-            AforoActual = 0
-        };
     }
 
     [TestMethod]
@@ -265,7 +242,7 @@ public class AtraccionServicioTest
     public void ModificarAforoActual_LlamaAlRepositorioCorrectamente_ModificaCorrectamenteElAforo()
     {
         var idAtraccion = Guid.NewGuid();
-        Atraccion atraccionNuevoAforo = new Atraccion() { AforoActual = 10 };
+        var atraccionNuevoAforo = new Atraccion() { AforoActual = 10 };
         var aforoAntesDeModificar = _atraccion.AforoActual;
         _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
 
