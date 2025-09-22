@@ -35,7 +35,7 @@ public class EventosTematicosTest
     public void FechaHora_CumpleFormato_SeCreaCorrectamente()
     {
         var evento = new EventoTematico();
-        evento.FechaHora = DateTime.Now;
-        Assert.AreEqual(evento.FechaHora, DateTime.Now);
+        evento.FechaHora = DateTime.Today;
+        Assert.AreEqual(evento.FechaHora, DateTime.Today);
     }
 }

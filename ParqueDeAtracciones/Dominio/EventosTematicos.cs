@@ -48,4 +48,13 @@ public class EventoTematico
             _nombre = value;
         }
     }
+
+    public DateTime FechaHora
+    {
+        get => _fechaHora;
+        set
+        {
+            _fechaHora = value;
+        }
+    }
 }
