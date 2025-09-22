@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
 using Servicios;
+using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
 [ApiController]
@@ -19,7 +20,7 @@ public class ControllerAtraccion : ControllerBase
     [HttpPost]
     public IActionResult AgregarAtraccion(AtraccionRequest atraccion)
     {
-        Guid id = _atraccionServicio.AgregarAtraccion(atraccion.ToEntity());
+        var id = _atraccionServicio.AgregarAtraccion(atraccion.ToEntity());
         return Created(string.Empty, id);
     }
 
@@ -33,14 +34,14 @@ public class ControllerAtraccion : ControllerBase
     [HttpGet("{idAtraccion}")]
     public IActionResult ObtenerAtraccion(Guid idAtraccion)
     {
-        AtraccionResponse response = new AtraccionResponse(_atraccionServicio.ObtenerAtraccion(idAtraccion));
+        var response = new AtraccionResponse(_atraccionServicio.ObtenerAtraccion(idAtraccion));
         return Ok(response);
     }
 
     [HttpGet]
     public IActionResult ObtenerAtracciones()
     {
-        List<AtraccionResponse> response = _atraccionServicio.ObtenerAtracciones().ConvertAll(atraccion => new AtraccionResponse(atraccion));
+        var response = _atraccionServicio.ObtenerAtracciones().ConvertAll(atraccion => new AtraccionResponse(atraccion));
         return Ok(response);
     }
 

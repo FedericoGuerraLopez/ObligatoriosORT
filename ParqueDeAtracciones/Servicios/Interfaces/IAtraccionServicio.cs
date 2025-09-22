@@ -1,8 +1,6 @@
 using Dominio;
-using Modelos.Request;
-using Modelos.Response;
 
-namespace Servicios;
+namespace Servicios.Interfaces;
 
 public interface IAtraccionServicio
 {
@@ -11,7 +9,7 @@ public interface IAtraccionServicio
     public Atraccion ObtenerAtraccion(Guid idAtraccion);
     public int ObtenerAforoActual(Guid idAtraccion);
     public List<Atraccion> ObtenerAtracciones();
-    public void ModificarAtraccion(Guid id,Atraccion atraccion);
+    public void ModificarAtraccion(Guid id, Atraccion atraccion);
     public int ObtenerCapacidadRestanteActual(Guid id);
     public int ObtenerCantidadDeIncidencias(Guid id);
     public void AgregarIncidenciaPorID(Guid id);

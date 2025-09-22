@@ -17,7 +17,7 @@ public class AtraccionTests
     public void NuevaAtraccion_CuandoNombreEsNulo_EntoncesLanzaExcepcion()
     {
         Atraccion atraccion = new Atraccion();
-        atraccion.Nombre = null;
+        atraccion.Nombre = null!;
     }
 
     [TestMethod]
@@ -67,9 +67,9 @@ public class AtraccionTests
     public void NuevaAtraccion_CuandoCapacidadMaximaEsUnValorValido_EntoncesSeAsignaCorrectamente()
     {
         Atraccion atraccion = new Atraccion();
-        var CapacidadMaximaEsperada = 99;
-        atraccion.CapacidadMaxima = CapacidadMaximaEsperada;
-        Assert.AreEqual(atraccion.CapacidadMaxima, CapacidadMaximaEsperada);
+        var capacidadMaximaEsperada = 99;
+        atraccion.CapacidadMaxima = capacidadMaximaEsperada;
+        Assert.AreEqual(atraccion.CapacidadMaxima, capacidadMaximaEsperada);
     }
 
     [TestMethod]
@@ -77,7 +77,7 @@ public class AtraccionTests
     public void NuevaAtraccion_CuandoDescripcionEsNula_EntoncesLanzaExcepcion()
     {
         Atraccion atraccion = new Atraccion();
-        atraccion.Descripcion = null;
+        atraccion.Descripcion = null!;
     }
 
     [TestMethod]
@@ -111,7 +111,7 @@ public class AtraccionTests
     public void NuevaAtraccion_CuandoElTipoEsNulo_EntoncesLanzaExcepcion()
     {
         Atraccion atraccion = new Atraccion();
-        atraccion.Tipo = null;
+        atraccion.Tipo = null!;
     }
 
     [TestMethod]
@@ -141,7 +141,7 @@ public class AtraccionTests
         var capacidadMaximaAtraccion = 16;
         var descripcionAtraccion = "La mejor atraccion del pais";
         var cantidadIncidenciasAtraccion = 0;
-        Atraccion atraccion = new Atraccion(nombreAtraccion, tipoAtraccion, edadMinimaAtraccion,11, capacidadMaximaAtraccion, descripcionAtraccion, cantidadIncidenciasAtraccion);
+        Atraccion atraccion = new Atraccion(nombreAtraccion, tipoAtraccion, edadMinimaAtraccion, 11, capacidadMaximaAtraccion, descripcionAtraccion, cantidadIncidenciasAtraccion);
         Assert.AreEqual(nombreAtraccion, atraccion.Nombre);
         Assert.AreEqual(tipoAtraccion, atraccion.Tipo);
         Assert.AreEqual(edadMinimaAtraccion, atraccion.EdadMinima);

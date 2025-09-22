@@ -4,6 +4,7 @@ using Modelos.Request;
 using Moq;
 using ParqueDeAtracciones.WebApi.Controllers;
 using Servicios;
+using Servicios.Interfaces;
 
 namespace APITest;
 
