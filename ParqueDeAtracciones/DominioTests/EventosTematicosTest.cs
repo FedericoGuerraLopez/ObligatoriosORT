@@ -77,6 +77,13 @@ public class EventosTematicosTest
     }
 
     [TestMethod]
+    public void ListaDeAtraccion_CuandoEsCreadoElEventoTematico_ListaVacia()
+    {
+        EventoTematico evento = new EventoTematico("eventoEspecial",DateTime.Now,5,200);
+        Assert.IsTrue(evento.ListaAtraccionesEsVacia());
+    }
+
+    [TestMethod]
 
     public void NuevoEventoTematico_SiConstructorNoEsNulo_EntoncesEsCreado()
     {
