@@ -7,5 +7,7 @@ public interface IRepoEventoTematico
 {
     public Guid AgregarEventoTematico(EventoTematico eventoTematico);
 
+    public void EliminarEventoTematico(Guid idEvento);
+
     public bool NombreEnUso(string nombre);
 }

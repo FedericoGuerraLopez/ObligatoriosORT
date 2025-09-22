@@ -20,7 +20,7 @@ public class EventosTematicosServicio : IEventosTematicosServicio
 
     public void EliminarEventoTematico(Guid idEvento)
     {
-        throw new NotImplementedException();
+        _repoEventoTematico.EliminarEventoTematico(idEvento);
     }
 
     public EventoTematico ObtenerEventoTematico(Guid idEvento)
