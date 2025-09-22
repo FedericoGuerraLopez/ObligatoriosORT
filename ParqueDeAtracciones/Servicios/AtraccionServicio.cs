@@ -56,9 +56,9 @@ public class AtraccionServicio : IAtraccionServicio
         return _atraccionRepo.ObtenerAtracciones();
     }
 
-    public void ModificarAtraccion(Guid id, Atraccion atraccionCopiar)
+    public void ModificarAtraccion(Guid idAtraccion, Atraccion atraccionCopiar)
     {
-        // TODO
+        Atraccion atraccion = _atraccionRepo.ObtenerAtraccion(idAtraccion) ?? throw new KeyNotFoundException();
     }
 
     public int ObtenerCapacidadRestanteActual(Guid id)
