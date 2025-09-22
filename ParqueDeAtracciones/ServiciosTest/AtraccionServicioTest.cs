@@ -105,12 +105,22 @@ public class AtraccionServicioTest
     }
 
     [TestMethod]
-    public void ObtenerCantidadDeIncidencias_LlamaAlRepositorioCorrectamente_RetornaCapacidadRestanteDeAtraccion()
+    public void ObtenerCantidadDeIncidencias_LlamaAlRepositorioCorrectamente_RetornaCantidadDeIncidenciasDeAtraccion()
     {
         var idAtraccion = Guid.NewGuid();
         _atraccionRepositorio.Setup(logic => logic.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
         var resultado = _atraccionServicio.ObtenerCantidadDeIncidencias(idAtraccion);
         Assert.AreEqual(resultado, 0);
+        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
+    }
+
+    [TestMethod]
+    public void AgregarIncidenciaPorID_LlamaAlRepositorioCorerctamente_AumentaCorrectamenteLaIncidenciaDeAtraccion()
+    {
+        var idAtraccion = Guid.NewGuid();
+        _atraccionRepositorio.Setup(logic => logic.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
+        _atraccionServicio.AgregarIncidenciaPorID(idAtraccion);
+        Assert.AreEqual(_atraccion.CantidadIncidencias, 1);
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
     }
 }
