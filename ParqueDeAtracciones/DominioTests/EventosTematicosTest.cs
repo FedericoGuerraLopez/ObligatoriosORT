@@ -56,4 +56,14 @@ public class EventosTematicosTest
         evento.CostoAdicional = 200;
         Assert.AreEqual(evento.CostoAdicional, 200);
     }
+
+    [TestMethod]
+
+    public void ListaDeAtraccion_CuandoSeAgregaAtraccion_SeAgregaCorrectamente()
+    {
+        var evento = new EventoTematico();
+        var atraccion = new Atraccion();
+        evento.AgregarAtraccion(atraccion);
+        Assert.IsTrue(evento.Atracciones.Contains(atraccion));
+    }
 }
