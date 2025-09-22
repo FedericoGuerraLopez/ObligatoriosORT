@@ -87,6 +87,7 @@ public class EventoTematico
 
     public void AgregarAtraccion(Atraccion atraccion)
     {
+        ArgumentNullException.ThrowIfNull(atraccion);
         _atracciones.Add(atraccion);
     }
 }

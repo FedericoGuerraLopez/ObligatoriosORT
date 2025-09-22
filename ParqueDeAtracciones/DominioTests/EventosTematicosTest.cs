@@ -73,6 +73,6 @@ public class EventosTematicosTest
     {
         var evento = new EventoTematico();
         Atraccion atraccion = null;
-        evento.AgregarAtraccion(atraccion);
+        evento.AgregarAtraccion(atraccion!);
     }
 }
