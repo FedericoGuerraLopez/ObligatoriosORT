@@ -131,6 +131,17 @@ public class AtraccionServicioTest
     }
 
     [TestMethod]
+    public void ObtenerAtracciones_CuandoNoHayAtracciones_RetornaListaVacia()
+    {
+        var idAtraccion = Guid.NewGuid();
+        _atraccionRepositorio.Setup(logic => logic.ObtenerAtracciones()).Returns(new List<Atraccion>());
+        var resultado = _atraccionServicio.ObtenerAtracciones();
+        Assert.IsNotNull(resultado);
+        Assert.AreEqual(1, resultado.Count);
+        _atraccionRepositorio.Verify(r => r.ObtenerAtracciones(), Times.Once);
+    }
+
+    [TestMethod]
     public void ObtenerCapacidadRestante_LlamaAlRepositorioCorrectamente_RetornaCapacidadRestanteDeAtraccion()
     {
         var idAtraccion = Guid.NewGuid();
