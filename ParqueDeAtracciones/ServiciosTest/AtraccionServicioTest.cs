@@ -123,4 +123,15 @@ public class AtraccionServicioTest
         Assert.AreEqual(_atraccion.CantidadIncidencias, 1);
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
     }
+
+    [TestMethod]
+    public void EliminarIncidenciaPorID_LlamaAlRepositorioCorerctamente_DecrementaCorrectamenteLaIncidenciaDeAtraccion()
+    {
+        var idAtraccion = Guid.NewGuid();
+        _atraccion.CantidadIncidencias = 3;
+        _atraccionRepositorio.Setup(logic => logic.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
+        _atraccionServicio.EliminarIncidenciaPorID(idAtraccion);
+        Assert.AreEqual(_atraccion.CantidadIncidencias, 2);
+        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
+    }
 }
