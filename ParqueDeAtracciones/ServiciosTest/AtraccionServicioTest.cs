@@ -76,6 +76,15 @@ public class AtraccionServicioTest
     }
 
     [TestMethod]
+    public void AgregarAtraccion_CuandoElNombreEsVacio_TiraArgumentException()
+    {
+        _atraccion.Nombre = string.Empty;
+        Assert.ThrowsException<ArgumentNullException>(
+            () => _atraccionServicio.AgregarAtraccion(_atraccion));
+        _atraccionRepositorio.Verify(r => r.AgregarAtraccion(It.IsAny<Atraccion>()), Times.Never);
+    }
+
+    [TestMethod]
     public void EliminarAtraccion_LlamaAlRepositorioCorrectamente()
     {
         var idEliminar = Guid.NewGuid();
