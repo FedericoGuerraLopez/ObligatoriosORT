@@ -81,7 +81,8 @@ public class AtraccionServicio : IAtraccionServicio
 
     public void EliminarIncidenciaPorID(Guid id)
     {
-        _atraccionRepo.ObtenerAtraccion(id).CantidadIncidencias--;
+        Atraccion atraccion = _atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
+        atraccion.CantidadIncidencias--;
     }
 
     public void ModificarAforoActual(Guid id, AtraccionRequest atraccion)
