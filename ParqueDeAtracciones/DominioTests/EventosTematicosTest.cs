@@ -113,4 +113,12 @@ public class EventosTematicosTest
         List<Atraccion> atracciones = new List<Atraccion>();
         evento.Atracciones = atracciones;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void FechaHora_FechaPorDefecto_LanzaExcepcion()
+    {
+        var evento = new EventoTematico();
+        evento.FechaHora = default(DateTime);
+    }
 }
