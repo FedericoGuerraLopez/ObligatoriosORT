@@ -98,6 +98,11 @@ public class EventoTematico
     public void AgregarAtraccion(Atraccion atraccion)
     {
         ArgumentNullException.ThrowIfNull(atraccion);
+        if(_atracciones!.Any(a => a.Nombre == atraccion.Nombre))
+        {
+            throw new ArgumentException("La atracción ya está incluida en el evento.");
+        }
+
         _atracciones.Add(atraccion);
     }
 
