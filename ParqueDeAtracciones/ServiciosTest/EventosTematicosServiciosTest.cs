@@ -1,7 +1,5 @@
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
-using Modelos.Request;
-using Modelos.Response;
 using Moq;
 using Servicios;
 
@@ -12,21 +10,16 @@ namespace ServiciosTest;
 public class EventosTematicosServiciosTest
 {
     private static Mock<IRepoEventoTematico> _eventosTematicosMock = new Mock<IRepoEventoTematico>(MockBehavior.Strict);
-    private EventosTematicosRequest _eventosTematicosRequest = null;
-    private EventosTematicosServicio _eventosTematicosServicio = null;
-    private EventosTematicosResponse _eventosTematicosResponse = null;
-    private EventoTematico _eventosTematico = null;
-    private List <EventoTematico> _eventosTematicos = null;
+    private EventosTematicosServicio _eventosTematicosServicio = null!;
+    private EventoTematico _eventosTematico = null!;
 
     [TestInitialize]
     public void Inicializar()
     {
         _eventosTematicosMock = new Mock<IRepoEventoTematico>(MockBehavior.Strict);
-        _eventosTematicosRequest = new EventosTematicosRequest("evento1", DateTime.Now, 3, 5, null);
-        _eventosTematicosResponse = new EventosTematicosResponse();
+
         _eventosTematicosServicio = new EventosTematicosServicio(_eventosTematicosMock.Object);
         _eventosTematico = new EventoTematico();
-        _eventosTematicos = new List<EventoTematico>();
     }
 
     [TestMethod]
@@ -75,8 +68,7 @@ public class EventosTematicosServiciosTest
     [TestMethod]
     public void ObtenerTodosLosEventosTematicos_LLamaARepoCorrectamente_SeObtienenCorrectamente()
     {
-        var idEvento = Guid.NewGuid();
-        _eventosTematicosMock.Setup(logic => logic.ObtenerTodosLosEventosTematicos()).Returns(new List<EventoTematico>(){ _eventosTematico });
+        _eventosTematicosMock.Setup(logic => logic.ObtenerTodosLosEventosTematicos()).Returns(new List<EventoTematico>() { _eventosTematico });
         var resultado = _eventosTematicosServicio.ObtenerTodosLosEventosTematicos();
         Assert.IsNotNull(resultado);
         Assert.AreEqual(1, resultado.Count);
@@ -88,7 +80,7 @@ public class EventosTematicosServiciosTest
     public void AgregarEventoTematico_CuandoEsNull_TiraExcepcionArgumentNullException()
     {
         Assert.ThrowsException<ArgumentNullException>(
-            () => _eventosTematicosServicio.AgregarEventoTematico(null));
+            () => _eventosTematicosServicio.AgregarEventoTematico(null!));
         _eventosTematicosMock.Verify(r => r.AgregarEventoTematico(It.IsAny<EventoTematico>()), Times.Never);
     }
 
@@ -98,7 +90,7 @@ public class EventosTematicosServiciosTest
         _eventosTematicosMock
             .Setup(r => r.NombreEnUso(_eventosTematico.Nombre))
             .Returns(true);
-        var ex = Assert.ThrowsException<ArgumentException>(
+        var unused = Assert.ThrowsException<ArgumentException>(
             () => _eventosTematicosServicio.AgregarEventoTematico(_eventosTematico));
         _eventosTematicosMock.Verify(r => r.AgregarEventoTematico(It.IsAny<EventoTematico>()), Times.Never);
         _eventosTematicosMock.Verify(r => r.NombreEnUso(_eventosTematico.Nombre), Times.Once);

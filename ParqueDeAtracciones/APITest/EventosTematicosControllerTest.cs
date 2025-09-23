@@ -1,8 +1,6 @@
-using API.Controllers;
 using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
-using Modelos.Response;
 using Moq;
 using ParqueDeAtracciones.WebApi.Controllers;
 using Servicios;
@@ -13,18 +11,16 @@ namespace APITest;
 public class EventosTematicosControllerTest
 {
     private static Mock<IEventosTematicosServicio> _eventosTematicosMock = new Mock<IEventosTematicosServicio>(MockBehavior.Strict);
-    private EventosTematicosRequest _eventosTematicosRequest = null;
-    private EventosTematicosController _eventosTematicosController = null;
-    private EventosTematicosResponse _eventosTematicosResponse = null;
-    private EventoTematico _eventosTematico = null;
-    private List <EventoTematico> _eventosTematicos = null;
+    private EventosTematicosRequest _eventosTematicosRequest = null!;
+    private EventosTematicosController _eventosTematicosController = null!;
+    private EventoTematico _eventosTematico = null!;
+    private List<EventoTematico> _eventosTematicos = null!;
 
     [TestInitialize]
     public void Inicializar()
     {
         _eventosTematicosMock = new Mock<IEventosTematicosServicio>(MockBehavior.Strict);
-        _eventosTematicosRequest = new EventosTematicosRequest("evento1",DateTime.Now, 3,5,null);
-        _eventosTematicosResponse = new EventosTematicosResponse();
+        _eventosTematicosRequest = new EventosTematicosRequest("evento1", DateTime.Now, 3, 5, null);
         _eventosTematicosController = new EventosTematicosController(_eventosTematicosMock.Object);
         _eventosTematico = new EventoTematico();
         _eventosTematicos = new List<EventoTematico>();
