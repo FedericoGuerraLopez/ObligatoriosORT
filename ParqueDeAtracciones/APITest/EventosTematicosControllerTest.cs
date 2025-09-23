@@ -11,10 +11,18 @@ namespace APITest;
 public class EventosTematicosControllerTest
 {
     private static Mock<IEventosTematicosServicio> _eventosTematicosMock = new Mock<IEventosTematicosServicio>(MockBehavior.Strict);
-    private EventosTematicosRequest _eventosTematicosRequest = null!;
-    private EventosTematicosController _eventosTematicosController = null!;
-    private EventoTematico _eventosTematico = null!;
-    private List<EventoTematico> _eventosTematicos = null!;
+    private EventosTematicosRequest _eventosTematicosRequest;
+    private EventosTematicosController _eventosTematicosController;
+    private EventoTematico _eventosTematico;
+    private List<EventoTematico> _eventosTematicos;
+
+    public EventosTematicosControllerTest(EventosTematicosRequest eventosTematicosRequest, EventosTematicosController eventosTematicosController, EventoTematico eventosTematico, List<EventoTematico> eventosTematicos)
+    {
+        _eventosTematicosRequest = eventosTematicosRequest;
+        _eventosTematicosController = eventosTematicosController;
+        _eventosTematico = eventosTematico;
+        _eventosTematicos = eventosTematicos;
+    }
 
     [TestInitialize]
     public void Inicializar()
