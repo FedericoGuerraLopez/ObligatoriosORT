@@ -49,6 +49,12 @@ public class EventosTematicosTest
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Aforo_CuandoEsNegativo_LanzaExcepcion()
+    {
+        EventoTematico evento = new EventoTematico();
+        evento.Aforo = -5;
+    }
 
     public void CostoAdicional_Esvalido_SeSeteaCorrectamente()
     {
