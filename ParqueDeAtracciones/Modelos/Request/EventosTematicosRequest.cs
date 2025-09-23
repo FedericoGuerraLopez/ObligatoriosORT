@@ -26,6 +26,6 @@ public class EventosTematicosRequest
 
     public EventoTematico ToEntity()
     {
-        return new EventoTematico();
+        return new EventoTematico(Nombre, FechaHora, Aforo, CostoAdicional);
     }
 }
