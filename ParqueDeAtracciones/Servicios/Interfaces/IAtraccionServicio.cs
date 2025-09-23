@@ -1,0 +1,18 @@
+using Dominio;
+
+namespace Servicios.Interfaces;
+
+public interface IAtraccionServicio
+{
+    public Guid AgregarAtraccion(Atraccion atraccion);
+    public void EliminarAtraccion(Guid idAtraccion);
+    public Atraccion ObtenerAtraccion(Guid idAtraccion);
+    public int ObtenerAforoActual(Guid idAtraccion);
+    public List<Atraccion> ObtenerAtracciones();
+    public void ModificarAtraccion(Guid id, Atraccion atraccion);
+    public int ObtenerCapacidadRestanteActual(Guid id);
+    public int ObtenerCantidadDeIncidencias(Guid id);
+    public void AgregarIncidenciaPorID(Guid id);
+    public void EliminarIncidenciaPorID(Guid id);
+    public void ModificarAforoActual(Guid id, Atraccion atraccion);
+}
