@@ -58,6 +58,11 @@ public class EventoTematico
         get => _aforo;
         set
         {
+            if(value <= 0)
+            {
+                throw new ArgumentException("La aforo tiene que ser mayor a 0");
+            }
+
             _aforo = value;
         }
     }
