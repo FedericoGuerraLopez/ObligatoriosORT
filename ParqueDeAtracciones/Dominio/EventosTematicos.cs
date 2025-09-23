@@ -72,6 +72,11 @@ public class EventoTematico
         get => _costoAdicional;
         set
         {
+            if(value <= 0)
+            {
+                throw new ArgumentException("el costo adicional tiene que ser mayor a 0");
+            }
+
             _costoAdicional = value;
         }
     }
