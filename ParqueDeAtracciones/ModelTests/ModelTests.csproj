@@ -24,8 +24,4 @@
       <ProjectReference Include="..\Modelos\Modelos.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="ResponseTests\" />
-    </ItemGroup>
-
 </Project>
