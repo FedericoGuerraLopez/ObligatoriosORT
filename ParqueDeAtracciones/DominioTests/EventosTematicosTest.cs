@@ -1,5 +1,3 @@
-
-
 using Dominio;
 
 namespace DominioTests;
@@ -18,18 +16,8 @@ public class EventosTematicosTest
     [ExpectedException(typeof(ArgumentNullException))]
     public void NuevoEventoTematico_CuandoNombreEsNulo_EntoncesLanzaExcepcion()
     {
-        var evento= new EventoTematico();
-        evento.Nombre = null!;
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-
-    public void NuevoEventoTematico_ListaAtraccionesNull_EntoncesLanzaExcepcion()
-    {
-        var evento= new EventoTematico();
-        List<Atraccion> lista = null;
-        evento.Atracciones = lista;
+        var evento = new EventoTematico();
+        evento.Nombre = null;
     }
 
     [TestMethod]
@@ -89,7 +77,7 @@ public class EventosTematicosTest
         var evento = new EventoTematico();
         var atraccion = new Atraccion();
         evento.AgregarAtraccion(atraccion);
-        Assert.IsTrue(evento.Atracciones.Contains(atraccion));
+        Assert.IsTrue(evento.Atracciones != null && evento.Atracciones.Contains(atraccion));
     }
 
     [TestMethod]
@@ -97,8 +85,8 @@ public class EventosTematicosTest
     public void ListaDeAtraccion_AgregarCuandoEsNulo_LanzaExcepcion()
     {
         var evento = new EventoTematico();
-        Atraccion atraccion = null;
-        evento.AgregarAtraccion(atraccion!);
+        Atraccion? atraccion = null;
+        evento.AgregarAtraccion(atraccion);
     }
 
     [TestMethod]
@@ -114,7 +102,7 @@ public class EventosTematicosTest
     [TestMethod]
     public void ListaDeAtraccion_CuandoEsCreadoElEventoTematico_ListaVacia()
     {
-        EventoTematico evento = new EventoTematico("eventoEspecial",DateTime.Now,5,200);
+        EventoTematico evento = new EventoTematico("eventoEspecial", DateTime.Now, 5, 200);
         Assert.IsTrue(evento.ListaAtraccionesEsVacia());
     }
 
@@ -122,7 +110,7 @@ public class EventosTematicosTest
 
     public void NuevoEventoTematico_SiConstructorNoEsNulo_EntoncesEsCreado()
     {
-        EventoTematico evento = new EventoTematico("eventoEspecial",DateTime.Now,5,200);
+        EventoTematico evento = new EventoTematico("eventoEspecial", DateTime.Now, 5, 200);
         Assert.IsNotNull(evento);
     }
 

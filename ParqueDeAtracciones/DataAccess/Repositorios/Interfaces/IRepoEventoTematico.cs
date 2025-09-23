@@ -13,5 +13,5 @@ public interface IRepoEventoTematico
 
     public List<EventoTematico> ObtenerTodosLosEventosTematicos();
 
-    public bool NombreEnUso(string nombre);
+    public bool NombreEnUso(string? nombre);
 }

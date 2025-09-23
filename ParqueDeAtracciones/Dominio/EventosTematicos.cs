@@ -2,7 +2,7 @@ namespace Dominio;
 
 public class EventoTematico
 {
-    private string _nombre;
+    private string? _nombre;
 
     private DateTime _fechaHora;
 
@@ -21,7 +21,7 @@ public class EventoTematico
         _atracciones = new List<Atraccion>();
     }
 
-    public EventoTematico(string nombre, DateTime fechaHora, int aforo, int costoAdicional)
+    public EventoTematico(string? nombre, DateTime fechaHora, int aforo, int costoAdicional)
     {
         _nombre = nombre;
         _fechaHora = fechaHora;
@@ -30,14 +30,14 @@ public class EventoTematico
         _atracciones = new List<Atraccion>();
     }
 
-    public string Nombre
+    public string? Nombre
     {
         get => _nombre;
         set
         {
             if(string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException("El nombre no puede ser nulo ni vacio.");
+                throw new ArgumentNullException();
             }
 
             _nombre = value;
@@ -86,7 +86,7 @@ public class EventoTematico
         }
     }
 
-    public List<Atraccion> Atracciones
+    public List<Atraccion>? Atracciones
     {
         get => _atracciones;
         set
@@ -95,19 +95,22 @@ public class EventoTematico
         }
     }
 
-    public void AgregarAtraccion(Atraccion atraccion)
+    public void AgregarAtraccion(Atraccion? atraccion)
     {
         ArgumentNullException.ThrowIfNull(atraccion);
-        if(_atracciones!.Any(a => a.Nombre == atraccion.Nombre))
+        if(_atracciones != null && _atracciones.Any(a => a.Nombre == atraccion.Nombre))
         {
             throw new ArgumentException("La atracción ya está incluida en el evento.");
         }
 
-        _atracciones.Add(atraccion);
+        if(_atracciones != null)
+        {
+            _atracciones.Add(atraccion);
+        }
     }
 
     public bool ListaAtraccionesEsVacia()
     {
-        return _atracciones.Count == 0;
+        return _atracciones != null && _atracciones.Count == 0;
     }
 }
