@@ -92,6 +92,16 @@ public class EventosTematicosTest
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ListaDeAtraccion_AgregarDuplicado_LanzaExcepcion()
+    {
+        var evento = new EventoTematico();
+        var atraccion = new Atraccion();
+        evento.AgregarAtraccion(atraccion);
+        evento.AgregarAtraccion(atraccion);
+    }
+
+    [TestMethod]
     public void ListaDeAtraccion_CuandoEsCreadoElEventoTematico_ListaVacia()
     {
         EventoTematico evento = new EventoTematico("eventoEspecial",DateTime.Now,5,200);
