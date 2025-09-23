@@ -31,8 +31,7 @@ public class Atraccion
         _edadMinima = edadMinima;
         _capacidadMaxima = capacidadMaxima;
         _aforoActual = aforoActual;
-
-        // _descripcion = descripcion;
+        _descripcion = descripcion;
         _cantidadIncidencias = cantidadIncidencias;
     }
 
