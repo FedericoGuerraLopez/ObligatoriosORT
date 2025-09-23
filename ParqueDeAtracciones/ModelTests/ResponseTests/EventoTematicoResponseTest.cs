@@ -13,7 +13,7 @@ public class EventoTematicoResponseTest
         var fechaHora = DateTime.Today;
         var costoAdicional = 333;
         var aforo = 321;
-        EventoTematico eventos = new EventoTematico(nombre, fechaHora, aforo, costoAdicional);
+        var eventos = new EventoTematico(nombre, fechaHora, aforo, costoAdicional);
         var resultado = new EventosTematicosResponse(eventos);
         Assert.AreEqual(nombre, resultado.Nombre);
         Assert.AreEqual(fechaHora, resultado.FechaHora);

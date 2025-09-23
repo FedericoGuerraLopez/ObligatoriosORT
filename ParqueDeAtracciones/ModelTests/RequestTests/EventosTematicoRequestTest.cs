@@ -13,7 +13,7 @@ public class EventosTematicoRequestTest
         var fechaHora = DateTime.Today;
         var costoAdicional = 333;
         var aforo = 321;
-        EventosTematicosRequest resultado = new EventosTematicosRequest(nombre, fechaHora, aforo, costoAdicional, new List<Atraccion>());
+        var resultado = new EventosTematicosRequest(nombre, fechaHora, aforo, costoAdicional, new List<Atraccion>());
         Assert.AreEqual(nombre, resultado.Nombre);
         Assert.AreEqual(fechaHora, resultado.FechaHora);
         Assert.AreEqual(costoAdicional, resultado.CostoAdicional);
@@ -28,7 +28,7 @@ public class EventosTematicoRequestTest
         var fechaHora = DateTime.Today;
         var costoAdicional = 333;
         var aforo = 321;
-        EventosTematicosRequest evento = new EventosTematicosRequest(nombre, fechaHora, aforo, costoAdicional, new List<Atraccion>());
+        var evento = new EventosTematicosRequest(nombre, fechaHora, aforo, costoAdicional, new List<Atraccion>());
         var resultado = evento.ToEntity();
         Assert.AreEqual(nombre, resultado.Nombre);
         Assert.AreEqual(fechaHora, resultado.FechaHora);

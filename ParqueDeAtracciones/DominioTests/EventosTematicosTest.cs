@@ -8,7 +8,7 @@ public class EventosTematicosTest
     [TestMethod]
     public void NuevoEventoTematico_CuandoConstructorNoEsNulo_EntoncesEsCreado()
     {
-        EventoTematico evento = new EventoTematico();
+        var evento = new EventoTematico();
         Assert.IsNotNull(evento);
     }
 
@@ -50,7 +50,7 @@ public class EventosTematicosTest
     [ExpectedException(typeof(ArgumentException))]
     public void Aforo_CuandoEsNegativo_LanzaExcepcion()
     {
-        EventoTematico evento = new EventoTematico();
+        var evento = new EventoTematico();
         evento.Aforo = -5;
     }
 
@@ -102,7 +102,7 @@ public class EventosTematicosTest
     [TestMethod]
     public void ListaDeAtraccion_CuandoEsCreadoElEventoTematico_ListaVacia()
     {
-        EventoTematico evento = new EventoTematico("eventoEspecial", DateTime.Now, 5, 200);
+        var evento = new EventoTematico("eventoEspecial", DateTime.Now, 5, 200);
         Assert.IsTrue(evento.ListaAtraccionesEsVacia());
     }
 
@@ -110,7 +110,7 @@ public class EventosTematicosTest
 
     public void NuevoEventoTematico_SiConstructorNoEsNulo_EntoncesEsCreado()
     {
-        EventoTematico evento = new EventoTematico("eventoEspecial", DateTime.Now, 5, 200);
+        var evento = new EventoTematico("eventoEspecial", DateTime.Now, 5, 200);
         Assert.IsNotNull(evento);
     }
 
@@ -118,7 +118,7 @@ public class EventosTematicosTest
     public void Atracciones_SeteoListaCorrectamente()
     {
         var evento = new EventoTematico();
-        List<Atraccion> atracciones = new List<Atraccion>();
+        var atracciones = new List<Atraccion>();
         evento.Atracciones = atracciones;
     }
 

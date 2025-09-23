@@ -29,7 +29,7 @@ public class EventosTematicosControllerTest
     [TestMethod]
     public void AgregarEventosTematico_LlamaCorrectamenteAlServicio_SeAgregaCorrectamente()
     {
-        Guid ret = Guid.NewGuid();
+        var ret = Guid.NewGuid();
         _eventosTematicosMock?.Setup(logic => logic.AgregarEventoTematico(It.IsAny<EventoTematico>())).Returns(ret);
         var controllerResponde = _eventosTematicosController?.AgregarEventoTematico(_eventosTematicosRequest!);
         var result = controllerResponde as ObjectResult;
@@ -40,7 +40,7 @@ public class EventosTematicosControllerTest
 
     public void BorrarEventoTematico_LlamaCorrectamenteAlServicio_SeBorroCorrectamente()
     {
-        Guid borrar = Guid.NewGuid();
+        var borrar = Guid.NewGuid();
         _eventosTematicosMock?.Setup(s => s.EliminarEventoTematico(borrar));
         var resp = _eventosTematicosController?.EliminarEventoTematico(borrar);
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));
@@ -50,7 +50,7 @@ public class EventosTematicosControllerTest
 
     public void ObtenerEventoTematicoPorID_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
-        Guid id = Guid.NewGuid();
+        var id = Guid.NewGuid();
         _eventosTematicosMock?.Setup(logic => logic.ObtenerEventoTematico(It.IsAny<Guid>())).Returns(_eventosTematico!);
         var controllerResponde = _eventosTematicosController?.ObtenerEventoTematico(id);
         var result = controllerResponde as ObjectResult;

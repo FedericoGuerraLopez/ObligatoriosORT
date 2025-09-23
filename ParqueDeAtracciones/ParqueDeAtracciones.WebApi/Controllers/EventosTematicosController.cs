@@ -20,7 +20,7 @@ public class EventosTematicosController : ControllerBase
     [HttpPost]
     public IActionResult AgregarEventoTematico(EventosTematicosRequest atraccion)
     {
-        Guid id = _eventosTematicosServicio.AgregarEventoTematico(atraccion.ToEntity());
+        var id = _eventosTematicosServicio.AgregarEventoTematico(atraccion.ToEntity());
         return Created(string.Empty, id);
     }
 
@@ -35,14 +35,14 @@ public class EventosTematicosController : ControllerBase
     [HttpGet("{idEvento}")]
     public IActionResult ObtenerEventoTematico(Guid idEvento)
     {
-        EventosTematicosResponse response = new EventosTematicosResponse(_eventosTematicosServicio.ObtenerEventoTematico(idEvento));
+        var response = new EventosTematicosResponse(_eventosTematicosServicio.ObtenerEventoTematico(idEvento));
         return Ok(response);
     }
 
     [HttpGet]
     public IActionResult ObtenerTodosLosEventosTematicos()
     {
-        List<EventoTematico> response = _eventosTematicosServicio.ObtenerTodosLosEventosTematicos();
+        var response = _eventosTematicosServicio.ObtenerTodosLosEventosTematicos();
         return Ok(response);
     }
 }
