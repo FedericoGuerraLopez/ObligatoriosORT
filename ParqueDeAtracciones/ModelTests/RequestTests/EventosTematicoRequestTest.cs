@@ -1,3 +1,6 @@
+using Dominio;
+using Modelos.Request;
+
 namespace ModelTests.RequestTests;
 
 [TestClass]
