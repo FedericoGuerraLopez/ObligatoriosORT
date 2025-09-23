@@ -22,4 +22,22 @@ public class AtraccionRequestTest
         Assert.AreEqual(4, result.EdadMinima);
         Assert.IsInstanceOfType<AtraccionRequest>(result);
     }
+
+    [TestMethod]
+    public void ToEntity_DevuleveUnaAtraccionConLosDatosCorrectos()
+    {
+        var nombre = "nombre de la atraccion request";
+        var tipo = "tipo";
+        var descripcion = "descripcion";
+        var atrReq = new AtraccionRequest(nombre, tipo, descripcion, 5, 4, 3, 0);
+        var result = atrReq.ToEntity();
+        Assert.AreEqual(nombre, result.Nombre);
+        Assert.AreEqual(tipo, result.Tipo);
+        Assert.AreEqual(descripcion, result.Descripcion);
+        Assert.AreEqual(5, result.CapacidadMaxima);
+        Assert.AreEqual(4, result.EdadMinima);
+        Assert.AreEqual(3, result.AforoActual);
+        Assert.AreEqual(0, result.CantidadIncidencias);
+        Assert.IsInstanceOfType<Atraccion>(result);
+    }
 }
