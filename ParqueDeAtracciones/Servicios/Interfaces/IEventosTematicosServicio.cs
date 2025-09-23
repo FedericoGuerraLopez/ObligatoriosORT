@@ -1,7 +1,6 @@
 using Dominio;
-using Modelos.Request;
 
-namespace Servicios;
+namespace Servicios.Interfaces;
 
 public interface IEventosTematicosServicio
 {

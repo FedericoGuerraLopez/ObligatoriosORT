@@ -1,17 +1,11 @@
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
+using Servicios.Interfaces;
 
 namespace Servicios;
 
-public class EventosTematicosServicio : IEventosTematicosServicio
+public class EventosTematicosServicio(IRepoEventoTematico repoEventoTematico) : IEventosTematicosServicio
 {
-    private readonly IRepoEventoTematico _repoEventoTematico;
-
-    public EventosTematicosServicio(IRepoEventoTematico repoEventoTematico)
-    {
-        _repoEventoTematico = repoEventoTematico;
-    }
-
     public Guid AgregarEventoTematico(EventoTematico eventosTematicosRequest)
     {
         ArgumentNullException.ThrowIfNull(eventosTematicosRequest);
@@ -21,26 +15,26 @@ public class EventosTematicosServicio : IEventosTematicosServicio
             throw new ArgumentNullException();
         }
 
-        if(_repoEventoTematico.NombreEnUso(eventosTematicosRequest.Nombre))
+        if(repoEventoTematico.NombreEnUso(eventosTematicosRequest.Nombre))
         {
             throw new ArgumentException();
         }
 
-        return _repoEventoTematico.AgregarEventoTematico(eventosTematicosRequest);
+        return repoEventoTematico.AgregarEventoTematico(eventosTematicosRequest);
     }
 
     public void EliminarEventoTematico(Guid idEvento)
     {
-        _repoEventoTematico.EliminarEventoTematico(idEvento);
+        repoEventoTematico.EliminarEventoTematico(idEvento);
     }
 
     public EventoTematico ObtenerEventoTematico(Guid idEvento)
     {
-       return _repoEventoTematico.ObtenerEventoTematico(idEvento);
+       return repoEventoTematico.ObtenerEventoTematico(idEvento);
     }
 
     public List<EventoTematico> ObtenerTodosLosEventosTematicos()
     {
-       return _repoEventoTematico.ObtenerTodosLosEventosTematicos();
+       return repoEventoTematico.ObtenerTodosLosEventosTematicos();
     }
 }

@@ -2,7 +2,7 @@ namespace Dominio;
 
 public class EventoTematico
 {
-    private string? _nombre;
+    private string _nombre;
 
     private DateTime _fechaHora;
 
@@ -10,7 +10,7 @@ public class EventoTematico
 
     private int _costoAdicional;
 
-    private List<Atraccion>? _atracciones;
+    private List<Atraccion> _atracciones;
 
     public EventoTematico()
     {
@@ -21,7 +21,7 @@ public class EventoTematico
         _atracciones = new List<Atraccion>();
     }
 
-    public EventoTematico(string? nombre, DateTime fechaHora, int aforo, int costoAdicional)
+    public EventoTematico(string nombre, DateTime fechaHora, int aforo, int costoAdicional)
     {
         _nombre = nombre;
         _fechaHora = fechaHora;
@@ -86,7 +86,7 @@ public class EventoTematico
         }
     }
 
-    public List<Atraccion>? Atracciones
+    public List<Atraccion> Atracciones
     {
         get => _atracciones;
         set
@@ -111,6 +111,6 @@ public class EventoTematico
 
     public bool ListaAtraccionesEsVacia()
     {
-        return _atracciones != null && _atracciones.Count == 0;
+        return _atracciones.Count == 0;
     }
 }

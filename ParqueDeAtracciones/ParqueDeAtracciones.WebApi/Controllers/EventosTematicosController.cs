@@ -2,7 +2,7 @@ using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
-using Servicios;
+using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
 [ApiController]

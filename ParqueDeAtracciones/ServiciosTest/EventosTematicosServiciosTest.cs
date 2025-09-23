@@ -10,8 +10,14 @@ namespace ServiciosTest;
 public class EventosTematicosServiciosTest
 {
     private static Mock<IRepoEventoTematico> _eventosTematicosMock = new Mock<IRepoEventoTematico>(MockBehavior.Strict);
-    private EventosTematicosServicio _eventosTematicosServicio = null!;
-    private EventoTematico _eventosTematico = null!;
+    private EventosTematicosServicio _eventosTematicosServicio;
+    private EventoTematico _eventosTematico;
+
+    public EventosTematicosServiciosTest(EventosTematicosServicio eventosTematicosServicio, EventoTematico eventosTematico)
+    {
+        _eventosTematicosServicio = eventosTematicosServicio;
+        _eventosTematico = eventosTematico;
+    }
 
     [TestInitialize]
     public void Inicializar()
