@@ -21,6 +21,7 @@ public class AtraccionResponseTest
         Assert.AreEqual(0, resultado.CantIncidencias);
         Assert.AreEqual(3, resultado.AforoActual);
         Assert.AreEqual(4, resultado.EdadMinima);
+        Assert.IsInstanceOfType<DateTime>(resultado.FechaCreado);
         Assert.IsInstanceOfType<AtraccionResponse>(resultado);
     }
 }
