@@ -23,9 +23,4 @@ public class EventosTematicosRequest
         CostoAdicional = costoAdicional;
         Atracciones = atracciones;
     }
-
-    public EventoTematico ToEntity()
-    {
-        return new EventoTematico(Nombre, FechaHora, Aforo, CostoAdicional);
-    }
 }
