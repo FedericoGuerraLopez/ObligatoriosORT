@@ -4,7 +4,7 @@ using Modelos.Request;
 using Modelos.Response;
 using Servicios;
 
-namespace API.Controllers;
+namespace ParqueDeAtracciones.WebApi.Controllers;
 [ApiController]
 
 [Route("[controller]")]
@@ -21,7 +21,7 @@ public class EventosTematicosController : ControllerBase
     public IActionResult AgregarEventoTematico(EventosTematicosRequest atraccion)
     {
         Guid id = _eventosTematicosServicio.AgregarEventoTematico(atraccion.ToEntity());
-        return Created(string.Empty,id);
+        return Created(string.Empty, id);
     }
 
     [HttpDelete("{idEvento}")]
@@ -42,7 +42,7 @@ public class EventosTematicosController : ControllerBase
     [HttpGet]
     public IActionResult ObtenerTodosLosEventosTematicos()
     {
-        List <EventoTematico> response = _eventosTematicosServicio.ObtenerTodosLosEventosTematicos();
+        List<EventoTematico> response = _eventosTematicosServicio.ObtenerTodosLosEventosTematicos();
         return Ok(response);
     }
 }

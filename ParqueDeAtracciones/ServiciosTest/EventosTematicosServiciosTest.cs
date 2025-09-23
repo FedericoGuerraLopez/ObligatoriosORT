@@ -22,7 +22,7 @@ public class EventosTematicosServiciosTest
     public void Inicializar()
     {
         _eventosTematicosMock = new Mock<IRepoEventoTematico>(MockBehavior.Strict);
-        _eventosTematicosRequest = new EventosTematicosRequest("evento1",DateTime.Now, 3,5,null);
+        _eventosTematicosRequest = new EventosTematicosRequest("evento1", DateTime.Now, 3, 5, null);
         _eventosTematicosResponse = new EventosTematicosResponse();
         _eventosTematicosServicio = new EventosTematicosServicio(_eventosTematicosMock.Object);
         _eventosTematico = new EventoTematico();
@@ -34,10 +34,21 @@ public class EventosTematicosServiciosTest
     public void AgregarEventoTematico_LlamaARepoCorrectamente_SeAgregaCorrectamente()
     {
         var expectedId = Guid.NewGuid();
-        _eventosTematicosMock.Setup(r => r.AgregarEventoTematico(_eventosTematico)).Returns(expectedId);
+
+        _eventosTematicosMock
+            .Setup(r => r.NombreEnUso(It.IsAny<string>()))
+            .Returns(false);
+
+        _eventosTematicosMock
+            .Setup(r => r.AgregarEventoTematico(_eventosTematico))
+            .Returns(expectedId);
+
         var id = _eventosTematicosServicio.AgregarEventoTematico(_eventosTematico);
+
         Assert.AreEqual(expectedId, id);
-        _eventosTematicosMock.Verify(r => r.AgregarEventoTematico(It.IsAny<EventoTematico>()), Times.Once);
+        _eventosTematicosMock.Verify(r => r.NombreEnUso(It.Is<string>(n => n == _eventosTematico.Nombre)), Times.Once);
+        _eventosTematicosMock.Verify(r => r.AgregarEventoTematico(It.Is<EventoTematico>(e => e == _eventosTematico)), Times.Once);
+        _eventosTematicosMock.VerifyNoOtherCalls();
     }
 
     [TestMethod]
@@ -88,8 +99,7 @@ public class EventosTematicosServiciosTest
             .Setup(r => r.NombreEnUso(_eventosTematico.Nombre))
             .Returns(true);
         var ex = Assert.ThrowsException<ArgumentException>(
-            () => _eventosTematicosServicio.AgregarEventoTematico(_eventosTematico)
-        );
+            () => _eventosTematicosServicio.AgregarEventoTematico(_eventosTematico));
         _eventosTematicosMock.Verify(r => r.AgregarEventoTematico(It.IsAny<EventoTematico>()), Times.Never);
         _eventosTematicosMock.Verify(r => r.NombreEnUso(_eventosTematico.Nombre), Times.Once);
         _eventosTematicosMock.VerifyNoOtherCalls();
