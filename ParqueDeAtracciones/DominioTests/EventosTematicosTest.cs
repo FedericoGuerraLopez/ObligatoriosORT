@@ -23,6 +23,16 @@ public class EventosTematicosTest
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+
+    public void NuevoEventoTematico_ListaAtraccionesNull_EntoncesLanzaExcepcion()
+    {
+        var evento= new EventoTematico();
+        List<Atraccion> lista = null;
+        evento.Atracciones = lista;
+    }
+
+    [TestMethod]
     public void NuevoEventoTematico_CuandoNombreEsCorrecto_SeAsignaCorrectamente()
     {
         var evento = new EventoTematico();
