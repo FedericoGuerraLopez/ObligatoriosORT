@@ -56,11 +56,20 @@ public class EventosTematicosTest
         evento.Aforo = -5;
     }
 
+    [TestMethod]
     public void CostoAdicional_Esvalido_SeSeteaCorrectamente()
     {
         var evento = new EventoTematico();
         evento.CostoAdicional = 200;
         Assert.AreEqual(evento.CostoAdicional, 200);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void CostoAdicional_CuandoEsNegativo_LanzaExcepcion()
+    {
+        var evento = new EventoTematico();
+        evento.CostoAdicional = -200;
     }
 
     [TestMethod]
