@@ -49,6 +49,11 @@ public class EventoTematico
         get => _fechaHora;
         set
         {
+            if(value == default(DateTime))
+            {
+                throw new ArgumentException("El fecha hora no puede ser vacio.");
+            }
+
             _fechaHora = value;
         }
     }
