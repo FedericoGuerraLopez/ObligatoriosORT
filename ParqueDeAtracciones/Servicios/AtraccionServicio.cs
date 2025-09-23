@@ -1,77 +1,92 @@
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
-using Modelos.Request;
-using Modelos.Response;
+using Servicios.Interfaces;
 
 namespace Servicios;
 
-public class AtraccionServicio : IAtraccionServicio
+public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServicio
 {
-    private readonly IRepoAtraccion _atraccionRepo;
-
-    public AtraccionServicio(IRepoAtraccion atraccionRepo)
+    public Guid AgregarAtraccion(Atraccion atraccion)
     {
-        _atraccionRepo = atraccionRepo;
-    }
+        ArgumentNullException.ThrowIfNull(atraccion);
+        if(atraccion.Nombre.Equals(string.Empty))
+        {
+            throw new ArgumentException("El nombre no puede ser vacio");
+        }
 
-    public Guid AgregarAtraccion(AtraccionRequest atraccion)
-    {
-        // implementación real o mock:
-        return Guid.NewGuid();
+        if(atraccionRepo.NombreEnUso(atraccion.Nombre))
+        {
+            throw new ArgumentException("El nombre ya esta en uso");
+        }
+
+        return atraccionRepo.AgregarAtraccion(atraccion);
     }
 
     public void EliminarAtraccion(Guid idAtraccion)
     {
-        // TODO: lógica de borrado
+        atraccionRepo.EliminarAtraccion(idAtraccion);
     }
 
     public Atraccion ObtenerAtraccion(Guid idAtraccion)
     {
-        // TODO: lógica para devolver atracción
-        return new Atraccion();
+        Atraccion? atraccion = atraccionRepo.ObtenerAtraccion(idAtraccion);
+        if(atraccion == null)
+        {
+            throw new KeyNotFoundException();
+        }
+
+        return atraccion;
     }
 
     public int ObtenerAforoActual(Guid idAtraccion)
     {
-        // TODO: lógica para calcular aforo
-        return 0;
+        return ObtenerAtraccion(idAtraccion).AforoActual;
     }
 
-    public List<AtraccionResponse> ObtenerAtracciones()
+    public List<Atraccion> ObtenerAtracciones()
     {
-        // TODO: lógica para listar atracciones
-        return new List<AtraccionResponse>();
+        return atraccionRepo.ObtenerAtracciones();
     }
 
-    public void ModificarAtraccion(Guid id, AtraccionRequest atraccion)
+    public void ModificarAtraccion(Guid idAtraccion, Atraccion atraccionCopiar)
     {
-        // TODO
+        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(idAtraccion) ?? throw new KeyNotFoundException();
+        atraccion.Nombre = atraccionCopiar.Nombre;
+        atraccion.Descripcion = atraccionCopiar.Descripcion;
+        atraccion.AforoActual = atraccionCopiar.AforoActual;
+        atraccion.CantidadIncidencias = atraccionCopiar.CantidadIncidencias;
+        atraccion.CapacidadMaxima = atraccionCopiar.CapacidadMaxima;
+        atraccion.Tipo = atraccionCopiar.Tipo;
+        atraccion.EdadMinima = atraccionCopiar.EdadMinima;
     }
 
     public int ObtenerCapacidadRestanteActual(Guid id)
     {
-        // TODO
-        return 0;
+        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
+        return atraccion.CapacidadMaxima - atraccion.AforoActual;
     }
 
     public int ObtenerCantidadDeIncidencias(Guid id)
     {
-        // TODO
-        return 0;
+        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
+        return atraccion.CantidadIncidencias;
     }
 
     public void AgregarIncidenciaPorID(Guid id)
     {
-        // TODO
+        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
+        atraccion.CantidadIncidencias++;
     }
 
     public void EliminarIncidenciaPorID(Guid id)
     {
-        // TODO
+        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
+        atraccion.CantidadIncidencias--;
     }
 
-    public void ModificarAforoActual(Guid id, AtraccionRequest atraccion)
+    public void ModificarAforoActual(Guid id, Atraccion atraccionCopiar)
     {
-        // TODO
+        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
+        atraccion.AforoActual = atraccionCopiar.AforoActual;
     }
 }

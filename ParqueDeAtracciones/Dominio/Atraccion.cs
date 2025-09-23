@@ -2,41 +2,54 @@ namespace Dominio;
 
 public class Atraccion
 {
-    private string _nombre;
-    private string _tipo;
+    private Guid? _id;
+    private string? _nombre;
+    private string? _tipo;
     private int _edadMinima;
     private int _capacidadMaxima;
-    private string _descripcion;
+    private int _aforoActual;
+    private string? _descripcion;
     private int _cantidadIncidencias;
 
     public Atraccion()
     {
+        _id = Guid.NewGuid();
         _nombre = "Atraccion1";
         _tipo = "Montaña rusa";
         _descripcion = "Descripcion1";
         _edadMinima = 15;
         _capacidadMaxima = 15;
+        _aforoActual = 5;
         _cantidadIncidencias = 0;
     }
 
-    public Atraccion(string nombre, string tipo, int edadMinima, int capacidadMaxima, string descripcion, int cantidadIncidencias)
+    public Atraccion(string? nombre, string? tipo, int edadMinima, int aforoActual, int capacidadMaxima, string? descripcion, int cantidadIncidencias)
     {
+        _id = Guid.NewGuid();
         _nombre = nombre;
         _tipo = tipo;
         _edadMinima = edadMinima;
         _capacidadMaxima = capacidadMaxima;
+        _aforoActual = aforoActual;
         _descripcion = descripcion;
         _cantidadIncidencias = cantidadIncidencias;
     }
 
+    public Guid Id
+    {
+        get => (Guid)_id!;
+        set => _id = value;
+    }
+
     public string Nombre
     {
-        get => _nombre;
+        get => _nombre!;
         set
         {
             if(string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException("El nombre no puede ser nulo ni vacio.");
+                var mensaje = "El nombre no puede ser nulo ni vacio.";
+                throw new ArgumentNullException(mensaje);
             }
 
             _nombre = value;
@@ -45,12 +58,13 @@ public class Atraccion
 
     public string Tipo
     {
-        get => _tipo;
+        get => _tipo!;
         set
         {
             if(string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException("El tipo no puede ser nulo ni vacio.");
+                var mensaje = "El tipo no puede ser nulo ni vacio.";
+                throw new ArgumentNullException(mensaje);
             }
 
             var tiposPosibles = new[] { "Montaña rusa", "Simulador", "Espectaculo", "Zona interactiva" };
@@ -65,12 +79,13 @@ public class Atraccion
 
     public string Descripcion
     {
-        get => _descripcion;
+        get => _descripcion!;
         set
         {
             if(string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException("La descripcion no puede ser nula ni vacia.");
+                var mensaje = "La descripcion no puede ser nula ni vacia.";
+                throw new ArgumentNullException(mensaje);
             }
 
             _descripcion = value;
@@ -107,6 +122,25 @@ public class Atraccion
             }
 
             _capacidadMaxima = value;
+        }
+    }
+
+    public int AforoActual
+    {
+        get => _aforoActual;
+        set
+        {
+            if(value < 0)
+            {
+                throw new ArgumentException("El aforo actual no puede ser menor a 0");
+            }
+
+            if(value > _capacidadMaxima)
+            {
+                throw new ArgumentException("el aforo no puede ser mayor a la capacidad maxima");
+            }
+
+            _aforoActual = value;
         }
     }
 
