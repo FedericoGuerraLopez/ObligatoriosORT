@@ -105,4 +105,12 @@ public class EventosTematicosTest
         EventoTematico evento = new EventoTematico("eventoEspecial",DateTime.Now,5,200);
         Assert.IsNotNull(evento);
     }
+
+    [TestMethod]
+    public void Atracciones_SeteoListaCorrectamente()
+    {
+        var evento = new EventoTematico();
+        List<Atraccion> atracciones = new List<Atraccion>();
+        evento.Atracciones = atracciones;
+    }
 }
