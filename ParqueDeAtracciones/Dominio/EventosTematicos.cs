@@ -18,7 +18,7 @@ public class EventoTematico
         _fechaHora = DateTime.Now;
         _aforo = 1;
         _costoAdicional = 200;
-        _atracciones = new List<Atraccion>();
+        _atracciones = [];
     }
 
     public EventoTematico(string nombre, DateTime fechaHora, int aforo, int costoAdicional)
@@ -27,7 +27,7 @@ public class EventoTematico
         _fechaHora = fechaHora;
         _aforo = aforo;
         _costoAdicional = costoAdicional;
-        _atracciones = new List<Atraccion>();
+        _atracciones = [];
     }
 
     public string? Nombre

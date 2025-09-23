@@ -2,24 +2,15 @@ using Dominio;
 
 namespace Modelos.Response;
 
-public class EventosTematicosResponse
+public class EventosTematicosResponse(EventoTematico obtenerEventoTematico)
 {
-    public EventosTematicosResponse(EventoTematico obtenerEventoTematico)
-    {
-        Nombre = obtenerEventoTematico.Nombre;
-        FechaHora = obtenerEventoTematico.FechaHora;
-        Aforo = obtenerEventoTematico.Aforo;
-        CostoAdicional = obtenerEventoTematico.CostoAdicional;
-        Atracciones = obtenerEventoTematico.Atracciones;
-    }
+    public string? Nombre { get; set; } = obtenerEventoTematico.Nombre;
 
-    public string? Nombre { get; set; }
+    public DateTime FechaHora { get; set; } = obtenerEventoTematico.FechaHora;
 
-    public DateTime FechaHora { get; set; }
+    public int Aforo { get; set; } = obtenerEventoTematico.Aforo;
 
-    public int Aforo { get; set; }
+    public int CostoAdicional { get; set; } = obtenerEventoTematico.CostoAdicional;
 
-    public int CostoAdicional { get; set; }
-
-    public List<Atraccion>? Atracciones { get; set; }
+    public List<Atraccion>? Atracciones { get; set; } = obtenerEventoTematico.Atracciones;
 }

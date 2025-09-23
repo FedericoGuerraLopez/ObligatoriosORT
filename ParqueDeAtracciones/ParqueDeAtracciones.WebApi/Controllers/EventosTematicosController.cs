@@ -1,4 +1,3 @@
-using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
@@ -8,19 +7,12 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 [ApiController]
 
 [Route("[controller]")]
-public class EventosTematicosController : ControllerBase
+public class EventosTematicosController(IEventosTematicosServicio eventosTematicosServicio) : ControllerBase
 {
-    private readonly IEventosTematicosServicio _eventosTematicosServicio;
-
-    public EventosTematicosController(IEventosTematicosServicio eventosTematicosServicio)
-    {
-        _eventosTematicosServicio = eventosTematicosServicio;
-    }
-
     [HttpPost]
     public IActionResult AgregarEventoTematico(EventosTematicosRequest atraccion)
     {
-        var id = _eventosTematicosServicio.AgregarEventoTematico(atraccion.ToEntity());
+        var id = eventosTematicosServicio.AgregarEventoTematico(atraccion.ToEntity());
         return Created(string.Empty, id);
     }
 
@@ -28,21 +20,21 @@ public class EventosTematicosController : ControllerBase
 
     public IActionResult EliminarEventoTematico([FromRoute] Guid idEvento)
     {
-        _eventosTematicosServicio.EliminarEventoTematico(idEvento);
+        eventosTematicosServicio.EliminarEventoTematico(idEvento);
         return NoContent();
     }
 
     [HttpGet("{idEvento}")]
     public IActionResult ObtenerEventoTematico(Guid idEvento)
     {
-        var response = new EventosTematicosResponse(_eventosTematicosServicio.ObtenerEventoTematico(idEvento));
+        var response = new EventosTematicosResponse(eventosTematicosServicio.ObtenerEventoTematico(idEvento));
         return Ok(response);
     }
 
     [HttpGet]
     public IActionResult ObtenerTodosLosEventosTematicos()
     {
-        var response = _eventosTematicosServicio.ObtenerTodosLosEventosTematicos();
+        var response = eventosTematicosServicio.ObtenerTodosLosEventosTematicos();
         return Ok(response);
     }
 }

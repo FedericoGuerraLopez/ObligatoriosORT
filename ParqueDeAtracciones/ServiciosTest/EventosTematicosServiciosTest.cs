@@ -68,7 +68,7 @@ public class EventosTematicosServiciosTest
     [TestMethod]
     public void ObtenerTodosLosEventosTematicos_LLamaARepoCorrectamente_SeObtienenCorrectamente()
     {
-        _eventosTematicosMock.Setup(logic => logic.ObtenerTodosLosEventosTematicos()).Returns(new List<EventoTematico>() { _eventosTematico });
+        _eventosTematicosMock.Setup(logic => logic.ObtenerTodosLosEventosTematicos()).Returns([_eventosTematico]);
         var resultado = _eventosTematicosServicio.ObtenerTodosLosEventosTematicos();
         Assert.IsNotNull(resultado);
         Assert.AreEqual(1, resultado.Count);

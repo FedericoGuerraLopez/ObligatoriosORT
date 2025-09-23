@@ -30,11 +30,11 @@ public class EventosTematicosServicio(IRepoEventoTematico repoEventoTematico) : 
 
     public EventoTematico ObtenerEventoTematico(Guid idEvento)
     {
-       return repoEventoTematico.ObtenerEventoTematico(idEvento);
+        return repoEventoTematico.ObtenerEventoTematico(idEvento);
     }
 
     public List<EventoTematico> ObtenerTodosLosEventosTematicos()
     {
-       return repoEventoTematico.ObtenerTodosLosEventosTematicos();
+        return repoEventoTematico.ObtenerTodosLosEventosTematicos();
     }
 }
