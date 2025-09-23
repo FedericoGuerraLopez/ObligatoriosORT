@@ -4,7 +4,7 @@ namespace Modelos.Request;
 
 public class AtraccionRequest
 {
-    public AtraccionRequest(string? nombre, string? tipo, string? descripcion, int capacidadMaxima, int edadMinima, int aforoActual, int cantidadCantIncidencias)
+    public AtraccionRequest(string? nombre, string? tipo, string? descripcion, int capacidadMaxima, int edadMinima, int aforoActual)
     {
         Nombre = nombre;
         Tipo = tipo;
@@ -12,7 +12,6 @@ public class AtraccionRequest
         CapacidadMaxima = capacidadMaxima;
         EdadMinima = edadMinima;
         AforoActual = aforoActual;
-        CantIncidencias = cantidadCantIncidencias;
     }
 
     public AtraccionRequest()
