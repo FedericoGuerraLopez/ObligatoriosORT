@@ -14,12 +14,12 @@ public class UsuarioTests
         var apellido = "Yabien";
         var contrasena = "Contra!77";
         var correo = "correoultragod@gmail.comn";
-        var result = new Usuario(nfc, nombre, apellido, contrasena, correo);
+        var result = new Usuario(nfc, nombre, apellido, correo, contrasena);
         Assert.IsNotNull(result);
         Assert.AreEqual(nombre, result.Nombre);
         Assert.AreEqual(apellido, result.Apellido);
         Assert.AreEqual(contrasena, result.Contrasena);
         Assert.AreEqual(correo, result.Correo);
-        Assert.AreEqual(nfc, result.nfc);
+        Assert.AreEqual(nfc, result.Nfc);
     }
 }
