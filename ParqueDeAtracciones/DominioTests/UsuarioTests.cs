@@ -20,4 +20,11 @@ public class UsuarioTests
         Assert.AreEqual(contrasena, result.Contrasena);
         Assert.AreEqual(correo, result.Correo);
     }
+
+    [TestMethod]
+    public void CuandoSeLlamaAlConstructorVacio_CreaUnaAtraccionCorrectamente()
+    {
+        var result = new Usuario();
+        Assert.IsInstanceOfType(result, typeof(Usuario));
+    }
 }
