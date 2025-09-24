@@ -46,4 +46,20 @@ public class FechaHoraControllerTest
         _fechaMock.Verify(s => s.EsConfigurada(), Times.Once);
         _fechaMock.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    public void ConfigurarFechaHora_FormatoValido_EntoncesLlamaServicioYRetornaNoContent()
+    {
+        // Arrange
+        var esperado = new DateTime(2025, 9, 2, 14, 45, 0);
+        _fechaMock.Setup(s => s.ConfigurarAhora(esperado));
+
+        // Act
+        var resp = _controllerFecha.ConfigurarFechaHora(_request);
+
+        // Assert
+        Assert.IsInstanceOfType(resp, typeof(NoContentResult));
+        _fechaMock.Verify(s => s.ConfigurarAhora(esperado), Times.Once);
+        _fechaMock.VerifyNoOtherCalls();
+    }
 }
