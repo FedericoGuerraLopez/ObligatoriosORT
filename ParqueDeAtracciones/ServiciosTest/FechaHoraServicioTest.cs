@@ -42,4 +42,16 @@ public class FechaHoraServicioTest
         _repo.Verify(r => r.ObtenerFechaHoraConfigurada(), Times.Once);
         _repo.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    public void EsConfigurada_CuandoHayValor_RetornaTrue()
+    {
+        _repo.Setup(r => r.ObtenerFechaHoraConfigurada()).Returns(new DateTime(2025, 9, 2, 14, 45, 00));
+
+        var esConfigurada = _servicio.EsConfigurada();
+
+        Assert.IsTrue(esConfigurada);
+        _repo.Verify(r => r.ObtenerFechaHoraConfigurada(), Times.Once);
+        _repo.VerifyNoOtherCalls();
+    }
 }
