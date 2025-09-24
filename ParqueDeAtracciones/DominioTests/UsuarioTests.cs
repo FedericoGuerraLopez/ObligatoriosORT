@@ -27,4 +27,12 @@ public class UsuarioTests
         var result = new Usuario();
         Assert.IsInstanceOfType(result, typeof(Usuario));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void SetNombre_CuandoElNombreEsNull_TiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        atraccion .Nombre = null!;
+    }
 }
