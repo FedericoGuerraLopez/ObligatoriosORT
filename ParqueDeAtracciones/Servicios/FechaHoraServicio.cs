@@ -3,7 +3,7 @@ using Servicios.Interfaces;
 
 namespace Servicios;
 
-public class FechaHoraServicio(IRepoFechaHora repoObject, Func<DateTime> func) : IFechaHoraServicio
+public class FechaHoraServicio(IRepoFechaHora repo, Func<DateTime> reloj) : IFechaHoraServicio
 {
     public bool EsConfigurada()
     {
@@ -12,7 +12,7 @@ public class FechaHoraServicio(IRepoFechaHora repoObject, Func<DateTime> func) :
 
     public DateTime ObtenerAhora()
     {
-        throw new NotImplementedException();
+        return repo.ObtenerFechaHoraConfigurada() ?? reloj();
     }
 
     public void ConfigurarAhora(DateTime nuevaFecha)

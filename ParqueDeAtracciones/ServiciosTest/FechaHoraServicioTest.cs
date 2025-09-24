@@ -15,8 +15,6 @@ public class FechaHoraServicioTest
     {
         _repo = new Mock<IRepoFechaHora>(MockBehavior.Strict);
         _fechaHoraDePrueba = new DateTime(2025, 9, 24, 18, 00, 00);
-
-        // Inyectamos la “hora actual” simulada para que los tests sean deterministas
         _servicio = new FechaHoraServicio(_repo.Object, () => _fechaHoraDePrueba);
     }
 
