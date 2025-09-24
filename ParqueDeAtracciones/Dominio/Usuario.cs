@@ -8,9 +8,9 @@ public class Usuario
     public string? Correo { get; set; }
     public string? Contrasena { get; set; }
 
-    public Usuario(Guid nfc, string nombre, string apellido, string? correo, string? contrasena)
+    public Usuario(string nombre, string apellido, string? correo, string? contrasena)
     {
-        Nfc = nfc;
+        Nfc = Guid.NewGuid();
         Nombre = nombre;
         Apellido = apellido;
         Correo = correo;
