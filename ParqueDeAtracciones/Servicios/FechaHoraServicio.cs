@@ -7,7 +7,7 @@ public class FechaHoraServicio(IRepoFechaHora repo, Func<DateTime> reloj) : IFec
 {
     public bool EsConfigurada()
     {
-        throw new NotImplementedException();
+        return repo.ObtenerFechaHoraConfigurada().HasValue;
     }
 
     public DateTime ObtenerAhora()
