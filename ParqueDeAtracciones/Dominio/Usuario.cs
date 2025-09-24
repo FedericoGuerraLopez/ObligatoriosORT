@@ -16,4 +16,13 @@ public class Usuario
         Correo = correo;
         Contrasena = contrasena;
     }
+
+    public Usuario()
+    {
+        Nfc = Guid.NewGuid();
+        Nombre = "bot361";
+        Apellido = "Botazo";
+        Correo = "Botazo2005@gmail.com";
+        Contrasena = "Botazo!66";
+    }
 }
