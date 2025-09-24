@@ -29,4 +29,17 @@ public class FechaHoraServicioTest
         _repo.Verify(r => r.ObtenerFechaHoraConfigurada(), Times.Once);
         _repo.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    public void ObtenerAhora_ConConfiguracion_RetornaConfigurada()
+    {
+        var configurada = new DateTime(2025, 9, 2, 14, 45, 00);
+        _repo.Setup(r => r.ObtenerFechaHoraConfigurada()).Returns(configurada);
+
+        var ahora = _servicio.ObtenerAhora();
+
+        Assert.AreEqual(configurada, ahora);
+        _repo.Verify(r => r.ObtenerFechaHoraConfigurada(), Times.Once);
+        _repo.VerifyNoOtherCalls();
+    }
 }
