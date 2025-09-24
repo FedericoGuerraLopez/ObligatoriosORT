@@ -1,6 +1,7 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using Modelos.Request;
 using Modelos.Response;
 using Servicios.Interfaces;
 
@@ -23,5 +24,18 @@ public class FechaHoraController(IFechaHoraServicio fechaHoraServicio) : Control
             EsConfigurada = FechaHoraServicio.EsConfigurada()
         };
         return Ok(dto);
+    }
+
+    [HttpPost]
+    public IActionResult ConfigurarFechaHora([FromBody] FechaHoraRequest req)
+    {
+        var dt = DateTime.ParseExact(
+            req.Fecha,
+            "yyyy-MM-ddTHH:mm",
+            CultureInfo.InvariantCulture
+        );
+
+        FechaHoraServicio.ConfigurarAhora(dt);
+        return NoContent();
     }
 }
