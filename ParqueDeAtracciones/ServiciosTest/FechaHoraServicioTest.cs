@@ -66,14 +66,14 @@ public class FechaHoraServicioTest
         _repo.Verify(r => r.ObtenerFechaHoraConfigurada(), Times.Once);
         _repo.VerifyNoOtherCalls();
     }
-    
+
     [TestMethod]
     public void ConfigurarFechaHora_Valida_LlamaRepositorioConFechaParseada()
     {
         var esperado = new DateTime(2025, 9, 2, 14, 45, 00);
         _repo.Setup(r => r.EstablecerConfigurada(esperado));
 
-        _servicio.ConfigurarAHora("2025-09-02T14:45");
+        _servicio.ConfigurarAhora("2025-09-02T14:45");
 
         _repo.Verify(r => r.EstablecerConfigurada(esperado), Times.Once);
         _repo.VerifyNoOtherCalls();

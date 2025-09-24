@@ -35,7 +35,7 @@ public class FechaHoraController(IFechaHoraServicio fechaHoraServicio) : Control
             CultureInfo.InvariantCulture
         );
 
-        FechaHoraServicio.ConfigurarAhora(dt);
+        FechaHoraServicio.ConfigurarAhora(dt.ToString());
         return NoContent();
     }
 }

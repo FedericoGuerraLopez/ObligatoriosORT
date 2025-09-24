@@ -1,3 +1,4 @@
+using System.Globalization;
 using DataAccess.Repositorios.Interfaces;
 using Servicios.Interfaces;
 
@@ -15,8 +16,15 @@ public class FechaHoraServicio(IRepoFechaHora repo, Func<DateTime> reloj) : IFec
         return repo.ObtenerFechaHoraConfigurada() ?? reloj();
     }
 
-    public void ConfigurarAhora(DateTime nuevaFecha)
+    public void ConfigurarAhora(string fechaHoraTexto)
     {
-        throw new NotImplementedException();
+        const string formato = "yyyy-MM-ddTHH:mm";
+        DateTime fechaHora = DateTime.ParseExact(
+            fechaHoraTexto,
+            formato,
+            CultureInfo.InvariantCulture,
+            DateTimeStyles.None);
+
+        repo.EstablecerConfigurada(fechaHora);
     }
 }

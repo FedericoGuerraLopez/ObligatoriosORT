@@ -52,14 +52,14 @@ public class FechaHoraControllerTest
     {
         // Arrange
         var esperado = new DateTime(2025, 9, 2, 14, 45, 0);
-        _fechaMock.Setup(s => s.ConfigurarAhora(esperado));
+        _fechaMock.Setup(s => s.ConfigurarAhora(esperado.ToString()));
 
         // Act
         var resp = _controllerFecha.ConfigurarFechaHora(_request);
 
         // Assert
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));
-        _fechaMock.Verify(s => s.ConfigurarAhora(esperado), Times.Once);
+        _fechaMock.Verify(s => s.ConfigurarAhora(esperado.ToString()), Times.Once);
         _fechaMock.VerifyNoOtherCalls();
     }
 }

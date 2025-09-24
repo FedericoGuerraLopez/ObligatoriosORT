@@ -5,5 +5,5 @@ public interface IFechaHoraServicio
     public bool EsConfigurada();
     public DateTime ObtenerAhora();
 
-    public void ConfigurarAhora(DateTime nuevaFecha);
+    public void ConfigurarAhora(string nuevaFecha);
 }
