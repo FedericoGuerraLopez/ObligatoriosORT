@@ -59,4 +59,12 @@ public class UsuarioTests
         var atraccion = new Usuario();
         atraccion.Nombre = "tengoMuchosCaracteres";
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SetNombre_CuandoElNombreContieneEspacio_TiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        atraccion.Nombre = "wa wa wa";
+    }
 }
