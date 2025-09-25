@@ -34,6 +34,11 @@ public class Usuario
                 var mensaje = "El nombre debe tener entre 3 y 10 caracteres";
                 throw new ArgumentException(mensaje);
             }
+            else if(value.Contains(" "))
+            {
+                var mensaje = "El nombre no puede tener espacios";
+                throw new ArgumentException(mensaje);
+            }
 
             _nombre = value;
         }
