@@ -114,8 +114,13 @@ public class Usuario
         {
             if(value == null)
             {
-                var mensaje = "El contrasena no puede ser nulo";
+                var mensaje = "La contrasena no puede ser nulo";
                 throw new ArgumentNullException(mensaje);
+            }
+            else if(value.Length < 8)
+            {
+                var mensaje = "La contrasena debe tener entre 8 y 18 caracteres";
+                throw new ArgumentException(mensaje);
             }
         }
     }

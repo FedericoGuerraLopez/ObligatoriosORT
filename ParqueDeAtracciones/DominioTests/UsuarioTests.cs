@@ -191,6 +191,7 @@ public class UsuarioTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void SetContrasena_LaContrasenaDebeTenerAlMenos8Digitos_EnOtroCasoTiraExcepcion()
     {
         var atraccion = new Usuario();
