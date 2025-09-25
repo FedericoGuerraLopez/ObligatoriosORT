@@ -77,6 +77,7 @@ public class Usuario
     public string? Correo
     {
         get => _correo;
+        set => _correo = value;
     }
 
     public string? Contrasena
