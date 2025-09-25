@@ -16,6 +16,12 @@ public class UsuarioControllerTest
     public void OnInitialize()
     {
         _usuarioServicioMock = new Mock<IUsuarioServicio>(MockBehavior.Strict);
-        _controllerUsuario = new UsuarioController();
+        _controllerUsuario = new UsuarioController(_usuarioServicioMock.Object);
+    }
+
+    [TestMethod]
+    public void AgregarUsuario_LlamaCorrectamenteAlServicio_EntoncesRetornaCreated()
+    {
+        throw new NotImplementedException();
     }
 }
