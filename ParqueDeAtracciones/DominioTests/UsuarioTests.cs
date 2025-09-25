@@ -116,4 +116,12 @@ public class UsuarioTests
         var atraccion = new Usuario();
         atraccion.Apellido = "tengoMuchosCaracteres";
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SetApellido_CuandoElApellidoContieneEspacio_TiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        atraccion.Apellido = "wa wa wa";
+    }
 }
