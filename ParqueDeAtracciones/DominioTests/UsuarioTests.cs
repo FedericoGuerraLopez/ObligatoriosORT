@@ -1,4 +1,3 @@
-using System.Net.Http.Headers;
 using Dominio;
 
 namespace DominioTests;
@@ -82,7 +81,7 @@ public class UsuarioTests
     {
         var atraccion = new Usuario();
         var apellido = "Kakaroto";
-        atraccion.Nombre = apellido;
+        atraccion.Apellido = apellido;
         Assert.AreEqual(apellido, atraccion.Apellido);
     }
 

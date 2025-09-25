@@ -54,6 +54,8 @@ public class Usuario
                 var mensaje = "El apellido no puede ser nulo";
                 throw new ArgumentNullException(mensaje);
             }
+
+            _apellido = value;
         }
     }
 
