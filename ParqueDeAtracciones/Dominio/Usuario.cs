@@ -64,6 +64,11 @@ public class Usuario
                 var mensaje = "El apellido debe tener entre 3 y 15 caracteres";
                 throw new ArgumentException(mensaje);
             }
+            else if(value.Contains(" "))
+            {
+                var mensaje = "El apellido no puede tener espacios";
+                throw new ArgumentException(mensaje);
+            }
 
             _apellido = value;
         }
