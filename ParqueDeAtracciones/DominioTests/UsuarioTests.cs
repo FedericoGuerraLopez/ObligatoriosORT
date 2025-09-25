@@ -92,4 +92,12 @@ public class UsuarioTests
         var atraccion = new Usuario();
         atraccion.Apellido = null!;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SetApellido_CuandoElNombreEsVacio_TiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        atraccion.Apellido = string.Empty;
+    }
 }
