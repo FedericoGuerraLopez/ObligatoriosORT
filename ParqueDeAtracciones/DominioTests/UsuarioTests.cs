@@ -124,4 +124,12 @@ public class UsuarioTests
         var atraccion = new Usuario();
         atraccion.Apellido = "wa wa wa";
     }
+
+    [TestMethod]
+    public void SetCorreo_CuandoElCorreoEsValido_SeCambiaCorrectamente()
+    {
+        var atraccion = new Usuario();
+        var correo = "correoperfecto@gmail.com";
+        atraccion.Correo = correo;
+    }
 }
