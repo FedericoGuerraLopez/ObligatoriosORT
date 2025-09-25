@@ -47,7 +47,16 @@ public class Usuario
     public string? Apellido
     {
         get => _apellido;
-        set => _apellido = value;
+        set
+        {
+            if(value == null)
+            {
+                var mensaje = "El apellido no puede ser nulo";
+                throw new ArgumentNullException(mensaje);
+            }
+
+            _apellido = value;
+        }
     }
 
     public string? Correo
