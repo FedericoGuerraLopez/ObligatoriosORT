@@ -7,6 +7,4 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBase
-{
-}
+public class UsuarioController() : ControllerBase;

@@ -16,6 +16,6 @@ public class UsuarioControllerTest
     public void OnInitialize()
     {
         _usuarioServicioMock = new Mock<IUsuarioServicio>(MockBehavior.Strict);
-        _controllerUsuario = new UsuarioController(_usuarioServicioMock.Object);
+        _controllerUsuario = new UsuarioController();
     }
 }
