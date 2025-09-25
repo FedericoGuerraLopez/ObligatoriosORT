@@ -43,4 +43,12 @@ public class UsuarioTests
         var atraccion = new Usuario();
         atraccion.Nombre = string.Empty;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SetNombre_CuandoElNombreTieneMenosDe3Caracteres_TiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        atraccion.Nombre = "Wa";
+    }
 }
