@@ -132,6 +132,11 @@ public class Usuario
                 var mensaje = "La contrasena debe contener al menos un numero";
                 throw new ArgumentException(mensaje);
             }
+            else if(value.All(char.IsLetterOrDigit))
+            {
+                var mensaje = "La contrasena debe contener al menos un caracter especial";
+                throw new ArgumentException(mensaje);
+            }
         }
     }
 
