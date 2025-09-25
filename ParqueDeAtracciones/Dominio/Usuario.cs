@@ -54,6 +54,11 @@ public class Usuario
                 var mensaje = "El apellido no puede ser nulo";
                 throw new ArgumentNullException(mensaje);
             }
+            else if(string.IsNullOrEmpty(value))
+            {
+                var mensaje = "El apellido no puede ser vacío";
+                throw new ArgumentException(mensaje);
+            }
 
             _apellido = value;
         }
