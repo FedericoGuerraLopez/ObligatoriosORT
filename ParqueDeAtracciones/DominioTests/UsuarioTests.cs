@@ -234,4 +234,13 @@ public class UsuarioTests
         var contrasena = "Contrasena!";
         usuario.Contrasena = contrasena;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SetContrasena_LaContrsenaNoContieneNingunCaracterEspecial_EntoncesTiraExcepcion()
+    {
+        var usuario = new Usuario();
+        var contrasena = "Contrasena1";
+        usuario.Contrasena = contrasena;
+    }
 }
