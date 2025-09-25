@@ -39,6 +39,8 @@ public class Usuario
                 var mensaje = "El nombre no puede tener espacios";
                 throw new ArgumentException(mensaje);
             }
+
+            _nombre = value;
         }
     }
 
