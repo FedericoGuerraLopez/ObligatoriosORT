@@ -99,6 +99,11 @@ public class Usuario
                 var mensaje = "El correo debe tener entre 6 y 35 caracteres";
                 throw new ArgumentException(mensaje);
             }
+            else if(value.Contains(" "))
+            {
+                var mensaje = "El correo no puede tener espacios";
+                throw new ArgumentException(mensaje);
+            }
         }
     }
 
