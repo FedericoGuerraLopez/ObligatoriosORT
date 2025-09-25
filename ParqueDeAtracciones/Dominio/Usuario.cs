@@ -77,7 +77,14 @@ public class Usuario
     public string? Correo
     {
         get => _correo;
-        set => _correo = value;
+        set
+        {
+            if(value == null)
+            {
+                var mensaje = "El correo no puede ser nulo";
+                throw new ArgumentNullException(mensaje);
+            }
+        }
     }
 
     public string? Contrasena
