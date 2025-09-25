@@ -140,4 +140,12 @@ public class UsuarioTests
         var atraccion = new Usuario();
         atraccion.Correo = null!;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SetCorreo_CuandoElCorreoEsVacio_TiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        atraccion.Correo = string.Empty;
+    }
 }
