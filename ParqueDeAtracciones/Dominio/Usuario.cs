@@ -29,7 +29,7 @@ public class Usuario
                 var mensaje = "El nombre no puede ser vacío";
                 throw new ArgumentException(mensaje);
             }
-            else if(value.Length < 3)
+            else if(value.Length < 3 || value.Length > 10)
             {
                 var mensaje = "El nombre debe tener entre 3 y 10 caracteres";
                 throw new ArgumentException(mensaje);
