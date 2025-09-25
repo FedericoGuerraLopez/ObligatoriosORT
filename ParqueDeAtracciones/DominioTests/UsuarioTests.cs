@@ -69,6 +69,15 @@ public class UsuarioTests
     }
 
     [TestMethod]
+    public void SetNombre_CuandoElNombreEsValido_SeCambiaCorrectamente()
+    {
+        var atraccion = new Usuario();
+        var nombre = "Gonzalo";
+        atraccion.Nombre = nombre;
+        Assert.AreEqual(nombre, atraccion.Nombre);
+    }
+
+    [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void SetApellido_CuandoElNombreEsNull_TiraExcepcion()
     {

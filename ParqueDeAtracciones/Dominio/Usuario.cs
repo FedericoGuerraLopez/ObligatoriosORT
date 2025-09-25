@@ -39,8 +39,6 @@ public class Usuario
                 var mensaje = "El nombre no puede tener espacios";
                 throw new ArgumentException(mensaje);
             }
-
-            _nombre = value;
         }
     }
 
@@ -54,8 +52,6 @@ public class Usuario
                 var mensaje = "El apellido no puede ser nulo";
                 throw new ArgumentNullException(mensaje);
             }
-
-            _apellido = value;
         }
     }
 
