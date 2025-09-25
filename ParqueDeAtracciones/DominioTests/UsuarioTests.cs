@@ -6,7 +6,7 @@ namespace DominioTests;
 public class UsuarioTests
 {
     [TestMethod]
-    public void CuandoSeLlamaConstructorDeAtraccion_CreaUnaAtraccionCorrectamente()
+    public void CuandoSeLlamaConstructorDeusuario_CreaUnausuarioCorrectamente()
     {
         var nombre = "Lamine";
         var apellido = "Yabien";
@@ -21,7 +21,7 @@ public class UsuarioTests
     }
 
     [TestMethod]
-    public void CuandoSeLlamaAlConstructorVacio_CreaUnaAtraccionCorrectamente()
+    public void CuandoSeLlamaAlConstructorVacio_CreaUnausuarioCorrectamente()
     {
         var result = new Usuario();
         Assert.IsInstanceOfType(result, typeof(Usuario));
@@ -31,198 +31,198 @@ public class UsuarioTests
     [ExpectedException(typeof(ArgumentNullException))]
     public void SetNombre_CuandoElNombreEsNull_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Nombre = null!;
+        var usuario = new Usuario();
+        usuario.Nombre = null!;
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetNombre_CuandoElNombreEsVacio_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Nombre = string.Empty;
+        var usuario = new Usuario();
+        usuario.Nombre = string.Empty;
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetNombre_CuandoElNombreTieneMenosDe3Caracteres_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Nombre = "Wa";
+        var usuario = new Usuario();
+        usuario.Nombre = "Wa";
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetNombre_CuandoElNombreTieneMasDe10Caracteres_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Nombre = "tengoMuchosCaracteres";
+        var usuario = new Usuario();
+        usuario.Nombre = "tengoMuchosCaracteres";
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetNombre_CuandoElNombreContieneEspacio_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Nombre = "wa wa wa";
+        var usuario = new Usuario();
+        usuario.Nombre = "wa wa wa";
     }
 
     [TestMethod]
     public void SetNombre_CuandoElNombreEsValido_SeCambiaCorrectamente()
     {
-        var atraccion = new Usuario();
+        var usuario = new Usuario();
         var nombre = "Gonzalo";
-        atraccion.Nombre = nombre;
-        Assert.AreEqual(nombre, atraccion.Nombre);
+        usuario.Nombre = nombre;
+        Assert.AreEqual(nombre, usuario.Nombre);
     }
 
     [TestMethod]
     public void SetApellido_CuandoElApellidoEsValido_SeCambiaCorrectamente()
     {
-        var atraccion = new Usuario();
+        var usuario = new Usuario();
         var apellido = "Kakaroto";
-        atraccion.Apellido = apellido;
-        Assert.AreEqual(apellido, atraccion.Apellido);
+        usuario.Apellido = apellido;
+        Assert.AreEqual(apellido, usuario.Apellido);
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void SetApellido_CuandoElApellidoEsNull_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Apellido = null!;
+        var usuario = new Usuario();
+        usuario.Apellido = null!;
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetApellido_CuandoElApellidoEsVacio_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Apellido = string.Empty;
+        var usuario = new Usuario();
+        usuario.Apellido = string.Empty;
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetApellido_CuandoElApellidoTieneMenosDe3Caracteres_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Apellido = "Wa";
+        var usuario = new Usuario();
+        usuario.Apellido = "Wa";
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetApellido_CuandoElApellidoTieneMasDe15Caracteres_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Apellido = "tengoMuchosCaracteres";
+        var usuario = new Usuario();
+        usuario.Apellido = "tengoMuchosCaracteres";
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetApellido_CuandoElApellidoContieneEspacio_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Apellido = "wa wa wa";
+        var usuario = new Usuario();
+        usuario.Apellido = "wa wa wa";
     }
 
     [TestMethod]
     public void SetCorreo_CuandoElCorreoEsValido_SeCambiaCorrectamente()
     {
-        var atraccion = new Usuario();
+        var usuario = new Usuario();
         var correo = "correoperfecto@gmail.com";
-        atraccion.Correo = correo;
+        usuario.Correo = correo;
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void SetCorreo_CuandoElCorreoEsNull_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Correo = null!;
+        var usuario = new Usuario();
+        usuario.Correo = null!;
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetCorreo_CuandoElCorreoEsVacio_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Correo = string.Empty;
+        var usuario = new Usuario();
+        usuario.Correo = string.Empty;
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetCorreo_CuandoElCorreoNoContieneArrobaOPunto_TiraExcepcion()
     {
-        var atraccion = new Usuario();
+        var usuario = new Usuario();
         var mailSinArrobaNiPunto = "mailsinarrobanipuntocom";
-        atraccion.Correo = mailSinArrobaNiPunto;
+        usuario.Correo = mailSinArrobaNiPunto;
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetCorreo_CuandoElCorreoTieneMenosDe6Caracteres_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Correo = "@.com";
+        var usuario = new Usuario();
+        usuario.Correo = "@.com";
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetCorreo_CuandoElCorreoTieneMasDe35Caracteres_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Correo = "tengodemasiadosdemasiadosdemasiadoscaracteres@gmail.com";
+        var usuario = new Usuario();
+        usuario.Correo = "tengodemasiadosdemasiadosdemasiadoscaracteres@gmail.com";
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetCorreo_CuandoElCorreoContieneEspacio_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Correo = "correo con espacio@gmail.com";
+        var usuario = new Usuario();
+        usuario.Correo = "correo con espacio@gmail.com";
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void SetContrasena_CuandoContrasenaEsNull_TiraExcepcion()
     {
-        var atraccion = new Usuario();
-        atraccion.Contrasena = null!;
+        var usuario = new Usuario();
+        usuario.Contrasena = null!;
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetContrasena_LaContrasenaDebeTenerAlMenos8Digitos_EnOtroCasoTiraExcepcion()
     {
-        var atraccion = new Usuario();
+        var usuario = new Usuario();
         var contrasena = "wa1!";
-        atraccion.Contrasena = contrasena;
+        usuario.Contrasena = contrasena;
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetContrasena_LaContrasenaDebeTenerMenosDe18Digitos_EnOtroCasoTiraExcepcion()
     {
-        var atraccion = new Usuario();
+        var usuario = new Usuario();
         var contrasena = "contrasena1!MuyLarga";
-        atraccion.Contrasena = contrasena;
+        usuario.Contrasena = contrasena;
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetContrsena_LaConstrasenaNoTieneMayusuculas_EntoncesTiraExcepcion()
     {
-        var atraccion = new Usuario();
+        var usuario = new Usuario();
         var contrasena = "contrsena1!";
-        atraccion.Contrasena = contrasena;
+        usuario.Contrasena = contrasena;
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetContrsena_LaConstrasenaNoTieneMinusculas_EntoncesTiraExcepcion()
     {
-        var atraccion = new Usuario();
+        var usuario = new Usuario();
         var contrasena = "CONTRASENA1!";
-        atraccion.Contrasena = contrasena;
+        usuario.Contrasena = contrasena;
     }
 }
