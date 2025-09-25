@@ -127,6 +127,11 @@ public class Usuario
                 var mensaje = "La contrasena debe contener al menos un digito en mayuscula y uno en minuscula";
                 throw new ArgumentException(mensaje);
             }
+            else if(!value.Any(char.IsNumber))
+            {
+                var mensaje = "La contrasena debe contener al menos un numero";
+                throw new ArgumentException(mensaje);
+            }
         }
     }
 
