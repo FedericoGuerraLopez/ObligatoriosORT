@@ -132,4 +132,12 @@ public class UsuarioTests
         var correo = "correoperfecto@gmail.com";
         atraccion.Correo = correo;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void SetCorreo_CuandoElCorreoEsNull_TiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        atraccion.Correo = null!;
+    }
 }
