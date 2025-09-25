@@ -1,0 +1,12 @@
+using Microsoft.AspNetCore.Mvc;
+using Modelos.Request;
+using Modelos.Response;
+using Servicios.Interfaces;
+
+namespace ParqueDeAtracciones.WebApi.Controllers;
+
+[ApiController]
+[Route("[controller]")]
+public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBase
+{
+}
