@@ -89,6 +89,11 @@ public class Usuario
                 var mensaje = "El correo no puede ser vacío";
                 throw new ArgumentException(mensaje);
             }
+            else if(!(value.Contains("@") && value.Contains(".")))
+            {
+                var mensaje = "El correo debe contener @ y .";
+                throw new ArgumentException(mensaje);
+            }
         }
     }
 
