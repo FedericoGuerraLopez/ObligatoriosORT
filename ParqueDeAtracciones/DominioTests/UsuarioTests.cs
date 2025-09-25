@@ -100,4 +100,12 @@ public class UsuarioTests
         var atraccion = new Usuario();
         atraccion.Apellido = string.Empty;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SetNombre_CuandoElApellidoTieneMenosDe3Caracteres_TiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        atraccion.Apellido = "Wa";
+    }
 }
