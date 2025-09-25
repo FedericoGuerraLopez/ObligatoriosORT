@@ -19,10 +19,15 @@ public class Usuario
         get => _nombre;
         set
         {
-            if(string.IsNullOrEmpty(value))
+            if(value == null)
             {
-                var mensaje = "El nombre no puede ser nulo ni vacio.";
+                var mensaje = "El nombre no puede ser nulo";
                 throw new ArgumentNullException(mensaje);
+            }
+            else if(string.IsNullOrEmpty(value))
+            {
+                var mensaje = "El nombre no puede ser vacío";
+                throw new ArgumentException(mensaje);
             }
 
             _nombre = value;
