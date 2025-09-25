@@ -67,4 +67,12 @@ public class UsuarioTests
         var atraccion = new Usuario();
         atraccion.Nombre = "wa wa wa";
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void SetApellido_CuandoElNombreEsNull_TiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        atraccion.Apellido = null!;
+    }
 }
