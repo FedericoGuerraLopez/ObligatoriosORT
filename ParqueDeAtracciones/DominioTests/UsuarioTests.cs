@@ -77,7 +77,7 @@ public class UsuarioTests
     }
 
     [TestMethod]
-    public void SetNombre_CuandoElApellidoEsValido_SeCambiaCorrectamente()
+    public void SetApellido_CuandoElApellidoEsValido_SeCambiaCorrectamente()
     {
         var atraccion = new Usuario();
         var apellido = "Kakaroto";
@@ -87,7 +87,7 @@ public class UsuarioTests
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
-    public void SetApellido_CuandoElNombreEsNull_TiraExcepcion()
+    public void SetApellido_CuandoElApellidoEsNull_TiraExcepcion()
     {
         var atraccion = new Usuario();
         atraccion.Apellido = null!;
@@ -95,7 +95,7 @@ public class UsuarioTests
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
-    public void SetApellido_CuandoElNombreEsVacio_TiraExcepcion()
+    public void SetApellido_CuandoElApellidoEsVacio_TiraExcepcion()
     {
         var atraccion = new Usuario();
         atraccion.Apellido = string.Empty;
@@ -103,7 +103,7 @@ public class UsuarioTests
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
-    public void SetNombre_CuandoElApellidoTieneMenosDe3Caracteres_TiraExcepcion()
+    public void SetApellido_CuandoElApellidoTieneMenosDe3Caracteres_TiraExcepcion()
     {
         var atraccion = new Usuario();
         atraccion.Apellido = "Wa";
