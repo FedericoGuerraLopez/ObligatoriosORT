@@ -198,4 +198,13 @@ public class UsuarioTests
         var contrasena = "wa1!";
         atraccion.Contrasena = contrasena;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SetContrasena_LaContrasenaDebeTenerMenosDe18Digitos_EnOtroCasoTiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        var contrasena = "contrasena1!MuyLarga";
+        atraccion.Contrasena = contrasena;
+    }
 }
