@@ -94,9 +94,9 @@ public class Usuario
                 var mensaje = "El correo debe contener @ y .";
                 throw new ArgumentException(mensaje);
             }
-            else if(value.Length < 6 || value.Length > 25)
+            else if(value.Length < 6 || value.Length > 35)
             {
-                var mensaje = "El correo debe tener entre 6 y 25 caracteres";
+                var mensaje = "El correo debe tener entre 6 y 35 caracteres";
                 throw new ArgumentException(mensaje);
             }
         }
