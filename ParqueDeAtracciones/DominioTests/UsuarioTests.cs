@@ -157,4 +157,12 @@ public class UsuarioTests
         var mailSinArrobaNiPunto = "mailsinarrobanipuntocom";
         atraccion.Correo = mailSinArrobaNiPunto;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SetCorreo_CuandoElCorreoTieneMenosDe6Caracteres_TiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        atraccion.Correo = "@.com";
+    }
 }
