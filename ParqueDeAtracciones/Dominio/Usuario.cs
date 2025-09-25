@@ -122,6 +122,11 @@ public class Usuario
                 var mensaje = "La contrasena debe tener entre 8 y 18 caracteres";
                 throw new ArgumentException(mensaje);
             }
+            else if(!value.Any(char.IsUpper))
+            {
+                var mensaje = "La contrasena debe contener al menos un digito en mayuscula y uno en minuscula";
+                throw new ArgumentException(mensaje);
+            }
         }
     }
 
