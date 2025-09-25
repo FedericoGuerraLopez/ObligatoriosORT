@@ -148,4 +148,13 @@ public class UsuarioTests
         var atraccion = new Usuario();
         atraccion.Correo = string.Empty;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SetCorreo_CuandoElCorreoNoContieneArrobaOPunto_TiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        var mailSinArrobaNiPunto = "mailsinarrobanipuntocom";
+        atraccion.Correo = mailSinArrobaNiPunto;
+    }
 }
