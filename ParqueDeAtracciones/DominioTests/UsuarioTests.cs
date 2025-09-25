@@ -189,4 +189,12 @@ public class UsuarioTests
         var atraccion = new Usuario();
         atraccion.Contrasena = null!;
     }
+
+    [TestMethod]
+    public void SetContrasena_LaContrasenaDebeTenerAlMenos8Digitos_EnOtroCasoTiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        var contrasena = "wa1!";
+        atraccion.Contrasena = contrasena;
+    }
 }
