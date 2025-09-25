@@ -59,7 +59,7 @@ public class Usuario
                 var mensaje = "El apellido no puede ser vacío";
                 throw new ArgumentException(mensaje);
             }
-            else if(value.Length < 3)
+            else if(value.Length < 3 || value.Length > 15)
             {
                 var mensaje = "El apellido debe tener entre 3 y 15 caracteres";
                 throw new ArgumentException(mensaje);
