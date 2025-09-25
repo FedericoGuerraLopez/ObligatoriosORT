@@ -84,6 +84,11 @@ public class Usuario
                 var mensaje = "El correo no puede ser nulo";
                 throw new ArgumentNullException(mensaje);
             }
+            else if(value.Equals(string.Empty))
+            {
+                var mensaje = "El correo no puede ser vacío";
+                throw new ArgumentException(mensaje);
+            }
         }
     }
 
