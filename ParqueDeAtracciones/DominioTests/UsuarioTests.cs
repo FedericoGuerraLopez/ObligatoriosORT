@@ -51,4 +51,12 @@ public class UsuarioTests
         var atraccion = new Usuario();
         atraccion.Nombre = "Wa";
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SetNombre_CuandoElNombreTieneMasDe10Caracteres_TiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        atraccion.Nombre = "tengoMuchosCaracteres";
+    }
 }
