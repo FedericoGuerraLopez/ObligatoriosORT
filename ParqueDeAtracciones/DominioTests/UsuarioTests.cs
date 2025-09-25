@@ -33,6 +33,6 @@ public class UsuarioTests
     public void SetNombre_CuandoElNombreEsNull_TiraExcepcion()
     {
         var atraccion = new Usuario();
-        atraccion .Nombre = null!;
+        atraccion.Nombre = null!;
     }
 }

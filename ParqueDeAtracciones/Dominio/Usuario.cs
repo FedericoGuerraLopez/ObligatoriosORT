@@ -2,27 +2,66 @@ namespace Dominio;
 
 public class Usuario
 {
-    public Guid Nfc { get; set; }
-    public string? Nombre { get; set; }
-    public string? Apellido { get; set; }
-    public string? Correo { get; set; }
-    public string? Contrasena { get; set; }
+    private Guid _nfc;
+    private string? _nombre;
+    private string? _apellido;
+    private string? _correo;
+    private string? _contrasena;
+
+    public Guid Nfc
+    {
+        get => _nfc;
+        set => _nfc = value;
+    }
+
+    public string? Nombre
+    {
+        get => _nombre;
+        set
+        {
+            if(string.IsNullOrEmpty(value))
+            {
+                var mensaje = "El nombre no puede ser nulo ni vacio.";
+                throw new ArgumentNullException(mensaje);
+            }
+
+            _nombre = value;
+        }
+    }
+
+    public string? Apellido
+    {
+        get => _apellido;
+        set => _apellido = value;
+    }
+
+    public string? Correo
+    {
+        get => _correo;
+        set => _correo = value;
+    }
+
+    public string? Contrasena
+    {
+        get => _contrasena;
+        set => _contrasena = value;
+    }
 
     public Usuario(string nombre, string apellido, string? correo, string? contrasena)
     {
-        Nfc = Guid.NewGuid();
-        Nombre = nombre;
-        Apellido = apellido;
-        Correo = correo;
-        Contrasena = contrasena;
+        _nfc = Guid.NewGuid();
+        _nombre = nombre;
+        _apellido = apellido;
+        _correo = correo;
+        _contrasena = contrasena;
     }
 
     public Usuario()
     {
-        Nfc = Guid.NewGuid();
-        Nombre = "bot361";
-        Apellido = "Botazo";
-        Correo = "Botazo2005@gmail.com";
-        Contrasena = "Botazo!66";
+        _nfc = Guid.NewGuid();
+        _nombre = "bot361";
+        _apellido = "Botazo";
+        _correo = "Botazo2005@gmail.com";
+        _contrasena = "Botazo!66";
     }
 }
