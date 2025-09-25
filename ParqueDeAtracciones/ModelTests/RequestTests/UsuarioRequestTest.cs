@@ -12,7 +12,10 @@ public class UsuarioRequestTest
         var apellido = "Herazo";
         var email = "DiegoHerazo76@gmail.com";
         var contrasena = "CafeCafe76";
-        var usuario = new UsuarioRequest(nombre, apellido, email, contrasena);
+        var rolRequests = new List<RolRequest>();
+        var rolRequest = new RolRequest("Estandar", null, null);
+        rolRequests.Add(rolRequest);
+        var usuario = new UsuarioRequest(nombre, apellido, email, contrasena, rolRequests);
         Assert.IsNotNull(usuario);
         Assert.IsInstanceOfType<UsuarioRequest>(usuario);
     }
