@@ -110,7 +110,14 @@ public class Usuario
     public string? Contrasena
     {
         get => _contrasena;
-        set => _contrasena = value;
+        set
+        {
+            if(value == null)
+            {
+                var mensaje = "El contrasena no puede ser nulo";
+                throw new ArgumentNullException(mensaje);
+            }
+        }
     }
 
     public Usuario(string nombre, string apellido, string? correo, string? contrasena)
