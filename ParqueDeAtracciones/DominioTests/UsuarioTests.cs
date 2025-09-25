@@ -165,4 +165,12 @@ public class UsuarioTests
         var atraccion = new Usuario();
         atraccion.Correo = "@.com";
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SetCorreo_CuandoElCorreoTieneMasDe25Caracteres_TiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        atraccion.Correo = "tengodemasiadoscaracteres@gmail.com";
+    }
 }
