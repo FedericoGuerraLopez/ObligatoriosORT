@@ -207,4 +207,13 @@ public class UsuarioTests
         var contrasena = "contrasena1!MuyLarga";
         atraccion.Contrasena = contrasena;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SetContrsena_LaConstrasenaNoTieneMayusuculas_EntoncesTiraExcepcion()
+    {
+        var atraccion = new Usuario();
+        var contrasena = "contrsena1!";
+        atraccion.Contrasena = contrasena;
+    }
 }
