@@ -11,4 +11,12 @@ public class RolOperadorDeAtraccionesTests
         var operador = new RolOperadorDeAtracciones();
         Assert.IsInstanceOfType(operador, typeof(RolOperadorDeAtracciones));
     }
+
+    [TestMethod]
+    public void ConstructorVacio_CreaOperadorDeAtraccionesConLosDatosHeredadosDelRol()
+    {
+        var operador = new RolOperadorDeAtracciones();
+        Assert.AreEqual("RolOperador", operador.Nombre);
+        Assert.AreNotEqual(Guid.Empty, operador.Id);
+    }
 }
