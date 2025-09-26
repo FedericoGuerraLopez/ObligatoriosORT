@@ -6,18 +6,18 @@ namespace DominioTests;
 public class UsuarioTests
 {
     [TestMethod]
-    public void CuandoSeLlamaConstructorDeusuario_CreaUnausuarioCorrectamente()
+    public void CuandoSeLlamaConstructorDeUsuario_CreaUnUsuarioCorrectamente()
     {
         var nombre = "Lamine";
         var apellido = "Yabien";
         var contrasena = "Contra!77";
         var correo = "correoultragod@gmail.comn";
-        var result = new Usuario(nombre, apellido, correo, contrasena);
-        Assert.IsNotNull(result);
-        Assert.AreEqual(nombre, result.Nombre);
-        Assert.AreEqual(apellido, result.Apellido);
-        Assert.AreEqual(contrasena, result.Contrasena);
-        Assert.AreEqual(correo, result.Correo);
+        var usuario = new Usuario(nombre, apellido, correo, contrasena);
+        Assert.IsNotNull(usuario);
+        Assert.AreEqual(nombre, usuario.Nombre);
+        Assert.AreEqual(apellido, usuario.Apellido);
+        Assert.AreEqual(contrasena, usuario.Contrasena);
+        Assert.AreEqual(correo, usuario.Correo);
     }
 
     [TestMethod]
@@ -27,22 +27,22 @@ public class UsuarioTests
         var apellido = "Yabien";
         var contrasena = "Contra!77";
         var correo = "correoultragod@gmail.comn";
-        var result = new Usuario(nombre, apellido, correo, contrasena);
-        Assert.AreEqual(0, result.Roles.Count);
+        var usuario = new Usuario(nombre, apellido, correo, contrasena);
+        Assert.AreEqual(0, usuario.Roles.Count);
     }
 
     [TestMethod]
     public void CuandoSeLlamaAlConstructorVacio_CreaUnausuarioCorrectamente()
     {
-        var result = new Usuario();
-        Assert.IsInstanceOfType(result, typeof(Usuario));
+        var usuario = new Usuario();
+        Assert.IsInstanceOfType(usuario, typeof(Usuario));
     }
 
     [TestMethod]
     public void ConstructorVacio_ElUsuarioTieneUnaListaDeAtraccionesVacia()
     {
-        var result = new Usuario();
-        Assert.AreEqual(0, result.Roles.Count);
+        var usuario = new Usuario();
+        Assert.AreEqual(0, usuario.Roles.Count);
     }
 
     [TestMethod]
