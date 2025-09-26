@@ -36,4 +36,10 @@ public class UsuarioControllerTest
         Assert.IsInstanceOfType(respuestaController, typeof(CreatedResult));
         Assert.AreEqual(idUsuarioRetorno, ((CreatedResult)respuestaController).Value);
     }
+
+    [TestMethod]
+    public void EliminarUsuario_LlamaCorrectamenteAlServicio_EntoncesLoEliminaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }

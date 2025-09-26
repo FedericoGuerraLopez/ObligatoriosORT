@@ -15,4 +15,6 @@ public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBas
         var id = usuarioServicio.CrearUsuario(usuario);
         return Created(string.Empty, id);
     }
+    
+    
 }
