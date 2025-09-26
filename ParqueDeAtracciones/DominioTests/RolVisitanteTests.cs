@@ -45,4 +45,12 @@ public class RolVisitanteTests
         var visitante = new RolVisitante();
         visitante.NivelMembresia = "Gojo podria ganarle a Goku";
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void SetNivelMembresia_CuandoLaMembresiaNull_TiraExcepcion()
+    {
+        var visitante = new RolVisitante();
+        visitante.NivelMembresia = null;
+    }
 }
