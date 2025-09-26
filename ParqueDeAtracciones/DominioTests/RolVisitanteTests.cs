@@ -25,6 +25,6 @@ public class RolVisitanteTests
     public void SetFechaNacimiento_LaFechaEsMayorOIgualAHoy_TiraExcepcion()
     {
         var visitante = new RolVisitante();
-        visitante.FechaNacimiento = DateTime.Now;
+        visitante.FechaNacimiento = DateTime.Today;
     }
 }
