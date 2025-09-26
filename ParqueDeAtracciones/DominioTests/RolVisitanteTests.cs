@@ -51,6 +51,6 @@ public class RolVisitanteTests
     public void SetNivelMembresia_CuandoLaMembresiaNull_TiraExcepcion()
     {
         var visitante = new RolVisitante();
-        visitante.NivelMembresia = null;
+        visitante.NivelMembresia = null!;
     }
 }

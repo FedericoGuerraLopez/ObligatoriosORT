@@ -30,7 +30,12 @@ public class RolVisitante : Rol
         get => _nivelMembresia;
         set
         {
-            if(!(value.Equals("Estándar") || value.Equals("VIP") || value.Equals("Premium")))
+            if(value == null)
+            {
+                var mensaje = "El nivel de membresia no puede ser nulo";
+                throw new ArgumentNullException(mensaje);
+            }
+            else if(!(value.Equals("Estándar") || value.Equals("VIP") || value.Equals("Premium")))
             {
                 var mensaje = "El nivel de membresia solo puede ser Estándar, VIP o Premium";
                 throw new ArgumentException(mensaje);
