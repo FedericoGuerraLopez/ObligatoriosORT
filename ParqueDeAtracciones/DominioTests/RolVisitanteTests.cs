@@ -37,4 +37,12 @@ public class RolVisitanteTests
 
         Assert.AreEqual(fechaNacimiento, visitante.FechaNacimiento);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SetNivelMembresia_CuandoLaMembresiaNoEsUnaDeLasOpciones_TiraExcepcion()
+    {
+        var visitante = new RolVisitante();
+        visitante.NivelMembresia = "Gojo podria ganarle a Goku";
+    }
 }
