@@ -30,6 +30,14 @@ public class RolVisitanteTests
     }
 
     [TestMethod]
+    public void ConstructorNoVacio_CreaVisitanteConLosDatosHeredadosDelRol()
+    {
+        var visitante = new RolVisitante();
+        Assert.AreEqual("RolVisitate", visitante.Nombre);
+        Assert.AreNotEqual(Guid.Empty, visitante.Id);
+    }
+
+    [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetFechaNacimiento_LaFechaEsMayorOIgualAHoy_TiraExcepcion()
     {
