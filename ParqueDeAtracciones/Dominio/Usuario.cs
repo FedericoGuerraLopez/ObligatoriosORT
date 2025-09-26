@@ -178,5 +178,7 @@ public class Usuario
             var mensaje = "El usuario ya tiene ese rol";
             throw new ArgumentException(mensaje);
         }
+
+        _roles.Add(rol);
     }
 }
