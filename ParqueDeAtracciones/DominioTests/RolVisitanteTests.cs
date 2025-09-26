@@ -32,8 +32,10 @@ public class RolVisitanteTests
     [TestMethod]
     public void ConstructorNoVacio_CreaVisitanteConLosDatosHeredadosDelRol()
     {
-        var visitante = new RolVisitante();
-        Assert.AreEqual("RolVisitate", visitante.Nombre);
+        var fechaNacimiento = DateTime.Now - TimeSpan.FromDays(100);
+        var nivelDeMembresia = "VIP";
+        var visitante = new RolVisitante(fechaNacimiento, nivelDeMembresia);
+        Assert.AreEqual("RolVisitante", visitante.Nombre);
         Assert.AreNotEqual(Guid.Empty, visitante.Id);
     }
 
