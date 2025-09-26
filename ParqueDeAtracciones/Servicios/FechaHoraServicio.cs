@@ -6,7 +6,7 @@ namespace Servicios;
 
 public class FechaHoraServicio(IRepoFechaHora repo, Func<DateTime> reloj) : IFechaHoraServicio
 {
-    public bool EsConfigurada()
+    public bool LaHoraEsConfigurada()
     {
         return repo.ObtenerFechaHoraConfigurada().HasValue;
     }
@@ -16,7 +16,7 @@ public class FechaHoraServicio(IRepoFechaHora repo, Func<DateTime> reloj) : IFec
         return repo.ObtenerFechaHoraConfigurada() ?? reloj();
     }
 
-    public void ConfigurarAhora(string fechaHoraTexto)
+    public void ConfigurarFechaHora(string fechaHoraTexto)
     {
         const string formato = "yyyy-MM-ddTHH:mm";
         DateTime fechaHora = DateTime.ParseExact(

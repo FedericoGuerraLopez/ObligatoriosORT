@@ -29,7 +29,7 @@ public class FechaHoraControllerTest
         // Arrange
         var now = new DateTime(2025, 9, 2, 14, 45, 0);
         _fechaMock.Setup(s => s.ObtenerAhora()).Returns(now);
-        _fechaMock.Setup(s => s.EsConfigurada()).Returns(true);
+        _fechaMock.Setup(s => s.LaHoraEsConfigurada()).Returns(true);
 
         // Act
         var resp = _controllerFecha.ObtenerFechaHoraActual();
@@ -43,7 +43,7 @@ public class FechaHoraControllerTest
         Assert.AreEqual("2025-09-02T14:45", dto.FechaHora);
         Assert.IsTrue(dto.EsConfigurada);
         _fechaMock.Verify(s => s.ObtenerAhora(), Times.Once);
-        _fechaMock.Verify(s => s.EsConfigurada(), Times.Once);
+        _fechaMock.Verify(s => s.LaHoraEsConfigurada(), Times.Once);
         _fechaMock.VerifyNoOtherCalls();
     }
 
@@ -52,14 +52,14 @@ public class FechaHoraControllerTest
     {
         // Arrange
         var esperado = new DateTime(2025, 9, 2, 14, 45, 0);
-        _fechaMock.Setup(s => s.ConfigurarAhora(esperado.ToString()));
+        _fechaMock.Setup(s => s.ConfigurarFechaHora(esperado.ToString()));
 
         // Act
         var resp = _controllerFecha.ConfigurarFechaHora(_request);
 
         // Assert
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));
-        _fechaMock.Verify(s => s.ConfigurarAhora(esperado.ToString()), Times.Once);
+        _fechaMock.Verify(s => s.ConfigurarFechaHora(esperado.ToString()), Times.Once);
         _fechaMock.VerifyNoOtherCalls();
     }
 }

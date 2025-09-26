@@ -48,7 +48,7 @@ public class FechaHoraServicioTest
     {
         _repo.Setup(r => r.ObtenerFechaHoraConfigurada()).Returns(new DateTime(2025, 9, 2, 14, 45, 00));
 
-        var esConfigurada = _servicio.EsConfigurada();
+        var esConfigurada = _servicio.LaHoraEsConfigurada();
 
         Assert.IsTrue(esConfigurada);
         _repo.Verify(r => r.ObtenerFechaHoraConfigurada(), Times.Once);
@@ -60,7 +60,7 @@ public class FechaHoraServicioTest
     {
         _repo.Setup(r => r.ObtenerFechaHoraConfigurada()).Returns((DateTime?)null);
 
-        var esConfigurada = _servicio.EsConfigurada();
+        var esConfigurada = _servicio.LaHoraEsConfigurada();
 
         Assert.IsFalse(esConfigurada);
         _repo.Verify(r => r.ObtenerFechaHoraConfigurada(), Times.Once);
@@ -73,9 +73,16 @@ public class FechaHoraServicioTest
         var esperado = new DateTime(2025, 9, 2, 14, 45, 00);
         _repo.Setup(r => r.EstablecerConfigurada(esperado));
 
-        _servicio.ConfigurarAhora("2025-09-02T14:45");
+        _servicio.ConfigurarFechaHora("2025-09-02T14:45");
 
         _repo.Verify(r => r.EstablecerConfigurada(esperado), Times.Once);
         _repo.VerifyNoOtherCalls();
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ConfigurarFechaHora_Null_TiraArgumentException()
+    {
+        _servicio.ConfigurarFechaHora(null!);
     }
 }

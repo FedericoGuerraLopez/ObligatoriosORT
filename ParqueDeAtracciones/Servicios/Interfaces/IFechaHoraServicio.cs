@@ -2,8 +2,8 @@ namespace Servicios.Interfaces;
 
 public interface IFechaHoraServicio
 {
-    public bool EsConfigurada();
+    public bool LaHoraEsConfigurada();
     public DateTime ObtenerAhora();
 
-    public void ConfigurarAhora(string nuevaFecha);
+    public void ConfigurarFechaHora(string nuevaFecha);
 }

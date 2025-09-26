@@ -21,7 +21,7 @@ public class FechaHoraController(IFechaHoraServicio fechaHoraServicio) : Control
         {
             // Pasamos DateTime a string con formato ISO local (sin segundos)
             FechaHora = now.ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture),
-            EsConfigurada = FechaHoraServicio.EsConfigurada()
+            EsConfigurada = FechaHoraServicio.LaHoraEsConfigurada()
         };
         return Ok(dto);
     }
@@ -35,7 +35,7 @@ public class FechaHoraController(IFechaHoraServicio fechaHoraServicio) : Control
             CultureInfo.InvariantCulture
         );
 
-        FechaHoraServicio.ConfigurarAhora(dt.ToString());
+        FechaHoraServicio.ConfigurarFechaHora(dt.ToString());
         return NoContent();
     }
 }
