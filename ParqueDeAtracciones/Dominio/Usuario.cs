@@ -7,7 +7,7 @@ public class Usuario
     private string? _apellido;
     private string? _correo;
     private string? _contrasena;
-    private List<Atraccion> _atracciones;
+    private List<Rol> _roles;
 
     public Guid Nfc
     {
@@ -141,9 +141,9 @@ public class Usuario
         }
     }
 
-    public List<Atraccion> Atracciones
+    public List<Rol> Roles
     {
-        get => _atracciones;
+        get => _roles;
     }
 
     public Usuario(string nombre, string apellido, string? correo, string? contrasena)
@@ -153,7 +153,7 @@ public class Usuario
         _apellido = apellido;
         _correo = correo;
         _contrasena = contrasena;
-        _atracciones = new List<Atraccion>();
+        _roles = new List<Rol>();
     }
 
     public Usuario()
@@ -163,6 +163,6 @@ public class Usuario
         _apellido = "Botazo";
         _correo = "Botazo2005@gmail.com";
         _contrasena = "Botazo!66";
-        _atracciones = new List<Atraccion>();
+        _roles = new List<Rol>();
     }
 }

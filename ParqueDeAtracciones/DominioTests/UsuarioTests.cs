@@ -28,7 +28,7 @@ public class UsuarioTests
         var contrasena = "Contra!77";
         var correo = "correoultragod@gmail.comn";
         var result = new Usuario(nombre, apellido, correo, contrasena);
-        Assert.AreEqual(0, result.Atracciones.Count);
+        Assert.AreEqual(0, result.Roles.Count);
     }
 
     [TestMethod]
@@ -42,7 +42,7 @@ public class UsuarioTests
     public void ConstructorVacio_ElUsuarioTieneUnaListaDeAtraccionesVacia()
     {
         var result = new Usuario();
-        Assert.AreEqual(0, result.Atracciones.Count);
+        Assert.AreEqual(0, result.Roles.Count);
     }
 
     [TestMethod]
