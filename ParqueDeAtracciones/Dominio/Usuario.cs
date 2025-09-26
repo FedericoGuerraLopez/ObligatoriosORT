@@ -166,12 +166,19 @@ public class Usuario
         _roles = new List<Rol>();
     }
 
-    public void AgregarRol(Rol rol)
+    public void AgregarRol(Rol? rol)
     {
         if(rol == null)
         {
             var mensaje = "El rol no puede ser nulo";
             throw new ArgumentNullException(mensaje);
         }
+        else if(_roles.Any(r => string.Equals(r.Nombre, rol.Nombre, StringComparison.OrdinalIgnoreCase)))
+        {
+            var mensaje = "El usuario ya tiene ese rol";
+            throw new ArgumentException(mensaje);
+        }
+
+        _roles.Add(rol);
     }
 }
