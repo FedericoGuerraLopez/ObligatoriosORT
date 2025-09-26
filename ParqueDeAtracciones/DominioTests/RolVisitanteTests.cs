@@ -62,4 +62,22 @@ public class RolVisitanteTests
         var visitante = new RolVisitante();
         visitante.NivelMembresia = null!;
     }
+
+    [TestMethod]
+    public void SetNivelMembresia_CuandoLaMembresiaEsUnaDeLasOpciones_SeActualizaCorrectamente()
+    {
+        var visitante1 = new RolVisitante();
+        var visitante2 = new RolVisitante();
+        var visitante3 = new RolVisitante();
+        var membresiaVIP = "VIP";
+        var membresiaPremium = "Premium";
+        var membresiaEstandar = "Estándar";
+        visitante1.NivelMembresia = membresiaVIP;
+        visitante2.NivelMembresia = membresiaPremium;
+        visitante3.NivelMembresia = membresiaEstandar;
+
+        Assert.AreEqual(membresiaVIP, visitante1.NivelMembresia);
+        Assert.AreEqual(membresiaPremium, visitante2.NivelMembresia);
+        Assert.AreEqual(membresiaEstandar, visitante3.NivelMembresia);
+    }
 }
