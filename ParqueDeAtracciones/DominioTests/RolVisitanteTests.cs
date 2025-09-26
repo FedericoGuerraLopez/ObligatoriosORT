@@ -15,8 +15,8 @@ public class RolVisitanteTests
     [TestMethod]
     public void ConstructorVacio_CreaVisitanteConLosDatosHeredadosDelRol()
     {
-        var operador = new RolOperadorDeAtracciones();
-        Assert.AreEqual("RolVisitante", operador.Nombre);
-        Assert.AreNotEqual(Guid.Empty, operador.Id);
+        var visitante = new RolVisitante();
+        Assert.AreEqual("RolVisitante", visitante.Nombre);
+        Assert.AreNotEqual(Guid.Empty, visitante.Id);
     }
 }
