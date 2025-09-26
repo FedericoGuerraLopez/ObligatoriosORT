@@ -18,6 +18,8 @@ public class RolVisitante : Rol
                 var mensaje = "La fecha de nacimiento debe ser menor a la fecha actual";
                 throw new ArgumentException(mensaje);
             }
+
+            _fechaNacimiento = value;
         }
     }
 }
