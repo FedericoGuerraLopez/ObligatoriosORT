@@ -163,6 +163,5 @@ public class Usuario
         _apellido = "Botazo";
         _correo = "Botazo2005@gmail.com";
         _contrasena = "Botazo!66";
-        _atracciones = new List<Atraccion>();
     }
 }

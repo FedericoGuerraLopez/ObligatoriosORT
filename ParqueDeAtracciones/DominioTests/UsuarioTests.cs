@@ -39,6 +39,13 @@ public class UsuarioTests
     }
 
     [TestMethod]
+    public void ConstructorVacio_ElUsuarioTieneUnaListaDeAtraccionesVacia()
+    {
+        var result = new Usuario();
+        Assert.AreEqual(0, result.Atracciones.Count);
+    }
+
+    [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void SetNombre_CuandoElNombreEsNull_TiraExcepcion()
     {
