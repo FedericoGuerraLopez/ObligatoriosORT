@@ -21,6 +21,17 @@ public class UsuarioTests
     }
 
     [TestMethod]
+    public void ConstructorNoVacio_ElUsuarioTieneUnaListaDeAtraccionesVacia()
+    {
+        var nombre = "Lamine";
+        var apellido = "Yabien";
+        var contrasena = "Contra!77";
+        var correo = "correoultragod@gmail.comn";
+        var result = new Usuario(nombre, apellido, correo, contrasena);
+        Assert.AreEqual(0, result.Atracciones.Count);
+    }
+
+    [TestMethod]
     public void CuandoSeLlamaAlConstructorVacio_CreaUnausuarioCorrectamente()
     {
         var result = new Usuario();
