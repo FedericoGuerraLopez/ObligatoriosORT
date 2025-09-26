@@ -18,6 +18,11 @@ public class FechaHoraServicio(IRepoFechaHora repo, Func<DateTime> reloj) : IFec
 
     public void ConfigurarFechaHora(string fechaHoraTexto)
     {
+        if(string.IsNullOrWhiteSpace(fechaHoraTexto))
+        {
+            throw new ArgumentException("La fecha/hora no puede ser vacía.", nameof(fechaHoraTexto));
+        }
+
         const string formato = "yyyy-MM-ddTHH:mm";
         DateTime fechaHora = DateTime.ParseExact(
             fechaHoraTexto,

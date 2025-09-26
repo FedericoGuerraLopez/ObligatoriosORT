@@ -81,9 +81,8 @@ public class FechaHoraServicioTest
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
-    public void ConfigurarFechaHora_Null_TiraArgumentException()
+    public void ConfigurarFechaHora_NullOVacio_TiraArgumentException()
     {
         _servicio.ConfigurarFechaHora(null!);
-        
     }
 }
