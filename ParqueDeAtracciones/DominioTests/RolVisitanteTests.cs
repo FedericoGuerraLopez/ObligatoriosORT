@@ -27,4 +27,14 @@ public class RolVisitanteTests
         var visitante = new RolVisitante();
         visitante.FechaNacimiento = DateTime.Today;
     }
+
+    [TestMethod]
+    public void SetFechaNacimiento_CuandoLaFechaEsValida_ActualizaCorrectamente()
+    {
+        var visitante = new RolVisitante();
+        var fechaNacimiento = DateTime.Now - TimeSpan.FromDays(10);
+        visitante.FechaNacimiento = fechaNacimiento;
+
+        Assert.AreEqual(fechaNacimiento, visitante.FechaNacimiento);
+    }
 }
