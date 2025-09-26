@@ -25,7 +25,7 @@ public class RolVisitanteTests
     {
         var fechaNacimiento = DateTime.Now - TimeSpan.FromDays(100);
         var nivelDeMembresia = "VIP";
-        var visitante = new RolVisitante(fechaNacimiento,nivelDeMembresia);
+        var visitante = new RolVisitante(fechaNacimiento, nivelDeMembresia);
         Assert.IsInstanceOfType(visitante, typeof(RolVisitante));
     }
 
@@ -36,6 +36,18 @@ public class RolVisitanteTests
         var nivelDeMembresia = "VIP";
         var visitante = new RolVisitante(fechaNacimiento, nivelDeMembresia);
         Assert.AreEqual("RolVisitante", visitante.Nombre);
+        Assert.AreNotEqual(Guid.Empty, visitante.Id);
+    }
+
+    [TestMethod]
+    public void ConstructorNoVacio_CreaVisitanteConLosDatosAsignadosCorrectamente()
+    {
+        var fechaNacimiento = DateTime.Now - TimeSpan.FromDays(100);
+        var nivelDeMembresia = "VIP";
+        var visitante = new RolVisitante(fechaNacimiento, nivelDeMembresia);
+        Assert.AreEqual("RolVisitante", visitante.Nombre);
+        Assert.AreEqual(fechaNacimiento, visitante.FechaNacimiento);
+        Assert.AreEqual(nivelDeMembresia, visitante.NivelMembresia);
         Assert.AreNotEqual(Guid.Empty, visitante.Id);
     }
 
