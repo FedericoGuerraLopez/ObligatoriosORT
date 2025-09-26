@@ -21,6 +21,15 @@ public class RolVisitanteTests
     }
 
     [TestMethod]
+    public void ConstructorNoVacio_CreaVisitanteCorrectamente()
+    {
+        var fechaNacimiento = DateTime.Now - TimeSpan.FromDays(100);
+        var nivelDeMembresia = "VIP";
+        var visitante = new RolVisitante(fechaNacimiento,nivelDeMembresia);
+        Assert.IsInstanceOfType(visitante, typeof(RolVisitante));
+    }
+
+    [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetFechaNacimiento_LaFechaEsMayorOIgualAHoy_TiraExcepcion()
     {

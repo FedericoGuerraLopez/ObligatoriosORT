@@ -25,7 +25,7 @@ public class RolVisitante : Rol
         }
     }
 
-    public string NivelMembresia
+    public string? NivelMembresia
     {
         get => _nivelMembresia;
         set
