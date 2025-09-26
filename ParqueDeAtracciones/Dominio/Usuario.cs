@@ -165,4 +165,13 @@ public class Usuario
         _contrasena = "Botazo!66";
         _roles = new List<Rol>();
     }
+
+    public void AgregarRol(Rol rol)
+    {
+        if(rol == null)
+        {
+            var mensaje = "El rol no puede ser nulo";
+            throw new ArgumentNullException(mensaje);
+        }
+    }
 }

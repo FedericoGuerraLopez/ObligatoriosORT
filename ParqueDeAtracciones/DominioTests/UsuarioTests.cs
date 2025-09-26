@@ -267,6 +267,6 @@ public class UsuarioTests
     public void AgregarRol_CuandoElRolEsNulo_TiraExcepcion()
     {
         var usuario = new Usuario();
-        usuario.Roles.AgregarRol(null);
+        usuario.AgregarRol(null!);
     }
 }
