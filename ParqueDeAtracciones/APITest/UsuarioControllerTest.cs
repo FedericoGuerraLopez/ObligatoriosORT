@@ -46,4 +46,10 @@ public class UsuarioControllerTest
         Assert.IsInstanceOfType(respuestaController, typeof(NoContentResult));
         _usuarioServicioMock.Verify(u => u.EliminarUsuario(idUsuarioBorrar), Times.Once);
     }
+
+    [TestMethod]
+    public void ModificarUsuario_LlamaCorrectamenteAlServicio_EntoncesLoModificaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
