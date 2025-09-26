@@ -84,5 +84,6 @@ public class FechaHoraServicioTest
     public void ConfigurarFechaHora_Null_TiraArgumentException()
     {
         _servicio.ConfigurarFechaHora(null!);
+        
     }
 }
