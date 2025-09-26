@@ -19,4 +19,12 @@ public class RolVisitanteTests
         Assert.AreEqual("RolVisitante", visitante.Nombre);
         Assert.AreNotEqual(Guid.Empty, visitante.Id);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SetFechaNacimiento_LaFechaEsMayorOIgualAHoy_TiraExcepcion()
+    {
+        var visitante = new RolVisitante();
+        visitante.FechaNacimiento = DateTime.Now;
+    }
 }
