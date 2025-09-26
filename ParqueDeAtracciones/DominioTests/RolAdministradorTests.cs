@@ -11,4 +11,12 @@ public class RolAdministradorTests
         var admin = new RolAdministrador();
         Assert.IsInstanceOfType(admin, typeof(RolAdministrador));
     }
+
+    [TestMethod]
+    public void ConstructorVacio_CreaAdministradorConLosDatosHeredadosDelRol()
+    {
+        var admin = new RolAdministrador();
+        Assert.AreEqual("Administrador", admin.Nombre);
+        Assert.AreNotEqual(Guid.Empty, admin.Id);
+    }
 }
