@@ -1,5 +1,9 @@
 namespace Dominio;
 
-public class RolOperadorDeAtracciones
+public class RolOperadorDeAtracciones : Rol
 {
+    public RolOperadorDeAtracciones()
+        : base(nameof(RolAdministrador))
+    {
+    }
 }
