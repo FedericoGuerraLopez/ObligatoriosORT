@@ -40,6 +40,10 @@ public class UsuarioControllerTest
     [TestMethod]
     public void EliminarUsuario_LlamaCorrectamenteAlServicio_EntoncesLoEliminaCorrectamente()
     {
-        throw new NotImplementedException();
+        var idUsuarioBorrar = Guid.NewGuid();
+        _usuarioServicioMock.Setup(metodoInterfaz => metodoInterfaz.EliminarUsuario(idUsuarioBorrar));
+        var respuestaController = _controllerUsuario.EliminarUsuario(idUsuarioBorrar);
+        Assert.IsInstanceOfType(respuestaController, typeof(NoContentResult));
+        _usuarioServicioMock.Verify(u => u.EliminarUsuario(idUsuarioBorrar), Times.Once);
     }
 }

@@ -15,6 +15,11 @@ public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBas
         var id = usuarioServicio.CrearUsuario(usuario);
         return Created(string.Empty, id);
     }
-    
-    
+
+    [HttpDelete("{idUsuario}")]
+    public IActionResult EliminarUsuario([FromRoute] Guid idUsuario)
+    {
+        usuarioServicio.EliminarUsuario(idUsuario);
+        return NoContent();
+    }
 }
