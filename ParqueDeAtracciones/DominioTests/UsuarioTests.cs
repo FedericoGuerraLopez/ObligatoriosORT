@@ -261,4 +261,12 @@ public class UsuarioTests
         var contrasena = "Contrasena1";
         usuario.Contrasena = contrasena;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void AgregarRol_CuandoElRolEsNulo_TiraExcepcion()
+    {
+        var usuario = new Usuario();
+        usuario.Roles.AgregarRol(null);
+    }
 }
