@@ -16,7 +16,7 @@ public class RolOperadorDeAtraccionesTests
     public void ConstructorVacio_CreaOperadorDeAtraccionesConLosDatosHeredadosDelRol()
     {
         var operador = new RolOperadorDeAtracciones();
-        Assert.AreEqual("RolOperador", operador.Nombre);
+        Assert.AreEqual("RolOperadorDeAtracciones", operador.Nombre);
         Assert.AreNotEqual(Guid.Empty, operador.Id);
     }
 }

@@ -3,7 +3,7 @@ namespace Dominio;
 public class RolOperadorDeAtracciones : Rol
 {
     public RolOperadorDeAtracciones()
-        : base(nameof(RolAdministrador))
+        : base(nameof(RolOperadorDeAtracciones))
     {
     }
 }
