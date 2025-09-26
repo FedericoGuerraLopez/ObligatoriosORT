@@ -280,4 +280,17 @@ public class UsuarioTests
         usuario.AgregarRol(rolAdministrador1);
         usuario.AgregarRol(rolAdministrador2);
     }
+
+    [TestMethod]
+    public void AgregarRol_CuandoElRolEsValido_AgregaElRolCorrectamente()
+    {
+        var usuario = new Usuario();
+        var rolAdministrador = new RolAdministrador();
+        var rolVisitante = new RolVisitante();
+        var rolOperador = new RolOperadorDeAtracciones();
+        usuario.AgregarRol(rolAdministrador);
+        usuario.AgregarRol(rolOperador);
+        usuario.AgregarRol(rolVisitante);
+        Assert.AreEqual(3, usuario.Roles.Count);
+    }
 }
