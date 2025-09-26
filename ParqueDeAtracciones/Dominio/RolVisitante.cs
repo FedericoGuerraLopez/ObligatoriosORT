@@ -3,6 +3,8 @@ namespace Dominio;
 public class RolVisitante : Rol
 {
     private DateTime _fechaNacimiento;
+    private string? _nivelMembresia;
+
     public RolVisitante()
         : base(nameof(RolVisitante))
     {
@@ -20,6 +22,19 @@ public class RolVisitante : Rol
             }
 
             _fechaNacimiento = value;
+        }
+    }
+
+    public string NivelMembresia
+    {
+        get => _nivelMembresia;
+        set
+        {
+            if(!(value.Equals("Estándar") || value.Equals("VIP") || value.Equals("Premium")))
+            {
+                var mensaje = "El nivel de membresia solo puede ser Estándar, VIP o Premium";
+                throw new ArgumentException(mensaje);
+            }
         }
     }
 }
