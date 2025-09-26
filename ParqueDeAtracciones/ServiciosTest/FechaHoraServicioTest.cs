@@ -88,7 +88,7 @@ public class FechaHoraServicioTest
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
-    public void ConfigurarFechaHora_FormatoConBarras_TiraArgumentException()
+    public void ConfigurarFechaHora_SinCumplirElFormato_TiraArgumentException()
     {
         _servicio.ConfigurarFechaHora("02/09/2025 14:45");
     }

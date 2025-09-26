@@ -24,11 +24,19 @@ public class FechaHoraServicio(IRepoFechaHora repo, Func<DateTime> reloj) : IFec
         }
 
         const string formato = "yyyy-MM-ddTHH:mm";
-        DateTime fechaHora = DateTime.ParseExact(
-            fechaHoraTexto,
-            formato,
-            CultureInfo.InvariantCulture,
-            DateTimeStyles.None);
+
+        if (!DateTime.TryParseExact(
+                fechaHoraTexto,
+                formato,
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.None,
+                out var fechaHora))
+        {
+            throw new ArgumentException(
+                $"Formato inválido. Use {formato} (ej: 2025-09-02T14:45).",
+                nameof(fechaHoraTexto)
+            );
+        }
 
         repo.EstablecerConfigurada(fechaHora);
     }
