@@ -269,4 +269,15 @@ public class UsuarioTests
         var usuario = new Usuario();
         usuario.AgregarRol(null!);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AgregarRol_SiYaTieneEseRol_TiraExcepcion()
+    {
+        var usuario = new Usuario();
+        var rolAdministrador1 = new RolAdministrador();
+        var rolAdministrador2 = new RolAdministrador();
+        usuario.AgregarRol(rolAdministrador1);
+        usuario.AgregarRol(rolAdministrador2);
+    }
 }
