@@ -10,6 +10,13 @@ public class RolVisitante : Rol
     {
     }
 
+    public RolVisitante(DateTime fechaNacimiento, string nivelMembresia)
+        : base("RolVisitante")
+    {
+        NivelMembresia = "Premium";
+        FechaNacimiento = DateTime.Now - TimeSpan.FromDays(10);
+    }
+
     public DateTime FechaNacimiento
     {
         get => _fechaNacimiento;
