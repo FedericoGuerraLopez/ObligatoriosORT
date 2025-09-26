@@ -47,6 +47,8 @@ public class RolVisitante : Rol
                 var mensaje = "El nivel de membresia solo puede ser Estándar, VIP o Premium";
                 throw new ArgumentException(mensaje);
             }
+
+            _nivelMembresia = value;
         }
     }
 }
