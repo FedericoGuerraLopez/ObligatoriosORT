@@ -7,4 +7,12 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBase;
+public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBase
+{
+    [HttpPost]
+    public IActionResult CrearUsuario(UsuarioRequest usuario)
+    {
+        var id = usuarioServicio.CrearUsuario(usuario);
+        return Created(string.Empty, id);
+    }
+}

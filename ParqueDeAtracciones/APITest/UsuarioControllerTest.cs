@@ -11,17 +11,29 @@ public class UsuarioControllerTest
 {
     private Mock<IUsuarioServicio> _usuarioServicioMock = null!;
     private UsuarioController _controllerUsuario = null!;
+    private UsuarioRequest _usuarioRequest = null!;
+    private List<RolRequest> _rolRequests = null!;
+    private RolRequest _rolRequest = null!;
 
     [TestInitialize]
     public void OnInitialize()
     {
         _usuarioServicioMock = new Mock<IUsuarioServicio>(MockBehavior.Strict);
         _controllerUsuario = new UsuarioController(_usuarioServicioMock.Object);
+        _rolRequest = new RolRequest("Estandar", null, null);
+        _rolRequests = new List<RolRequest>();
+        _rolRequests.Add(_rolRequest);
+        _usuarioRequest = new UsuarioRequest("Hugo", "Silvera", "hugosilvera9@gmail.com", "goleadornato123", _rolRequests);
     }
 
     [TestMethod]
     public void AgregarUsuario_LlamaCorrectamenteAlServicio_EntoncesRetornaCreated()
     {
-        throw new NotImplementedException();
+        var idUsuarioRetorno = Guid.NewGuid();
+        _usuarioServicioMock.Setup(metodoInterfaz => metodoInterfaz.CrearUsuario(It.IsAny<UsuarioRequest>())).Returns(idUsuarioRetorno);
+        var respuestaController = _controllerUsuario.CrearUsuario(_usuarioRequest);
+        _usuarioServicioMock.Verify(u => u.CrearUsuario(It.IsAny<UsuarioRequest>()), Times.Once);
+        Assert.IsInstanceOfType(respuestaController, typeof(CreatedResult));
+        Assert.AreEqual(idUsuarioRetorno, ((CreatedResult)respuestaController).Value);
     }
 }
