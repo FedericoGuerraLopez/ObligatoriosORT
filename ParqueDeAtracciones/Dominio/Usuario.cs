@@ -7,6 +7,7 @@ public class Usuario
     private string? _apellido;
     private string? _correo;
     private string? _contrasena;
+    private List<Atraccion> _atracciones;
 
     public Guid Nfc
     {
@@ -140,6 +141,11 @@ public class Usuario
         }
     }
 
+    public List<Atraccion> Atracciones
+    {
+        get => _atracciones;
+    }
+
     public Usuario(string nombre, string apellido, string? correo, string? contrasena)
     {
         _nfc = Guid.NewGuid();
@@ -147,6 +153,7 @@ public class Usuario
         _apellido = apellido;
         _correo = correo;
         _contrasena = contrasena;
+        _atracciones = new List<Atraccion>();
     }
 
     public Usuario()
@@ -156,5 +163,6 @@ public class Usuario
         _apellido = "Botazo";
         _correo = "Botazo2005@gmail.com";
         _contrasena = "Botazo!66";
+        _atracciones = new List<Atraccion>();
     }
 }
