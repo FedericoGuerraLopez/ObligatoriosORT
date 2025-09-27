@@ -53,8 +53,24 @@ public class UsuarioRequestTest
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void UsuarioRequest_CuandoEsRolVisitanteYMembresiaEsNull_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var nombre = "Diego";
+        var apellido = "Herazo";
+        var email = "DiegoHerazo76@gmail.com";
+        var contrasena = "CafeCafe76";
+        var fechaNacimiento = new DateTime(1976, 04, 14);
+        string? membresia = null;
+        var rolRequests = new List<RolRequest>();
+        var rolRequest1 = new RolRequest("RolAdministrador", null, null);
+        var rolRequest2 = new RolRequest("RolVisitante", fechaNacimiento, membresia);
+        var rolRequest3 = new RolRequest("RolOperadorDeAtracciones", null, null);
+        rolRequests.Add(rolRequest1);
+        rolRequests.Add(rolRequest2);
+        rolRequests.Add(rolRequest3);
+        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, rolRequests);
+        var usuario = usuarioRequest.ToEntity();
+        Assert.IsNotNull(usuario);
     }
 }
