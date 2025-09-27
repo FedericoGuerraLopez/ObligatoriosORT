@@ -34,6 +34,7 @@ public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBas
     public IActionResult ObtenerUsuario([FromRoute] Guid idUsuario)
     {
        var usuarioResponse = new UsuarioResponse(usuarioServicio.ObtenerUsuarioPorID(idUsuario));
+
        return Ok(usuarioResponse);
     }
 
@@ -41,6 +42,7 @@ public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBas
     public IActionResult ObtenerUsuarios()
     {
         var usuarios = usuarioServicio.ObtenerUsuarios().ConvertAll(usuarioResponse => new UsuarioResponse(usuarioResponse));
+
         return Ok(usuarios);
     }
 }
