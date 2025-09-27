@@ -45,4 +45,11 @@ public class UsuarioResponseTest
         var usuario = new Usuario(nombre, apellido, email, contrasena);
         usuario.AgregarRol(rol1);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void ConstructorNoVacio_CuandoHayValoresNull_EntoncesCreaUsuarioResponseCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
