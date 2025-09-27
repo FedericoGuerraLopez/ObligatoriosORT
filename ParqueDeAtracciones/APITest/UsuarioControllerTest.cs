@@ -20,7 +20,7 @@ public class UsuarioControllerTest
     {
         _usuarioServicioMock = new Mock<IUsuarioServicio>(MockBehavior.Strict);
         _controllerUsuario = new UsuarioController(_usuarioServicioMock.Object);
-        _rolRequest = new RolRequest("Estandar", null, null);
+        _rolRequest = new RolRequest("RolAdministrador", null, null);
         _rolRequests = new List<RolRequest>();
         _rolRequests.Add(_rolRequest);
         _usuarioRequest = new UsuarioRequest("Hugo", "Silvera", "hugosilvera9@gmail.com", "goleadornato123", _rolRequests);
@@ -50,6 +50,10 @@ public class UsuarioControllerTest
     [TestMethod]
     public void ModificarUsuario_LlamaCorrectamenteAlServicio_EntoncesLoModificaCorrectamente()
     {
-        throw new NotImplementedException();
+        var idUsuarioModificar = Guid.NewGuid();
+        _usuarioServicioMock.Setup(metodoInterfaz => metodoInterfaz.ModificarUsuario(idUsuarioModificar, It.IsAny<Usuario>()));
+        var respuestaController = _controllerUsuario.ModificarUsuario(idUsuarioModificar, _usuarioRequest);
+        Assert.IsInstanceOfType(respuestaController, typeof(NoContentResult));
+        _usuarioServicioMock.Verify(u => u.ModificarUsuario(idUsuarioModificar, It.IsAny<Usuario>()), Times.Once);
     }
 }

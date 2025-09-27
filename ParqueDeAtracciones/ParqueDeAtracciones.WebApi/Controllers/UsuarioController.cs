@@ -22,4 +22,11 @@ public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBas
         usuarioServicio.EliminarUsuario(idUsuario);
         return NoContent();
     }
+
+    [HttpPut("{idUsuario}")]
+    public IActionResult ModificarUsuario(Guid idUsuario, [FromBody] UsuarioRequest usuario)
+    {
+        usuarioServicio.ModificarUsuario(idUsuario, usuario.ToEntity());
+        return NoContent();
+    }
 }
