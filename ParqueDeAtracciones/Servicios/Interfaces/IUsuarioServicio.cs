@@ -5,7 +5,7 @@ namespace Servicios.Interfaces;
 
 public interface IUsuarioServicio
 {
-    public Guid CrearUsuario(UsuarioRequest usuario);
+    public Guid CrearUsuario(Usuario usuario);
     public void EliminarUsuario(Guid id);
     public void ModificarUsuario(Guid id, Usuario usuario);
 }

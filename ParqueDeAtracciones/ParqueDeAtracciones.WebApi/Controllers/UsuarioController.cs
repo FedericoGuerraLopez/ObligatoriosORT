@@ -10,9 +10,9 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBase
 {
     [HttpPost]
-    public IActionResult CrearUsuario(UsuarioRequest usuario)
+    public IActionResult CrearUsuario([FromBody] UsuarioRequest usuario)
     {
-        var id = usuarioServicio.CrearUsuario(usuario);
+        var id = usuarioServicio.CrearUsuario(usuario.ToEntity());
         return Created(string.Empty, id);
     }
 
