@@ -1,0 +1,48 @@
+using Microsoft.AspNetCore.Mvc;
+using Modelos.Request;
+using Modelos.Response;
+using Servicios.Interfaces;
+
+namespace ParqueDeAtracciones.WebApi.Controllers;
+
+[ApiController]
+[Route("usuarios")]
+public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBase
+{
+    [HttpPost]
+    public IActionResult CrearUsuario([FromBody] UsuarioRequest usuario)
+    {
+        var id = usuarioServicio.CrearUsuario(usuario.ToEntity());
+        return Created(string.Empty, id);
+    }
+
+    [HttpDelete("{idUsuario}")]
+    public IActionResult EliminarUsuario([FromRoute] Guid idUsuario)
+    {
+        usuarioServicio.EliminarUsuario(idUsuario);
+        return NoContent();
+    }
+
+    [HttpPut("{idUsuario}")]
+    public IActionResult ModificarUsuario(Guid idUsuario, [FromBody] UsuarioRequest usuario)
+    {
+        usuarioServicio.ModificarUsuario(idUsuario, usuario.ToEntity());
+        return NoContent();
+    }
+
+    [HttpGet("{idUsuario}")]
+    public IActionResult ObtenerUsuario([FromRoute] Guid idUsuario)
+    {
+        var usuarioResponse = new UsuarioResponse(usuarioServicio.ObtenerUsuarioPorID(idUsuario));
+
+        return Ok(usuarioResponse);
+    }
+
+    [HttpGet]
+    public IActionResult ObtenerUsuarios()
+    {
+        var usuarios = usuarioServicio.ObtenerUsuarios().ConvertAll(usuarioResponse => new UsuarioResponse(usuarioResponse));
+
+        return Ok(usuarios);
+    }
+}
