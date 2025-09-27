@@ -19,6 +19,8 @@ public class EventoTematicoResponseTest
         resultado.FechaHora = fechaHora;
         resultado.CostoAdicional = costoAdicional;
         resultado.Aforo = aforo;
+        var atraccion = new List<Atraccion>();
+        resultado.Atracciones = atraccion;
         Assert.AreEqual(nombre, resultado.Nombre);
         Assert.AreEqual(fechaHora, resultado.FechaHora);
         Assert.AreEqual(costoAdicional, resultado.CostoAdicional);
