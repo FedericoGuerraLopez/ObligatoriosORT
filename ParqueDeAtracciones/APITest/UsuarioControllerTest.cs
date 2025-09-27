@@ -72,6 +72,9 @@ public class UsuarioControllerTest
     [TestMethod]
     public void ObtenerUsuarios_LlamaCorrectamenteAlServicio_EntoncesRetornaLosUsuariosCorrectamente()
     {
-        throw new NotImplementedException();
+        _usuarioServicioMock.Setup(metodoInterfaz => metodoInterfaz.ObtenerUsuarios()).Returns([_usuario]);
+        var respuestaController = _controllerUsuario.ObtenerUsuarios();
+        Assert.IsInstanceOfType(respuestaController, typeof(OkObjectResult));
+        _usuarioServicioMock.Verify(u => u.ObtenerUsuarios(), Times.Once);
     }
 }

@@ -9,4 +9,5 @@ public interface IUsuarioServicio
     public void EliminarUsuario(Guid id);
     public void ModificarUsuario(Guid id, Usuario usuario);
     public Usuario ObtenerUsuarioPorID(Guid id);
+    public List<Usuario> ObtenerUsuarios();
 }

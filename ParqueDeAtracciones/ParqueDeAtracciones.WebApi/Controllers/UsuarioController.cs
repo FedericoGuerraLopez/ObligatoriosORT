@@ -36,4 +36,11 @@ public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBas
        var usuarioResponse = new UsuarioResponse(usuarioServicio.ObtenerUsuarioPorID(idUsuario));
        return Ok(usuarioResponse);
     }
+
+    [HttpGet]
+    public IActionResult ObtenerUsuarios()
+    {
+        var usuarios = usuarioServicio.ObtenerUsuarios().ConvertAll(usuarioResponse => new UsuarioResponse(usuarioResponse));
+        return Ok(usuarios);
+    }
 }
