@@ -23,20 +23,13 @@ public class UsuarioResponse
 
         foreach (var r in roles)
         {
-            RolResponse rolResponse = null!;
-
-            if (r is RolAdministrador admin)
+            RolResponse rolResponse = r switch
             {
-                rolResponse = new RolResponse(admin);
-            }
-            else if (r is RolOperadorDeAtracciones operador)
-            {
-                rolResponse = new RolResponse(operador);
-            }
-            else if (r is RolVisitante visitante)
-            {
-                rolResponse = new RolResponse(visitante);
-            }
+                RolAdministrador admin => new RolResponse(admin),
+                RolOperadorDeAtracciones operador => new RolResponse(operador),
+                RolVisitante visitante => new RolResponse(visitante),
+                _ => null!
+            };
 
             retorno.Add(rolResponse);
         }
