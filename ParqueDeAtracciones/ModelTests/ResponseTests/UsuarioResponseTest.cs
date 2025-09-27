@@ -34,8 +34,15 @@ public class UsuarioResponseTest
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
     public void ConstructorNoVacio_CuandoHayRolIncorrecto_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var nombre = "Diego";
+        var apellido = "Herazo";
+        var email = "diegoherazo76@gmail.com";
+        var contrasena = "Contrasena123";
+        Rol? rol1 = null;
+        var usuario = new Usuario(nombre, apellido, email, contrasena);
+        usuario.AgregarRol(rol1);
     }
 }
