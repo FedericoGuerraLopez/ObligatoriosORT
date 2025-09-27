@@ -64,6 +64,8 @@ public class UsuarioControllerTest
     {
         var idUsuarioRetorno = Guid.NewGuid();
         _usuarioServicioMock.Setup(metodoInterfaz => metodoInterfaz.ObtenerUsuarioPorID(idUsuarioRetorno)).Returns(_usuario);
-        var respuestaController = _controllerUsuario.
+        var respuestaController = _controllerUsuario.ObtenerUsuario(idUsuarioRetorno);
+        Assert.IsInstanceOfType(respuestaController, typeof(OkObjectResult));
+        _usuarioServicioMock.Verify(u => u.ObtenerUsuarioPorID(idUsuarioRetorno), Times.Once);
     }
 }

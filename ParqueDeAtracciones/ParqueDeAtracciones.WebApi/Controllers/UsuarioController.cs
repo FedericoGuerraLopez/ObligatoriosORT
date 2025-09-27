@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
+using Modelos.Response;
 using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
@@ -32,6 +33,7 @@ public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBas
     [HttpGet("{idUsuario}")]
     public IActionResult ObtenerUsuario([FromRoute] Guid idUsuario)
     {
-       var usuarioResponse = new UsuarioResponse(usuarioServicio.ObtenerUsuarioPorID(idUsuario)); 
+       var usuarioResponse = new UsuarioResponse(usuarioServicio.ObtenerUsuarioPorID(idUsuario));
+       return Ok(usuarioResponse);
     }
 }
