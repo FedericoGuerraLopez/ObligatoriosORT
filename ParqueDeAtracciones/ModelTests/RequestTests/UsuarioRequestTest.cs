@@ -51,4 +51,10 @@ public class UsuarioRequestTest
         Assert.AreEqual(usuario.Roles[1].Nombre, rol2.Nombre);
         Assert.AreEqual(usuario.Roles[2].Nombre, rol3.Nombre);
     }
+
+    [TestMethod]
+    public void UsuarioRequest_CuandoEsRolVisitanteYMembresiaEsNull_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
