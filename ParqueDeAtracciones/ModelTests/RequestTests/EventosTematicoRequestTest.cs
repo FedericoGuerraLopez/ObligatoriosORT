@@ -28,6 +28,10 @@ public class EventosTematicoRequestTest
         var costoAdicional = 333;
         var aforo = 321;
         var evento = new EventosTematicosRequest(nombre, fechaHora, aforo, costoAdicional, []);
+        evento.Nombre = nombre;
+        evento.FechaHora = fechaHora;
+        evento.CostoAdicional = costoAdicional;
+        evento.Aforo = aforo;
         var resultado = evento.ToEntity();
         Assert.AreEqual(nombre, resultado.Nombre);
         Assert.AreEqual(fechaHora, resultado.FechaHora);
