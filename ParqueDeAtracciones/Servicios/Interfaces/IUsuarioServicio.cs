@@ -1,5 +1,4 @@
 using Dominio;
-using Modelos.Response;
 
 namespace Servicios.Interfaces;
 
