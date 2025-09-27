@@ -33,8 +33,9 @@ public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBas
     [HttpGet("{idUsuario}")]
     public IActionResult ObtenerUsuario([FromRoute] Guid idUsuario)
     {
-         var usuarioResponse = new UsuarioResponse(usuarioServicio.ObtenerUsuarioPorID(idUsuario));
-         return Ok(usuarioResponse);
+        var usuarioResponse = new UsuarioResponse(usuarioServicio.ObtenerUsuarioPorID(idUsuario));
+
+        return Ok(usuarioResponse);
     }
 
     [HttpGet]
