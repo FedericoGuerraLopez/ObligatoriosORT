@@ -27,8 +27,7 @@ public class UsuarioResponse
             {
                 RolAdministrador admin => new RolResponse(admin),
                 RolOperadorDeAtracciones operador => new RolResponse(operador),
-                RolVisitante visitante => new RolResponse(visitante),
-                _ => throw new ArgumentException("Rol desconocido")
+                RolVisitante visitante => new RolResponse(visitante)
             };
 
             retorno.Add(rolResponse);
