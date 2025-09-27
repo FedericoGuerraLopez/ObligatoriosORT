@@ -28,4 +28,10 @@ public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBas
         usuarioServicio.ModificarUsuario(idUsuario, usuario.ToEntity());
         return NoContent();
     }
+
+    [HttpGet("{idUsuario}")]
+    public IActionResult ObtenerUsuario([FromRoute] Guid idUsuario)
+    {
+       var usuarioResponse = new UsuarioResponse(usuarioServicio.ObtenerUsuarioPorID(idUsuario)); 
+    }
 }

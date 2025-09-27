@@ -14,6 +14,7 @@ public class UsuarioControllerTest
     private UsuarioRequest _usuarioRequest = null!;
     private List<RolRequest> _rolRequests = null!;
     private RolRequest _rolRequest = null!;
+    private Usuario _usuario = null!;
 
     [TestInitialize]
     public void OnInitialize()
@@ -24,6 +25,7 @@ public class UsuarioControllerTest
         _rolRequests = new List<RolRequest>();
         _rolRequests.Add(_rolRequest);
         _usuarioRequest = new UsuarioRequest("Hugo", "Silvera", "hugosilvera9@gmail.com", "goleadornato123", _rolRequests);
+        _usuario = new Usuario();
     }
 
     [TestMethod]
@@ -60,6 +62,8 @@ public class UsuarioControllerTest
     [TestMethod]
     public void ObtenerUsuarioPorID_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
-        throw new NotImplementedException();
+        var idUsuarioRetorno = Guid.NewGuid();
+        _usuarioServicioMock.Setup(metodoInterfaz => metodoInterfaz.ObtenerUsuarioPorID(idUsuarioRetorno)).Returns(_usuario);
+        var respuestaController = _controllerUsuario.
     }
 }
