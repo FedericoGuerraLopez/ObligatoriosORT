@@ -33,8 +33,10 @@ public class UsuarioRequestTest
         var rolRequests = new List<RolRequest>();
         var rolRequest1 = new RolRequest("RolAdministrador", null, null);
         var rolRequest2 = new RolRequest("RolVisitante", fechaNacimiento, membresia);
+        var rolRequest3 = new RolRequest("RolOperadorDeAtracciones", null, null);
         rolRequests.Add(rolRequest1);
         rolRequests.Add(rolRequest2);
+        rolRequests.Add(rolRequest3);
         var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, rolRequests);
         var usuario = usuarioRequest.ToEntity();
         Assert.IsNotNull(usuario);
@@ -44,7 +46,9 @@ public class UsuarioRequestTest
         Assert.AreEqual(contrasena, usuario.Contrasena);
         var rol1 = new RolAdministrador();
         var rol2 = new RolVisitante(fechaNacimiento, membresia);
+        var rol3 = new RolOperadorDeAtracciones();
         Assert.AreEqual(usuario.Roles[0].Nombre, rol1.Nombre);
         Assert.AreEqual(usuario.Roles[1].Nombre, rol2.Nombre);
+        Assert.AreEqual(usuario.Roles[2].Nombre, rol3.Nombre);
     }
 }
