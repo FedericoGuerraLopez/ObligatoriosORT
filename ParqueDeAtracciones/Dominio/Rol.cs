@@ -1,8 +1,7 @@
 namespace Dominio;
 
-public abstract class Rol
+public abstract class Rol(string nombre)
 {
     public Guid Id { get; } = Guid.NewGuid();
-    public string Nombre { get; protected init; }
-    protected Rol(string nombre) => Nombre = nombre;
+    public string Nombre { get; protected init; } = nombre;
 }

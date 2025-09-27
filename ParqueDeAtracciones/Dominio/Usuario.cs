@@ -5,9 +5,9 @@ public class Usuario
     private Guid _nfc;
     private string? _nombre;
     private string? _apellido;
-    private string? _correo;
-    private string? _contrasena;
-    private List<Rol> _roles;
+    private readonly string? _correo;
+    private readonly string? _contrasena;
+    private readonly List<Rol> _roles;
 
     public Guid Nfc
     {
@@ -153,7 +153,7 @@ public class Usuario
         _apellido = apellido;
         _correo = correo;
         _contrasena = contrasena;
-        _roles = new List<Rol>();
+        _roles = [];
     }
 
     public Usuario()
@@ -163,7 +163,7 @@ public class Usuario
         _apellido = "Botazo";
         _correo = "Botazo2005@gmail.com";
         _contrasena = "Botazo!66";
-        _roles = new List<Rol>();
+        _roles = [];
     }
 
     public void AgregarRol(Rol? rol)

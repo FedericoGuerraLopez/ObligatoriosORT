@@ -2,26 +2,14 @@ using Dominio;
 
 namespace Modelos.Response;
 
-public class AtraccionResponse
+public class AtraccionResponse(Atraccion atraccion)
 {
-    public AtraccionResponse(Atraccion atraccion)
-    {
-        Nombre = atraccion.Nombre;
-        Tipo = atraccion.Tipo;
-        EdadMinima = atraccion.EdadMinima;
-        AforoActual = atraccion.AforoActual;
-        CapacidadMaxima = atraccion.CapacidadMaxima;
-        Descripcion = atraccion.Descripcion;
-        CantIncidencias = atraccion.CantidadIncidencias;
-        FechaCreado = DateTime.Now;
-    }
-
-    public string? Nombre { get; set; }
-    public string? Tipo { get; set; }
-    public string? Descripcion { get; set; }
-    public int CapacidadMaxima { get; set; }
-    public int EdadMinima { get; set; }
-    public DateTime FechaCreado { get; set; }
-    public int AforoActual { get; set; }
-    public int CantIncidencias { get; set; }
+    public string? Nombre { get; set; } = atraccion.Nombre;
+    public string? Tipo { get; set; } = atraccion.Tipo;
+    public string? Descripcion { get; set; } = atraccion.Descripcion;
+    public int CapacidadMaxima { get; set; } = atraccion.CapacidadMaxima;
+    public int EdadMinima { get; set; } = atraccion.EdadMinima;
+    public DateTime FechaCreado { get; set; } = DateTime.Now;
+    public int AforoActual { get; set; } = atraccion.AforoActual;
+    public int CantIncidencias { get; set; } = atraccion.CantidadIncidencias;
 }
