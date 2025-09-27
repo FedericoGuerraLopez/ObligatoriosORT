@@ -6,7 +6,7 @@ using Servicios.Interfaces;
 namespace ParqueDeAtracciones.WebApi.Controllers;
 
 [ApiController]
-[Route("[controller]")]
+[Route("usuarios")]
 public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBase
 {
     [HttpPost]

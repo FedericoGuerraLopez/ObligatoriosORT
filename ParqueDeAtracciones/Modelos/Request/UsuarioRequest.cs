@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using Dominio;
 
 namespace Modelos.Request;
@@ -33,9 +32,9 @@ public class UsuarioRequest
         return usuarioDominio;
     }
 
-    private Rol ConvertirRol(RolRequest rol)
+    private Rol? ConvertirRol(RolRequest rol)
     {
-        Rol rolDominio;
+        Rol? rolDominio = null;
         if(rol.Nombre.Equals("RolAdministrador"))
         {
             rolDominio = new RolAdministrador();
@@ -53,7 +52,10 @@ public class UsuarioRequest
                 throw new ArgumentException("El rol Visitante requiere nivel de membresía");
             }
 
-            rolDominio = new RolVisitante(fecha.Value, membresia);
+            if(fecha != null)
+            {
+                rolDominio = new RolVisitante(fecha.Value, membresia);
+            }
         }
 
         return rolDominio;
