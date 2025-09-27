@@ -68,4 +68,10 @@ public class UsuarioControllerTest
         Assert.IsInstanceOfType(respuestaController, typeof(OkObjectResult));
         _usuarioServicioMock.Verify(u => u.ObtenerUsuarioPorID(idUsuarioRetorno), Times.Once);
     }
+
+    [TestMethod]
+    public void ObtenerUsuarios_LlamaCorrectamenteAlServicio_EntoncesRetornaLosUsuariosCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
