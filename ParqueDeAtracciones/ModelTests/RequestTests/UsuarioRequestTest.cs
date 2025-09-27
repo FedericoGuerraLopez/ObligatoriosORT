@@ -1,3 +1,4 @@
+using Dominio;
 using Modelos.Request;
 
 namespace ModelTests.RequestTests;
@@ -23,6 +24,27 @@ public class UsuarioRequestTest
     [TestMethod]
     public void UsuarioRequest_CuandoLLamoAToEntity_EntoncesConvierteAUsuario()
     {
-        throw new NotImplementedException();
+        var nombre = "Diego";
+        var apellido = "Herazo";
+        var email = "DiegoHerazo76@gmail.com";
+        var contrasena = "CafeCafe76";
+        var fechaNacimiento = new DateTime(1976, 04, 14);
+        var membresia = "Estándar";
+        var rolRequests = new List<RolRequest>();
+        var rolRequest1 = new RolRequest("RolAdministrador", null, null);
+        var rolRequest2 = new RolRequest("RolVisitante", fechaNacimiento, membresia);
+        rolRequests.Add(rolRequest1);
+        rolRequests.Add(rolRequest2);
+        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, rolRequests);
+        var usuario = usuarioRequest.ToEntity();
+        Assert.IsNotNull(usuario);
+        Assert.AreEqual(nombre, usuario.Nombre);
+        Assert.AreEqual(apellido, usuario.Apellido);
+        Assert.AreEqual(email, usuario.Correo);
+        Assert.AreEqual(contrasena, usuario.Contrasena);
+        var rol1 = new RolAdministrador();
+        var rol2 = new RolVisitante(fechaNacimiento, membresia);
+        Assert.AreEqual(usuario.Roles[0].Nombre, rol1.Nombre);
+        Assert.AreEqual(usuario.Roles[1].Nombre, rol2.Nombre);
     }
 }
