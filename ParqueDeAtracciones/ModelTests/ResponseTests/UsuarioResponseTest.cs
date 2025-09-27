@@ -32,4 +32,10 @@ public class UsuarioResponseTest
         Assert.AreEqual(rol2.Nombre, usuarioResponse.Roles[1].Nombre);
         Assert.AreEqual(rol3.Nombre, usuarioResponse.Roles[2].Nombre);
     }
+
+    [TestMethod]
+    public void ConstructorNoVacio_CuandoHayRolIncorrecto_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
