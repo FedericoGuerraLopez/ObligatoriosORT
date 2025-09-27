@@ -13,12 +13,12 @@ public class UsuarioRequest
         Roles = roles;
     }
 
-    public string Nombre { get; set; }
-    public string Apellido { get; set; }
-    public string Email { get; set; }
-    public string Contrasena { get; set; }
+    private string Nombre { get; set; }
+    private string Apellido { get; set; }
+    private string Email { get; set; }
+    private string Contrasena { get; set; }
 
-    public List<RolRequest> Roles { get; set; }
+    private List<RolRequest> Roles { get; set; }
 
     public Usuario ToEntity()
     {
