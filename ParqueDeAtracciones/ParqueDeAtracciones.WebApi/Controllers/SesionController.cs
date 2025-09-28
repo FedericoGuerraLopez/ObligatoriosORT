@@ -18,4 +18,11 @@ public class SesionController : ControllerBase
         LoginResponse resp = _sesionServicio.Autenticar(req.Correo, req.Contrasena);
         return Ok(resp);
     }
+
+    [HttpDelete]
+    public IActionResult Logout([FromHeader(Name = "Authorization")] Guid sessionId)
+    {
+        _sesionServicio.Logout(sessionId);
+        return NoContent();
+    }
 }
