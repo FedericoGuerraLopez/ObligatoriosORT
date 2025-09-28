@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
+using Modelos.Request;
+using Modelos.Response;
 using Moq;
 using ParqueDeAtracciones.WebApi.Controllers;
 using Servicios.Interfaces;
@@ -8,17 +10,15 @@ namespace APITest;
 [TestClass]
 public class SesionControllerTest
 {
-
     [TestMethod]
     public void Login_DevuelveOkConLoginResponse()
     {
-        // Arrange
         var req = new UsuarioLoginRequest { Correo = "ana@x.com", Contrasena = "Passw0rd!" };
         var esperado = new LoginResponse
         {
             UsuarioId = Guid.NewGuid(),
             SessionString = Guid.NewGuid(),
-            RolPrincipal = "Manager"
+            RolPrincipal = "Operador"
         };
 
         var svc = new Mock<ISesionServicio>(MockBehavior.Strict);
