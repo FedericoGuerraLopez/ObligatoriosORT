@@ -38,4 +38,19 @@ public class SesionControllerTest
 
         svc.VerifyAll();
     }
+
+    [TestMethod]
+    public void Logout_DevuelveNoContent()
+    {
+        var svc = new Mock<ISesionServicio>(MockBehavior.Strict);
+        var controller = new SesionController(svc.Object);
+
+        var sesionid = Guid.NewGuid();
+        svc.Setup(s => s.Logout(sesionid));
+
+        var result = controller.Logout(sesionid) as NoContentResult;
+
+        Assert.IsNotNull(result);
+        svc.VerifyAll();
+    }
 }
