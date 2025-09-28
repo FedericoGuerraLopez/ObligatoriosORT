@@ -1,5 +1,41 @@
+using Microsoft.AspNetCore.Mvc;
+using Moq;
+using ParqueDeAtracciones.WebApi.Controllers;
+using Servicios.Interfaces;
+
 namespace APITest;
 
+[TestClass]
 public class SesionControllerTest
 {
+
+    [TestMethod]
+    public void Login_DevuelveOkConLoginResponse()
+    {
+        // Arrange
+        var req = new SystemUserLoginRequest { Correo = "ana@x.com", Contrasena = "Passw0rd!" };
+        var esperado = new LoginResponse
+        {
+            UsuarioId = Guid.NewGuid(),
+            SessionString = Guid.NewGuid(),
+            RolPrincipal = "Manager"
+        };
+
+        var svc = new Mock<ISesionServicio>(MockBehavior.Strict);
+        svc.Setup(s => s.Autenticar(req.Correo, req.Contrasena)).Returns(esperado);
+
+        var controller = new SesionController(svc.Object);
+
+        // Act
+        var result = controller.Login(req) as OkObjectResult;
+
+        // Assert
+        Assert.IsNotNull(result);
+        var body = result.Value as LoginResponse;
+        Assert.AreEqual(esperado.UsuarioId, body!.UsuarioId);
+        Assert.AreEqual(esperado.SessionString, body.SessionString);
+        Assert.AreEqual(esperado.RolPrincipal, body.RolPrincipal);
+
+        svc.VerifyAll();
+    }
 }
