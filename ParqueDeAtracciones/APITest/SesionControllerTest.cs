@@ -13,7 +13,7 @@ public class SesionControllerTest
     public void Login_DevuelveOkConLoginResponse()
     {
         // Arrange
-        var req = new SystemUserLoginRequest { Correo = "ana@x.com", Contrasena = "Passw0rd!" };
+        var req = new UsuarioLoginRequest { Correo = "ana@x.com", Contrasena = "Passw0rd!" };
         var esperado = new LoginResponse
         {
             UsuarioId = Guid.NewGuid(),
