@@ -54,8 +54,8 @@ public class UsuarioServicioTest
     public void EliminarUsuario_CuandoElUsuarioExiste_EntoncesLoEliminaCorrectamente()
     {
         var idEliminar = Guid.NewGuid();
-        _usuarioRepositorioMock.Setup(logic => logic.ExisteUsuario(idEliminar)).Returns(true);
-        _usuarioRepositorioMock.Setup(logic => logic.EliminarUsuario(idEliminar));
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ExisteUsuario(idEliminar)).Returns(true);
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.EliminarUsuario(idEliminar));
         _usuarioServicio.EliminarUsuario(idEliminar);
         _usuarioRepositorioMock.Verify(r => r.EliminarUsuario(idEliminar), Times.Once);
         _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(idEliminar), Times.Once);
@@ -65,15 +65,19 @@ public class UsuarioServicioTest
     public void EliminarUsuario_CuandoElUsuarioNoExiste_EntoncesLanzaExcepcion()
     {
         var idInexistente = Guid.NewGuid();
-        _usuarioRepositorioMock.Setup(repo => repo.ExisteUsuario(idInexistente)).Returns(false);
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ExisteUsuario(idInexistente)).Returns(false);
         Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.EliminarUsuario(idInexistente));
-        _usuarioRepositorioMock.Verify(repo => repo.ExisteUsuario(idInexistente), Times.Once());
-        _usuarioRepositorioMock.Verify(repo => repo.EliminarUsuario(It.IsAny<Guid>()), Times.Never());
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ExisteUsuario(idInexistente), Times.Once());
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.EliminarUsuario(It.IsAny<Guid>()), Times.Never());
     }
 
     [TestMethod]
     public void ObtenerUsuario_CuandoElUsuarioExiste_EntoncesDevuelveUsuarioCorrectamente()
     {
-        throw new NotImplementedException();
+        var idUsuarioAObtener = Guid.NewGuid();
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ObtenerUsuarioPorID(idUsuarioAObtener)).Returns(_usuario);
+        var usuarioDevuelto = _usuarioServicio.ObtenerUsuarioPorID(idUsuarioAObtener);
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarioPorID(idUsuarioAObtener), Times.Once);
+        Assert.AreEqual(_usuario, usuarioDevuelto);
     }
 }

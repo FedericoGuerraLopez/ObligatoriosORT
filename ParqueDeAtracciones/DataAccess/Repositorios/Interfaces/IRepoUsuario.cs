@@ -8,4 +8,5 @@ public interface IRepoUsuario
     public bool EmailEnUso(string email);
     public void EliminarUsuario(Guid id);
     public bool ExisteUsuario(Guid id);
+    public Usuario ObtenerUsuarioPorID(Guid id);
 }
