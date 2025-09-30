@@ -42,4 +42,10 @@ public class UsuarioServicioTest
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.EmailEnUso(_usuario.Correo), Times.Once());
     }
+
+    [TestMethod]
+    public void AgregarUsuario_CuandoElUsuarioEsNull_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
