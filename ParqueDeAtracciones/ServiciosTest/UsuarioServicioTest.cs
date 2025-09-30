@@ -129,7 +129,11 @@ public class UsuarioServicioTest
 
         var usuarioNuevo = new Usuario
         {
-            Nombre = "Diego", Apellido = "Herazo", Correo = "Diego@gmail.com", Contrasena = "DiegoHerazo76.", Roles = roles2
+            Nombre = "Diego",
+            Apellido = "Herazo",
+            Correo = "Diego@gmail.com",
+            Contrasena = "DiegoHerazo76.",
+            Roles = roles2
         };
 
         _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ExisteUsuario(nfcUser)).Returns(true);
