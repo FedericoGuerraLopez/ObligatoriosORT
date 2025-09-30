@@ -53,6 +53,9 @@ public class UsuarioServicioTest
     [TestMethod]
     public void EliminarUsuario_CuandoElUsuarioExiste_EntoncesLoEliminaCorrectamente()
     {
-        throw new NotImplementedException();
+        var idEliminar = Guid.NewGuid();
+        _usuarioRepositorioMock.Setup(logic => logic.EliminarUsuario(idEliminar));
+        _usuarioServicio.EliminarUsuario(idEliminar);
+        _usuarioRepositorioMock.Verify(r => r.EliminarUsuario(idEliminar), Times.Once);
     }
 }

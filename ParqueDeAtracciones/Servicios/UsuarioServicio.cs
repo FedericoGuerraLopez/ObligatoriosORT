@@ -22,7 +22,7 @@ public class UsuarioServicio(IRepoUsuario usuarioRepositorio) : IUsuarioServicio
 
     public void EliminarUsuario(Guid id)
     {
-        throw new NotImplementedException();
+        usuarioRepositorio.EliminarUsuario(id);
     }
 
     public void ModificarUsuario(Guid id, Usuario usuario)
