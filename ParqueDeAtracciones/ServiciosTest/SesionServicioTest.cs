@@ -66,11 +66,11 @@ public class SesionServicioTest
     public void Logout_Valido_EliminaSesion()
     {
         var token = Guid.NewGuid();
-        var ses = new Sesion { Token = token, UsuarioId = Guid.NewGuid(), RolPrincipal = new RolVisitante() };
+        var sesion = new Sesion { Token = token, UsuarioId = Guid.NewGuid(), RolPrincipal = new RolVisitante() };
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
-        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(ses);
-        repoSesion.Setup(r => r.Eliminar(ses));
+        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesion);
+        repoSesion.Setup(r => r.Eliminar(sesion));
 
         var svc = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
         svc.Logout(token);

@@ -41,6 +41,7 @@ public class SesionServicio : ISesionServicio
 
     public void Logout(Guid guid)
     {
-        throw new NotImplementedException();
+        var sesion = _repoSesion.ObtenerPorToken(guid);
+        _repoSesion.Eliminar(sesion);
     }
 }
