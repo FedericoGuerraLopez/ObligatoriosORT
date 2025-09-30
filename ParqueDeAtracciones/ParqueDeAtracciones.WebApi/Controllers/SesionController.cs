@@ -7,22 +7,19 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 
 [ApiController]
 [Route("api/sesiones")]
-public class SesionController : ControllerBase
+public class SesionController(ISesionServicio sesionServicio) : ControllerBase
 {
-    private readonly ISesionServicio _sesionServicio;
-    public SesionController(ISesionServicio sesionServicio) => _sesionServicio = sesionServicio;
-
     [HttpPost]
     public IActionResult Login([FromBody] UsuarioLoginRequest req)
     {
-        LoginResponse resp = _sesionServicio.Autenticar(req.Correo, req.Contrasena);
+        LoginResponse resp = sesionServicio.Autenticar(req.Correo, req.Contrasena);
         return Ok(resp);
     }
 
     [HttpDelete]
     public IActionResult Logout([FromHeader(Name = "Authorization")] Guid sessionId)
     {
-        _sesionServicio.Logout(sessionId);
+        sesionServicio.Logout(sessionId);
         return NoContent();
     }
 }
