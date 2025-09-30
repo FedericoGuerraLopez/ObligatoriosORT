@@ -32,6 +32,9 @@ public class TicketTests
     [TestMethod]
     public void NuevoTicket_CuandoTipoEsEventoEspecial_EntoncesAsignarCorrectamente()
     {
-        throw new NotImplementedException();
+        var ticket = new Ticket();
+        var tipoEsperado = "Evento Especial";
+        ticket.Tipo = "Evento Especial";
+        Assert.AreEqual(tipoEsperado, ticket.Tipo);
     }
 }
