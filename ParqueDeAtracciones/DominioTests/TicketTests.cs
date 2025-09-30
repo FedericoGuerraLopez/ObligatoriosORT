@@ -11,4 +11,10 @@ public class TicketTests
         Ticket ticket = new Ticket();
         Assert.IsNotNull(ticket);
     }
+
+    [TestMethod]
+    public void NuevoTicket_CuandoTipoEsNull_EntonceslanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
