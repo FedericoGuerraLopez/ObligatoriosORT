@@ -5,8 +5,8 @@ public class Usuario
     private Guid _nfc;
     private string? _nombre;
     private string? _apellido;
-    private readonly string? _correo;
-    private readonly string? _contrasena;
+    private string? _correo;
+    private string? _contrasena;
     private List<Rol> _roles;
 
     public Guid Nfc
@@ -105,6 +105,8 @@ public class Usuario
                 var mensaje = "El correo no puede tener espacios";
                 throw new ArgumentException(mensaje);
             }
+
+            _correo = value;
         }
     }
 
@@ -138,6 +140,8 @@ public class Usuario
                 var mensaje = "La contrasena debe contener al menos un caracter especial";
                 throw new ArgumentException(mensaje);
             }
+
+            _contrasena = value;
         }
     }
 

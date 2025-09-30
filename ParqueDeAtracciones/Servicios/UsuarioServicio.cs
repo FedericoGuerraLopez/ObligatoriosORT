@@ -40,7 +40,6 @@ public class UsuarioServicio(IRepoUsuario usuarioRepositorio) : IUsuarioServicio
         var usuarioAModificar = usuarioRepositorio.ObtenerUsuarioPorID(id);
         usuarioAModificar.Nombre = usuario.Nombre;
         usuarioAModificar.Apellido = usuario.Apellido;
-        usuarioAModificar.Correo = usuario.Correo;
         usuarioAModificar.Contrasena = usuario.Contrasena;
         usuarioAModificar.Roles = usuario.Roles;
         usuarioRepositorio.ModificarUsuario(id, usuarioAModificar);

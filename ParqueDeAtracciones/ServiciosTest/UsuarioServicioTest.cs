@@ -144,13 +144,12 @@ public class UsuarioServicioTest
         _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ExisteUsuario(nfcUser)).Returns(true);
         _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ObtenerUsuarioPorID(nfcUser)).Returns(usuarioExistente);
         _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ModificarUsuario(nfcUser, usuarioNuevo));
-        _usuarioServicio.ModificarUsuario(nfcUser, usuarioNuevo);
+        _usuarioServicio.ModificarUsuario(nfcUser, It.IsAny<Usuario>());
         Assert.AreEqual(usuarioExistente.Nombre, usuarioNuevo.Nombre);
         Assert.AreEqual(usuarioExistente.Apellido, usuarioNuevo.Apellido);
-        Assert.AreEqual(usuarioExistente.Correo, usuarioNuevo.Correo);
         Assert.AreEqual(usuarioExistente.Contrasena, usuarioNuevo.Contrasena);
         Assert.AreEqual(usuarioExistente.Roles, usuarioNuevo.Roles);
-        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ExisteUsuario(nfcUser), Times.);
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ExisteUsuario(nfcUser), Times.Once);
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarioPorID(nfcUser), Times.Once);
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ModificarUsuario(nfcUser, usuarioNuevo), Times.Once);
     }
