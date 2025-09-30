@@ -8,7 +8,7 @@ public class TicketTests
     [TestMethod]
     public void NuevoTicket_CuandoConstructorNoEsNulo_EntoncesEsCreado()
     {
-        Ticket ticket = new Ticket();
+        var ticket = new Ticket();
         Assert.IsNotNull(ticket);
     }
 
@@ -16,14 +16,16 @@ public class TicketTests
     [ExpectedException(typeof(ArgumentNullException))]
     public void NuevoTicket_CuandoTipoEsNull_EntonceslanzaExcepcion()
     {
-        Ticket ticket = new Ticket();
+        var ticket = new Ticket();
         ticket.Tipo = null!;
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
     public void NuevoTicket_CuandoTipoEsGeneral_EntoncesAsignarCorrectamente()
     {
-        throw new NotImplementedException();
+        var ticket = new Ticket();
+        var tipoEsperado = "General";
+        ticket.Tipo = "General";
+        Assert.AreEqual(tipoEsperado, ticket.Tipo);
     }
 }

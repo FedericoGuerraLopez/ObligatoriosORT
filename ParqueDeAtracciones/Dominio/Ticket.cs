@@ -17,6 +17,14 @@ public class Ticket
             {
                 throw new ArgumentNullException("el tipo no puede ser nulo o vacio");
             }
+
+            var tiposPosibles = new[] { "General" };
+            if(!tiposPosibles.Contains(value))
+            {
+                throw new ArgumentException("El tipo no puede ser uno distinto a: General");
+            }
+
+            _tipo = value;
         }
     }
 }
