@@ -17,6 +17,13 @@ public class TicketTests
     public void NuevoTicket_CuandoTipoEsNull_EntonceslanzaExcepcion()
     {
         Ticket ticket = new Ticket();
-        ticket.Tipo = null;
+        ticket.Tipo = null!;
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void NuevoTicket_CuandoTipoEsGeneral_EntoncesAsignarCorrectamente()
+    {
+        throw new NotImplementedException();
     }
 }
