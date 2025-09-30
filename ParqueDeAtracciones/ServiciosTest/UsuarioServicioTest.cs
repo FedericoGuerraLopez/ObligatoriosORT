@@ -35,6 +35,9 @@ public class UsuarioServicioTest
     [TestMethod]
     public void AgregarUsuario_CuandoElEmailEstaEnUso_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.EmailEnUso(It.IsAny<Usuario>())).Returns(true);
+        Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.CrearUsuario(_usuario));
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.EmailEnUso(It.IsAny<Usuario>()), Times.Once());
     }
 }
