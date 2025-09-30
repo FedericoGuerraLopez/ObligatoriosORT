@@ -150,7 +150,7 @@ public class UsuarioServicioTest
         Assert.AreEqual(usuarioExistente.Correo, usuarioNuevo.Correo);
         Assert.AreEqual(usuarioExistente.Contrasena, usuarioNuevo.Contrasena);
         Assert.AreEqual(usuarioExistente.Roles, usuarioNuevo.Roles);
-        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ExisteUsuario(nfcUser), Times.Once);
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ExisteUsuario(nfcUser), Times.);
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarioPorID(nfcUser), Times.Once);
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ModificarUsuario(nfcUser, usuarioNuevo), Times.Once);
     }
