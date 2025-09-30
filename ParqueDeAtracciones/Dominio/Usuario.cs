@@ -5,9 +5,9 @@ public class Usuario
     private Guid _nfc;
     private string? _nombre;
     private string? _apellido;
-    private readonly string? _correo;
-    private readonly string? _contrasena;
-    private readonly List<Rol> _roles;
+    private string? _correo;
+    private string? _contrasena;
+    private List<Rol> _roles;
 
     public Guid Nfc
     {
@@ -105,6 +105,8 @@ public class Usuario
                 var mensaje = "El correo no puede tener espacios";
                 throw new ArgumentException(mensaje);
             }
+
+            _correo = value;
         }
     }
 
@@ -123,7 +125,7 @@ public class Usuario
                 var mensaje = "La contrasena debe tener entre 8 y 18 caracteres";
                 throw new ArgumentException(mensaje);
             }
-            else if(!value.Any(char.IsUpper) || (!value.Any(char.IsLower)))
+            else if(!value.Any(char.IsUpper) || !value.Any(char.IsLower))
             {
                 var mensaje = "La contrasena debe contener al menos un digito en mayuscula y uno en minuscula";
                 throw new ArgumentException(mensaje);
@@ -138,12 +140,15 @@ public class Usuario
                 var mensaje = "La contrasena debe contener al menos un caracter especial";
                 throw new ArgumentException(mensaje);
             }
+
+            _contrasena = value;
         }
     }
 
     public List<Rol> Roles
     {
         get => _roles;
+        set => _roles = value;
     }
 
     public Usuario(string nombre, string apellido, string? correo, string? contrasena)

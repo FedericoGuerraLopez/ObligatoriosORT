@@ -1,23 +1,23 @@
+using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
 using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
-[ApiController]
 
+[ApiController]
 [Route("[controller]")]
 public class EventosTematicosController(IEventosTematicosServicio eventosTematicosServicio) : ControllerBase
 {
     [HttpPost]
     public IActionResult AgregarEventoTematico(EventosTematicosRequest atraccion)
     {
-        var id = eventosTematicosServicio.AgregarEventoTematico(atraccion.ToEntity());
+        Guid id = eventosTematicosServicio.AgregarEventoTematico(atraccion.ToEntity());
         return Created(string.Empty, id);
     }
 
     [HttpDelete("{idEvento}")]
-
     public IActionResult EliminarEventoTematico([FromRoute] Guid idEvento)
     {
         eventosTematicosServicio.EliminarEventoTematico(idEvento);
@@ -34,7 +34,7 @@ public class EventosTematicosController(IEventosTematicosServicio eventosTematic
     [HttpGet]
     public IActionResult ObtenerTodosLosEventosTematicos()
     {
-        var response = eventosTematicosServicio.ObtenerTodosLosEventosTematicos();
+        List<EventoTematico>? response = eventosTematicosServicio.ObtenerTodosLosEventosTematicos();
         return Ok(response);
     }
 }
