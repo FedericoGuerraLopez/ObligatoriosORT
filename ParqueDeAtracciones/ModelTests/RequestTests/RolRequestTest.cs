@@ -3,7 +3,6 @@ using Modelos.Request;
 namespace ModelTests.RequestTests;
 
 [TestClass]
-
 public class RolRequestTest
 {
     [TestMethod]

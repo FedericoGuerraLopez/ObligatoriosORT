@@ -29,7 +29,6 @@ public class EventosTematicosTest
     }
 
     [TestMethod]
-
     public void FechaHora_CumpleFormato_SeCreaCorrectamente()
     {
         var evento = new EventoTematico();
@@ -38,7 +37,6 @@ public class EventosTematicosTest
     }
 
     [TestMethod]
-
     public void AforoActual_Esvalido_SeAgrega_SeSeteaCorrectamente()
     {
         var evento = new EventoTematico();
@@ -71,7 +69,6 @@ public class EventosTematicosTest
     }
 
     [TestMethod]
-
     public void ListaDeAtraccion_CuandoSeAgregaAtraccion_SeAgregaCorrectamente()
     {
         var evento = new EventoTematico();
@@ -107,7 +104,6 @@ public class EventosTematicosTest
     }
 
     [TestMethod]
-
     public void NuevoEventoTematico_SiConstructorNoEsNulo_EntoncesEsCreado()
     {
         var evento = new EventoTematico("eventoEspecial", DateTime.Now, 5, 200);
@@ -127,6 +123,6 @@ public class EventosTematicosTest
     public void FechaHora_FechaPorDefecto_LanzaExcepcion()
     {
         var evento = new EventoTematico();
-        evento.FechaHora = default(DateTime);
+        evento.FechaHora = default;
     }
 }

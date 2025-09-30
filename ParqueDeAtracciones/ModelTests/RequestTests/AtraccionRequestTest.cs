@@ -30,7 +30,7 @@ public class AtraccionRequestTest
         var tipo = "tipo";
         var descripcion = "descripcion";
         var atrReq = new AtraccionRequest(nombre, tipo, descripcion, 5, 4, 3, 0);
-        var result = atrReq.ToEntity();
+        Atraccion result = atrReq.ToEntity();
         Assert.AreEqual(nombre, result.Nombre);
         Assert.AreEqual(tipo, result.Tipo);
         Assert.AreEqual(descripcion, result.Descripcion);
