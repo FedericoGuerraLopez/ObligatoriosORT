@@ -24,20 +24,22 @@ public class UsuarioServicioTest
     public void AgregarUsuario_LlamaAlRepositorioCorrectamente_EntoncesRetornaIdUsuarioCorrectamente()
     {
         var idUsuarioEsperado = Guid.NewGuid();
-        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.EmailEnUso(It.IsAny<Usuario>())).Returns(false);
+        _usuario.Correo = "correo@gmail.com";
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.EmailEnUso(_usuario.Correo)).Returns(false);
         _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.CrearUsuario(It.IsAny<Usuario>())).Returns(idUsuarioEsperado);
         var idRecibido = _usuarioServicio.CrearUsuario(_usuario);
         Assert.AreEqual(idUsuarioEsperado, idRecibido);
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.CrearUsuario(It.IsAny<Usuario>()), Times.Once());
-        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.EmailEnUso(It.IsAny<Usuario>()), Times.Once());
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.EmailEnUso(_usuario.Correo), Times.Once());
     }
 
     [TestMethod]
     public void AgregarUsuario_CuandoElEmailEstaEnUso_EntoncesLanzaExcepcion()
     {
-        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.EmailEnUso(It.IsAny<Usuario>())).Returns(true);
+        _usuario.Correo = "correo@gmail.com";
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.EmailEnUso(_usuario.Correo)).Returns(true);
         Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.CrearUsuario(_usuario));
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
-        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.EmailEnUso(It.IsAny<Usuario>()), Times.Once());
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.EmailEnUso(_usuario.Correo), Times.Once());
     }
 }

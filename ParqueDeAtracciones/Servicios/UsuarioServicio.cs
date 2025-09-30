@@ -8,7 +8,7 @@ public class UsuarioServicio(IRepoUsuario usuarioRepositorio) : IUsuarioServicio
 {
     public Guid CrearUsuario(Usuario usuario)
     {
-        if(usuarioRepositorio.EmailEnUso(usuario))
+        if(usuario.Correo != null && usuarioRepositorio.EmailEnUso(usuario.Correo))
         {
             throw new InvalidOperationException("El email ya existe");
         }
