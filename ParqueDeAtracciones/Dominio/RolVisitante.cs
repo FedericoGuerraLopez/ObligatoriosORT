@@ -8,6 +8,7 @@ public class RolVisitante : Rol
     public RolVisitante()
         : base(nameof(RolVisitante))
     {
+        Nombre = "RolVisitante";
     }
 
     public RolVisitante(DateTime fechaNacimiento, string nivelMembresia)

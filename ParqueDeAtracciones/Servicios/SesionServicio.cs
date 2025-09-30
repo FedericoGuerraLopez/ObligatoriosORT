@@ -1,14 +1,36 @@
+using DataAccess.Repositorios.Interfaces;
 using Dominio;
-using Modelos.Response;
 using Servicios.Interfaces;
 
 namespace Servicios;
 
 public class SesionServicio : ISesionServicio
 {
-    public Sesion Autenticar(string reqCorreo, string reqContrasena)
+    private readonly IRepoUsuario _repoUsuario;
+    private readonly IRepoSesion _repoSesion;
+
+    public SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion)
     {
-        throw new NotImplementedException();
+        _repoUsuario = repoUsuario;
+        _repoSesion = repoSesion;
+    }
+
+    public Sesion Autenticar(string correo, string contrasena)
+    {
+        var usuario = _repoUsuario.ObtenerUsuarios()
+            .FirstOrDefault(u => u.Correo == correo && u.Contrasena == contrasena);
+
+        var rolActivo = usuario.Roles.FirstOrDefault();
+
+        var sesion = new Sesion
+        {
+            Token = Guid.NewGuid(),
+            UsuarioId = usuario.Nfc,
+            RolPrincipal = rolActivo
+        };
+
+        _repoSesion.Crear(sesion);
+        return sesion;
     }
 
     public void Logout(Guid guid)
