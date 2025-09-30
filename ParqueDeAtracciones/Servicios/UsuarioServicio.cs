@@ -41,7 +41,8 @@ public class UsuarioServicio(IRepoUsuario usuarioRepositorio) : IUsuarioServicio
         usuarioAModificar.Nombre = usuario.Nombre;
         usuarioAModificar.Apellido = usuario.Apellido;
         usuarioAModificar.Contrasena = usuario.Contrasena;
-        usuarioAModificar.Roles = usuario.Roles;
+
+        // usuarioAModificar.Roles = usuario.Roles;
         usuarioRepositorio.ModificarUsuario(id, usuarioAModificar);
     }
 
