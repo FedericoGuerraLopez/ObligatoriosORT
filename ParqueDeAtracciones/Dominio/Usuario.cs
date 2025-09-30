@@ -7,7 +7,7 @@ public class Usuario
     private string? _apellido;
     private readonly string? _correo;
     private readonly string? _contrasena;
-    private readonly List<Rol> _roles;
+    private List<Rol> _roles;
 
     public Guid Nfc
     {
@@ -144,6 +144,7 @@ public class Usuario
     public List<Rol> Roles
     {
         get => _roles;
+        set => _roles = value;
     }
 
     public Usuario(string nombre, string apellido, string? correo, string? contrasena)

@@ -115,6 +115,39 @@ public class UsuarioServicioTest
     [TestMethod]
     public void ModificarUsuario_CuandoSiExiste_EntoncesModificaUsuarioCorrectamente()
     {
-        throw new NotImplementedException();
+        var nfcUser = Guid.NewGuid();
+        List<Rol> roles;
+        List<Rol> roles2;
+        var rol = new RolAdministrador();
+        var rol2 = new RolOperadorDeAtracciones();
+        roles = [rol];
+        roles2 = [rol2];
+        var usuarioExistente = new Usuario
+        {
+            Nfc = nfcUser,
+            Nombre = "Diego",
+            Apellido = "Herazo",
+            Correo = "Diegoherazo76@gmail.com",
+            Contrasena = "Cafecafe76.",
+            Roles = roles
+        };
+
+        var usuarioNuevo = new Usuario
+        {
+            Nombre = "Maxi",
+            Apellido = "Gomez",
+            Correo = "Maxigomez9@gmail.com",
+            Contrasena = "Maxigoles123.",
+            Roles = roles2
+        };
+
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ObtenerUsuarioPorID(nfcUser)).Returns(usuarioExistente);
+        _usuarioServicio.ModificarUsuario(nfcUser, usuarioNuevo);
+        Assert.AreEqual(usuarioExistente.Nombre, usuarioNuevo.Nombre);
+        Assert.AreEqual(usuarioExistente.Apellido, usuarioNuevo.Apellido);
+        Assert.AreEqual(usuarioExistente.Correo, usuarioNuevo.Correo);
+        Assert.AreEqual(usuarioExistente.Contrasena, usuarioNuevo.Contrasena);
+        Assert.AreEqual(usuarioExistente.Roles, usuarioNuevo.Roles);
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarioPorID(nfcUser), Times.Once);
     }
 }

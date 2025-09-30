@@ -32,7 +32,12 @@ public class UsuarioServicio(IRepoUsuario usuarioRepositorio) : IUsuarioServicio
 
     public void ModificarUsuario(Guid id, Usuario usuario)
     {
-        throw new NotImplementedException();
+        var usuarioAModificar = usuarioRepositorio.ObtenerUsuarioPorID(id);
+        usuarioAModificar.Nombre = usuario.Nombre;
+        usuarioAModificar.Apellido = usuario.Apellido;
+        usuarioAModificar.Correo = usuario.Correo;
+        usuarioAModificar.Contrasena = usuario.Contrasena;
+        usuarioAModificar.Roles = usuario.Roles;
     }
 
     public Usuario ObtenerUsuarioPorID(Guid id)

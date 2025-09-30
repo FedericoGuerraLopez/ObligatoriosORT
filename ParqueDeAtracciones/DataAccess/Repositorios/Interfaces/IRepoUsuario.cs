@@ -10,4 +10,5 @@ public interface IRepoUsuario
     public bool ExisteUsuario(Guid id);
     public Usuario ObtenerUsuarioPorID(Guid id);
     public List<Usuario> ObtenerUsuarios();
+    public void ModificarUsuario(Guid id, Usuario usuario);
 }
