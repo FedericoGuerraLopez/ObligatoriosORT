@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore.Design;
 
 namespace DataAccess;
 
+[System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
 public class ContextoSQLFactory : IDesignTimeDbContextFactory<ContextoSQL>
 {
     public ContextoSQL CreateDbContext(string[] args)

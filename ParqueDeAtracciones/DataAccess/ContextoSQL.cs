@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess;
 
+[System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
 public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(options)
 {
     public DbSet<Atraccion>? Atracciones { get; set; }
