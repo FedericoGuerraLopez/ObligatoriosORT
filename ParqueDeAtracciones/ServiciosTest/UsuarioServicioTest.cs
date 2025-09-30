@@ -106,6 +106,9 @@ public class UsuarioServicioTest
     [TestMethod]
     public void ObtenerUsuarios_CuandoNoHayAtracciones_EntoncesDevuelveListaDeUsuariosVacia()
     {
-        throw new NotImplementedException();
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ObtenerUsuarios()).Returns([]);
+        var listaRetorno = _usuarioServicio.ObtenerUsuarios();
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarios(), Times.Once);
+        Assert.AreEqual(0, listaRetorno.Count);
     }
 }
