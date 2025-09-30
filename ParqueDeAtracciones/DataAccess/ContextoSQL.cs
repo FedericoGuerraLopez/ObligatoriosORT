@@ -1,0 +1,54 @@
+using Dominio;
+using Microsoft.EntityFrameworkCore;
+
+namespace DataAccess;
+
+[System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(options)
+{
+    public DbSet<Atraccion>? Atracciones { get; set; }
+    public DbSet<EventoTematico> EventosTematicos { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        ConfigSchema(modelBuilder);
+    }
+
+    private void ConfigSchema(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Atraccion>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Nombre).HasMaxLength(25).IsRequired();
+            entity.Property(e => e.Tipo).HasMaxLength(25).IsRequired();
+            entity.Property(e => e.Descripcion).HasMaxLength(100).IsRequired();
+            entity.Property(e => e.EdadMinima).IsRequired();
+            entity.Property(e => e.CantidadIncidencias).IsRequired();
+            entity.Property(e => e.AforoActual).IsRequired();
+        });
+
+        modelBuilder.Entity<EventoTematico>(entity =>
+        {
+            entity.HasKey(e => e.Nombre);
+            entity.Property(e => e.Nombre).HasMaxLength(25).IsRequired();
+            entity.Property(e => e.FechaHora).IsRequired();
+            entity.Property(e => e.Aforo).IsRequired();
+            entity.Property(e => e.CostoAdicional).IsRequired();
+        });
+        modelBuilder.Entity<EventoTematico>()
+            .HasMany(e => e.Atracciones)
+            .WithMany()
+            .UsingEntity<Dictionary<string, object>>(
+                "EventoTematicoAtraccion",
+                right => right
+                    .HasOne<Atraccion>()
+                    .WithMany()
+                    .HasForeignKey("AtraccionId")
+                    .OnDelete(DeleteBehavior.Cascade),
+                left => left
+                    .HasOne<EventoTematico>()
+                    .WithMany()
+                    .HasForeignKey("EventoTematicoNombre")
+                    .OnDelete(DeleteBehavior.Cascade));
+    }
+}
