@@ -1,0 +1,33 @@
+using DataAccess.Repositorios.Interfaces;
+using Dominio;
+using Servicios.Interfaces;
+
+namespace Servicios;
+
+public class UsuarioServicio(IRepoUsuario usuarioRepositorio) : IUsuarioServicio
+{
+    public Guid CrearUsuario(Usuario usuario)
+    {
+        return usuarioRepositorio.CrearUsuario(usuario);
+    }
+
+    public void EliminarUsuario(Guid id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ModificarUsuario(Guid id, Usuario usuario)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Usuario ObtenerUsuarioPorID(Guid id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public List<Usuario> ObtenerUsuarios()
+    {
+        throw new NotImplementedException();
+    }
+}

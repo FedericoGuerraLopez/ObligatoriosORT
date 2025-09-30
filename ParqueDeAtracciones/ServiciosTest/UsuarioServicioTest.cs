@@ -1,14 +1,32 @@
 using DataAccess.Repositorios.Interfaces;
+using Dominio;
 using Moq;
+using Servicios;
 
 namespace ServiciosTest;
 
 [TestClass]
 public class UsuarioServicioTest
 {
+    private Mock<IRepoUsuario> _usuarioRepositorioMock = null!;
+    private UsuarioServicio _usuarioServicio = null!;
+    private Usuario _usuario = null!;
+
+    [TestInitialize]
+    public void OnTestInitialize()
+    {
+        _usuarioRepositorioMock = new Mock<IRepoUsuario>(MockBehavior.Strict);
+        _usuarioServicio = new UsuarioServicio(_usuarioRepositorioMock.Object);
+        _usuario = new Usuario();
+    }
+
     [TestMethod]
     public void AgregarUsuario_LlamaAlRepositorioCorrectamente_EntoncesRetornaIdUsuarioCorrectamente()
     {
-        throw new NotImplementedException();
+        var idUsuarioEsperado = Guid.NewGuid();
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.CrearUsuario(It.IsAny<Usuario>())).Returns(idUsuarioEsperado);
+        var idRecibido = _usuarioServicio.CrearUsuario(_usuario);
+        Assert.AreEqual(idUsuarioEsperado, idRecibido);
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.CrearUsuario(It.IsAny<Usuario>()), Times.Once());
     }
 }
