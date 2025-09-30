@@ -61,4 +61,20 @@ public class SesionServicioTest
         var svc = new SesionServicio(repoUsuario.Object, Mock.Of<IRepoSesion>());
         svc.Autenticar("ana@x.com", "Passw0rd!"); // distinta
     }
+
+    [TestMethod]
+    public void Logout_Valido_EliminaSesion()
+    {
+        var token = Guid.NewGuid();
+        var ses = new Sesion { Token = token, UsuarioId = Guid.NewGuid(), RolPrincipal = new RolVisitante() };
+
+        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
+        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(ses);
+        repoSesion.Setup(r => r.Eliminar(ses));
+
+        var svc = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
+        svc.Logout(token);
+
+        repoSesion.VerifyAll();
+    }
 }
