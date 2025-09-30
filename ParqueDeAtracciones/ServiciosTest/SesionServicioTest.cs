@@ -77,4 +77,16 @@ public class SesionServicioTest
 
         repoSesion.VerifyAll();
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void Logout_TokenInexistente_LanzaKeyNotFoundException()
+    {
+        var token = Guid.NewGuid();
+        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
+        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns((Sesion?)null);
+
+        var svc = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
+        svc.Logout(token);
+    }
 }
