@@ -49,4 +49,16 @@ public class SesionServicioTest
         var svc = new SesionServicio(repoUsuario.Object, Mock.Of<IRepoSesion>());
         svc.Autenticar("no@x.com", "Passw0rd!");
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidCredentialException))]
+    public void Autenticar_PasswordIncorrecta_LanzaInvalidCredentialException()
+    {
+        var u = new Usuario("Ana", "Perez", "ana@x.com", "Correcta1!");
+        var repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
+        repoUsuario.Setup(r => r.ObtenerUsuarios()).Returns(new List<Usuario> { u });
+
+        var svc = new SesionServicio(repoUsuario.Object, Mock.Of<IRepoSesion>());
+        svc.Autenticar("ana@x.com", "Passw0rd!"); // distinta
+    }
 }
