@@ -22,6 +22,11 @@ public class UsuarioServicio(IRepoUsuario usuarioRepositorio) : IUsuarioServicio
 
     public void EliminarUsuario(Guid id)
     {
+        if (!usuarioRepositorio.ExisteUsuario(id))
+        {
+            throw new InvalidOperationException($"El usuario con ID {id} no existe");
+        }
+
         usuarioRepositorio.EliminarUsuario(id);
     }
 
