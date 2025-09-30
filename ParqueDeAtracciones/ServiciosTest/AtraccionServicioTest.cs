@@ -26,7 +26,7 @@ public class AtraccionServicioTest
         var expectedId = Guid.NewGuid();
         _atraccionRepositorio.Setup(r => r.NombreEnUso(_atraccion.Nombre)).Returns(false);
         _atraccionRepositorio.Setup(r => r.AgregarAtraccion(_atraccion)).Returns(expectedId);
-        var id = _atraccionServicio.AgregarAtraccion(_atraccion);
+        Guid id = _atraccionServicio.AgregarAtraccion(_atraccion);
         Assert.AreEqual(expectedId, id);
         _atraccionRepositorio.Verify(r => r.AgregarAtraccion(It.IsAny<Atraccion>()), Times.Once);
     }
@@ -99,7 +99,7 @@ public class AtraccionServicioTest
     public void ObtenerAtracciones_LlamaAlRepositorioCorrectamente_RetornaAtracciones()
     {
         _atraccionRepositorio.Setup(logic => logic.ObtenerAtracciones()).Returns([_atraccion]);
-        var resultado = _atraccionServicio.ObtenerAtracciones();
+        List<Atraccion>? resultado = _atraccionServicio.ObtenerAtracciones();
         Assert.IsNotNull(resultado);
         Assert.AreEqual(1, resultado.Count);
         Assert.AreEqual(_atraccion.Nombre, resultado.First().Nombre);
@@ -110,7 +110,7 @@ public class AtraccionServicioTest
     public void ObtenerAtracciones_CuandoNoHayAtracciones_RetornaListaVacia()
     {
         _atraccionRepositorio.Setup(logic => logic.ObtenerAtracciones()).Returns([]);
-        var resultado = _atraccionServicio.ObtenerAtracciones();
+        List<Atraccion>? resultado = _atraccionServicio.ObtenerAtracciones();
         Assert.IsNotNull(resultado);
         Assert.AreEqual(0, resultado.Count);
         _atraccionRepositorio.Verify(r => r.ObtenerAtracciones(), Times.Once);

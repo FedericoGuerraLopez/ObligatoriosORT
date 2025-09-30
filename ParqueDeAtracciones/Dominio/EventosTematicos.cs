@@ -49,7 +49,7 @@ public class EventoTematico
         get => _fechaHora;
         set
         {
-            if(value == default(DateTime))
+            if(value == default)
             {
                 throw new ArgumentException("El fecha hora no puede ser vacio.");
             }
@@ -89,10 +89,7 @@ public class EventoTematico
     public List<Atraccion> Atracciones
     {
         get => _atracciones;
-        set
-        {
-            _atracciones = value;
-        }
+        set => _atracciones = value;
     }
 
     public void AgregarAtraccion(Atraccion? atraccion)

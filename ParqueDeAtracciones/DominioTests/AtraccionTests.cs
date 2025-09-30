@@ -141,7 +141,8 @@ public class AtraccionTests
         var capacidadMaximaAtraccion = 16;
         var descripcionAtraccion = "La mejor atraccion del pais";
         var cantidadIncidenciasAtraccion = 0;
-        var atraccion = new Atraccion(nombreAtraccion, tipoAtraccion, edadMinimaAtraccion, 11, capacidadMaximaAtraccion, descripcionAtraccion, cantidadIncidenciasAtraccion);
+        var atraccion = new Atraccion(nombreAtraccion, tipoAtraccion, edadMinimaAtraccion, 11, capacidadMaximaAtraccion,
+            descripcionAtraccion, cantidadIncidenciasAtraccion);
         Assert.AreEqual(nombreAtraccion, atraccion.Nombre);
         Assert.AreEqual(tipoAtraccion, atraccion.Tipo);
         Assert.AreEqual(edadMinimaAtraccion, atraccion.EdadMinima);

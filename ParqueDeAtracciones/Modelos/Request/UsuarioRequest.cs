@@ -16,7 +16,7 @@ public class UsuarioRequest(string nombre, string apellido, string email, string
         var usuarioDominio = new Usuario(Nombre, Apellido, Email, Contrasena);
         for(var i = 0; i < Roles.Count; i++)
         {
-            var rol = ConvertirRol(Roles[i]);
+            Rol? rol = ConvertirRol(Roles[i]);
             usuarioDominio.AgregarRol(rol);
         }
 
@@ -36,7 +36,7 @@ public class UsuarioRequest(string nombre, string apellido, string email, string
         }
         else
         {
-            var fecha = rol.Fecha;
+            DateTime? fecha = rol.Fecha;
             var membresia = rol.NivelMembresia;
             if(string.IsNullOrEmpty(membresia))
             {

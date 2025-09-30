@@ -12,7 +12,7 @@ public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBas
     [HttpPost]
     public IActionResult CrearUsuario([FromBody] UsuarioRequest usuario)
     {
-        var id = usuarioServicio.CrearUsuario(usuario.ToEntity());
+        Guid id = usuarioServicio.CrearUsuario(usuario.ToEntity());
         return Created(string.Empty, id);
     }
 
@@ -41,7 +41,8 @@ public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBas
     [HttpGet]
     public IActionResult ObtenerUsuarios()
     {
-        var usuarios = usuarioServicio.ObtenerUsuarios().ConvertAll(usuarioResponse => new UsuarioResponse(usuarioResponse));
+        List<UsuarioResponse> usuarios = usuarioServicio.ObtenerUsuarios()
+            .ConvertAll(usuarioResponse => new UsuarioResponse(usuarioResponse));
 
         return Ok(usuarios);
     }

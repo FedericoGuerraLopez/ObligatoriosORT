@@ -23,7 +23,7 @@ public class RolVisitanteTests
     [TestMethod]
     public void ConstructorNoVacio_CreaVisitanteCorrectamente()
     {
-        var fechaNacimiento = DateTime.Now - TimeSpan.FromDays(100);
+        DateTime fechaNacimiento = DateTime.Now - TimeSpan.FromDays(100);
         var nivelDeMembresia = "VIP";
         var visitante = new RolVisitante(fechaNacimiento, nivelDeMembresia);
         Assert.IsInstanceOfType(visitante, typeof(RolVisitante));
@@ -32,7 +32,7 @@ public class RolVisitanteTests
     [TestMethod]
     public void ConstructorNoVacio_CreaVisitanteConLosDatosHeredadosDelRol()
     {
-        var fechaNacimiento = DateTime.Now - TimeSpan.FromDays(100);
+        DateTime fechaNacimiento = DateTime.Now - TimeSpan.FromDays(100);
         var nivelDeMembresia = "VIP";
         var visitante = new RolVisitante(fechaNacimiento, nivelDeMembresia);
         Assert.AreEqual("RolVisitante", visitante.Nombre);
@@ -42,7 +42,7 @@ public class RolVisitanteTests
     [TestMethod]
     public void ConstructorNoVacio_CreaVisitanteConLosDatosAsignadosCorrectamente()
     {
-        var fechaNacimiento = DateTime.Now - TimeSpan.FromDays(100);
+        DateTime fechaNacimiento = DateTime.Now - TimeSpan.FromDays(100);
         var nivelDeMembresia = "VIP";
         var visitante = new RolVisitante(fechaNacimiento, nivelDeMembresia);
         Assert.AreEqual("RolVisitante", visitante.Nombre);
@@ -63,7 +63,7 @@ public class RolVisitanteTests
     public void SetFechaNacimiento_CuandoLaFechaEsValida_ActualizaCorrectamente()
     {
         var visitante = new RolVisitante();
-        var fechaNacimiento = DateTime.Now - TimeSpan.FromDays(10);
+        DateTime fechaNacimiento = DateTime.Now - TimeSpan.FromDays(10);
         visitante.FechaNacimiento = fechaNacimiento;
 
         Assert.AreEqual(fechaNacimiento, visitante.FechaNacimiento);

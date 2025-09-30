@@ -26,8 +26,9 @@ public class UsuarioServicioTest
         var idUsuarioEsperado = Guid.NewGuid();
         _usuario.Correo = "correo@gmail.com";
         _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.EmailEnUso(_usuario.Correo)).Returns(false);
-        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.CrearUsuario(It.IsAny<Usuario>())).Returns(idUsuarioEsperado);
-        var idRecibido = _usuarioServicio.CrearUsuario(_usuario);
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.CrearUsuario(It.IsAny<Usuario>()))
+            .Returns(idUsuarioEsperado);
+        Guid idRecibido = _usuarioServicio.CrearUsuario(_usuario);
         Assert.AreEqual(idUsuarioEsperado, idRecibido);
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.CrearUsuario(It.IsAny<Usuario>()), Times.Once());
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.EmailEnUso(_usuario.Correo), Times.Once());
@@ -76,8 +77,9 @@ public class UsuarioServicioTest
     {
         var idUsuarioAObtener = Guid.NewGuid();
         _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ExisteUsuario(idUsuarioAObtener)).Returns(true);
-        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ObtenerUsuarioPorID(idUsuarioAObtener)).Returns(_usuario);
-        var usuarioDevuelto = _usuarioServicio.ObtenerUsuarioPorID(idUsuarioAObtener);
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ObtenerUsuarioPorID(idUsuarioAObtener))
+            .Returns(_usuario);
+        Usuario? usuarioDevuelto = _usuarioServicio.ObtenerUsuarioPorID(idUsuarioAObtener);
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ExisteUsuario(idUsuarioAObtener), Times.Once());
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarioPorID(idUsuarioAObtener), Times.Once);
         Assert.AreEqual(_usuario, usuarioDevuelto);
@@ -98,7 +100,7 @@ public class UsuarioServicioTest
     {
         var listaEsperada = new List<Usuario> { _usuario };
         _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ObtenerUsuarios()).Returns(listaEsperada);
-        var listaRetorno = _usuarioServicio.ObtenerUsuarios();
+        List<Usuario> listaRetorno = _usuarioServicio.ObtenerUsuarios();
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarios(), Times.Once);
         CollectionAssert.AreEqual(listaEsperada, listaRetorno);
     }
@@ -107,7 +109,7 @@ public class UsuarioServicioTest
     public void ObtenerUsuarios_CuandoNoHayAtracciones_EntoncesDevuelveListaDeUsuariosVacia()
     {
         _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ObtenerUsuarios()).Returns([]);
-        var listaRetorno = _usuarioServicio.ObtenerUsuarios();
+        List<Usuario>? listaRetorno = _usuarioServicio.ObtenerUsuarios();
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarios(), Times.Once);
         Assert.AreEqual(0, listaRetorno.Count);
     }
@@ -116,7 +118,7 @@ public class UsuarioServicioTest
     public void ModificarUsuario_CuandoSiExiste_EntoncesModificaUsuarioCorrectamente()
     {
         var usuarioExistente = new Usuario();
-        var nfcUser = usuarioExistente.Nfc;
+        Guid nfcUser = usuarioExistente.Nfc;
         usuarioExistente.Nombre = "Maxi";
         usuarioExistente.Apellido = "Gomez";
         usuarioExistente.Correo = "Maxigomez9@gmail.com";
@@ -146,7 +148,8 @@ public class UsuarioServicioTest
         Assert.AreEqual(usuarioExistente.Roles, usuarioNuevo.Roles);
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ExisteUsuario(nfcUser), Times.Once);
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarioPorID(nfcUser), Times.Once);
-        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ModificarUsuario(nfcUser, usuarioExistente), Times.Once);
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ModificarUsuario(nfcUser, usuarioExistente),
+            Times.Once);
     }
 
     [TestMethod]
@@ -154,7 +157,8 @@ public class UsuarioServicioTest
     {
         var idInexistente = Guid.NewGuid();
         _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ExisteUsuario(idInexistente)).Returns(false);
-        Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.ModificarUsuario(idInexistente, _usuario));
+        Assert.ThrowsException<InvalidOperationException>(() =>
+            _usuarioServicio.ModificarUsuario(idInexistente, _usuario));
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ExisteUsuario(idInexistente), Times.Once);
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarioPorID(It.IsAny<Guid>()), Times.Never);
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ModificarUsuario(idInexistente, _usuario), Times.Never);

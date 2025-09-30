@@ -4,7 +4,8 @@ namespace Modelos.Request;
 
 public class AtraccionRequest
 {
-    public AtraccionRequest(string? nombre, string? tipo, string? descripcion, int capacidadMaxima, int edadMinima, int aforoActual, int cantidadCantIncidencias)
+    public AtraccionRequest(string? nombre, string? tipo, string? descripcion, int capacidadMaxima, int edadMinima,
+        int aforoActual, int cantidadCantIncidencias)
     {
         Nombre = nombre;
         Tipo = tipo;
@@ -27,5 +28,8 @@ public class AtraccionRequest
     public int AforoActual { get; set; }
     public int CantIncidencias { get; }
 
-    public Atraccion ToEntity() => new Atraccion(Nombre, Tipo, EdadMinima, AforoActual, CapacidadMaxima, Descripcion, CantIncidencias);
+    public Atraccion ToEntity()
+    {
+        return new Atraccion(Nombre, Tipo, EdadMinima, AforoActual, CapacidadMaxima, Descripcion, CantIncidencias);
+    }
 }

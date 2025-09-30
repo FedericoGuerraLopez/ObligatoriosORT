@@ -10,7 +10,7 @@ public class EventoTematicoResponseTest
     public void ConstructorNoNulo_CreaCorrectamente()
     {
         var nombre = "Evento Hombre percha";
-        var fechaHora = DateTime.Today;
+        DateTime fechaHora = DateTime.Today;
         var costoAdicional = 333;
         var aforo = 321;
         var eventos = new EventoTematico(nombre, fechaHora, aforo, costoAdicional);
