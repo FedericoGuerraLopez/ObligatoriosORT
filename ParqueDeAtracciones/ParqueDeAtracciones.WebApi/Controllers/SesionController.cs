@@ -1,3 +1,5 @@
+// ParqueDeAtracciones.WebApi/Controllers/SesionController.cs
+using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
@@ -12,7 +14,15 @@ public class SesionController(ISesionServicio sesionServicio) : ControllerBase
     [HttpPost]
     public IActionResult Login([FromBody] UsuarioLoginRequest req)
     {
-        LoginResponse resp = sesionServicio.Autenticar(req.Correo, req.Contrasena);
+        Sesion sesion = sesionServicio.Autenticar(req.Correo, req.Contrasena);
+
+        var resp = new LoginResponse
+        {
+            UsuarioId = sesion.UsuarioId,
+            SessionString = sesion.Token,
+            RolPrincipal = sesion.RolPrincipal.Nombre
+        };
+
         return Ok(resp);
     }
 

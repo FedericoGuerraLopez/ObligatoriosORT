@@ -1,3 +1,5 @@
+// APITest/SesionControllerTest.cs
+using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
@@ -14,15 +16,16 @@ public class SesionControllerTest
     public void Login_DevuelveOkConLoginResponse()
     {
         var req = new UsuarioLoginRequest { Correo = "ana@x.com", Contrasena = "Passw0rd!" };
-        var esperado = new LoginResponse
+
+        var sesion = new Sesion
         {
             UsuarioId = Guid.NewGuid(),
-            SessionString = Guid.NewGuid(),
-            RolPrincipal = "Operador"
+            Token = Guid.NewGuid(),
+            RolPrincipal = new RolAdministrador()
         };
 
         var svc = new Mock<ISesionServicio>(MockBehavior.Strict);
-        svc.Setup(s => s.Autenticar(req.Correo, req.Contrasena)).Returns(esperado);
+        svc.Setup(s => s.Autenticar(req.Correo, req.Contrasena)).Returns(sesion);
 
         var controller = new SesionController(svc.Object);
 
@@ -32,9 +35,9 @@ public class SesionControllerTest
         // Assert
         Assert.IsNotNull(result);
         var body = result.Value as LoginResponse;
-        Assert.AreEqual(esperado.UsuarioId, body!.UsuarioId);
-        Assert.AreEqual(esperado.SessionString, body.SessionString);
-        Assert.AreEqual(esperado.RolPrincipal, body.RolPrincipal);
+        Assert.AreEqual(sesion.UsuarioId, body!.UsuarioId);
+        Assert.AreEqual(sesion.Token, body.SessionString);
+        Assert.AreEqual(sesion.RolPrincipal.Nombre, body.RolPrincipal);
 
         svc.VerifyAll();
     }

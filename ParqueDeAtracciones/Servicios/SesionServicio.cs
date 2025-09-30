@@ -1,3 +1,4 @@
+using Dominio;
 using Modelos.Response;
 using Servicios.Interfaces;
 
@@ -5,7 +6,7 @@ namespace Servicios;
 
 public class SesionServicio : ISesionServicio
 {
-    public LoginResponse Autenticar(string reqCorreo, string reqContrasena)
+    public Sesion Autenticar(string reqCorreo, string reqContrasena)
     {
         throw new NotImplementedException();
     }
