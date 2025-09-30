@@ -111,4 +111,10 @@ public class UsuarioServicioTest
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarios(), Times.Once);
         Assert.AreEqual(0, listaRetorno.Count);
     }
+
+    [TestMethod]
+    public void ModificarUsuario_CuandoSiExiste_EntoncesModificaUsuarioCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
