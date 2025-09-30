@@ -28,4 +28,10 @@ public class TicketTests
         ticket.Tipo = "General";
         Assert.AreEqual(tipoEsperado, ticket.Tipo);
     }
+
+    [TestMethod]
+    public void NuevoTicket_CuandoTipoEsEventoEspecial_EntoncesAsignarCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
