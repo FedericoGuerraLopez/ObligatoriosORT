@@ -1,6 +1,6 @@
+using System.Security.Authentication;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
-using Modelos.Response;
 using Moq;
 using Servicios;
 
@@ -22,7 +22,6 @@ public class SesionServicioTest
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
         repoSesion.Setup(r => r.Crear(It.Is<Sesion>(s =>
             s.UsuarioId == u.Nfc &&
-            s.RolPrincipal != null &&
             s.RolPrincipal.Nombre == "RolVisitante" &&
             s.Token != Guid.Empty)));
 
@@ -39,5 +38,15 @@ public class SesionServicioTest
 
         repoUsuario.VerifyAll();
         repoSesion.VerifyAll();
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidCredentialException))]
+    public void Autenticar_EmailInexistente_LanzaInvalidCredentialException()
+    {
+        var repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
+        repoUsuario.Setup(r => r.ObtenerUsuarios()).Returns(new List<Usuario>());
+        var svc = new SesionServicio(repoUsuario.Object, Mock.Of<IRepoSesion>());
+        svc.Autenticar("no@x.com", "Passw0rd!");
     }
 }
