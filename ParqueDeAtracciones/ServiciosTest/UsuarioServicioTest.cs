@@ -46,6 +46,7 @@ public class UsuarioServicioTest
     [TestMethod]
     public void AgregarUsuario_CuandoElUsuarioEsNull_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        Assert.ThrowsException<ArgumentNullException>(() => _usuarioServicio.CrearUsuario(null!));
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
     }
 }
