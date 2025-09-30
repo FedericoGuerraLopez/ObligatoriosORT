@@ -92,4 +92,10 @@ public class UsuarioServicioTest
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ExisteUsuario(idInexistente), Times.Once());
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarioPorID(It.IsAny<Guid>()), Times.Never());
     }
+
+    [TestMethod]
+    public void ObtenerUsuarios_CuandoHayAtracciones_EntoncesDevuelveListaDeUsuarios()
+    {
+        throw new NotImplementedException();
+    }
 }
