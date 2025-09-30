@@ -39,8 +39,10 @@ public class TicketTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void NuevoTicket_CuandoTipoNoEsValido_EntonceslanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var ticket = new Ticket();
+        ticket.Tipo = "Libertadores";
     }
 }
