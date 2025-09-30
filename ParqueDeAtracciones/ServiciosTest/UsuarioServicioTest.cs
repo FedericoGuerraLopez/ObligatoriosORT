@@ -64,6 +64,10 @@ public class UsuarioServicioTest
     [TestMethod]
     public void EliminarUsuario_CuandoElUsuarioNoExiste_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var idInexistente = Guid.NewGuid();
+        _usuarioRepositorioMock.Setup(repo => repo.ExisteUsuario(idInexistente)).Returns(false);
+        Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.EliminarUsuario(idInexistente));
+        _usuarioRepositorioMock.Verify(repo => repo.ExisteUsuario(idInexistente), Times.Once());
+        _usuarioRepositorioMock.Verify(repo => repo.EliminarUsuario(It.IsAny<Guid>()), Times.Never());
     }
 }
