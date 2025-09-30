@@ -1,3 +1,4 @@
+using System.Security.Authentication;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
 using Servicios.Interfaces;
@@ -19,6 +20,11 @@ public class SesionServicio : ISesionServicio
     {
         var usuario = _repoUsuario.ObtenerUsuarios()
             .FirstOrDefault(u => u.Correo == correo && u.Contrasena == contrasena);
+
+        if (usuario is null)
+        {
+            throw new InvalidCredentialException("Credenciales inválidas");
+        }
 
         var rolActivo = usuario.Roles.FirstOrDefault();
 
