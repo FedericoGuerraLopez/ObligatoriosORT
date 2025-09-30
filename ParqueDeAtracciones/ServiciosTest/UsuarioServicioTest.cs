@@ -80,4 +80,10 @@ public class UsuarioServicioTest
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarioPorID(idUsuarioAObtener), Times.Once);
         Assert.AreEqual(_usuario, usuarioDevuelto);
     }
+
+    [TestMethod]
+    public void ObtenerUsuario_CuandoElUsuarioNoExisteConEsaId_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
