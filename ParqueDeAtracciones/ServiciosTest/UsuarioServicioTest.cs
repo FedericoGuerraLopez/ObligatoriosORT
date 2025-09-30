@@ -70,4 +70,10 @@ public class UsuarioServicioTest
         _usuarioRepositorioMock.Verify(repo => repo.ExisteUsuario(idInexistente), Times.Once());
         _usuarioRepositorioMock.Verify(repo => repo.EliminarUsuario(It.IsAny<Guid>()), Times.Never());
     }
+
+    [TestMethod]
+    public void ObtenerUsuario_CuandoElUsuarioExiste_EntoncesDevuelveUsuarioCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
