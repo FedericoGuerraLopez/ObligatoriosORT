@@ -141,19 +141,28 @@ public class UsuarioServicioTest
             Roles = roles2
         };
 
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ExisteUsuario(nfcUser)).Returns(true);
         _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ObtenerUsuarioPorID(nfcUser)).Returns(usuarioExistente);
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ModificarUsuario(nfcUser, usuarioNuevo));
         _usuarioServicio.ModificarUsuario(nfcUser, usuarioNuevo);
         Assert.AreEqual(usuarioExistente.Nombre, usuarioNuevo.Nombre);
         Assert.AreEqual(usuarioExistente.Apellido, usuarioNuevo.Apellido);
         Assert.AreEqual(usuarioExistente.Correo, usuarioNuevo.Correo);
         Assert.AreEqual(usuarioExistente.Contrasena, usuarioNuevo.Contrasena);
         Assert.AreEqual(usuarioExistente.Roles, usuarioNuevo.Roles);
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ExisteUsuario(nfcUser), Times.Once);
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarioPorID(nfcUser), Times.Once);
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ModificarUsuario(nfcUser, usuarioNuevo), Times.Once);
     }
 
     [TestMethod]
     public void ModificarUsuario_CuandoNoExiste_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var idInexistente = Guid.NewGuid();
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ExisteUsuario(idInexistente)).Returns(false);
+        Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.ModificarUsuario(idInexistente, _usuario));
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ExisteUsuario(idInexistente), Times.Once);
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarioPorID(It.IsAny<Guid>()), Times.Never);
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ModificarUsuario(idInexistente, _usuario), Times.Never);
     }
 }
