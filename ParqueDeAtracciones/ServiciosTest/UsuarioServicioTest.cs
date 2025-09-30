@@ -49,4 +49,10 @@ public class UsuarioServicioTest
         Assert.ThrowsException<ArgumentNullException>(() => _usuarioServicio.CrearUsuario(null!));
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
     }
+
+    [TestMethod]
+    public void EliminarUsuario_CuandoElUsuarioExiste_EntoncesLoEliminaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
