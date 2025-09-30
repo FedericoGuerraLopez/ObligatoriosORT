@@ -5,4 +5,5 @@ namespace DataAccess.Repositorios.Interfaces;
 public interface IRepoUsuario
 {
     public Guid CrearUsuario(Usuario usuario);
+    public bool EmailEnUso(Usuario usuario);
 }
