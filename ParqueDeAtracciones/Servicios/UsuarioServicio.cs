@@ -47,6 +47,6 @@ public class UsuarioServicio(IRepoUsuario usuarioRepositorio) : IUsuarioServicio
 
     public List<Usuario> ObtenerUsuarios()
     {
-        throw new NotImplementedException();
+        return usuarioRepositorio.ObtenerUsuarios();
     }
 }

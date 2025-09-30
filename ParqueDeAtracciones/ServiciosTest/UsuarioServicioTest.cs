@@ -96,6 +96,10 @@ public class UsuarioServicioTest
     [TestMethod]
     public void ObtenerUsuarios_CuandoHayAtracciones_EntoncesDevuelveListaDeUsuarios()
     {
-        throw new NotImplementedException();
+        var listaEsperada = new List<Usuario> { _usuario };
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ObtenerUsuarios()).Returns(listaEsperada);
+        var listaRetorno = _usuarioServicio.ObtenerUsuarios();
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarios(), Times.Once);
+        CollectionAssert.AreEqual(listaEsperada, listaRetorno);
     }
 }

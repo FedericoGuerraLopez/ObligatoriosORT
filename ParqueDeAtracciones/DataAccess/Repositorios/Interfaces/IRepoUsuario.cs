@@ -9,4 +9,5 @@ public interface IRepoUsuario
     public void EliminarUsuario(Guid id);
     public bool ExisteUsuario(Guid id);
     public Usuario ObtenerUsuarioPorID(Guid id);
+    public List<Usuario> ObtenerUsuarios();
 }
