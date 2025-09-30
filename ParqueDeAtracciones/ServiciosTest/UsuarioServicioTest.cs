@@ -75,8 +75,10 @@ public class UsuarioServicioTest
     public void ObtenerUsuario_CuandoElUsuarioExiste_EntoncesDevuelveUsuarioCorrectamente()
     {
         var idUsuarioAObtener = Guid.NewGuid();
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ExisteUsuario(idUsuarioAObtener)).Returns(true);
         _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ObtenerUsuarioPorID(idUsuarioAObtener)).Returns(_usuario);
         var usuarioDevuelto = _usuarioServicio.ObtenerUsuarioPorID(idUsuarioAObtener);
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ExisteUsuario(idUsuarioAObtener), Times.Once());
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarioPorID(idUsuarioAObtener), Times.Once);
         Assert.AreEqual(_usuario, usuarioDevuelto);
     }
@@ -84,6 +86,10 @@ public class UsuarioServicioTest
     [TestMethod]
     public void ObtenerUsuario_CuandoElUsuarioNoExisteConEsaId_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var idInexistente = Guid.NewGuid();
+        _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ExisteUsuario(idInexistente)).Returns(false);
+        Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.ObtenerUsuarioPorID(idInexistente));
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ExisteUsuario(idInexistente), Times.Once());
+        _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarioPorID(It.IsAny<Guid>()), Times.Never());
     }
 }

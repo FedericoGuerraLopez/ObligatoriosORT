@@ -37,6 +37,11 @@ public class UsuarioServicio(IRepoUsuario usuarioRepositorio) : IUsuarioServicio
 
     public Usuario ObtenerUsuarioPorID(Guid id)
     {
+        if (!usuarioRepositorio.ExisteUsuario(id))
+        {
+            throw new InvalidOperationException($"El usuario con ID {id} no existe");
+        }
+
         return usuarioRepositorio.ObtenerUsuarioPorID(id);
     }
 
