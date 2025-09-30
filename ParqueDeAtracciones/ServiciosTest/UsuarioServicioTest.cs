@@ -102,4 +102,10 @@ public class UsuarioServicioTest
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarios(), Times.Once);
         CollectionAssert.AreEqual(listaEsperada, listaRetorno);
     }
+
+    [TestMethod]
+    public void ObtenerUsuarios_CuandoNoHayAtracciones_EntoncesDevuelveListaDeUsuariosVacia()
+    {
+        throw new NotImplementedException();
+    }
 }
