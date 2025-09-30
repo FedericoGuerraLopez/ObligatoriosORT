@@ -150,4 +150,10 @@ public class UsuarioServicioTest
         Assert.AreEqual(usuarioExistente.Roles, usuarioNuevo.Roles);
         _usuarioRepositorioMock.Verify(metodoRepo => metodoRepo.ObtenerUsuarioPorID(nfcUser), Times.Once);
     }
+
+    [TestMethod]
+    public void ModificarUsuario_CuandoNoExiste_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
