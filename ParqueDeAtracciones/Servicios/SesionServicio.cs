@@ -41,7 +41,7 @@ public class SesionServicio : ISesionServicio
 
     public void Logout(Guid guid)
     {
-        var sesion = _repoSesion.ObtenerPorToken(guid);
+        var sesion = _repoSesion.ObtenerPorToken(guid) ?? throw new KeyNotFoundException("Sesión no encontrada");
         _repoSesion.Eliminar(sesion);
     }
 }
