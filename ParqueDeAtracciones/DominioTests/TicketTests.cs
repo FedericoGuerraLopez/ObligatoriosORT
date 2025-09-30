@@ -13,8 +13,10 @@ public class TicketTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
     public void NuevoTicket_CuandoTipoEsNull_EntonceslanzaExcepcion()
     {
-        throw new NotImplementedException();
+        Ticket ticket = new Ticket();
+        ticket.Tipo = null;
     }
 }
