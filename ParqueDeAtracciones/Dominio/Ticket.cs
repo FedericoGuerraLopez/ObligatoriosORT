@@ -36,6 +36,11 @@ public class Ticket
                 throw new ArgumentException("El tipo no puede ser uno distinto a: General");
             }
 
+            if(value == "General" && _eventoTematico != null)
+            {
+                throw new InvalidOperationException("Un ticket de tipo General no puede tener un EventoTematico asignado");
+            }
+
             _tipo = value;
         }
     }
