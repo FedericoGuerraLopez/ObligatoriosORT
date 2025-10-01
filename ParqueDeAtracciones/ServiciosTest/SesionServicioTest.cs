@@ -109,4 +109,27 @@ public class SesionServicioTest
         Assert.IsTrue(esValida);
         repoSesion.VerifyAll();
     }
+
+
+    [TestMethod]
+    public void ObtenerRolPorSession_DevuelveNombreDelRol_CuandoLaSesionExiste()
+    {
+        // Arrange
+        var token = Guid.NewGuid();
+        var sesionEnRepo =
+            new Sesion { Token = token, UsuarioId = Guid.NewGuid(), RolPrincipal = new RolAdministrador() };
+
+        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
+        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesionEnRepo);
+
+        var servicio = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
+
+        // Act
+        var nombreRol = servicio.ObtenerRolPorSession(token);
+
+        // Assert
+        Assert.AreEqual(nameof(RolAdministrador), nombreRol); // "RolAdministrador" con tu modelo actual
+        repoSesion.VerifyAll();
+    }
+
 }
