@@ -45,4 +45,10 @@ public class TicketTests
         var ticket = new Ticket();
         ticket.Tipo = "Libertadores";
     }
+
+    [TestMethod]
+    public void NuevoTicket_CuandoAgregoFechaNoNull_EntoncesAsignarCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
