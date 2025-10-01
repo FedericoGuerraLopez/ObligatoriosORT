@@ -4,19 +4,19 @@ namespace Modelos.Request;
 
 public class UsuarioRequest(string nombre, string apellido, string email, string contrasena, List<RolRequest> roles)
 {
-    private string Nombre { get; set; } = nombre;
-    private string Apellido { get; set; } = apellido;
-    private string Email { get; set; } = email;
-    private string Contrasena { get; set; } = contrasena;
+    private string Nombre { get; } = nombre;
+    private string Apellido { get; } = apellido;
+    private string Email { get; } = email;
+    private string Contrasena { get; } = contrasena;
 
-    private List<RolRequest> Roles { get; set; } = roles;
+    private List<RolRequest> Roles { get; } = roles;
 
     public Usuario ToEntity()
     {
         var usuarioDominio = new Usuario(Nombre, Apellido, Email, Contrasena);
         for(var i = 0; i < Roles.Count; i++)
         {
-            var rol = ConvertirRol(Roles[i]);
+            Rol? rol = ConvertirRol(Roles[i]);
             usuarioDominio.AgregarRol(rol);
         }
 
@@ -36,7 +36,7 @@ public class UsuarioRequest(string nombre, string apellido, string email, string
         }
         else
         {
-            var fecha = rol.Fecha;
+            DateTime? fecha = rol.Fecha;
             var membresia = rol.NivelMembresia;
             if(string.IsNullOrEmpty(membresia))
             {

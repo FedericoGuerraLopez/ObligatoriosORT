@@ -21,7 +21,7 @@ public class UsuarioResponse
     {
         var retorno = new List<RolResponse>();
 
-        foreach(var r in roles)
+        foreach(Rol r in roles)
         {
             RolResponse rolResponse = r switch
             {

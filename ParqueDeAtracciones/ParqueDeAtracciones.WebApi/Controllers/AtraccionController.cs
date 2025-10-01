@@ -4,15 +4,15 @@ using Modelos.Response;
 using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
-[ApiController]
 
+[ApiController]
 [Route("[controller]")]
 public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : ControllerBase
 {
     [HttpPost]
     public IActionResult AgregarAtraccion(AtraccionRequest atraccion)
     {
-        var id = atraccionServicio.AgregarAtraccion(atraccion.ToEntity());
+        Guid id = atraccionServicio.AgregarAtraccion(atraccion.ToEntity());
         return Created(string.Empty, id);
     }
 
@@ -33,7 +33,8 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
     [HttpGet]
     public IActionResult ObtenerAtracciones()
     {
-        var response = atraccionServicio.ObtenerAtracciones().ConvertAll(atraccion => new AtraccionResponse(atraccion));
+        List<AtraccionResponse> response = atraccionServicio.ObtenerAtracciones()
+            .ConvertAll(atraccion => new AtraccionResponse(atraccion));
         return Ok(response);
     }
 
@@ -52,7 +53,6 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
     }
 
     [HttpGet("{idAtraccion:guid}/capacidadRestante-actual")]
-
     public IActionResult ObtenerCapacidadRestanteActual([FromRoute] Guid idAtraccion)
     {
         var capacidadRestante = atraccionServicio.ObtenerCapacidadRestanteActual(idAtraccion);
@@ -81,7 +81,8 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
     }
 
     [HttpPut("{idAtraccion:guid}/modificar-incidencia")]
-    public IActionResult ModificarAforoAtraccionPorID([FromRoute] Guid idAtraccion, [FromBody] AtraccionRequest atraccion)
+    public IActionResult ModificarAforoAtraccionPorID([FromRoute] Guid idAtraccion,
+        [FromBody] AtraccionRequest atraccion)
     {
         atraccionServicio.ModificarAforoActual(idAtraccion, atraccion.ToEntity());
         return NoContent();

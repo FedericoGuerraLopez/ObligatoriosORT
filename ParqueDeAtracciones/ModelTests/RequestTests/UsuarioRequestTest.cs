@@ -38,7 +38,7 @@ public class UsuarioRequestTest
         rolRequests.Add(rolRequest2);
         rolRequests.Add(rolRequest3);
         var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, rolRequests);
-        var usuario = usuarioRequest.ToEntity();
+        Usuario usuario = usuarioRequest.ToEntity();
         Assert.IsNotNull(usuario);
         Assert.AreEqual(nombre, usuario.Nombre);
         Assert.AreEqual(apellido, usuario.Apellido);
@@ -70,7 +70,7 @@ public class UsuarioRequestTest
         rolRequests.Add(rolRequest2);
         rolRequests.Add(rolRequest3);
         var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, rolRequests);
-        var usuario = usuarioRequest.ToEntity();
+        Usuario usuario = usuarioRequest.ToEntity();
         Assert.IsNotNull(usuario);
     }
 }

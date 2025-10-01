@@ -10,11 +10,11 @@ namespace APITest;
 [TestClass]
 public class EventosTematicosControllerTest
 {
-    private Mock<IEventosTematicosServicio>? _eventosTematicosMock;
-    private EventosTematicosRequest? _eventosTematicosRequest;
-    private EventosTematicosController? _eventosTematicosController;
     private EventoTematico? _eventosTematico;
     private List<EventoTematico>? _eventosTematicos;
+    private EventosTematicosController? _eventosTematicosController;
+    private Mock<IEventosTematicosServicio>? _eventosTematicosMock;
+    private EventosTematicosRequest? _eventosTematicosRequest;
 
     [TestInitialize]
     public void OnInitialized()
@@ -31,38 +31,36 @@ public class EventosTematicosControllerTest
     {
         var ret = Guid.NewGuid();
         _eventosTematicosMock?.Setup(logic => logic.AgregarEventoTematico(It.IsAny<EventoTematico>())).Returns(ret);
-        var controllerResponde = _eventosTematicosController?.AgregarEventoTematico(_eventosTematicosRequest!);
+        IActionResult? controllerResponde =
+            _eventosTematicosController?.AgregarEventoTematico(_eventosTematicosRequest!);
         var result = controllerResponde as ObjectResult;
         Assert.IsInstanceOfType(result, typeof(CreatedResult));
     }
 
     [TestMethod]
-
     public void BorrarEventoTematico_LlamaCorrectamenteAlServicio_SeBorroCorrectamente()
     {
         var borrar = Guid.NewGuid();
         _eventosTematicosMock?.Setup(s => s.EliminarEventoTematico(borrar));
-        var resp = _eventosTematicosController?.EliminarEventoTematico(borrar);
+        IActionResult? resp = _eventosTematicosController?.EliminarEventoTematico(borrar);
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));
     }
 
     [TestMethod]
-
     public void ObtenerEventoTematicoPorID_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
         var id = Guid.NewGuid();
         _eventosTematicosMock?.Setup(logic => logic.ObtenerEventoTematico(It.IsAny<Guid>())).Returns(_eventosTematico!);
-        var controllerResponde = _eventosTematicosController?.ObtenerEventoTematico(id);
+        IActionResult? controllerResponde = _eventosTematicosController?.ObtenerEventoTematico(id);
         var result = controllerResponde as ObjectResult;
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
     }
 
     [TestMethod]
-
     public void ObtenerTodosLosEventosTematicos_LlamaCorrectamente_EntoncesRetornaCorrectamente()
     {
         _eventosTematicosMock?.Setup(logic => logic.ObtenerTodosLosEventosTematicos()).Returns(_eventosTematicos!);
-        var controllerResponde = _eventosTematicosController?.ObtenerTodosLosEventosTematicos();
+        IActionResult? controllerResponde = _eventosTematicosController?.ObtenerTodosLosEventosTematicos();
         var result = controllerResponde as ObjectResult;
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
     }
