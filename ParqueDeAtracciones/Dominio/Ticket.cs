@@ -65,7 +65,6 @@ public class Ticket
                 "Evento Especial" when value == null => throw new InvalidOperationException("Un ticket de tipo Evento Especial debe tener un EventoTematico asignado"),
                 _ => value
             };
-            _eventoTematico = value;
         }
     }
 }
