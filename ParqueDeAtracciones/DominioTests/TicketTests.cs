@@ -97,4 +97,10 @@ public class TicketTests
         Assert.IsNotNull(ticket.EventoTematico);
         Assert.AreEqual(eventoTematico, ticket.EventoTematico);
     }
+
+    [TestMethod]
+    public void NuevoTicket_CuandoTipoEsEventoEspecialYEventoTematicoEsNull_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
