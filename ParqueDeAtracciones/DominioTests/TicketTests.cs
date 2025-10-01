@@ -76,4 +76,10 @@ public class TicketTests
         ticket.Tipo = "General";
         Assert.IsNull(ticket.EventoTematico);
     }
+
+    [TestMethod]
+    public void NuevoTicket_CuandoTipoEsGeneralYSeAsignaEventoTematico_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
