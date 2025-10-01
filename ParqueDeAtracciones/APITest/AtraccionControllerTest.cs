@@ -11,9 +11,9 @@ namespace APITest;
 public class AtraccionControllerTest
 {
     private static Mock<IAtraccionServicio> _atraccionMock = new(MockBehavior.Strict);
+    private Atraccion _atraccion = null!;
     private AtraccionRequest _atraccionRequest = null!;
     private ControllerAtraccion _controllerAtraccion = new(_atraccionMock.Object);
-    private Atraccion _atraccion = null!;
 
     [TestInitialize]
     public void OnInitialized()

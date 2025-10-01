@@ -7,8 +7,8 @@ namespace Servicios;
 
 public class SesionServicio : ISesionServicio
 {
-    private readonly IRepoUsuario _repoUsuario;
     private readonly IRepoSesion _repoSesion;
+    private readonly IRepoUsuario _repoUsuario;
 
     public SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion)
     {
@@ -18,22 +18,17 @@ public class SesionServicio : ISesionServicio
 
     public Sesion Autenticar(string correo, string contrasena)
     {
-        var usuario = _repoUsuario.ObtenerUsuarios()
+        Usuario? usuario = _repoUsuario.ObtenerUsuarios()
             .FirstOrDefault(u => u.Correo == correo && u.Contrasena == contrasena);
 
-        if (usuario is null)
+        if(usuario is null)
         {
             throw new InvalidCredentialException("Credenciales inválidas");
         }
 
-        var rolActivo = usuario.Roles.FirstOrDefault();
+        Rol? rolActivo = usuario.Roles.FirstOrDefault();
 
-        var sesion = new Sesion
-        {
-            Token = Guid.NewGuid(),
-            UsuarioId = usuario.Nfc,
-            RolPrincipal = rolActivo
-        };
+        var sesion = new Sesion { Token = Guid.NewGuid(), UsuarioId = usuario.Nfc, RolPrincipal = rolActivo };
 
         _repoSesion.Crear(sesion);
         return sesion;
@@ -41,7 +36,7 @@ public class SesionServicio : ISesionServicio
 
     public void Logout(Guid guid)
     {
-        var sesion = _repoSesion.ObtenerPorToken(guid) ?? throw new KeyNotFoundException("Sesión no encontrada");
+        Sesion sesion = _repoSesion.ObtenerPorToken(guid) ?? throw new KeyNotFoundException("Sesión no encontrada");
         _repoSesion.Eliminar(sesion);
     }
 }
