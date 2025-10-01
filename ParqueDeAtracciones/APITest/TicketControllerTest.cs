@@ -1,4 +1,5 @@
 using Dominio;
+using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Moq;
 using ParqueDeAtracciones.WebApi.Controllers;
@@ -17,7 +18,8 @@ public class TicketControllerTest
     private List<AtraccionRequest> _atraccionRequests = null!;
     private Ticket _ticket = null!;
 
-    public void OnInitialize()
+    [TestInitialize]
+    public void OnTestInitialize()
     {
         _ticketServicioMock = new Mock<ITicketServicio>(MockBehavior.Strict);
         _ticketController = new TicketController(_ticketServicioMock.Object);
@@ -31,6 +33,11 @@ public class TicketControllerTest
     [TestMethod]
     public void AgregarTicket_LlamaCorrectamenteAlServicio_EntoncesRetornaCreated()
     {
-        throw new NotImplementedException();
+        var qrEsperadoRetorno = Guid.NewGuid();
+        _ticketServicioMock.Setup(metodoInterfaz => metodoInterfaz.CrearTicket(It.IsAny<Ticket>())).Returns(qrEsperadoRetorno);
+        IActionResult respuestaController = _ticketController.CrearTicket(_ticketRequest);
+        _ticketServicioMock.Verify(metodoInterfaz => metodoInterfaz.CrearTicket(It.IsAny<Ticket>()), Times.Once);
+        Assert.IsInstanceOfType(respuestaController, typeof(CreatedResult));
+        Assert.AreEqual(qrEsperadoRetorno, ((CreatedResult)respuestaController).Value);
     }
 }
