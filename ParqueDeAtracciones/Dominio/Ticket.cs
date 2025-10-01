@@ -3,7 +3,7 @@ namespace Dominio;
 public class Ticket
 {
     private Guid _id;
-    private string _tipo;
+    private string? _tipo;
     private DateTime _fechaDeVisita;
     private EventoTematico? _eventoTematico;
     public Ticket()
@@ -14,13 +14,21 @@ public class Ticket
         _eventoTematico = null;
     }
 
+    public Ticket(string? tipo, DateTime fechaDeVisita, EventoTematico? eventoTematico)
+    {
+        Id = Guid.NewGuid();
+        Tipo = tipo;
+        FechaDeVisita = fechaDeVisita;
+        EventoTematico = eventoTematico;
+    }
+
     public Guid Id
     {
         get => _id;
         set => _id = value;
     }
 
-    public string Tipo
+    public string? Tipo
     {
         get => _tipo;
         set

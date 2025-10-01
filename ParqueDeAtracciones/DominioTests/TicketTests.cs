@@ -121,6 +121,12 @@ public class TicketTests
     [TestMethod]
     public void NuevoTicket_ConstructorConParametros_EntoncesAsignarCorrectamenteYCreaTicket()
     {
-        throw new NotImplementedException();
+        var tipo = "Evento Especial";
+        var fecha = DateTime.Now;
+        var eventoTematico = new EventoTematico();
+        var ticket = new Ticket(tipo, fecha, eventoTematico);
+        Assert.AreEqual(tipo, ticket.Tipo);
+        Assert.AreEqual(fecha, ticket.FechaDeVisita);
+        Assert.AreEqual(eventoTematico, ticket.EventoTematico);
     }
 }
