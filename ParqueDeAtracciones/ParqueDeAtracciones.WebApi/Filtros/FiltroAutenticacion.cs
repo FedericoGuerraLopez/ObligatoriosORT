@@ -1,4 +1,5 @@
 using System.Data.Entity.Core.Objects;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Servicios.Interfaces;
 
@@ -13,14 +14,14 @@ public class FiltroAutenticacion : Attribute, IAuthorizationFilter
 
             if (string.IsNullOrEmpty(token))
             {
-                context.Result = new ObjectResult("Se necesita el encabezado Authorization") { StatusCode = 401 };
+                context.Result = new UnauthorizedObjectResult("Se necesita el encabezado Authorization");
                 return;
             }
 
             // 2. Validar formato GUID
             if (!Guid.TryParse(token, out Guid tokenParseado))
             {
-                context.Result = new ObjectResult("Formato de token inválido") { StatusCode = 400 };
+                context.Result = new BadRequestObjectResult("Formato de token inválido");
                 return;
             }
 
@@ -30,7 +31,7 @@ public class FiltroAutenticacion : Attribute, IAuthorizationFilter
 
             if (!esCorrecto)
             {
-                context.Result = new ObjectResult("El token no corresponde a un usuario válido") { StatusCode = 401 };
+                context.Result = new UnauthorizedObjectResult("El token no corresponde a un usuario válido");
                 return;
             }
         }
