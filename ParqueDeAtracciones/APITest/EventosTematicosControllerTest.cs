@@ -13,6 +13,8 @@ public class EventosTematicosControllerTest
     private Mock<IEventosTematicosServicio>? _eventosTematicosMock;
     private EventosTematicosRequest? _eventosTematicosRequest;
     private EventosTematicosController? _eventosTematicosController;
+    private AtraccionRequest _atraccionRequest = null!;
+    private List<AtraccionRequest> _atraccionRequests = null!;
     private EventoTematico? _eventosTematico;
     private List<EventoTematico>? _eventosTematicos;
 
@@ -20,7 +22,9 @@ public class EventosTematicosControllerTest
     public void OnInitialized()
     {
         _eventosTematicosMock = new Mock<IEventosTematicosServicio>(MockBehavior.Strict);
-        _eventosTematicosRequest = new EventosTematicosRequest("evento1", DateTime.Now, 3, 5, null);
+        _atraccionRequest = new AtraccionRequest("hola", "Simulador", "chau", 18, 10, 5, 0);
+        _atraccionRequests = [_atraccionRequest];
+        _eventosTematicosRequest = new EventosTematicosRequest("evento1", DateTime.Now, 3, 5, _atraccionRequests);
         _eventosTematicosController = new EventosTematicosController(_eventosTematicosMock.Object);
         _eventosTematico = new EventoTematico();
         _eventosTematicos = [];
