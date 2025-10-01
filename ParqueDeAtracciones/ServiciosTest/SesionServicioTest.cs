@@ -89,4 +89,24 @@ public class SesionServicioTest
         var svc = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
         svc.Logout(token);
     }
+    
+    [TestMethod]
+    public void EsValida_DevuelveTrue_CuandoLaSesionExiste()
+    {
+        // Arrange
+        var token = Guid.NewGuid();
+        var sesionEnRepo = new Sesion { Token = token, UsuarioId = Guid.NewGuid(), RolPrincipal = new RolVisitante() };
+
+        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
+        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesionEnRepo);
+
+        var servicio = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
+
+        // Act
+        var esValida = servicio.EsValida(token);
+
+        // Assert
+        Assert.IsTrue(esValida);
+        repoSesion.VerifyAll();
+    }
 }
