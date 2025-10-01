@@ -130,4 +130,27 @@ public class SesionServicioTest
         Assert.AreEqual(nameof(RolAdministrador), nombreRol); // "RolAdministrador" con tu modelo actual
         repoSesion.VerifyAll();
     }
+
+    [TestMethod]
+    public void ObtenerUsuarioIdPorToken_TokenValido_DevuelveUsuarioId()
+    {
+        // Arrange
+        var token = Guid.NewGuid();
+        var usuarioId = Guid.NewGuid();
+        var sesion = new Sesion { Token = token, UsuarioId = usuarioId, RolPrincipal = new RolVisitante() };
+
+        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
+        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesion);
+
+        var servicio = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
+
+        // Act
+        var result = servicio.ObtenerUsuarioIdPorToken(token);
+
+        // Assert
+        Assert.IsNotNull(result);
+        Assert.AreEqual(usuarioId, result);
+        repoSesion.VerifyAll();
+    }
+
 }

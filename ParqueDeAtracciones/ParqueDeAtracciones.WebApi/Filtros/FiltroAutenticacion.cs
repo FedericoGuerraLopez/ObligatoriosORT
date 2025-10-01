@@ -34,6 +34,8 @@ public class FiltroAutenticacion : Attribute, IAuthorizationFilter
                 context.Result = new UnauthorizedObjectResult("El token no corresponde a un usuario válido");
                 return;
             }
+
+            context.HttpContext.Items.Add("usuario", servicioSesion.ObtenerUsuarioIdPorToken(tokenParseado));
         }
 
         private ISesionServicio ObtenerServicioSesion(AuthorizationFilterContext context)
