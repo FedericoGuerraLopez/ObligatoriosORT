@@ -34,8 +34,7 @@ public class FechaHoraServicio(IRepoFechaHora repo, Func<DateTime> reloj) : IFec
         {
             throw new ArgumentException(
                 $"Formato inválido. Use {formato} (ej: 2025-09-02T14:45).",
-                nameof(fechaHoraTexto)
-            );
+                nameof(fechaHoraTexto));
         }
 
         repo.EstablecerConfigurada(fechaHora);

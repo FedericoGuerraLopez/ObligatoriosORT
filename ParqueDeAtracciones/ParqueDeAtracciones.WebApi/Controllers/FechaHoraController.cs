@@ -31,8 +31,7 @@ public class FechaHoraController(IFechaHoraServicio fechaHoraServicio) : Control
         var dt = DateTime.ParseExact(
             req.Fecha,
             "yyyy-MM-ddTHH:mm",
-            CultureInfo.InvariantCulture
-        );
+            CultureInfo.InvariantCulture);
 
         FechaHoraServicio.ConfigurarFechaHora(dt.ToString());
         return NoContent();
