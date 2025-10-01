@@ -65,6 +65,7 @@ public class TicketTests
     [TestMethod]
     public void NuevoTicket_CuandoSeAsignaId_EntoncesSeAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        var ticket = new Ticket();
+        Assert.AreNotEqual(Guid.Empty, ticket.Id);
     }
 }

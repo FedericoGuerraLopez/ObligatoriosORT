@@ -2,11 +2,20 @@ namespace Dominio;
 
 public class Ticket
 {
+    private Guid _id;
     private string _tipo;
     private DateTime _fechaDeVisita;
     public Ticket()
     {
+        _id = Guid.NewGuid();
         _tipo = "General";
+        _fechaDeVisita = DateTime.Now;
+    }
+
+    public Guid Id
+    {
+        get => _id;
+        set => _id = value;
     }
 
     public string Tipo
@@ -16,7 +25,7 @@ public class Ticket
         {
             if(string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException("el tipo no puede ser nulo o vacio");
+                throw new ArgumentNullException("El tipo no puede ser nulo o vacio");
             }
 
             var tiposPosibles = new[] { "General", "Evento Especial" };
