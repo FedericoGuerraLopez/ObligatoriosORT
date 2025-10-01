@@ -5,20 +5,11 @@ using Servicios.Interfaces;
 
 namespace Servicios;
 
-public class SesionServicio : ISesionServicio
+public class SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion) : ISesionServicio
 {
-    private readonly IRepoSesion _repoSesion;
-    private readonly IRepoUsuario _repoUsuario;
-
-    public SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion)
-    {
-        _repoUsuario = repoUsuario;
-        _repoSesion = repoSesion;
-    }
-
     public Sesion Autenticar(string correo, string contrasena)
     {
-        Usuario? usuario = _repoUsuario.ObtenerUsuarios()
+        Usuario? usuario = repoUsuario.ObtenerUsuarios()
             .FirstOrDefault(u => u.Correo == correo && u.Contrasena == contrasena);
 
         if(usuario is null)
@@ -30,13 +21,13 @@ public class SesionServicio : ISesionServicio
 
         var sesion = new Sesion { Token = Guid.NewGuid(), UsuarioId = usuario.Nfc, RolPrincipal = rolActivo };
 
-        _repoSesion.Crear(sesion);
+        repoSesion.Crear(sesion);
         return sesion;
     }
 
     public void Logout(Guid guid)
     {
-        Sesion sesion = _repoSesion.ObtenerPorToken(guid) ?? throw new KeyNotFoundException("Sesión no encontrada");
-        _repoSesion.Eliminar(sesion);
+        Sesion sesion = repoSesion.ObtenerPorToken(guid) ?? throw new KeyNotFoundException("Sesión no encontrada");
+        repoSesion.Eliminar(sesion);
     }
 }
