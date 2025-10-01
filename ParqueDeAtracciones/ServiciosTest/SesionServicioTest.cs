@@ -17,7 +17,7 @@ public class SesionServicioTest
 
         var repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
         repoUsuario.Setup(r => r.ObtenerUsuarios())
-            .Returns(new List<Usuario> { u });
+            .Returns([u]);
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
         repoSesion.Setup(r => r.Crear(It.Is<Sesion>(s =>
@@ -45,7 +45,7 @@ public class SesionServicioTest
     public void Autenticar_EmailInexistente_LanzaInvalidCredentialException()
     {
         var repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
-        repoUsuario.Setup(r => r.ObtenerUsuarios()).Returns(new List<Usuario>());
+        repoUsuario.Setup(r => r.ObtenerUsuarios()).Returns([]);
         var svc = new SesionServicio(repoUsuario.Object, Mock.Of<IRepoSesion>());
         svc.Autenticar("no@x.com", "Passw0rd!");
     }
@@ -56,7 +56,7 @@ public class SesionServicioTest
     {
         var u = new Usuario("Ana", "Perez", "ana@x.com", "Correcta1!");
         var repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
-        repoUsuario.Setup(r => r.ObtenerUsuarios()).Returns(new List<Usuario> { u });
+        repoUsuario.Setup(r => r.ObtenerUsuarios()).Returns([u]);
 
         var svc = new SesionServicio(repoUsuario.Object, Mock.Of<IRepoSesion>());
         svc.Autenticar("ana@x.com", "Passw0rd!"); // distinta
