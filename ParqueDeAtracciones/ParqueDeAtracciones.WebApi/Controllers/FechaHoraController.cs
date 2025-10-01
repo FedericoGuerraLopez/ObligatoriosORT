@@ -15,7 +15,7 @@ public class FechaHoraController(IFechaHoraServicio fechaHoraServicio) : Control
     [HttpGet]
     public IActionResult ObtenerFechaHoraActual()
     {
-        var now = FechaHoraServicio.ObtenerAhora();
+        DateTime now = FechaHoraServicio.ObtenerAhora();
         var dto = new FechaHoraResponse
         {
             // Pasamos DateTime a string con formato ISO local (sin segundos)

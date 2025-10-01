@@ -19,12 +19,7 @@ public class SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion) : 
 
         Rol? rolActivo = usuario.Roles.FirstOrDefault();
 
-        var sesion = new Sesion
-        {
-            Token = Guid.NewGuid(),
-            UsuarioId = usuario.Nfc,
-            RolPrincipal = rolActivo
-        };
+        var sesion = new Sesion { Token = Guid.NewGuid(), UsuarioId = usuario.Nfc, RolPrincipal = rolActivo };
 
         repoSesion.Crear(sesion);
         return sesion;

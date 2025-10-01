@@ -3,12 +3,13 @@ using Moq;
 using Servicios;
 
 namespace ServiciosTest;
+
 [TestClass]
 public class FechaHoraServicioTest
 {
     private static Mock<IRepoFechaHora> _repo = null!;
-    private FechaHoraServicio _servicio = null!;
     private DateTime _fechaHoraDePrueba;
+    private FechaHoraServicio _servicio = null!;
 
     [TestInitialize]
     public void OnInitialized()
@@ -23,7 +24,7 @@ public class FechaHoraServicioTest
     {
         _repo.Setup(r => r.ObtenerFechaHoraConfigurada()).Returns((DateTime?)null);
 
-        var ahora = _servicio.ObtenerAhora();
+        DateTime ahora = _servicio.ObtenerAhora();
 
         Assert.AreEqual(_fechaHoraDePrueba, ahora);
         _repo.Verify(r => r.ObtenerFechaHoraConfigurada(), Times.Once);
@@ -36,7 +37,7 @@ public class FechaHoraServicioTest
         var configurada = new DateTime(2025, 9, 2, 14, 45, 00);
         _repo.Setup(r => r.ObtenerFechaHoraConfigurada()).Returns(configurada);
 
-        var ahora = _servicio.ObtenerAhora();
+        DateTime ahora = _servicio.ObtenerAhora();
 
         Assert.AreEqual(configurada, ahora);
         _repo.Verify(r => r.ObtenerFechaHoraConfigurada(), Times.Once);
