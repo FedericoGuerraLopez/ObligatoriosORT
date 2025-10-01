@@ -3,7 +3,7 @@ namespace Dominio;
 public class Sesion
 {
     public Guid Token { get; set; } = Guid.NewGuid();
-    public Guid UsuarioId { get; set; }
+    private Guid _usuarioId;
     public Rol RolPrincipal { get; set; } = null!;
 
     public Sesion(Guid usuarioId, Rol rolPrincipal)
@@ -15,5 +15,19 @@ public class Sesion
 
     public Sesion()
     {
+    }
+
+    public Guid UsuarioId
+    {
+        get => _usuarioId;
+        set
+        {
+            if(value == Guid.Empty)
+            {
+                throw new ArgumentException("El UsuarioId no puede ser vacío.");
+            }
+
+            _usuarioId = value;
+        }
     }
 }
