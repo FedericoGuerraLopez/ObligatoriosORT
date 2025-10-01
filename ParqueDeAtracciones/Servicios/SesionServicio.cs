@@ -30,4 +30,9 @@ public class SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion) : 
         Sesion sesion = repoSesion.ObtenerPorToken(guid) ?? throw new KeyNotFoundException("Sesión no encontrada");
         repoSesion.Eliminar(sesion);
     }
+
+    public bool EsValida(Guid token)
+    {
+        return repoSesion.ObtenerPorToken(token) is not null;
+    }
 }

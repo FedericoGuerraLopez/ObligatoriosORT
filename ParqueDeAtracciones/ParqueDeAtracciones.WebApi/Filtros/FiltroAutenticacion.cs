@@ -26,7 +26,7 @@ public class FiltroAutenticacion : Attribute, IAuthorizationFilter
 
             // 3. Usar el servicio de sesión para validar
             var servicioSesion = ObtenerServicioSesion(context);
-            bool esCorrecto = servicioSesion.EsValida(tokenParseado);
+            var esCorrecto = servicioSesion.EsValida(tokenParseado);
 
             if (!esCorrecto)
             {
@@ -41,4 +41,3 @@ public class FiltroAutenticacion : Attribute, IAuthorizationFilter
             return servicio ?? throw new InvalidOperationException("No se pudo resolver ISesionServicio");
         }
     }
-}
