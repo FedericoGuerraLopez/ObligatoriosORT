@@ -68,4 +68,10 @@ public class TicketTests
         var ticket = new Ticket();
         Assert.AreNotEqual(Guid.Empty, ticket.Id);
     }
+
+    [TestMethod]
+    public void NuevoTicket_CuandoTipoEsGeneral_EntoncesEventoTematicoDebeSerNull()
+    {
+        throw new NotImplementedException();
+    }
 }
