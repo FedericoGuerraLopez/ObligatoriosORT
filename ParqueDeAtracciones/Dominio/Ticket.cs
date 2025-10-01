@@ -28,7 +28,7 @@ public class Ticket
         set => _id = value;
     }
 
-    public string? Tipo
+    public string Tipo
     {
         get => _tipo;
         set
@@ -41,7 +41,12 @@ public class Ticket
             var tiposPosibles = new[] { "General", "Evento Especial" };
             if(!tiposPosibles.Contains(value))
             {
-                throw new ArgumentException("El tipo no puede ser uno distinto a: General");
+                throw new ArgumentException("El tipo no puede ser uno distinto a: General o Evento Especial");
+            }
+
+            if(value == "Evento Especial" && _eventoTematico == null)
+            {
+                throw new InvalidOperationException("Debe asignar un EventoTematico antes de cambiar el tipo a Evento Especial");
             }
 
             if(value == "General" && _eventoTematico != null)

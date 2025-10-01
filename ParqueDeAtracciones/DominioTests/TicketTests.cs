@@ -131,8 +131,10 @@ public class TicketTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
     public void NuevoTicket_CuandoCambioAEventoEspecialSinEventoTematico_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var ticket = new Ticket();
+        ticket.Tipo = "Evento Especial";
     }
 }
