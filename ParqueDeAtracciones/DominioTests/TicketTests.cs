@@ -72,6 +72,8 @@ public class TicketTests
     [TestMethod]
     public void NuevoTicket_CuandoTipoEsGeneral_EntoncesEventoTematicoDebeSerNull()
     {
-        throw new NotImplementedException();
+        var ticket = new Ticket();
+        ticket.Tipo = "General";
+        Assert.IsNull(ticket.EventoTematico);
     }
 }

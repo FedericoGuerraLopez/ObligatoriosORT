@@ -5,11 +5,13 @@ public class Ticket
     private Guid _id;
     private string _tipo;
     private DateTime _fechaDeVisita;
+    private EventoTematico? _eventoTematico;
     public Ticket()
     {
         _id = Guid.NewGuid();
         _tipo = "General";
         _fechaDeVisita = DateTime.Now;
+        _eventoTematico = null;
     }
 
     public Guid Id
@@ -49,6 +51,21 @@ public class Ticket
             }
 
             _fechaDeVisita = value;
+        }
+    }
+
+    public EventoTematico? EventoTematico
+    {
+        get => _eventoTematico;
+        set
+        {
+            _eventoTematico = _tipo switch
+            {
+                "General" when value != null => throw new InvalidOperationException("Un ticket de tipo General no puede tener un EventoTematico asignado"),
+                "Evento Especial" when value == null => throw new InvalidOperationException("Un ticket de tipo Evento Especial debe tener un EventoTematico asignado"),
+                _ => value
+            };
+            _eventoTematico = value;
         }
     }
 }
