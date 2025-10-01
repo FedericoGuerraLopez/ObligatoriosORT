@@ -129,4 +129,10 @@ public class TicketTests
         Assert.AreEqual(fecha, ticket.FechaDeVisita);
         Assert.AreEqual(eventoTematico, ticket.EventoTematico);
     }
+
+    [TestMethod]
+    public void NuevoTicket_CuandoCambioAEventoEspecialSinEventoTematico_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
