@@ -60,4 +60,23 @@ public class SesionTests
         var s = new Sesion();
         s.UsuarioId = Guid.Empty;
     }
+
+    [TestMethod]
+    public void Getter_Setter_Token_RespetaAsignacionValida()
+    {
+        var s = new Sesion();
+        var t = Guid.NewGuid();
+
+        s.Token = t;
+
+        Assert.AreEqual(t, s.Token);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Setter_Token_Empty_Lanza()
+    {
+        var s = new Sesion();
+        s.Token = Guid.Empty;
+    }
 }
