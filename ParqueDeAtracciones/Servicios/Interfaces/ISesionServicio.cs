@@ -8,4 +8,6 @@ public interface ISesionServicio
     public void Logout(Guid guid);
 
     public bool EsValida(Guid token);
+
+    public string ObtenerRolPorSession(Guid token);
 }

@@ -11,9 +11,7 @@ public class FiltroAutorizacion : Attribute, IAuthorizationFilter
     public FiltroAutorizacion(params Type[] rolesPermitidos)
     {
         if (rolesPermitidos is null || rolesPermitidos.Length == 0)
-        {
             throw new ArgumentException("Debe indicar al menos un rol permitido");
-        }
 
         _rolesPermitidos = rolesPermitidos;
     }
@@ -25,20 +23,20 @@ public class FiltroAutorizacion : Attribute, IAuthorizationFilter
 
         if (string.IsNullOrEmpty(token) || !Guid.TryParse(token, out Guid tokenParseado))
         {
-            context.Result = new ObjectResult("Token inválido");
+            context.Result = new ObjectResult("Token inválido") { StatusCode = 401 };
             return;
         }
 
         // 2. Obtener el servicio de sesión
         var servicioSesion = ObtenerServicioSesion(context);
-        string rolUsuario = servicioSesion.ObtenerRolPorSession(tokenParseado);
+        var rolUsuario = servicioSesion.ObtenerRolPorSession(tokenParseado);
 
         // 3. Comparar con los roles permitidos
         var autorizado = _rolesPermitidos.Any(r => r.Name == rolUsuario);
 
         if (!autorizado)
         {
-            context.Result = new ObjectResult("Acceso denegado: rol no autorizado");
+            context.Result = new ObjectResult("Acceso denegado: rol no autorizado") { StatusCode = 403 };
         }
     }
 

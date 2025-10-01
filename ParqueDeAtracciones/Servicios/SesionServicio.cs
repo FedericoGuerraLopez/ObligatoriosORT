@@ -35,4 +35,10 @@ public class SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion) : 
     {
         return repoSesion.ObtenerPorToken(token) is not null;
     }
+
+    public string ObtenerRolPorSession(Guid token)
+    {
+        Sesion sesion = repoSesion.ObtenerPorToken(token);
+        return sesion.RolPrincipal.Nombre;
+    }
 }

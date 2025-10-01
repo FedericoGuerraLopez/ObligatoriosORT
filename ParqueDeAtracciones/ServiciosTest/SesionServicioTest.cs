@@ -110,7 +110,6 @@ public class SesionServicioTest
         repoSesion.VerifyAll();
     }
 
-
     [TestMethod]
     public void ObtenerRolPorSession_DevuelveNombreDelRol_CuandoLaSesionExiste()
     {
@@ -131,5 +130,4 @@ public class SesionServicioTest
         Assert.AreEqual(nameof(RolAdministrador), nombreRol); // "RolAdministrador" con tu modelo actual
         repoSesion.VerifyAll();
     }
-
 }
