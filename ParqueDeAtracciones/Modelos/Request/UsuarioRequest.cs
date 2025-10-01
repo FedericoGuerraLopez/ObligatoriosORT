@@ -1,0 +1,54 @@
+using Dominio;
+
+namespace Modelos.Request;
+
+public class UsuarioRequest(string nombre, string apellido, string email, string contrasena, List<RolRequest> roles)
+{
+    private string Nombre { get; } = nombre;
+    private string Apellido { get; } = apellido;
+    private string Email { get; } = email;
+    private string Contrasena { get; } = contrasena;
+
+    private List<RolRequest> Roles { get; } = roles;
+
+    public Usuario ToEntity()
+    {
+        var usuarioDominio = new Usuario(Nombre, Apellido, Email, Contrasena);
+        for(var i = 0; i < Roles.Count; i++)
+        {
+            Rol? rol = ConvertirRol(Roles[i]);
+            usuarioDominio.AgregarRol(rol);
+        }
+
+        return usuarioDominio;
+    }
+
+    private Rol? ConvertirRol(RolRequest rol)
+    {
+        Rol? rolDominio = null;
+        if(rol.Nombre.Equals("RolAdministrador"))
+        {
+            rolDominio = new RolAdministrador();
+        }
+        else if(rol.Nombre.Equals("RolOperadorDeAtracciones"))
+        {
+            rolDominio = new RolOperadorDeAtracciones();
+        }
+        else
+        {
+            DateTime? fecha = rol.Fecha;
+            var membresia = rol.NivelMembresia;
+            if(string.IsNullOrEmpty(membresia))
+            {
+                throw new ArgumentException("El rol Visitante requiere nivel de membresía");
+            }
+
+            if(fecha != null)
+            {
+                rolDominio = new RolVisitante(fecha.Value, membresia);
+            }
+        }
+
+        return rolDominio;
+    }
+}

@@ -6,11 +6,12 @@ using ParqueDeAtracciones.WebApi.Controllers;
 using Servicios.Interfaces;
 
 namespace APITest;
+
 [TestClass]
 public class FechaHoraControllerTest
 {
-    private static Mock<IFechaHoraServicio> _fechaMock = new Mock<IFechaHoraServicio>(MockBehavior.Strict);
-    private FechaHoraController _controllerFecha = new FechaHoraController(_fechaMock.Object);
+    private static Mock<IFechaHoraServicio> _fechaMock = new(MockBehavior.Strict);
+    private FechaHoraController _controllerFecha = new(_fechaMock.Object);
     private FechaHoraRequest _request = null!;
     private FechaHoraResponse _response = null!;
 
@@ -32,7 +33,7 @@ public class FechaHoraControllerTest
         _fechaMock.Setup(s => s.LaHoraEsConfigurada()).Returns(true);
 
         // Act
-        var resp = _controllerFecha.ObtenerFechaHoraActual();
+        IActionResult resp = _controllerFecha.ObtenerFechaHoraActual();
 
         // Assert
         var ok = resp as OkObjectResult;
@@ -55,7 +56,7 @@ public class FechaHoraControllerTest
         _fechaMock.Setup(s => s.ConfigurarFechaHora(esperado.ToString()));
 
         // Act
-        var resp = _controllerFecha.ConfigurarFechaHora(_request);
+        IActionResult resp = _controllerFecha.ConfigurarFechaHora(_request);
 
         // Assert
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));

@@ -2,14 +2,14 @@ namespace Dominio;
 
 public class Atraccion
 {
+    private int _aforoActual;
+    private int _cantidadIncidencias;
+    private int _capacidadMaxima;
+    private string? _descripcion;
+    private int _edadMinima;
     private Guid? _id;
     private string? _nombre;
     private string? _tipo;
-    private int _edadMinima;
-    private int _capacidadMaxima;
-    private int _aforoActual;
-    private string? _descripcion;
-    private int _cantidadIncidencias;
 
     public Atraccion()
     {
@@ -23,7 +23,8 @@ public class Atraccion
         _cantidadIncidencias = 0;
     }
 
-    public Atraccion(string? nombre, string? tipo, int edadMinima, int aforoActual, int capacidadMaxima, string? descripcion, int cantidadIncidencias)
+    public Atraccion(string? nombre, string? tipo, int edadMinima, int aforoActual, int capacidadMaxima,
+        string? descripcion, int cantidadIncidencias)
     {
         _id = Guid.NewGuid();
         _nombre = nombre;
@@ -70,7 +71,8 @@ public class Atraccion
             var tiposPosibles = new[] { "Montaña rusa", "Simulador", "Espectaculo", "Zona interactiva" };
             if(!tiposPosibles.Contains(value))
             {
-                throw new ArgumentException("El tipo no puede ser uno distinto a: Montaña rusa, Simulador, Espectaculo, Zona interactiva.");
+                throw new ArgumentException(
+                    "El tipo no puede ser uno distinto a: Montaña rusa, Simulador, Espectaculo, Zona interactiva.");
             }
 
             _tipo = value;

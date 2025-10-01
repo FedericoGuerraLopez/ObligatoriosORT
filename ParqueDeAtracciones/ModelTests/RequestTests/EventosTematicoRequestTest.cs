@@ -1,3 +1,4 @@
+using Dominio;
 using Modelos.Request;
 
 namespace ModelTests.RequestTests;
@@ -9,7 +10,7 @@ public class EventosTematicoRequestTest
     public void ConstructorNoVacio_CreaEventoTematicoRequestCorrectamente()
     {
         var nombre = "Evento Hombre percha";
-        var fechaHora = DateTime.Today;
+        DateTime fechaHora = DateTime.Today;
         var costoAdicional = 333;
         var aforo = 321;
         var resultado = new EventosTematicosRequest(nombre, fechaHora, aforo, costoAdicional, []);
@@ -24,11 +25,15 @@ public class EventosTematicoRequestTest
     public void ToEntity_DevuelveCorrectamente()
     {
         var nombre = "Evento Hombre percha";
-        var fechaHora = DateTime.Today;
+        DateTime fechaHora = DateTime.Today;
         var costoAdicional = 333;
         var aforo = 321;
         var evento = new EventosTematicosRequest(nombre, fechaHora, aforo, costoAdicional, []);
-        var resultado = evento.ToEntity();
+        evento.Nombre = nombre;
+        evento.FechaHora = fechaHora;
+        evento.CostoAdicional = costoAdicional;
+        evento.Aforo = aforo;
+        EventoTematico resultado = evento.ToEntity();
         Assert.AreEqual(nombre, resultado.Nombre);
         Assert.AreEqual(fechaHora, resultado.FechaHora);
         Assert.AreEqual(costoAdicional, resultado.CostoAdicional);

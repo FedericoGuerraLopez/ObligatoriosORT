@@ -10,15 +10,24 @@ namespace APITest;
 [TestClass]
 public class AtraccionControllerTest
 {
-    private static Mock<IAtraccionServicio> _atraccionMock = new Mock<IAtraccionServicio>(MockBehavior.Strict);
-    private AtraccionRequest _atraccionRequest = null!;
-    private ControllerAtraccion _controllerAtraccion = new ControllerAtraccion(_atraccionMock.Object);
+    private static Mock<IAtraccionServicio> _atraccionMock = new(MockBehavior.Strict);
     private Atraccion _atraccion = null!;
+    private AtraccionRequest _atraccionRequest = null!;
+    private ControllerAtraccion _controllerAtraccion = new(_atraccionMock.Object);
+
     [TestInitialize]
     public void OnInitialized()
     {
         _atraccionMock = new Mock<IAtraccionServicio>(MockBehavior.Strict);
-        _atraccionRequest = new AtraccionRequest { Nombre = "Subi baja supremo", Tipo = "subi baja", Descripcion = "supermo", CapacidadMaxima = 2, EdadMinima = 100, AforoActual = 0 };
+        _atraccionRequest = new AtraccionRequest
+        {
+            Nombre = "Subi baja supremo",
+            Tipo = "subi baja",
+            Descripcion = "supermo",
+            CapacidadMaxima = 2,
+            EdadMinima = 100,
+            AforoActual = 0
+        };
         _controllerAtraccion = new ControllerAtraccion(_atraccionMock.Object);
         _atraccion = new Atraccion();
     }
@@ -28,8 +37,8 @@ public class AtraccionControllerTest
     {
         var ret = Guid.NewGuid();
         _atraccionMock.Setup(logic => logic.AgregarAtraccion(It.IsAny<Atraccion>())).Returns(ret);
-        var controllerResponde = _controllerAtraccion.AgregarAtraccion(_atraccionRequest);
-        var result = controllerResponde;
+        IActionResult? controllerResponde = _controllerAtraccion.AgregarAtraccion(_atraccionRequest);
+        IActionResult? result = controllerResponde;
         Assert.IsInstanceOfType(result, typeof(CreatedResult));
     }
 
@@ -38,7 +47,7 @@ public class AtraccionControllerTest
     {
         var borrar = Guid.NewGuid();
         _atraccionMock.Setup(s => s.EliminarAtraccion(borrar));
-        var resp = _controllerAtraccion.EliminarAtraccion(borrar);
+        IActionResult? resp = _controllerAtraccion.EliminarAtraccion(borrar);
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));
     }
 
@@ -47,7 +56,7 @@ public class AtraccionControllerTest
     {
         var id = Guid.NewGuid();
         _atraccionMock.Setup(logic => logic.ObtenerAtraccion(It.IsAny<Guid>())).Returns(_atraccion);
-        var controllerResponde = _controllerAtraccion.ObtenerAtraccion(id);
+        IActionResult? controllerResponde = _controllerAtraccion.ObtenerAtraccion(id);
         var result = controllerResponde as ObjectResult;
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
     }
@@ -56,8 +65,8 @@ public class AtraccionControllerTest
     public void ObtenerAtracciones_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
         _atraccionMock.Setup(logic => logic.ObtenerAtracciones()).Returns([_atraccion]);
-        var controllerResponde = _controllerAtraccion.ObtenerAtracciones();
-        var result = controllerResponde;
+        IActionResult? controllerResponde = _controllerAtraccion.ObtenerAtracciones();
+        IActionResult? result = controllerResponde;
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
     }
 
@@ -66,7 +75,7 @@ public class AtraccionControllerTest
     {
         var id = Guid.NewGuid();
         _atraccionMock.Setup(s => s.ModificarAtraccion(id, It.IsAny<Atraccion>())).Verifiable();
-        var controllerResponde = _controllerAtraccion.ActualizarAtraccion(id, _atraccionRequest);
+        IActionResult? controllerResponde = _controllerAtraccion.ActualizarAtraccion(id, _atraccionRequest);
         Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
     }
 
@@ -76,7 +85,7 @@ public class AtraccionControllerTest
         var id = Guid.NewGuid();
         _atraccionMock.Setup(s => s.ObtenerAforoActual(id)).Returns(0);
 
-        var response = _controllerAtraccion.ObtenerAforoActual(id);
+        IActionResult? response = _controllerAtraccion.ObtenerAforoActual(id);
         var ok = response as OkObjectResult;
         Assert.IsNotNull(ok);
         Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
@@ -89,7 +98,7 @@ public class AtraccionControllerTest
     {
         var id = Guid.NewGuid();
         _atraccionMock.Setup(s => s.ObtenerCapacidadRestanteActual(id)).Returns(2);
-        var response = _controllerAtraccion.ObtenerCapacidadRestanteActual(id);
+        IActionResult? response = _controllerAtraccion.ObtenerCapacidadRestanteActual(id);
         var ok = response as OkObjectResult;
         Assert.IsNotNull(ok);
         Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
@@ -101,7 +110,7 @@ public class AtraccionControllerTest
     {
         var id = Guid.NewGuid();
         _atraccionMock.Setup(s => s.ObtenerCantidadDeIncidencias(id)).Returns(0);
-        var response = _controllerAtraccion.ObtenerCantIncidencias(id);
+        IActionResult? response = _controllerAtraccion.ObtenerCantIncidencias(id);
         var ok = response as OkObjectResult;
         Assert.IsNotNull(ok);
         Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
@@ -114,7 +123,7 @@ public class AtraccionControllerTest
         var id = Guid.NewGuid();
         _atraccionMock.Setup(s => s.AgregarIncidenciaPorID(id));
 
-        var resp = _controllerAtraccion.AgregarIncidenciaPorID(id);
+        IActionResult? resp = _controllerAtraccion.AgregarIncidenciaPorID(id);
 
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));
     }
@@ -126,7 +135,7 @@ public class AtraccionControllerTest
 
         _atraccionMock.Setup(s => s.EliminarIncidenciaPorID(id));
 
-        var resp = _controllerAtraccion.EliminarIncidenciaPorID(id);
+        IActionResult? resp = _controllerAtraccion.EliminarIncidenciaPorID(id);
 
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));
     }
@@ -137,7 +146,7 @@ public class AtraccionControllerTest
         var id = Guid.NewGuid();
         _atraccionMock.Setup(s => s.ModificarAforoActual(id, It.IsAny<Atraccion>())).Verifiable();
 
-        var resp = _controllerAtraccion.ModificarAforoAtraccionPorID(id, _atraccionRequest);
+        IActionResult? resp = _controllerAtraccion.ModificarAforoAtraccionPorID(id, _atraccionRequest);
 
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));
         _atraccionMock.Verify(s => s.ModificarAforoActual(id, It.IsAny<Atraccion>()), Times.Once);
