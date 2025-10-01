@@ -32,6 +32,14 @@ public class Ticket
     public DateTime FechaDeVisita
     {
         get => _fechaDeVisita;
-        set => _fechaDeVisita = value;
+        set
+        {
+            if(value == default)
+            {
+                throw new ArgumentException("La fecha de visita no puede ser valor default.");
+            }
+
+            _fechaDeVisita = value;
+        }
     }
 }

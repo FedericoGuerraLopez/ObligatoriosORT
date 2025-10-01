@@ -54,8 +54,11 @@ public class TicketTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void NuevoTicket_CuandoAgregoFechaValorDefault_EntoncesLanzoExcepcion()
     {
-        throw new NotImplementedException();
+        var ticket = new Ticket();
+        var fecha = default(DateTime);
+        ticket.FechaDeVisita = fecha;
     }
 }
