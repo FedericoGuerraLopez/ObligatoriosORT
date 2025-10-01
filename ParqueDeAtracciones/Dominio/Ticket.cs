@@ -17,9 +17,9 @@ public class Ticket
     public Ticket(string? tipo, DateTime fechaDeVisita, EventoTematico? eventoTematico)
     {
         Id = Guid.NewGuid();
+        EventoTematico = eventoTematico;
         Tipo = tipo;
         FechaDeVisita = fechaDeVisita;
-        EventoTematico = eventoTematico;
     }
 
     public Guid Id

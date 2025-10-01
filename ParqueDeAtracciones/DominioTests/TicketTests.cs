@@ -32,10 +32,11 @@ public class TicketTests
     [TestMethod]
     public void NuevoTicket_CuandoTipoEsEventoEspecial_EntoncesAsignarCorrectamente()
     {
-        var ticket = new Ticket();
-        var tipoEsperado = "Evento Especial";
-        ticket.Tipo = "Evento Especial";
-        Assert.AreEqual(tipoEsperado, ticket.Tipo);
+        var tipo = "Evento Especial";
+        var fecha = DateTime.Now;
+        var eventoTematico = new EventoTematico();
+        var ticket = new Ticket(tipo, fecha, eventoTematico);
+        Assert.AreEqual(tipo, ticket.Tipo);
     }
 
     [TestMethod]
@@ -90,10 +91,10 @@ public class TicketTests
     [TestMethod]
     public void NuevoTicket_CuandoTipoEsEventoEspecial_EntoncesDebeAceptarEventoTematico()
     {
-        var ticket = new Ticket();
+        var tipo = "Evento Especial";
+        var fecha = DateTime.Now;
         var eventoTematico = new EventoTematico();
-        ticket.Tipo = "Evento Especial";
-        ticket.EventoTematico = eventoTematico;
+        var ticket = new Ticket(tipo, fecha, eventoTematico);
         Assert.IsNotNull(ticket.EventoTematico);
         Assert.AreEqual(eventoTematico, ticket.EventoTematico);
     }
