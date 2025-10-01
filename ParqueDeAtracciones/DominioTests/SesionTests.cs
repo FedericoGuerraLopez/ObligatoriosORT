@@ -79,4 +79,23 @@ public class SesionTests
         var s = new Sesion();
         s.Token = Guid.Empty;
     }
+
+    [TestMethod]
+    public void Getter_Setter_RolPrincipal_RespetaAsignacionValida()
+    {
+        var s = new Sesion();
+        var rol = new RolVisitante();
+
+        s.RolPrincipal = rol;
+
+        Assert.AreSame(rol, s.RolPrincipal);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void Setter_RolPrincipal_Null_Lanza()
+    {
+        var s = new Sesion();
+        s.RolPrincipal = null!;
+    }
 }
