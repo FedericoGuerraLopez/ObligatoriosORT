@@ -117,4 +117,10 @@ public class TicketTests
         ticket.EventoTematico = eventoTematico;
         ticket.Tipo = "General";
     }
+
+    [TestMethod]
+    public void NuevoTicket_ConstructorConParametros_EntoncesAsignarCorrectamenteYCreaTicket()
+    {
+        throw new NotImplementedException();
+    }
 }
