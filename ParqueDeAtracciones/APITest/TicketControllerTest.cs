@@ -40,4 +40,10 @@ public class TicketControllerTest
         Assert.IsInstanceOfType(respuestaController, typeof(CreatedResult));
         Assert.AreEqual(qrEsperadoRetorno, ((CreatedResult)respuestaController).Value);
     }
+
+    [TestMethod]
+    public void EliminarTicket_LlamaCorrectamenteAlServicio_EntoncesLoEliminaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
