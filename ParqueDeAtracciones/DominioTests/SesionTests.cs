@@ -34,12 +34,14 @@ public class SesionTests
     }
 
    [TestMethod]
-    public void Ctor_ParametroVacio_PermiteObjetoSinValores()
+    public void Ctor_ParametroVacio_CreaDefault()
     {
-        var sesion = new Sesion();
-        Assert.AreEqual(Guid.Empty, sesion.UsuarioId);
-        Assert.IsNull(sesion.RolPrincipal);
-        Assert.AreNotEqual(Guid.Empty, sesion.Token);
+        var s = new Sesion();
+
+        Assert.AreNotEqual(Guid.Empty, s.Token);
+        Assert.AreNotEqual(Guid.Empty, s.UsuarioId);
+        Assert.IsNotNull(s.RolPrincipal);
+        Assert.IsInstanceOfType(s.RolPrincipal, typeof(RolVisitante));
     }
 
     [TestMethod]

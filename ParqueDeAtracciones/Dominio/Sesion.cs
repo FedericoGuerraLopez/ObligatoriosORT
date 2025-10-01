@@ -4,7 +4,7 @@ public class Sesion
 {
     private Guid _token;
     private Guid _usuarioId;
-    public Rol RolPrincipal { get; set; } = null!;
+    private Rol _rolPrincipal = null!;
 
     public Sesion(Guid usuarioId, Rol rolPrincipal)
     {
@@ -15,6 +15,9 @@ public class Sesion
 
     public Sesion()
     {
+        _token = Guid.NewGuid();
+        _usuarioId = Guid.NewGuid();
+        _rolPrincipal = new RolVisitante();
     }
 
     public Guid UsuarioId
@@ -42,6 +45,16 @@ public class Sesion
             }
 
             _token = value;
+        }
+    }
+
+    public Rol RolPrincipal
+    {
+        get => _rolPrincipal;
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value, nameof(RolPrincipal));
+            _rolPrincipal = value;
         }
     }
 }
