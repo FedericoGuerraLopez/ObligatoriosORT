@@ -1,0 +1,55 @@
+using DataAccess.Repositorios.Interfaces;
+using Dominio;
+
+namespace DataAccess.Repositorios;
+
+[TestClass]
+public class RepoAtraccion
+{
+    private Atraccion? _atraccion;
+    private RepoAtraccion _repoAtraccion;
+    private ContextoSQL? _contexto;
+    private InMemoryContextoSQLFactory? _contextFactory;
+    private string? _nombreAtraccion;
+    private string? _tipoAtraccion;
+    private int _edadMinima;
+    private int _capacidadMaxima;
+    private int _aforoActual;
+    private string? _descripcion;
+    private int _cantidadIncidencias;
+
+    [TestInitialize]
+    public void Inicializar()
+    {
+        _contextFactory = new InMemoryContextoSQLFactory();
+        _contexto = _contextFactory.CreateContextoDB();
+        _repoAtraccion = new RepoAtraccion(_contexto);
+
+        _nombreAtraccion = "Salton en el End";
+        _tipoAtraccion = "Parkour";
+        _edadMinima = 18;
+        _capacidadMaxima = 15;
+        _aforoActual = 5;
+        _descripcion = "Parkour de minecraft";
+        _cantidadIncidencias = 0;
+
+        _atraccion = new Atraccion(_nombreAtraccion, _tipoAtraccion, _edadMinima, _aforoActual, _capacidadMaxima,
+            _descripcion, _cantidadIncidencias);
+    }
+
+    [TestCleanup]
+    public void Limpieza()
+    {
+        _contexto?.Database.EnsureDeleted();
+    }
+
+    [TestMethod]
+    public void AgregarAtraccion_CuandoAtraccionEsValida_EntoncesAgregaAtraccion()
+    {
+        _repoAtraccion?.AgregarAtraccion(_atraccion!);
+        List<Atraccion>? atracciones = _repoAtraccion?.ObtenerAtracciones();
+        Assert.IsNotNull(atracciones);
+        Assert.AreEqual(atracciones.Count, 1);
+        Assert.AreEqual(atracciones.First().Id, _atraccion!.Id);
+    }
+}
