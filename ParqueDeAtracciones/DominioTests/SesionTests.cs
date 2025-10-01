@@ -41,4 +41,23 @@ public class SesionTests
         Assert.IsNull(sesion.RolPrincipal);
         Assert.AreNotEqual(Guid.Empty, sesion.Token);
     }
+
+    [TestMethod]
+    public void Getter_Setter_UsuarioId_RespetaAsignacionValida()
+    {
+        var s = new Sesion();
+        var nuevo = Guid.NewGuid();
+
+        s.UsuarioId = nuevo;
+
+        Assert.AreEqual(nuevo, s.UsuarioId);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Setter_UsuarioId_Empty_Lanza()
+    {
+        var s = new Sesion();
+        s.UsuarioId = Guid.Empty;
+    }
 }
