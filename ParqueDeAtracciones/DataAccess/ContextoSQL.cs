@@ -1,9 +1,10 @@
+using System.Diagnostics.CodeAnalysis;
 using Dominio;
 using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess;
 
-[System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[ExcludeFromCodeCoverage]
 public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(options)
 {
     public DbSet<Atraccion>? Atracciones { get; set; }

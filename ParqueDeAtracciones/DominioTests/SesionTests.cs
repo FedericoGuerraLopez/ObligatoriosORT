@@ -1,6 +1,7 @@
 using Dominio;
 
 namespace DominioTests;
+
 [TestClass]
 public class SesionTests
 {
@@ -33,7 +34,7 @@ public class SesionTests
         Assert.AreSame(nuevoRol, sesion.RolPrincipal);
     }
 
-   [TestMethod]
+    [TestMethod]
     public void Ctor_ParametroVacio_CreaDefault()
     {
         var s = new Sesion();
