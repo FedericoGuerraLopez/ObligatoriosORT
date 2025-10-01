@@ -90,6 +90,11 @@ public class TicketTests
     [TestMethod]
     public void NuevoTicket_CuandoTipoEsEventoEspecial_EntoncesDebeAceptarEventoTematico()
     {
-        throw new NotImplementedException();
+        var ticket = new Ticket();
+        var eventoTematico = new EventoTematico();
+        ticket.Tipo = "Evento Especial";
+        ticket.EventoTematico = eventoTematico;
+        Assert.IsNotNull(ticket.EventoTematico);
+        Assert.AreEqual(eventoTematico, ticket.EventoTematico);
     }
 }
