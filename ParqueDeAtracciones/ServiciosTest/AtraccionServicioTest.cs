@@ -9,8 +9,8 @@ namespace ServiciosTest;
 public class AtraccionServicioTest
 {
     private static Mock<IRepoAtraccion> _atraccionRepositorio = null!;
-    private AtraccionServicio _atraccionServicio = null!;
     private Atraccion _atraccion = null!;
+    private AtraccionServicio _atraccionServicio = null!;
 
     [TestInitialize]
     public void OnInitialized()
@@ -34,8 +34,7 @@ public class AtraccionServicioTest
     [TestMethod]
     public void AgregarAtraccion_CuandoAtraccionEsNull_TiraExcepcionArgumentNullException()
     {
-        Assert.ThrowsException<ArgumentNullException>(
-            () => _atraccionServicio.AgregarAtraccion(null!));
+        Assert.ThrowsException<ArgumentNullException>(() => _atraccionServicio.AgregarAtraccion(null!));
         _atraccionRepositorio.Verify(r => r.AgregarAtraccion(It.IsAny<Atraccion>()), Times.Never);
     }
 
@@ -45,8 +44,7 @@ public class AtraccionServicioTest
         _atraccionRepositorio
             .Setup(r => r.NombreEnUso(_atraccion.Nombre))
             .Returns(true);
-        Assert.ThrowsException<ArgumentException>(
-            () => _atraccionServicio.AgregarAtraccion(_atraccion));
+        Assert.ThrowsException<ArgumentException>(() => _atraccionServicio.AgregarAtraccion(_atraccion));
         _atraccionRepositorio.Verify(r => r.AgregarAtraccion(It.IsAny<Atraccion>()), Times.Never);
         _atraccionRepositorio.Verify(r => r.NombreEnUso(_atraccion.Nombre), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
@@ -79,8 +77,7 @@ public class AtraccionServicioTest
 
         _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
 
-        Assert.ThrowsException<KeyNotFoundException>(
-            () => _atraccionServicio.ObtenerAtraccion(idAtraccion));
+        Assert.ThrowsException<KeyNotFoundException>(() => _atraccionServicio.ObtenerAtraccion(idAtraccion));
 
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
@@ -146,8 +143,8 @@ public class AtraccionServicioTest
 
         _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
 
-        Assert.ThrowsException<KeyNotFoundException>(
-            () => _atraccionServicio.ObtenerCapacidadRestanteActual(idAtraccion));
+        Assert.ThrowsException<KeyNotFoundException>(() =>
+            _atraccionServicio.ObtenerCapacidadRestanteActual(idAtraccion));
 
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
@@ -170,8 +167,8 @@ public class AtraccionServicioTest
 
         _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
 
-        Assert.ThrowsException<KeyNotFoundException>(
-            () => _atraccionServicio.ObtenerCantidadDeIncidencias(idAtraccion));
+        Assert.ThrowsException<KeyNotFoundException>(() =>
+            _atraccionServicio.ObtenerCantidadDeIncidencias(idAtraccion));
 
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
@@ -194,8 +191,7 @@ public class AtraccionServicioTest
 
         _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
 
-        Assert.ThrowsException<KeyNotFoundException>(
-            () => _atraccionServicio.AgregarIncidenciaPorID(idAtraccion));
+        Assert.ThrowsException<KeyNotFoundException>(() => _atraccionServicio.AgregarIncidenciaPorID(idAtraccion));
 
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
@@ -219,8 +215,7 @@ public class AtraccionServicioTest
 
         _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
 
-        Assert.ThrowsException<KeyNotFoundException>(
-            () => _atraccionServicio.EliminarIncidenciaPorID(idAtraccion));
+        Assert.ThrowsException<KeyNotFoundException>(() => _atraccionServicio.EliminarIncidenciaPorID(idAtraccion));
 
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
@@ -231,8 +226,8 @@ public class AtraccionServicioTest
     {
         var idAtraccion = Guid.NewGuid();
         _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
-        Assert.ThrowsException<KeyNotFoundException>(
-            () => _atraccionServicio.ModificarAforoActual(idAtraccion, _atraccion));
+        Assert.ThrowsException<KeyNotFoundException>(() =>
+            _atraccionServicio.ModificarAforoActual(idAtraccion, _atraccion));
 
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
@@ -242,7 +237,7 @@ public class AtraccionServicioTest
     public void ModificarAforoActual_LlamaAlRepositorioCorrectamente_ModificaCorrectamenteElAforo()
     {
         var idAtraccion = Guid.NewGuid();
-        var atraccionNuevoAforo = new Atraccion() { AforoActual = 10 };
+        var atraccionNuevoAforo = new Atraccion { AforoActual = 10 };
         var aforoAntesDeModificar = _atraccion.AforoActual;
         _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
 
@@ -258,8 +253,8 @@ public class AtraccionServicioTest
     {
         var idAtraccion = Guid.NewGuid();
         _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
-        Assert.ThrowsException<KeyNotFoundException>(
-            () => _atraccionServicio.ModificarAtraccion(idAtraccion, _atraccion));
+        Assert.ThrowsException<KeyNotFoundException>(() =>
+            _atraccionServicio.ModificarAtraccion(idAtraccion, _atraccion));
 
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
