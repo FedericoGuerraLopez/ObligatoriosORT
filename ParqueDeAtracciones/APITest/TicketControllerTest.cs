@@ -44,6 +44,10 @@ public class TicketControllerTest
     [TestMethod]
     public void EliminarTicket_LlamaCorrectamenteAlServicio_EntoncesLoEliminaCorrectamente()
     {
-        throw new NotImplementedException();
+        var idTicketBorrar = Guid.NewGuid();
+        _ticketServicioMock.Setup(metodoInterfaz => metodoInterfaz.EliminarTicket(idTicketBorrar));
+        IActionResult? respuestaController = _ticketController.EliminarTicket(idTicketBorrar);
+        Assert.IsInstanceOfType(respuestaController, typeof(NoContentResult));
+        _ticketServicioMock.Verify(u => u.EliminarTicket(idTicketBorrar), Times.Once);
     }
 }

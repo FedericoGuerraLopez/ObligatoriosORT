@@ -4,6 +4,8 @@ using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
 
+[ApiController]
+[Route("tickets")]
 public class TicketController(ITicketServicio ticketServicio) : ControllerBase
 {
     [HttpPost]
@@ -11,5 +13,12 @@ public class TicketController(ITicketServicio ticketServicio) : ControllerBase
     {
         Guid qr = ticketServicio.CrearTicket(ticket.ToEntity());
         return Created(string.Empty, qr);
+    }
+
+    [HttpDelete("{qrTicket}")]
+    public IActionResult EliminarTicket([FromRoute] Guid qrTicket)
+    {
+        ticketServicio.EliminarTicket(qrTicket);
+        return NoContent();
     }
 }
