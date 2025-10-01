@@ -47,6 +47,8 @@ public class FiltroAutorizacion : Attribute, IAuthorizationFilter
             context.Result = new StatusCodeResult(403);
             return;
         }
+
+        context.HttpContext.Items.Add("usuario", servicioSesion.ObtenerUsuarioIdPorToken(tokenParseado));
     }
 
     private ISesionServicio ObtenerServicioSesion(AuthorizationFilterContext context)
