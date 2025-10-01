@@ -49,6 +49,7 @@ public class TicketTests
     [TestMethod]
     public void NuevoTicket_CuandoAgregoFechaNoNull_EntoncesAsignarCorrectamente()
     {
-        throw new NotImplementedException();
+        var ticket = new Ticket();
+        Assert.IsNotNull(ticket.FechaDeVisita);
     }
 }

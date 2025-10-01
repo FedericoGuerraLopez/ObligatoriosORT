@@ -3,6 +3,7 @@ namespace Dominio;
 public class Ticket
 {
     private string _tipo;
+    private DateTime _fechaDeVisita;
     public Ticket()
     {
         _tipo = "General";
@@ -26,5 +27,11 @@ public class Ticket
 
             _tipo = value;
         }
+    }
+
+    public DateTime FechaDeVisita
+    {
+        get => _fechaDeVisita;
+        set => _fechaDeVisita = value;
     }
 }
