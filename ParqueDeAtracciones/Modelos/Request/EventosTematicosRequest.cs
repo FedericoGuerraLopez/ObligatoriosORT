@@ -21,7 +21,7 @@ public class EventosTematicosRequest(
 
     public EventoTematico ToEntity()
     {
-        var lista = atracciones.Select(atraccion => atraccion.ToEntity()).ToList();
+        var lista = Atracciones.Select(atraccion => atraccion.ToEntity()).ToList();
         var evento = new EventoTematico(Nombre, FechaHora, Aforo, CostoAdicional);
         foreach(var atraccion in lista)
         {
