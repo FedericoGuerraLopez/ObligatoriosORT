@@ -52,4 +52,10 @@ public class TicketTests
         var ticket = new Ticket();
         Assert.IsNotNull(ticket.FechaDeVisita);
     }
+
+    [TestMethod]
+    public void NuevoTicket_CuandoAgregoFechaValorDefault_EntoncesLanzoExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
