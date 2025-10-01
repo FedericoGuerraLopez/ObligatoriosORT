@@ -134,23 +134,26 @@ public class SesionServicioTest
     [TestMethod]
     public void ObtenerUsuarioIdPorToken_TokenValido_DevuelveUsuarioId()
     {
-        // Arrange
         var token = Guid.NewGuid();
         var usuarioId = Guid.NewGuid();
         var sesion = new Sesion { Token = token, UsuarioId = usuarioId, RolPrincipal = new RolVisitante() };
+        var usuario = new Usuario("Ana", "Perez", "ana@x.com", "Passw0rd!") { Nfc = usuarioId };
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
         repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesion);
 
-        var servicio = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
+        var repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
+        repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
+
+        var servicio = new SesionServicio(repoUsuario.Object, repoSesion.Object);
 
         // Act
         var result = servicio.ObtenerUsuarioIdPorToken(token);
 
         // Assert
         Assert.IsNotNull(result);
-        Assert.AreEqual(usuarioId, result);
+        Assert.AreEqual(usuario, result);
         repoSesion.VerifyAll();
+        repoUsuario.VerifyAll();
     }
-
 }

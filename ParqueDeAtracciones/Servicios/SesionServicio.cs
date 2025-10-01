@@ -42,8 +42,12 @@ public class SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion) : 
         return sesion.RolPrincipal.Nombre;
     }
 
-    public Guid ObtenerUsuarioIdPorToken(Guid tokenParseado)
+    public Usuario ObtenerUsuarioIdPorToken(Guid tokenParseado)
     {
-        throw new NotImplementedException();
+        var sesion = repoSesion.ObtenerPorToken(tokenParseado);
+
+        var usuario = repoUsuario.ObtenerUsuarioPorID(sesion.UsuarioId);
+
+        return usuario;
     }
 }
