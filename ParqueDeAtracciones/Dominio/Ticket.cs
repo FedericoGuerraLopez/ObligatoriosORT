@@ -18,24 +18,24 @@ public class Ticket
     {
         Id = Guid.NewGuid();
         EventoTematico = eventoTematico;
-        Tipo = tipo;
+        Tipo = tipo!;
         FechaDeVisita = fechaDeVisita;
     }
 
     public Guid Id
     {
         get => _id;
-        set => _id = value;
+        private set => _id = value;
     }
 
     public string Tipo
     {
-        get => _tipo;
+        get => _tipo!;
         set
         {
             if(string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException("El tipo no puede ser nulo o vacio");
+                throw new ArgumentNullException(value);
             }
 
             var tiposPosibles = new[] { "General", "Evento Especial" };
