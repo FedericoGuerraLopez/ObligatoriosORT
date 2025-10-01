@@ -61,4 +61,10 @@ public class TicketTests
         var fecha = default(DateTime);
         ticket.FechaDeVisita = fecha;
     }
+
+    [TestMethod]
+    public void NuevoTicket_CuandoSeAsignaId_EntoncesSeAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
