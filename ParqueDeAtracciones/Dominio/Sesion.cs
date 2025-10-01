@@ -2,7 +2,7 @@ namespace Dominio;
 
 public class Sesion
 {
-    public Guid Token { get; set; } = Guid.NewGuid();
+    private Guid _token;
     private Guid _usuarioId;
     public Rol RolPrincipal { get; set; } = null!;
 
@@ -28,6 +28,20 @@ public class Sesion
             }
 
             _usuarioId = value;
+        }
+    }
+
+    public Guid Token
+    {
+        get => _token;
+        set
+        {
+            if (value == Guid.Empty)
+            {
+                throw new ArgumentException("El token de sesión no puede ser vacío.");
+            }
+
+            _token = value;
         }
     }
 }
