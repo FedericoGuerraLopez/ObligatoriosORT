@@ -86,4 +86,10 @@ public class TicketTests
         ticket.Tipo = "General";
         ticket.EventoTematico = eventoTematico;
     }
+
+    [TestMethod]
+    public void NuevoTicket_CuandoTipoEsEventoEspecial_EntoncesDebeAceptarEventoTematico()
+    {
+        throw new NotImplementedException();
+    }
 }
