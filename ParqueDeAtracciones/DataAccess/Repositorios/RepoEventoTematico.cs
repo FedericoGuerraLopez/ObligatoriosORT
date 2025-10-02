@@ -1,3 +1,4 @@
+using System.Data.Entity;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
 
@@ -7,6 +8,15 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
 {
     public Guid AgregarEventoTematico(EventoTematico eventoTematico)
     {
+        var existeId = contexto.Set<EventoTematico>()
+            .AsNoTracking()
+            .Any(e => e.Id == eventoTematico.Id);
+
+        if (existeId)
+        {
+            throw new ArgumentException("Ya existe un evento temático con ese Id.");
+        }
+
         contexto.Set<EventoTematico>().Add(eventoTematico);
         contexto.SaveChanges();
         return eventoTematico.Id;
