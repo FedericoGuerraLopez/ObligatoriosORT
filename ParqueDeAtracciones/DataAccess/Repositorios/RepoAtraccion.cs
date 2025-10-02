@@ -16,7 +16,7 @@ public class RepoAtraccion : IRepoAtraccion
 
     public List<Atraccion> ObtenerAtracciones()
     {
-        throw new NotImplementedException();
+        return new List<Atraccion>();
     }
 
     public void EliminarAtraccion(Guid idAtraccion)
