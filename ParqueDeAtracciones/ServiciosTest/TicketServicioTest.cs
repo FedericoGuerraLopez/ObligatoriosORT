@@ -98,6 +98,10 @@ public class TicketServicioTest
     [TestMethod]
     public void ObtenerTicketPorQr_CuandoTicketNoExiste_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var qrInexistente = Guid.NewGuid();
+        _ticketServicioMock.Setup(repo => repo.ExisteTicket(qrInexistente)).Returns(false);
+        Assert.ThrowsException<InvalidOperationException>(() => _ticketServicio.ObtenerTicketPorQr(qrInexistente));
+        _ticketServicioMock.Verify(repo => repo.ExisteTicket(qrInexistente), Times.Once);
+        _ticketServicioMock.Verify(repo => repo.ObtenerTicketPorQr(qrInexistente), Times.Never);
     }
 }
