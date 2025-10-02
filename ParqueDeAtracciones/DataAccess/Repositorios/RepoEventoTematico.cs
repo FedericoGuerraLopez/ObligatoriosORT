@@ -7,7 +7,9 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
 {
     public Guid AgregarEventoTematico(EventoTematico eventoTematico)
     {
-        throw new NotImplementedException();
+        contexto.Set<EventoTematico>().Add(eventoTematico);
+        contexto.SaveChanges();
+        return eventoTematico.Id;
     }
 
     public void EliminarEventoTematico(Guid idEvento)
@@ -22,7 +24,9 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
 
     public List<EventoTematico> ObtenerTodosLosEventosTematicos()
     {
-        throw new NotImplementedException();
+        return contexto.Set<EventoTematico>()
+            .AsQueryable()
+            .ToList();
     }
 
     public bool NombreEnUso(string? nombre)

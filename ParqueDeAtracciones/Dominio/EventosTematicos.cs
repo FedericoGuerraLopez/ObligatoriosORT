@@ -2,6 +2,7 @@ namespace Dominio;
 
 public class EventoTematico
 {
+    public Guid Id { get; set; } = Guid.NewGuid();
     private int _aforo;
 
     private int _costoAdicional;

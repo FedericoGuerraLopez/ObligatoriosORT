@@ -51,5 +51,4 @@ public class RepoEventoTematicoTest
         Assert.AreEqual(1, todos.Count);
         Assert.AreEqual(_ev1.Nombre, todos.First().Nombre);
     }
-
 }
