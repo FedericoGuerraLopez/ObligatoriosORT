@@ -33,6 +33,7 @@ public class TicketServicioTest
     [TestMethod]
     public void CrearTicket_CuandoTicketEsNull_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        Assert.ThrowsException<ArgumentNullException>(() => _ticketServicio.CrearTicket(null!));
+        _ticketServicioMock.Verify(x => x.CrearTicket(It.IsAny<Ticket>()), Times.Never);
     }
 }

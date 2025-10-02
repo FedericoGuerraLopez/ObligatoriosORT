@@ -8,7 +8,8 @@ public class TicketServicio(IRepoTicket repoTicket) : ITicketServicio
 {
     public Guid CrearTicket(Ticket ticket)
     {
-       return repoTicket.CrearTicket(ticket);
+        ArgumentNullException.ThrowIfNull(ticket);
+        return repoTicket.CrearTicket(ticket);
     }
 
     public void EliminarTicket(Guid qr)
