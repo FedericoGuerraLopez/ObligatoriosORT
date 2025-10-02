@@ -13,12 +13,12 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
             .AsNoTracking()
             .Any(e => e.Id == eventoTematico.Id);
 
-        if (existeId)
+        if(existeId)
         {
             throw new ArgumentException("Ya existe un evento temático con ese Id.");
         }
 
-        if (NombreEnUso(eventoTematico.Nombre))
+        if(NombreEnUso(eventoTematico.Nombre))
         {
             throw new ArgumentException("Ya existe un evento temático con ese nombre.");
         }
@@ -32,11 +32,11 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
     {
         try
         {
-            var ev = ObtenerEventoTematico(idEvento);
+            EventoTematico ev = ObtenerEventoTematico(idEvento);
             contexto.Set<EventoTematico>().Remove(ev);
             contexto.SaveChanges();
         }
-        catch (DbUpdateException e)
+        catch(DbUpdateException e)
         {
             throw new DbUpdateException(e.Message, e);
         }
@@ -44,7 +44,7 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
 
     public EventoTematico ObtenerEventoTematico(Guid idEvento)
     {
-        var ev = contexto.Set<EventoTematico>().Find(idEvento);
+        EventoTematico? ev = contexto.Set<EventoTematico>().Find(idEvento);
         if(ev == null)
         {
             throw new KeyNotFoundException();
@@ -63,7 +63,7 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
     public bool NombreEnUso(string? nombre)
     {
         // Si pasa null/espacios, lo tomamos como "no en uso"
-        if (string.IsNullOrWhiteSpace(nombre))
+        if(string.IsNullOrWhiteSpace(nombre))
         {
             return false;
         }

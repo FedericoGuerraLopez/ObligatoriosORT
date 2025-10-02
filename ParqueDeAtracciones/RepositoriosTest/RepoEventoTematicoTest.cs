@@ -3,6 +3,7 @@ using DataAccess.Repositorios;
 using Dominio;
 
 namespace RepositoriosTest;
+
 [TestClass]
 public class RepoEventoTematicoTest
 {
