@@ -156,4 +156,17 @@ public class SesionServicioTest
         repoSesion.VerifyAll();
         repoUsuario.VerifyAll();
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void GetUserByToken_TokenInexistente_LanzaUnauthorized()
+    {
+        var token = Guid.NewGuid();
+        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
+        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns((Sesion?)null);
+
+        var servicio = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
+
+        servicio.ObtenerUsuarioIdPorToken(token);
+    }
 }
