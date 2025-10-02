@@ -51,6 +51,10 @@ public class TicketServicioTest
     [TestMethod]
     public void EliminarTicket_CuandoTicketNoExiste_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var qrInexistente = Guid.NewGuid();
+        _ticketServicioMock.Setup(x => x.ExisteTicket(qrInexistente)).Returns(false);
+        Assert.ThrowsException<InvalidOperationException>(() => _ticketServicio.EliminarTicket(qrInexistente));
+        _ticketServicioMock.Verify(x => x.ExisteTicket(qrInexistente), Times.Once);
+        _ticketServicioMock.Verify(x => x.EliminarTicket(qrInexistente), Times.Never);
     }
 }
