@@ -5,18 +5,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositorios;
 
-public class RepoAtraccion : IRepoAtraccion
+public class RepoAtraccion(ContextoSQL context) : IRepoAtraccion
 {
-    private readonly ContextoSQL _contexto;
-
-    public RepoAtraccion(ContextoSQL context)
-    {
-        _contexto = context;
-    }
-
     public List<Atraccion> ObtenerAtracciones()
     {
-        return _contexto.Set<Atraccion>().AsQueryable<Atraccion>().ToList();
+        return context.Set<Atraccion>().AsQueryable<Atraccion>().ToList();
     }
 
     public void EliminarAtraccion(Guid idAtraccion)
@@ -24,8 +17,8 @@ public class RepoAtraccion : IRepoAtraccion
         try
         {
             Atraccion atraccion = ObtenerAtraccion(idAtraccion);
-            _contexto.Set<Atraccion>().Remove(atraccion);
-            _contexto.SaveChanges();
+            context.Set<Atraccion>().Remove(atraccion);
+            context.SaveChanges();
         }
         catch(DbUpdateException e)
         {
@@ -35,7 +28,7 @@ public class RepoAtraccion : IRepoAtraccion
 
     public Atraccion ObtenerAtraccion(Guid idAtraccion)
     {
-        Atraccion? atr = _contexto.Set<Atraccion>().Find(idAtraccion);
+        Atraccion? atr = context.Set<Atraccion>().Find(idAtraccion);
 
         if(atr is null)
         {
@@ -47,13 +40,13 @@ public class RepoAtraccion : IRepoAtraccion
 
     public bool NombreEnUso(string nombreEnUso)
     {
-        return _contexto.Set<Atraccion>().Any(a => a.Nombre == nombreEnUso);
+        return context.Set<Atraccion>().Any(a => a.Nombre == nombreEnUso);
     }
 
     public Guid AgregarAtraccion(Atraccion atraccion)
     {
         Guid id = atraccion.Id;
-        var yaExisteId = QueryableExtensions.AsNoTracking(_contexto.Set<Atraccion>()).Any(a => a.Id == id);
+        var yaExisteId = QueryableExtensions.AsNoTracking(context.Set<Atraccion>()).Any(a => a.Id == id);
 
         if(yaExisteId)
         {
@@ -62,8 +55,8 @@ public class RepoAtraccion : IRepoAtraccion
 
         try
         {
-            _contexto.Set<Atraccion>().Add(atraccion);
-            _contexto.SaveChanges();
+            context.Set<Atraccion>().Add(atraccion);
+            context.SaveChanges();
         }
         catch(Exception ex)
         {
