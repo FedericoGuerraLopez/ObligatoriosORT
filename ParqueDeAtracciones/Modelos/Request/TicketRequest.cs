@@ -4,9 +4,9 @@ namespace Modelos.Request;
 
 public class TicketRequest(string tipo, DateTime fechaVisita, EventosTematicosRequest? eventosRequest)
 {
-    private string Tipo { get; set; } = tipo;
-    private DateTime FechaVisita { get; set; } = fechaVisita;
-    private EventosTematicosRequest? EventoRequest { get; set; } = eventosRequest;
+    public string Tipo { get; set; } = tipo;
+    public DateTime FechaVisita { get; set; } = fechaVisita;
+    public EventosTematicosRequest? EventoRequest { get; set; } = eventosRequest;
 
     public Ticket ToEntity()
     {
