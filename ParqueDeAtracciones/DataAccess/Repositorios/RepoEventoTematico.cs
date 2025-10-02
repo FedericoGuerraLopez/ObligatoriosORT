@@ -57,6 +57,13 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
 
     public bool NombreEnUso(string? nombre)
     {
-        throw new NotImplementedException();
+        // Si pasa null/espacios, lo tomamos como "no en uso"
+        if (string.IsNullOrWhiteSpace(nombre))
+        {
+            return false;
+        }
+
+        return contexto.Set<EventoTematico>()
+            .Any(e => e.Nombre == nombre);
     }
 }
