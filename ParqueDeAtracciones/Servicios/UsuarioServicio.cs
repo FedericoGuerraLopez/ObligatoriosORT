@@ -14,10 +14,8 @@ public class UsuarioServicio(IRepoUsuario usuarioRepositorio) : IUsuarioServicio
         {
             throw new InvalidOperationException("El email ya existe");
         }
-        else
-        {
-            return usuarioRepositorio.CrearUsuario(usuario);
-        }
+
+        return usuarioRepositorio.CrearUsuario(usuario);
     }
 
     public void EliminarUsuario(Guid id)

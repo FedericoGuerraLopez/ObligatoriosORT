@@ -1,7 +1,11 @@
 using DataAccess;
+using DataAccess.Repositorios;
+using DataAccess.Repositorios.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Servicios;
+using Servicios.Interfaces;
 
-var builder = WebApplication.CreateBuilder(args);
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ContextoSQL>(opts =>
     opts.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -9,6 +13,12 @@ builder.Services.AddDbContext<ContextoSQL>(opts =>
 // Add services to the container.
 
 builder.Services.AddControllers();
+
+builder.Services.AddScoped<IRepoFechaHora, RepoFechaHora>();
+builder.Services.AddScoped<IFechaHoraServicio>(sp =>
+    new FechaHoraServicio(
+        sp.GetRequiredService<IRepoFechaHora>(),
+        () => DateTime.Now)); // FechaHoraPorDefecto
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 
