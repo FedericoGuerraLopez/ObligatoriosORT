@@ -8,7 +8,7 @@ public class TicketServicio(IRepoTicket repoTicket) : ITicketServicio
 {
     public Guid CrearTicket(Ticket ticket)
     {
-        throw new NotImplementedException();
+       return repoTicket.CrearTicket(ticket);
     }
 
     public void EliminarTicket(Guid qr)

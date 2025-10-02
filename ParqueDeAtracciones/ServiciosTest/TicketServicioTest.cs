@@ -23,6 +23,10 @@ public class TicketServicioTest
     [TestMethod]
     public void CrearTicket_CuandoTicketEsValido_EntoncesRetornaQrCorrectamente()
     {
-        throw new NotImplementedException();
+        var qrEsperado = Guid.NewGuid();
+        _ticketServicioMock.Setup(x => x.CrearTicket(_ticket)).Returns(qrEsperado);
+        var qrRetorno = _ticketServicio.CrearTicket(_ticket);
+        Assert.AreEqual(qrEsperado, qrRetorno);
+        _ticketServicioMock.Verify(x => x.CrearTicket(_ticket), Times.Once);
     }
 }
