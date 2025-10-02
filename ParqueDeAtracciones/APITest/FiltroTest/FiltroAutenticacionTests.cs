@@ -12,9 +12,9 @@ namespace ParqueDeAtracciones.WebApi.Tests.Filtros;
 [TestClass]
 public class FiltroAutenticacionTests
 {
-    private Mock<HttpContext> _httpContextMock = null!;
     private AuthorizationFilterContext _context = null!;
     private FiltroAutenticacion _filtro = null!;
+    private Mock<HttpContext> _httpContextMock = null!;
 
     [TestInitialize]
     public void Init()

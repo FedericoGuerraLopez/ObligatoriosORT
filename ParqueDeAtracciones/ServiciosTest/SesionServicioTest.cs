@@ -148,7 +148,7 @@ public class SesionServicioTest
         var servicio = new SesionServicio(repoUsuario.Object, repoSesion.Object);
 
         // Act
-        var result = servicio.ObtenerUsuarioIdPorToken(token);
+        Usuario result = servicio.ObtenerUsuarioIdPorToken(token);
 
         // Assert
         Assert.IsNotNull(result);

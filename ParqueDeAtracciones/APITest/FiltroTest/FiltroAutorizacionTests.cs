@@ -1,4 +1,3 @@
-using System;
 using Dominio;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -14,9 +13,9 @@ namespace ParqueDeAtracciones.WebApi.Tests.Filtros;
 [TestClass]
 public class FiltroAutorizacionTests
 {
-    private Mock<HttpContext> _httpContextMock = null!;
-    private AuthorizationFilterContext _context = null!;
     private FiltroAutorizacion _attribute = null!;
+    private AuthorizationFilterContext _context = null!;
+    private Mock<HttpContext> _httpContextMock = null!;
 
     public FiltroAutorizacionTests()
     {
@@ -46,7 +45,7 @@ public class FiltroAutorizacionTests
 
         _attribute.OnAuthorization(_context);
 
-        var response = _context.Result;
+        IActionResult? response = _context.Result;
         Assert.IsNotNull(response);
 
         var concreteResponse = response as UnauthorizedObjectResult;
@@ -62,7 +61,7 @@ public class FiltroAutorizacionTests
 
         _attribute.OnAuthorization(_context);
 
-        var response = _context.Result;
+        IActionResult? response = _context.Result;
         Assert.IsNotNull(response);
 
         var concreteResponse = response as BadRequestObjectResult;
@@ -101,7 +100,7 @@ public class FiltroAutorizacionTests
 
         _attribute.OnAuthorization(_context);
 
-        var response = _context.Result;
+        IActionResult? response = _context.Result;
         Assert.IsNotNull(response);
         var status = response as StatusCodeResult;
         Assert.IsNotNull(status);

@@ -44,9 +44,9 @@ public class SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion) : 
 
     public Usuario ObtenerUsuarioIdPorToken(Guid tokenParseado)
     {
-        var sesion = repoSesion.ObtenerPorToken(tokenParseado);
+        Sesion sesion = repoSesion.ObtenerPorToken(tokenParseado);
 
-        var usuario = repoUsuario.ObtenerUsuarioPorID(sesion.UsuarioId);
+        Usuario usuario = repoUsuario.ObtenerUsuarioPorID(sesion.UsuarioId);
 
         return usuario;
     }
