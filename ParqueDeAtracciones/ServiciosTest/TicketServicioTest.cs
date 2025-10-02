@@ -67,4 +67,10 @@ public class TicketServicioTest
         _ticketServicioMock.Verify(repo => repo.ExisteTicket(qrInexistente), Times.Once);
         _ticketServicioMock.Verify(repo => repo.ModificarTicket(It.IsAny<Guid>(), It.IsAny<Ticket>()), Times.Never);
     }
+
+    [TestMethod]
+    public void ModificarTicket_CuandoTicketExiste_EntoncesModificaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
