@@ -25,6 +25,7 @@ public class RepoAtraccion : IRepoAtraccion
         {
             var atraccion = ObtenerAtraccion(idAtraccion);
             _contexto.Set<Atraccion>().Remove(atraccion);
+            _contexto.SaveChanges();
         }
         catch (DbUpdateException e)
         {
