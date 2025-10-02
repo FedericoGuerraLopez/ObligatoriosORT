@@ -45,7 +45,12 @@ public class TicketServicio(IRepoTicket repoTicket) : ITicketServicio
 
     public Ticket ObtenerTicketPorQr(Guid qr)
     {
-        throw new NotImplementedException();
+        if(!repoTicket.ExisteTicket(qr))
+        {
+            throw new InvalidOperationException("El ticket no existe");
+        }
+
+        return repoTicket.ObtenerTicketPorQr(qr);
     }
 
     public List<Ticket> ObtenerTickets()
