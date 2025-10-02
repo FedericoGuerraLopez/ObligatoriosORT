@@ -1,6 +1,7 @@
 using System.Data.Entity;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositorios;
 
@@ -15,7 +16,7 @@ public class RepoAtraccion : IRepoAtraccion
 
     public List<Atraccion> ObtenerAtracciones()
     {
-        return _contexto.Set<Atraccion>().AsQueryable<Atraccion>().ToList();
+        throw new NotImplementedException();
     }
 
     public void EliminarAtraccion(Guid idAtraccion)
@@ -36,15 +37,22 @@ public class RepoAtraccion : IRepoAtraccion
     public Guid AgregarAtraccion(Atraccion atraccion)
     {
         var id = atraccion.Id;
-        var yaExisteId = _contexto.Set<Atraccion>().AsNoTracking().Any(a => a.Id == id);
+        var yaExisteId = QueryableExtensions.AsNoTracking(_contexto.Set<Atraccion>()).Any(a => a.Id == id);
 
         if(yaExisteId)
         {
             throw new ArgumentException();
         }
 
-        _contexto.Set<Atraccion>().Add(atraccion);
-        _contexto.SaveChanges();
+        try
+        {
+            _contexto.Set<Atraccion>().Add(atraccion);
+            _contexto.SaveChanges();
+        }
+        catch(Exception ex)
+        {
+            throw new DbUpdateException(ex.Message);
+        }
 
         return atraccion.Id;
     }

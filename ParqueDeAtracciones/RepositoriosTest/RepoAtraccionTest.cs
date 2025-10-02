@@ -62,4 +62,20 @@ public class RepoAtraccionTest
         _repoAtraccion?.AgregarAtraccion(_atraccion!);
         _repoAtraccion?.AgregarAtraccion(_atraccion!);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AgregarAtraccion_CuandoYaExisteAtraccionConEseNombre_EntoncesTiraExcepcion()
+    {
+        _repoAtraccion?.AgregarAtraccion(_atraccion!);
+        _repoAtraccion?.AgregarAtraccion(_atraccion!);
+    }
+
+    [TestMethod]
+    public void ObtenerAtracciones_CuandoNoHayAtracciones_EntoncesDevuelveListaEsVacia()
+    {
+        var respuesta = _repoAtraccion?.ObtenerAtracciones();
+        Assert.IsNotNull(respuesta);
+        Assert.AreEqual(respuesta.Count, 0);
+    }
 }
