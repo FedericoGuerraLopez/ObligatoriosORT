@@ -17,10 +17,7 @@ public class EventosTematicosControllerTest
     private List<AtraccionRequest> _atraccionRequests = null!;
     private EventoTematico? _eventosTematico;
     private List<EventoTematico>? _eventosTematicos;
-    private EventosTematicosController? _eventosTematicosController;
-    private Mock<IEventosTematicosServicio>? _eventosTematicosMock;
-    private EventosTematicosRequest? _eventosTematicosRequest;
-
+    
     [TestInitialize]
     public void OnInitialized()
     {
