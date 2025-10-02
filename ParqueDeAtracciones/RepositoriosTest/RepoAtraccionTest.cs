@@ -141,4 +141,12 @@ public class RepoAtraccionTest
         var result = _repoAtraccion!.NombreEnUso("Goku");
         Assert.IsFalse(result);
     }
+
+    [TestMethod]
+    public void NombreEnUso_CuandoNombreEstaEnUso_RetornaTrue()
+    {
+        _repoAtraccion!.AgregarAtraccion(_atraccion!);
+        var result = _repoAtraccion!.NombreEnUso(_nombreAtraccion!);
+        Assert.IsTrue(result);
+    }
 }
