@@ -23,11 +23,11 @@ public class RepoAtraccion : IRepoAtraccion
     {
         try
         {
-            var atraccion = ObtenerAtraccion(idAtraccion);
+            Atraccion atraccion = ObtenerAtraccion(idAtraccion);
             _contexto.Set<Atraccion>().Remove(atraccion);
             _contexto.SaveChanges();
         }
-        catch (DbUpdateException e)
+        catch(DbUpdateException e)
         {
             throw new DbUpdateException(e.Message);
         }
@@ -35,7 +35,7 @@ public class RepoAtraccion : IRepoAtraccion
 
     public Atraccion ObtenerAtraccion(Guid idAtraccion)
     {
-        var atr = _contexto.Set<Atraccion>().Find(idAtraccion);
+        Atraccion? atr = _contexto.Set<Atraccion>().Find(idAtraccion);
 
         if(atr is null)
         {
@@ -52,7 +52,7 @@ public class RepoAtraccion : IRepoAtraccion
 
     public Guid AgregarAtraccion(Atraccion atraccion)
     {
-        var id = atraccion.Id;
+        Guid id = atraccion.Id;
         var yaExisteId = QueryableExtensions.AsNoTracking(_contexto.Set<Atraccion>()).Any(a => a.Id == id);
 
         if(yaExisteId)

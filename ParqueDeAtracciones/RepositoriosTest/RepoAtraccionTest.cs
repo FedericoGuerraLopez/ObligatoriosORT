@@ -1,6 +1,8 @@
+using DataAccess;
+using DataAccess.Repositorios;
 using Dominio;
 
-namespace DataAccess.Repositorios;
+namespace RepositoriosTest;
 
 [TestClass]
 public class RepoAtraccionTest
