@@ -120,4 +120,17 @@ public class RepoEventoTematicoTest
     {
         _repo!.EliminarEventoTematico(Guid.NewGuid());
     }
+
+    [TestMethod]
+    public void Eliminar_CuandoExisteId_EliminaCorrectamente()
+    {
+        _repo!.AgregarEventoTematico(_ev1);
+
+        // Act
+        _repo!.EliminarEventoTematico(_ev1.Id);
+
+        // Assert
+        List<EventoTematico> eventos = _repo!.ObtenerTodosLosEventosTematicos();
+        Assert.IsNotNull(eventos);
+        Assert.AreEqual(0, eventos.Count);
 }
