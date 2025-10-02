@@ -90,4 +90,12 @@ public class RepoAtraccionTest
         Assert.IsTrue(respuesta.Any(a => a.Id == _atraccion?.Id));
         Assert.IsTrue(respuesta.Any(a => a.Id == _atraccion?.Id));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ObtenerAtraccion_CuandoNoExisteAtraccionConEseID_TiraExcepcion()
+    {
+        var idFalsa = Guid.NewGuid();
+        _repoAtraccion?.ObtenerAtraccion(idFalsa);
+    }
 }
