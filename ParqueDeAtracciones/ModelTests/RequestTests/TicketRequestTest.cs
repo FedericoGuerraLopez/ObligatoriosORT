@@ -34,6 +34,15 @@ public class TicketRequestTest
     [TestMethod]
     public void ToEntity_CuandoTieneEventoRequest_CreaTicketConEventoTematico()
     {
-        throw new NotImplementedException();
+        var tipo = "Evento Especial";
+        var fecha = DateTime.Now;
+        var atraccionRequest = new AtraccionRequest("Montaña", "Montaña rusa", "Desc", 50, 12, 0, 0);
+        var eventoRequest = new EventosTematicosRequest("Halloween", DateTime.Now, 100, 50, [atraccionRequest]);
+        var ticketRequest = new TicketRequest(tipo, fecha, eventoRequest);
+        var ticketDominio = ticketRequest.ToEntity();
+        Assert.IsInstanceOfType<Ticket>(ticketDominio);
+        Assert.AreEqual(tipo, ticketDominio.Tipo);
+        Assert.AreEqual(fecha, ticketDominio.FechaDeVisita);
+        Assert.IsNotNull(ticketDominio.EventoTematico);
     }
 }
