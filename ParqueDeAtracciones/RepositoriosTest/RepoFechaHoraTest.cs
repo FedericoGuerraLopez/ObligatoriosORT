@@ -3,12 +3,13 @@ using DataAccess.Repositorios;
 using DataAccess.Repositorios.Interfaces;
 
 namespace RepositoriosTest;
+
 [TestClass]
 public class RepoFechaHoraTest
 {
+    private InMemoryContextoSQLFactory? _contextFactory;
     private ContextoSQL? _contexto;
     private IRepoFechaHora? _repo;
-    private InMemoryContextoSQLFactory? _contextFactory;
 
     [TestInitialize]
     public void Inicializar()
@@ -27,7 +28,7 @@ public class RepoFechaHoraTest
     [TestMethod]
     public void ObtenerConfigurada_CuandoNoHayFila_EntoncesRetornaNull()
     {
-        var valor = _repo!.ObtenerFechaHoraConfigurada();
+        DateTime? valor = _repo!.ObtenerFechaHoraConfigurada();
 
         Assert.IsNull(valor);
         Assert.AreEqual(0, _contexto!.FechasHoraConfiguradas.Count());
@@ -54,14 +55,14 @@ public class RepoFechaHoraTest
         _repo!.EstablecerConfigurada(inicial);
 
         var nueva = new DateTime(2025, 9, 3, 10, 0, 0);
-        var actualizadoEnAntes = _contexto!.FechasHoraConfiguradas.First().ActualizadoEn;
+        DateTime actualizadoEnAntes = _contexto!.FechasHoraConfiguradas.First().ActualizadoEn;
 
         _repo!.EstablecerConfigurada(nueva);
 
         var filas = _contexto!.FechasHoraConfiguradas.ToList();
-        Assert.AreEqual(1, filas.Count);                 // no duplica
-        Assert.AreEqual(1, filas[0].Id);                 // misma fila
-        Assert.AreEqual(nueva, filas[0].FechaHora);      // fecha actualizada
+        Assert.AreEqual(1, filas.Count); // no duplica
+        Assert.AreEqual(1, filas[0].Id); // misma fila
+        Assert.AreEqual(nueva, filas[0].FechaHora); // fecha actualizada
         Assert.IsTrue(filas[0].ActualizadoEn > actualizadoEnAntes); // timestamp refrescado
     }
 
@@ -71,7 +72,7 @@ public class RepoFechaHoraTest
         var guardada = new DateTime(2025, 10, 1, 9, 30, 0);
         _repo!.EstablecerConfigurada(guardada);
 
-        var valor = _repo!.ObtenerFechaHoraConfigurada();
+        DateTime? valor = _repo!.ObtenerFechaHoraConfigurada();
 
         Assert.IsNotNull(valor);
         Assert.AreEqual(guardada, valor!.Value);

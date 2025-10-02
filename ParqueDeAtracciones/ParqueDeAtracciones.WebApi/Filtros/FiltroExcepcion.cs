@@ -5,35 +5,26 @@ using Microsoft.AspNetCore.Mvc.Filters;
 namespace ParqueDeAtracciones.WebApi.Filtros;
 
 public class FiltroExcepcion : IExceptionFilter
-    {
+{
     private readonly Dictionary<Type, IActionResult> _errors = new()
     {
         {
-            typeof(ArgumentException), new ObjectResult(new
-            {
-                Message = "There was a problem with the provided arguments",
-                StatusCode = 400
-            })
+            typeof(ArgumentException),
+            new ObjectResult(new { Message = "There was a problem with the provided arguments", StatusCode = 400 })
             {
                 StatusCode = (int)HttpStatusCode.BadRequest
             }
         },
         {
-            typeof(InvalidOperationException), new ObjectResult(new
-            {
-                Message = "The operation is not valid",
-                StatusCode = 409
-            })
+            typeof(InvalidOperationException),
+            new ObjectResult(new { Message = "The operation is not valid", StatusCode = 409 })
             {
                 StatusCode = (int)HttpStatusCode.Conflict
             }
         },
         {
-            typeof(KeyNotFoundException), new ObjectResult(new
-            {
-                Message = "The specified resource was not found",
-                StatusCode = 404
-            })
+            typeof(KeyNotFoundException),
+            new ObjectResult(new { Message = "The specified resource was not found", StatusCode = 404 })
             {
                 StatusCode = (int)HttpStatusCode.NotFound
             }
@@ -42,21 +33,18 @@ public class FiltroExcepcion : IExceptionFilter
 
     public void OnException(ExceptionContext context)
     {
-        if (_errors.TryGetValue(context.Exception.GetType(), out var result))
+        if(_errors.TryGetValue(context.Exception.GetType(), out IActionResult? result))
         {
             context.Result = result;
             context.ExceptionHandled = true;
         }
         else
         {
-            context.Result = new ObjectResult(new
-            {
-                Message = "An unexpected error occurred",
-                StatusCode = 500
-            })
-            {
-                StatusCode = (int)HttpStatusCode.InternalServerError
-            };
+            context.Result =
+                new ObjectResult(new { Message = "An unexpected error occurred", StatusCode = 500 })
+                {
+                    StatusCode = (int)HttpStatusCode.InternalServerError
+                };
             context.ExceptionHandled = true;
         }
     }

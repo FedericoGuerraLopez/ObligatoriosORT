@@ -10,8 +10,8 @@ public static class ParqueDeAtraccionesFactory
 {
     public static void AddServices(this IServiceCollection serviceCollection)
     {
-       serviceCollection.AddScoped<IRepoFechaHora, RepoFechaHora>();
-       serviceCollection.AddScoped<IFechaHoraServicio>(sp =>
+        serviceCollection.AddScoped<IRepoFechaHora, RepoFechaHora>();
+        serviceCollection.AddScoped<IFechaHoraServicio>(sp =>
             new FechaHoraServicio(
                 sp.GetRequiredService<IRepoFechaHora>(),
                 () => DateTime.Now)); // FechaHoraPorDefecto

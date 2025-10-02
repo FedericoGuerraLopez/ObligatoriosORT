@@ -19,7 +19,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\ServiceFactory\ServiceFactory.csproj" />
+        <ProjectReference Include="..\ServiceFactory\ServiceFactory.csproj"/>
         <ProjectReference Include="..\Servicios\Servicios.csproj"/>
     </ItemGroup>
 

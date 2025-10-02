@@ -1,6 +1,5 @@
 using DataAccess;
 using Microsoft.EntityFrameworkCore;
-
 using ParqueDeAtracciones.WebApi.Filtros;
 using ServiceFactory;
 
@@ -12,8 +11,7 @@ builder.Services.AddDbContext<ContextoSQL>(opts =>
 // Add services to the container.
 builder.Services.AddControllers();
 
-builder.Services.AddControllers(
-    options => options.Filters.Add<FiltroExcepcion>()
+builder.Services.AddControllers(options => options.Filters.Add<FiltroExcepcion>()
 );
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
