@@ -40,4 +40,16 @@ public class RepoEventoTematicoTest
         _contexto?.Database.EnsureDeleted();
     }
 
+    [TestMethod]
+    public void AgregarEventoTematico_CuandoEsValido_AgregaYDevuelveId()
+    {
+        Guid id = _repo!.AgregarEventoTematico(_ev1);
+
+        Assert.AreNotEqual(Guid.Empty, id);
+
+        List<EventoTematico> todos = _repo.ObtenerTodosLosEventosTematicos();
+        Assert.AreEqual(1, todos.Count);
+        Assert.AreEqual(_ev1.Nombre, todos.First().Nombre);
+    }
+
 }
