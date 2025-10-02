@@ -16,7 +16,7 @@ public class RepoAtraccion : IRepoAtraccion
 
     public List<Atraccion> ObtenerAtracciones()
     {
-        return new List<Atraccion>();
+        return _contexto.Set<Atraccion>().AsQueryable<Atraccion>().ToList();
     }
 
     public void EliminarAtraccion(Guid idAtraccion)
