@@ -21,7 +21,15 @@ public class RepoAtraccion : IRepoAtraccion
 
     public void EliminarAtraccion(Guid idAtraccion)
     {
-        throw new NotImplementedException();
+        try
+        {
+            var atraccion = ObtenerAtraccion(idAtraccion);
+            _contexto.Set<Atraccion>().Remove(atraccion);
+        }
+        catch (DbUpdateException e)
+        {
+            throw new DbUpdateException(e.Message);
+        }
     }
 
     public Atraccion ObtenerAtraccion(Guid idAtraccion)
