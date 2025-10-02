@@ -1,13 +1,8 @@
 using DataAccess;
-using DataAccess.Repositorios;
-using DataAccess.Repositorios.Interfaces;
 using Microsoft.EntityFrameworkCore;
-using ServiceFactory;
 
 using ParqueDeAtracciones.WebApi.Filtros;
-
-using Servicios;
-using Servicios.Interfaces;
+using ServiceFactory;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -15,7 +10,6 @@ builder.Services.AddDbContext<ContextoSQL>(opts =>
     opts.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // Add services to the container.
-
 builder.Services.AddControllers();
 
 builder.Services.AddControllers(
