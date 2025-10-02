@@ -5,6 +5,7 @@ namespace Servicios.Interfaces;
 public interface ITicketServicio
 {
     public Guid CrearTicket(Ticket ticket);
-    public void EliminarTicket(Guid id);
-    public void ModificarTicket(Guid id, Ticket ticket);
+    public void EliminarTicket(Guid qr);
+    public void ModificarTicket(Guid qr, Ticket ticket);
+    public Ticket ObtenerTicketPorQr(Guid qr);
 }

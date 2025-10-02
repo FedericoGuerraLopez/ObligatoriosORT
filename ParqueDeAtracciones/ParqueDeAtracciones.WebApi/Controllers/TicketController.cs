@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
+using Modelos.Response;
 using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
@@ -27,5 +28,13 @@ public class TicketController(ITicketServicio ticketServicio) : ControllerBase
     {
         ticketServicio.ModificarTicket(qrTicket, ticket.ToEntity());
         return NoContent();
+    }
+
+    [HttpGet("{qrTicket}")]
+    public IActionResult ObtenerTicket([FromRoute] Guid qrTicket)
+    {
+        var ticketResponse = new TicketResponse(ticketServicio.ObtenerTicketPorQr(qrTicket));
+
+        return Ok(ticketResponse);
     }
 }

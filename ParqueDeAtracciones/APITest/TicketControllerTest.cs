@@ -64,6 +64,10 @@ public class TicketControllerTest
     [TestMethod]
     public void ObtenerTicketPorQr_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
-        throw new NotImplementedException();
+        var qrTicketRetorno = Guid.NewGuid();
+        _ticketServicioMock.Setup(metodoInterfaz => metodoInterfaz.ObtenerTicketPorQr(qrTicketRetorno)).Returns(_ticket);
+        IActionResult respuestaController = _ticketController.ObtenerTicket(qrTicketRetorno);
+        Assert.IsInstanceOfType(respuestaController, typeof(OkObjectResult));
+        _ticketServicioMock.Verify(u => u.ObtenerTicketPorQr(qrTicketRetorno), Times.Once);
     }
 }
