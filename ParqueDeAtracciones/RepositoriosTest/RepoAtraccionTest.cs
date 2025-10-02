@@ -7,18 +7,18 @@ namespace RepositoriosTest;
 [TestClass]
 public class RepoAtraccionTest
 {
+    private int _aforoActual;
     private Atraccion? _atraccion;
     private Atraccion? _atraccion2;
-    private RepoAtraccion? _repoAtraccion;
-    private ContextoSQL? _contexto;
-    private InMemoryContextoSQLFactory? _contextFactory;
-    private string? _nombreAtraccion;
-    private string? _tipoAtraccion;
-    private int _edadMinima;
-    private int _capacidadMaxima;
-    private int _aforoActual;
-    private string? _descripcion;
     private int _cantidadIncidencias;
+    private int _capacidadMaxima;
+    private InMemoryContextoSQLFactory? _contextFactory;
+    private ContextoSQL? _contexto;
+    private string? _descripcion;
+    private int _edadMinima;
+    private string? _nombreAtraccion;
+    private RepoAtraccion? _repoAtraccion;
+    private string? _tipoAtraccion;
 
     [TestInitialize]
     public void Inicializar()
@@ -76,7 +76,7 @@ public class RepoAtraccionTest
     [TestMethod]
     public void ObtenerAtracciones_CuandoNoHayAtracciones_EntoncesDevuelveListaEsVacia()
     {
-        var respuesta = _repoAtraccion?.ObtenerAtracciones();
+        List<Atraccion>? respuesta = _repoAtraccion?.ObtenerAtracciones();
         Assert.IsNotNull(respuesta);
         Assert.AreEqual(respuesta.Count, 0);
     }
@@ -86,7 +86,7 @@ public class RepoAtraccionTest
     {
         _repoAtraccion?.AgregarAtraccion(_atraccion!);
         _repoAtraccion?.AgregarAtraccion(_atraccion2!);
-        var respuesta = _repoAtraccion?.ObtenerAtracciones();
+        List<Atraccion>? respuesta = _repoAtraccion?.ObtenerAtracciones();
         Assert.IsNotNull(respuesta);
         Assert.AreEqual(respuesta.Count, 2);
         Assert.IsTrue(respuesta.Any(a => a.Id == _atraccion?.Id));
@@ -105,7 +105,7 @@ public class RepoAtraccionTest
     public void ObtenerAtraccion_CuandoExisteAtraccionConEseID_RetornaLaAtraccionConSusDatosCorrectos()
     {
         _repoAtraccion?.AgregarAtraccion(_atraccion!);
-        var resultado = _repoAtraccion?.ObtenerAtraccion(_atraccion!.Id);
+        Atraccion? resultado = _repoAtraccion?.ObtenerAtraccion(_atraccion!.Id);
 
         Assert.IsNotNull(resultado);
         Assert.AreEqual(resultado.Id, _atraccion!.Id);
@@ -132,7 +132,7 @@ public class RepoAtraccionTest
 
         _repoAtraccion!.EliminarAtraccion(_atraccion!.Id);
 
-        var atracciones = _repoAtraccion.ObtenerAtracciones();
+        List<Atraccion> atracciones = _repoAtraccion.ObtenerAtracciones();
         Assert.IsNotNull(atracciones);
         Assert.AreEqual(atracciones.Count, 0);
     }

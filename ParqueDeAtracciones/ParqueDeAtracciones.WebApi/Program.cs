@@ -1,10 +1,7 @@
 using DataAccess;
-using DataAccess.Repositorios;
-using DataAccess.Repositorios.Interfaces;
 using Microsoft.EntityFrameworkCore;
-using Servicios;
-using Servicios.Interfaces;
-
+using ParqueDeAtracciones.WebApi.Filtros;
+using ServiceFactory;
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ContextoSQL>(opts =>
@@ -12,19 +9,15 @@ builder.Services.AddDbContext<ContextoSQL>(opts =>
 
 // Add services to the container.
 
-builder.Services.AddControllers();
-
-builder.Services.AddScoped<IRepoFechaHora, RepoFechaHora>();
-builder.Services.AddScoped<IFechaHoraServicio>(sp =>
-    new FechaHoraServicio(
-        sp.GetRequiredService<IRepoFechaHora>(),
-        () => DateTime.Now)); // FechaHoraPorDefecto
+builder.Services.AddControllers(options => options.Filters.Add<FiltroExcepcion>());
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 
 builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddServices();
 
 WebApplication app = builder.Build();
 

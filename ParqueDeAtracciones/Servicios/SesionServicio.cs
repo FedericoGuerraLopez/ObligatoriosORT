@@ -30,4 +30,29 @@ public class SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion) : 
         Sesion sesion = repoSesion.ObtenerPorToken(guid) ?? throw new KeyNotFoundException("Sesión no encontrada");
         repoSesion.Eliminar(sesion);
     }
+
+    public bool EsValida(Guid token)
+    {
+        return repoSesion.ObtenerPorToken(token) is not null;
+    }
+
+    public string ObtenerRolPorSession(Guid token)
+    {
+        Sesion sesion = repoSesion.ObtenerPorToken(token);
+        return sesion.RolPrincipal.Nombre;
+    }
+
+    public Usuario ObtenerUsuarioIdPorToken(Guid tokenParseado)
+    {
+        Sesion sesion = repoSesion.ObtenerPorToken(tokenParseado) ??
+                        throw new UnauthorizedAccessException("Sesión no encontrada para el token");
+
+        Usuario usuario = repoUsuario.ObtenerUsuarioPorID(sesion.UsuarioId);
+        if(usuario == null)
+        {
+            throw new KeyNotFoundException("Usuario no encontrado para la sesión");
+        }
+
+        return usuario;
+    }
 }
