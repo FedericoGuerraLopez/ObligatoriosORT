@@ -104,4 +104,10 @@ public class TicketServicioTest
         _ticketServicioMock.Verify(repo => repo.ExisteTicket(qrInexistente), Times.Once);
         _ticketServicioMock.Verify(repo => repo.ObtenerTicketPorQr(qrInexistente), Times.Never);
     }
+
+    [TestMethod]
+    public void ObtenerTickets_CuandoHayTickets_EntoncesRetornaLista()
+    {
+        throw new NotImplementedException();
+    }
 }
