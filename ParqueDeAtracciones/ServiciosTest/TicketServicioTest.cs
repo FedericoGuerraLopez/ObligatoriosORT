@@ -114,4 +114,10 @@ public class TicketServicioTest
         _ticketServicioMock.Verify(metodoRepo => metodoRepo.ObtenerTickets(), Times.Once);
         CollectionAssert.AreEqual(listaEsperada, listaRetorno);
     }
+
+    [TestMethod]
+    public void ObtenerTickets_CuandoNoHayTickets_EntoncesRetornaListaVacia()
+    {
+        throw new NotImplementedException();
+    }
 }
