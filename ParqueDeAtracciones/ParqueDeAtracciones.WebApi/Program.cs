@@ -9,7 +9,6 @@ builder.Services.AddDbContext<ContextoSQL>(opts =>
     opts.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // Add services to the container.
-builder.Services.AddControllers();
 
 builder.Services.AddControllers(options => options.Filters.Add<FiltroExcepcion>()
 );
