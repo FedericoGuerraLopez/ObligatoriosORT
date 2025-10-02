@@ -1,0 +1,154 @@
+using DataAccess;
+using DataAccess.Repositorios;
+using Dominio;
+
+namespace RepositoriosTest;
+
+[TestClass]
+public class RepoAtraccionTest
+{
+    private Atraccion? _atraccion;
+    private Atraccion? _atraccion2;
+    private RepoAtraccion? _repoAtraccion;
+    private ContextoSQL? _contexto;
+    private InMemoryContextoSQLFactory? _contextFactory;
+    private string? _nombreAtraccion;
+    private string? _tipoAtraccion;
+    private int _edadMinima;
+    private int _capacidadMaxima;
+    private int _aforoActual;
+    private string? _descripcion;
+    private int _cantidadIncidencias;
+
+    [TestInitialize]
+    public void Inicializar()
+    {
+        _contextFactory = new InMemoryContextoSQLFactory();
+        _contexto = _contextFactory.CreateContextoDB();
+        _repoAtraccion = new RepoAtraccion(_contexto);
+
+        _nombreAtraccion = "Salton en el End";
+        _tipoAtraccion = "Parkour";
+        _edadMinima = 18;
+        _capacidadMaxima = 15;
+        _aforoActual = 5;
+        _descripcion = "Parkour de minecraft";
+        _cantidadIncidencias = 0;
+
+        _atraccion = new Atraccion(_nombreAtraccion, _tipoAtraccion, _edadMinima, _aforoActual, _capacidadMaxima,
+            _descripcion, _cantidadIncidencias);
+        _atraccion2 = new Atraccion(_nombreAtraccion, _tipoAtraccion, _edadMinima, _aforoActual, _capacidadMaxima,
+            _descripcion, _cantidadIncidencias);
+    }
+
+    [TestCleanup]
+    public void Limpieza()
+    {
+        _contexto?.Database.EnsureDeleted();
+    }
+
+    [TestMethod]
+    public void AgregarAtraccion_CuandoAtraccionEsValida_EntoncesAgregaAtraccion()
+    {
+        _repoAtraccion?.AgregarAtraccion(_atraccion!);
+        List<Atraccion>? atracciones = _repoAtraccion?.ObtenerAtracciones();
+        Assert.IsNotNull(atracciones);
+        Assert.AreEqual(atracciones.Count, 1);
+        Assert.AreEqual(atracciones.First().Id, _atraccion!.Id);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AgregarAtraccion_CuandoYaExisteAtraccionConEseID_EntoncesTiraExcepcion()
+    {
+        _repoAtraccion?.AgregarAtraccion(_atraccion!);
+        _repoAtraccion?.AgregarAtraccion(_atraccion!);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AgregarAtraccion_CuandoYaExisteAtraccionConEseNombre_EntoncesTiraExcepcion()
+    {
+        _repoAtraccion?.AgregarAtraccion(_atraccion!);
+        _repoAtraccion?.AgregarAtraccion(_atraccion!);
+    }
+
+    [TestMethod]
+    public void ObtenerAtracciones_CuandoNoHayAtracciones_EntoncesDevuelveListaEsVacia()
+    {
+        var respuesta = _repoAtraccion?.ObtenerAtracciones();
+        Assert.IsNotNull(respuesta);
+        Assert.AreEqual(respuesta.Count, 0);
+    }
+
+    [TestMethod]
+    public void ObtenerAtracciones_CuandoHayAtracciones_RetornaListaConAtracciones()
+    {
+        _repoAtraccion?.AgregarAtraccion(_atraccion!);
+        _repoAtraccion?.AgregarAtraccion(_atraccion2!);
+        var respuesta = _repoAtraccion?.ObtenerAtracciones();
+        Assert.IsNotNull(respuesta);
+        Assert.AreEqual(respuesta.Count, 2);
+        Assert.IsTrue(respuesta.Any(a => a.Id == _atraccion?.Id));
+        Assert.IsTrue(respuesta.Any(a => a.Id == _atraccion?.Id));
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void ObtenerAtraccion_CuandoNoExisteAtraccionConEseID_TiraExcepcion()
+    {
+        var idFalsa = Guid.NewGuid();
+        _repoAtraccion?.ObtenerAtraccion(idFalsa);
+    }
+
+    [TestMethod]
+    public void ObtenerAtraccion_CuandoExisteAtraccionConEseID_RetornaLaAtraccionConSusDatosCorrectos()
+    {
+        _repoAtraccion?.AgregarAtraccion(_atraccion!);
+        var resultado = _repoAtraccion?.ObtenerAtraccion(_atraccion!.Id);
+
+        Assert.IsNotNull(resultado);
+        Assert.AreEqual(resultado.Id, _atraccion!.Id);
+        Assert.AreEqual(resultado.Nombre, _atraccion!.Nombre);
+        Assert.AreEqual(resultado.CantidadIncidencias, _atraccion!.CantidadIncidencias);
+        Assert.AreEqual(resultado.AforoActual, _atraccion!.AforoActual);
+        Assert.AreEqual(resultado.Descripcion, _atraccion!.Descripcion);
+        Assert.AreEqual(resultado.Tipo, _atraccion!.Tipo);
+        Assert.AreEqual(resultado.EdadMinima, _atraccion!.EdadMinima);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void EliminarAtraccion_CuandoNoExisteAtraccionConEseID_TiraExcepcion()
+    {
+        var idFalsa = Guid.NewGuid();
+        _repoAtraccion?.EliminarAtraccion(idFalsa);
+    }
+
+    [TestMethod]
+    public void EliminarAtraccion_CuandoIdEsValido_EliminaAtraccion()
+    {
+        _repoAtraccion!.AgregarAtraccion(_atraccion!);
+
+        _repoAtraccion!.EliminarAtraccion(_atraccion!.Id);
+
+        var atracciones = _repoAtraccion.ObtenerAtracciones();
+        Assert.IsNotNull(atracciones);
+        Assert.AreEqual(atracciones.Count, 0);
+    }
+
+    [TestMethod]
+    public void NombreEnUso_CuandoNombreNoEstaEnUso_RetornaFalse()
+    {
+        var result = _repoAtraccion!.NombreEnUso("Goku");
+        Assert.IsFalse(result);
+    }
+
+    [TestMethod]
+    public void NombreEnUso_CuandoNombreEstaEnUso_RetornaTrue()
+    {
+        _repoAtraccion!.AgregarAtraccion(_atraccion!);
+        var result = _repoAtraccion!.NombreEnUso(_nombreAtraccion!);
+        Assert.IsTrue(result);
+    }
+}
