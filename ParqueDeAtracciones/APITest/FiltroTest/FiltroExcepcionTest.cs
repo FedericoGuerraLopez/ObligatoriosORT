@@ -50,6 +50,57 @@ public class FiltroExcepcionTest
         Assert.AreEqual("An unexpected error occurred", GetMessage(concreteResponse.Value));
     }
 
+    [TestMethod]
+    public void OnException_WhenArgumentException_ShouldResponseBadRequest()
+    {
+        _context.Exception = new ArgumentException("dummy");
+        _attribute.OnException(_context);
+
+        IActionResult? response = _context.Result;
+        var concreteResponse = response as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.IsNotNull(concreteResponse);
+        Assert.AreEqual((int)HttpStatusCode.BadRequest, concreteResponse!.StatusCode);
+        Assert.AreEqual("400", GetStatusCode(concreteResponse.Value));
+        Assert.AreEqual("There was a problem with the provided arguments", GetMessage(concreteResponse.Value));
+        Assert.IsTrue(_context.ExceptionHandled);
+    }
+
+    [TestMethod]
+    public void OnException_WhenInvalidOperationException_ShouldResponseConflict()
+    {
+        _context.Exception = new InvalidOperationException("dummy");
+        _attribute.OnException(_context);
+
+        IActionResult? response = _context.Result;
+        var concreteResponse = response as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.IsNotNull(concreteResponse);
+        Assert.AreEqual((int)HttpStatusCode.Conflict, concreteResponse!.StatusCode);
+        Assert.AreEqual("409", GetStatusCode(concreteResponse.Value));
+        Assert.AreEqual("The operation is not valid", GetMessage(concreteResponse.Value));
+        Assert.IsTrue(_context.ExceptionHandled);
+    }
+
+    [TestMethod]
+    public void OnException_WhenKeyNotFoundException_ShouldResponseNotFound()
+    {
+        _context.Exception = new KeyNotFoundException("dummy");
+        _attribute.OnException(_context);
+
+        IActionResult? response = _context.Result;
+        var concreteResponse = response as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.IsNotNull(concreteResponse);
+        Assert.AreEqual((int)HttpStatusCode.NotFound, concreteResponse!.StatusCode);
+        Assert.AreEqual("404", GetStatusCode(concreteResponse.Value));
+        Assert.AreEqual("The specified resource was not found", GetMessage(concreteResponse.Value));
+        Assert.IsTrue(_context.ExceptionHandled);
+    }
+
     private string GetStatusCode(object? value)
     {
         return value.GetType().GetProperty("StatusCode").GetValue(value).ToString();
