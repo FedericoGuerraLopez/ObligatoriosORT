@@ -1,11 +1,8 @@
-using System;
-using System.Collections.Generic;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Abstractions;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Routing;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using ParqueDeAtracciones.WebApi.Filtros;
 using Servicios.Interfaces;
@@ -35,7 +32,6 @@ public class FiltroAutenticacionTests
         );
     }
 
-    // === Header faltante ===
     [TestMethod]
     public void OnAuthorization_SinAuthorizationHeader_Retorna401ConMensaje()
     {
@@ -48,7 +44,6 @@ public class FiltroAutenticacionTests
         Assert.AreEqual("Se necesita el encabezado Authorization", res.Value);
     }
 
-    // === Token no GUID ===
     [TestMethod]
     public void OnAuthorization_TokenNoEsGuid_Retorna400ConMensaje()
     {
@@ -76,7 +71,6 @@ public class FiltroAutenticacionTests
             _filtro.OnAuthorization(_context));
     }
 
-    // === Token válido pero sesión inválida ===
     [TestMethod]
     public void OnAuthorization_TokenValido_SesionInvalida_Retorna401ConMensaje()
     {
@@ -98,7 +92,6 @@ public class FiltroAutenticacionTests
         Assert.AreEqual("El token no corresponde a un usuario válido", res.Value);
     }
 
-    // === Token válido y sesión válida (autorizado) ===
     [TestMethod]
     public void OnAuthorization_TokenValido_SesionValida_NoSeteaResultadoYLlamaEsValida()
     {
