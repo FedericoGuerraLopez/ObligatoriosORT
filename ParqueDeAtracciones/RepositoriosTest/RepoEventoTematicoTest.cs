@@ -113,4 +113,11 @@ public class RepoEventoTematicoTest
     {
         _repo!.ObtenerEventoTematico(Guid.NewGuid());
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void Eliminar_CuandoNoExisteId_LanzaExcepcion()
+    {
+        _repo!.EliminarEventoTematico(Guid.NewGuid());
+    }
 }
