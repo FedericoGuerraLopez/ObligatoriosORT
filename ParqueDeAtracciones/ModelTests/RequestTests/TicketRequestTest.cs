@@ -30,4 +30,10 @@ public class TicketRequestTest
         var ticketDominio = ticket.ToEntity();
         Assert.IsInstanceOfType<Ticket>(ticketDominio);
     }
+
+    [TestMethod]
+    public void ToEntity_CuandoTieneEventoRequest_CreaTicketConEventoTematico()
+    {
+        throw new NotImplementedException();
+    }
 }
