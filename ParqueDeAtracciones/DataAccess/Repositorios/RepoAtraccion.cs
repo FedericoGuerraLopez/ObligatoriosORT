@@ -33,7 +33,7 @@ public class RepoAtraccion : IRepoAtraccion
             throw new KeyNotFoundException($"No se encontró la atracción {idAtraccion}.");
         }
 
-        return null!;
+        return atr;
     }
 
     public bool NombreEnUso(string nombreEnUso)
