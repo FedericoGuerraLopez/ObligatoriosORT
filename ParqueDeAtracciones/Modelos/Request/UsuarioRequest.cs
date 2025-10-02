@@ -4,12 +4,12 @@ namespace Modelos.Request;
 
 public class UsuarioRequest(string nombre, string apellido, string email, string contrasena, List<RolRequest> roles)
 {
-    private string Nombre { get; set; } = nombre;
-    private string Apellido { get; set; } = apellido;
-    private string Email { get; set; } = email;
-    private string Contrasena { get; set; } = contrasena;
+    private string Nombre { get; } = nombre;
+    private string Apellido { get; } = apellido;
+    private string Email { get; } = email;
+    private string Contrasena { get; } = contrasena;
 
-    private List<RolRequest> Roles { get; set; } = roles;
+    private List<RolRequest> Roles { get; } = roles;
 
     public Usuario ToEntity()
     {

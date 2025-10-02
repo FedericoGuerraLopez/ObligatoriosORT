@@ -10,12 +10,12 @@ namespace APITest;
 [TestClass]
 public class UsuarioControllerTest
 {
-    private Mock<IUsuarioServicio> _usuarioServicioMock = null!;
     private UsuarioController _controllerUsuario = null!;
-    private UsuarioRequest _usuarioRequest = null!;
-    private List<RolRequest> _rolRequests = null!;
     private RolRequest _rolRequest = null!;
+    private List<RolRequest> _rolRequests = null!;
     private Usuario _usuario = null!;
+    private UsuarioRequest _usuarioRequest = null!;
+    private Mock<IUsuarioServicio> _usuarioServicioMock = null!;
 
     [TestInitialize]
     public void OnInitialize()

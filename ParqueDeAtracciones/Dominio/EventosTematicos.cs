@@ -2,15 +2,12 @@ namespace Dominio;
 
 public class EventoTematico
 {
-    private string _nombre;
-
-    private DateTime _fechaHora;
-
     private int _aforo;
 
     private int _costoAdicional;
 
-    private List<Atraccion> _atracciones;
+    private DateTime _fechaHora;
+    private string _nombre;
 
     public EventoTematico()
     {
@@ -18,7 +15,7 @@ public class EventoTematico
         _fechaHora = DateTime.Now;
         _aforo = 1;
         _costoAdicional = 200;
-        _atracciones = [];
+        Atracciones = [];
     }
 
     public EventoTematico(string nombre, DateTime fechaHora, int aforo, int costoAdicional)
@@ -27,7 +24,7 @@ public class EventoTematico
         _fechaHora = fechaHora;
         _aforo = aforo;
         _costoAdicional = costoAdicional;
-        _atracciones = [];
+        Atracciones = [];
     }
 
     public string? Nombre
@@ -86,28 +83,24 @@ public class EventoTematico
         }
     }
 
-    public List<Atraccion> Atracciones
-    {
-        get => _atracciones;
-        set => _atracciones = value;
-    }
+    public List<Atraccion> Atracciones { get; set; }
 
     public void AgregarAtraccion(Atraccion? atraccion)
     {
         ArgumentNullException.ThrowIfNull(atraccion);
-        if(_atracciones != null && _atracciones.Any(a => a.Nombre == atraccion.Nombre))
+        if(Atracciones != null && Atracciones.Any(a => a.Nombre == atraccion.Nombre))
         {
             throw new ArgumentException("La atracción ya está incluida en el evento.");
         }
 
-        if(_atracciones != null)
+        if(Atracciones != null)
         {
-            _atracciones.Add(atraccion);
+            Atracciones.Add(atraccion);
         }
     }
 
     public bool ListaAtraccionesEsVacia()
     {
-        return _atracciones.Count == 0;
+        return Atracciones.Count == 0;
     }
 }

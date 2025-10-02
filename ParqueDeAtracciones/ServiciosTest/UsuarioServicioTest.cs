@@ -8,9 +8,9 @@ namespace ServiciosTest;
 [TestClass]
 public class UsuarioServicioTest
 {
+    private Usuario _usuario = null!;
     private Mock<IRepoUsuario> _usuarioRepositorioMock = null!;
     private UsuarioServicio _usuarioServicio = null!;
-    private Usuario _usuario = null!;
 
     [TestInitialize]
     public void OnTestInitialize()
