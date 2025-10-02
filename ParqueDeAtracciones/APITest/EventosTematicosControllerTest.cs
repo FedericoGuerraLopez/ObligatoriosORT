@@ -17,7 +17,7 @@ public class EventosTematicosControllerTest
     private List<AtraccionRequest> _atraccionRequests = null!;
     private EventoTematico? _eventosTematico;
     private List<EventoTematico>? _eventosTematicos;
-    
+
     [TestInitialize]
     public void OnInitialized()
     {
@@ -51,20 +51,20 @@ public class EventosTematicosControllerTest
     }
 
     [TestMethod]
-    public void ObtenerEventoTematicoPorID_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
+    public void ObtenerTodosLosEventosTematicos_LlamaCorrectamente_EntoncesRetornaCorrectamente()
     {
-        var id = Guid.NewGuid();
-        _eventosTematicosMock?.Setup(logic => logic.ObtenerEventoTematico(It.IsAny<Guid>())).Returns(_eventosTematico!);
-        IActionResult? controllerResponde = _eventosTematicosController?.ObtenerEventoTematico(id);
+        _eventosTematicosMock?.Setup(logic => logic.ObtenerTodosLosEventosTematicos()).Returns(_eventosTematicos!);
+        IActionResult? controllerResponde = _eventosTematicosController?.ObtenerTodosLosEventosTematicos();
         var result = controllerResponde as ObjectResult;
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
     }
 
     [TestMethod]
-    public void ObtenerTodosLosEventosTematicos_LlamaCorrectamente_EntoncesRetornaCorrectamente()
+    public void ObtenerEventoTematicoPorID_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
-        _eventosTematicosMock?.Setup(logic => logic.ObtenerTodosLosEventosTematicos()).Returns(_eventosTematicos!);
-        IActionResult? controllerResponde = _eventosTematicosController?.ObtenerTodosLosEventosTematicos();
+        var id = Guid.NewGuid();
+        _eventosTematicosMock?.Setup(logic => logic.ObtenerEventoTematico(It.IsAny<Guid>())).Returns(_eventosTematico!);
+        IActionResult? controllerResponde = _eventosTematicosController?.ObtenerEventoTematico(id);
         var result = controllerResponde as ObjectResult;
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
     }
