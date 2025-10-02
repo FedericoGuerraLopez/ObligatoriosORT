@@ -68,4 +68,17 @@ public class RepoEventoTematicoTest
         Assert.IsNotNull(respuesta);
         Assert.AreEqual(0, respuesta.Count);
     }
+
+    [TestMethod]
+    public void ObtenerTodos_CuandoHayEventos_RetornaListaConEventos()
+    {
+        _repo!.AgregarEventoTematico(_ev1);
+        _repo!.AgregarEventoTematico(_ev2);
+
+        List<EventoTematico> respuesta = _repo!.ObtenerTodosLosEventosTematicos();
+
+        Assert.AreEqual(2, respuesta.Count);
+        Assert.IsTrue(respuesta.Any(e => e.Nombre == _nombre1));
+        Assert.IsTrue(respuesta.Any(e => e.Nombre == _nombre2));
+    }
 }
