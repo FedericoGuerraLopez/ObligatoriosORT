@@ -7,7 +7,7 @@ using Moq;
 using ParqueDeAtracciones.WebApi.Filtros;
 using Servicios.Interfaces;
 
-namespace ParqueDeAtracciones.WebApi.Tests.Filtros;
+namespace APITest.FiltroTest;
 
 [TestClass]
 public class FiltroAutenticacionTests
@@ -26,8 +26,7 @@ public class FiltroAutenticacionTests
             new ActionContext(
                 _httpContextMock.Object,
                 new RouteData(),
-                new ActionDescriptor()
-            ),
+                new ActionDescriptor()),
             new List<IFilterMetadata>()
         );
     }
