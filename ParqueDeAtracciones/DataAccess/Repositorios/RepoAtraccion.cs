@@ -47,7 +47,7 @@ public class RepoAtraccion : IRepoAtraccion
 
     public bool NombreEnUso(string nombreEnUso)
     {
-        throw new NotImplementedException();
+        return false;
     }
 
     public Guid AgregarAtraccion(Atraccion atraccion)
