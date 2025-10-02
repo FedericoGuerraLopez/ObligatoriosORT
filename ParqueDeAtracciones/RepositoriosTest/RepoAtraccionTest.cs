@@ -1,13 +1,12 @@
-using DataAccess.Repositorios.Interfaces;
 using Dominio;
 
 namespace DataAccess.Repositorios;
 
 [TestClass]
-public class RepoAtraccion
+public class RepoAtraccionTest
 {
     private Atraccion? _atraccion;
-    private RepoAtraccion _repoAtraccion;
+    private RepoAtraccion? _repoAtraccion;
     private ContextoSQL? _contexto;
     private InMemoryContextoSQLFactory? _contextFactory;
     private string? _nombreAtraccion;
@@ -46,8 +45,8 @@ public class RepoAtraccion
     [TestMethod]
     public void AgregarAtraccion_CuandoAtraccionEsValida_EntoncesAgregaAtraccion()
     {
-        _repoAtraccion?.AgregarAtraccion(_atraccion!);
-        List<Atraccion>? atracciones = _repoAtraccion?.ObtenerAtracciones();
+        _repoAtraccion.AgregarAtraccion(_atraccion!);
+        List<Atraccion>? atracciones = _repoAtraccion.ObtenerAtracciones();
         Assert.IsNotNull(atracciones);
         Assert.AreEqual(atracciones.Count, 1);
         Assert.AreEqual(atracciones.First().Id, _atraccion!.Id);
