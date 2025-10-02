@@ -134,4 +134,22 @@ public class RepoEventoTematicoTest
         Assert.IsNotNull(eventos);
         Assert.AreEqual(0, eventos.Count);
     }
+
+    [TestMethod]
+    public void NombreEnUso_CuandoNoEstaEnUso_RetornaFalse()
+    {
+        var enUso = _repo!.NombreEnUso("NombreInexistente");
+
+        Assert.IsFalse(enUso);
+    }
+
+    [TestMethod]
+    public void NombreEnUso_CuandoEstaEnUso_RetornaTrue()
+    {
+        _repo!.AgregarEventoTematico(_ev1);
+
+        var enUso = _repo!.NombreEnUso(_nombre1);
+
+        Assert.IsTrue(enUso);
+    }
 }
