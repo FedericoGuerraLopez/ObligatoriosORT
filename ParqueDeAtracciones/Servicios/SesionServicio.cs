@@ -48,6 +48,10 @@ public class SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion) : 
                         throw new UnauthorizedAccessException("Sesión no encontrada para el token");
 
         Usuario usuario = repoUsuario.ObtenerUsuarioPorID(sesion.UsuarioId);
+        if(usuario == null)
+        {
+            throw new KeyNotFoundException("Usuario no encontrado para la sesión");
+        }
 
         return usuario;
     }

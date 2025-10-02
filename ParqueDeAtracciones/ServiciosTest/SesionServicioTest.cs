@@ -159,7 +159,7 @@ public class SesionServicioTest
 
     [TestMethod]
     [ExpectedException(typeof(UnauthorizedAccessException))]
-    public void GetUserByToken_TokenInexistente_LanzaUnauthorized()
+    public void ObtenerUsuarioIdPorToken_TokenInexistente_LanzaUnauthorized()
     {
         var token = Guid.NewGuid();
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
@@ -172,7 +172,7 @@ public class SesionServicioTest
 
     [TestMethod]
     [ExpectedException(typeof(KeyNotFoundException))]
-    public void GetUserByToken_SesionSinUsuario_LanzaNotFound()
+    public void ObtenerUsuarioIdPorToken_SesionSinUsuario_LanzaNotFound()
     {
         var token = Guid.NewGuid();
         var usuarioId = Guid.NewGuid();
