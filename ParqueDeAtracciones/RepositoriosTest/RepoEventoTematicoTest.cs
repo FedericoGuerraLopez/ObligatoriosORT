@@ -81,4 +81,19 @@ public class RepoEventoTematicoTest
         Assert.IsTrue(respuesta.Any(e => e.Nombre == _nombre1));
         Assert.IsTrue(respuesta.Any(e => e.Nombre == _nombre2));
     }
+
+    [TestMethod]
+    public void ObtenerEvento_CuandoExisteId_RetornaConDatosCorrectos()
+    {
+        _repo!.AgregarEventoTematico(_ev1);
+        var guardado = _repo!.ObtenerTodosLosEventosTematicos().First(e => e.Nombre == _nombre1);
+        var resultado = _repo.ObtenerEventoTematico(guardado.GetType()
+            .GetProperty("Id")!.GetValue(guardado) as Guid? ?? Guid.Empty);
+
+        Assert.IsNotNull(resultado);
+        Assert.AreEqual(_ev1.Nombre, resultado.Nombre);
+        Assert.AreEqual(_ev1.FechaHora, resultado.FechaHora);
+        Assert.AreEqual(_ev1.Aforo, resultado.Aforo);
+        Assert.AreEqual(_ev1.CostoAdicional, resultado.CostoAdicional);
+    }
 }
