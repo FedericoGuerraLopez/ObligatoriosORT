@@ -162,5 +162,4 @@ public class RepoEventoTematicoTest
         var otroConMismoNombre = new EventoTematico(_nombre1, _fecha2, _aforo2, _costo2);
         _repo!.AgregarEventoTematico(otroConMismoNombre);
     }
-
 }

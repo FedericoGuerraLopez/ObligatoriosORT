@@ -18,6 +18,11 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
             throw new ArgumentException("Ya existe un evento temático con ese Id.");
         }
 
+        if (NombreEnUso(eventoTematico.Nombre))
+        {
+            throw new ArgumentException("Ya existe un evento temático con ese nombre.");
+        }
+
         contexto.Set<EventoTematico>().Add(eventoTematico);
         contexto.SaveChanges();
         return eventoTematico.Id;
