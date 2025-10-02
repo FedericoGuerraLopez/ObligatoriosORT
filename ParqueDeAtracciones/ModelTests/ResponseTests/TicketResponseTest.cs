@@ -26,6 +26,14 @@ public class TicketResponseTest
     [TestMethod]
     public void Constructor_CuandoTicketTieneEventoTematico_CreaTicketResponseConEvento()
     {
-        throw new NotImplementedException();
+        var tipo = "Evento Especial";
+        var fecha = DateTime.Now;
+        var eventoTematico = new EventoTematico("Halloween", DateTime.Now, 100, 50);
+        var ticket = new Ticket(tipo, fecha, eventoTematico);
+        var ticketResponse = new TicketResponse(ticket);
+        Assert.AreEqual(tipo, ticketResponse.Tipo);
+        Assert.AreEqual(fecha, ticketResponse.Fecha);
+        Assert.IsNotNull(ticketResponse.Evento);
+        Assert.IsInstanceOfType<EventosTematicosResponse>(ticketResponse.Evento);
     }
 }
