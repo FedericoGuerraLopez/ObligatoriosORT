@@ -57,4 +57,10 @@ public class TicketServicioTest
         _ticketServicioMock.Verify(x => x.ExisteTicket(qrInexistente), Times.Once);
         _ticketServicioMock.Verify(x => x.EliminarTicket(qrInexistente), Times.Never);
     }
+
+    [TestMethod]
+    public void ModificarTicket_CuandoTicketNoExiste_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
