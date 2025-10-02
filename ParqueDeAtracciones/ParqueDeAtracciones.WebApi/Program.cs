@@ -10,8 +10,7 @@ builder.Services.AddDbContext<ContextoSQL>(opts =>
 
 // Add services to the container.
 
-builder.Services.AddControllers(options => options.Filters.Add<FiltroExcepcion>()
-);
+builder.Services.AddControllers(options => options.Filters.Add<FiltroExcepcion>());
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 
