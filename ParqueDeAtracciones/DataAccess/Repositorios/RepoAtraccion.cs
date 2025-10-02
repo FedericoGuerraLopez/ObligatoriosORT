@@ -47,7 +47,7 @@ public class RepoAtraccion : IRepoAtraccion
 
     public bool NombreEnUso(string nombreEnUso)
     {
-        return false;
+        return _contexto.Set<Atraccion>().Any(a => a.Nombre == nombreEnUso);
     }
 
     public Guid AgregarAtraccion(Atraccion atraccion)
