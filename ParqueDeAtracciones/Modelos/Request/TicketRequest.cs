@@ -10,13 +10,13 @@ public class TicketRequest(string tipo, DateTime fechaVisita, EventosTematicosRe
 
     public Ticket ToEntity()
     {
-        if (EventoRequest != null)
+        if(EventoRequest == null)
         {
-            var evento = EventoRequest.ToEntity();
-            var ticket = new Ticket(Tipo, FechaVisita, evento);
-            return ticket;
+            return new Ticket(Tipo, FechaVisita, null!);
         }
 
-        return new Ticket(Tipo, FechaVisita, null!);
+        var evento = EventoRequest.ToEntity();
+        var ticket = new Ticket(Tipo, FechaVisita, evento);
+        return ticket;
     }
 }
