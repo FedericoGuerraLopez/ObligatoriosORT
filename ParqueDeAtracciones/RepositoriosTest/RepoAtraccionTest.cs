@@ -78,4 +78,16 @@ public class RepoAtraccionTest
         Assert.IsNotNull(respuesta);
         Assert.AreEqual(respuesta.Count, 0);
     }
+
+    [TestMethod]
+    public void ObtenerAtracciones_CuandoHayAtracciones_RetornaListaConAtracciones()
+    {
+        _repoAtraccion?.AgregarAtraccion(_atraccion!);
+        _repoAtraccion?.AgregarAtraccion(_atraccion2!);
+        var respuesta = _repoAtraccion?.ObtenerAtracciones();
+        Assert.IsNotNull(respuesta);
+        Assert.AreEqual(respuesta.Count, 2);
+        Assert.IsTrue(respuesta.Any(a => a.Id == _atraccion?.Id));
+        Assert.IsTrue(respuesta.Any(a => a.Id == _atraccion?.Id));
+    }
 }
