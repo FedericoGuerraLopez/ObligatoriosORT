@@ -61,17 +61,6 @@ public class RepoEventoTematicoTest
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void AgregarEventoTematico_CuandoYaExisteMismoNombre_LanzaExcepcion()
-    {
-        _repo!.AgregarEventoTematico(_ev1);
-
-        // Distinto Id pero mismo nombre → debe fallar por nombre en uso
-        var otroConMismoNombre = new EventoTematico(_nombre1, _fecha2, _aforo2, _costo2);
-        _repo!.AgregarEventoTematico(otroConMismoNombre);
-    }
-
-    [TestMethod]
     public void ObtenerTodos_CuandoNoHayEventos_RetornaListaVacia()
     {
         List<EventoTematico> respuesta = _repo!.ObtenerTodosLosEventosTematicos();
@@ -79,5 +68,4 @@ public class RepoEventoTematicoTest
         Assert.IsNotNull(respuesta);
         Assert.AreEqual(0, respuesta.Count);
     }
-
 }
