@@ -3,18 +3,11 @@ using DataAccess.Repositorios.Interfaces;
 
 namespace DataAccess.Repositorios;
 
-public class RepoFechaHora : IRepoFechaHora
+public class RepoFechaHora(ContextoSQL db) : IRepoFechaHora
 {
-    private readonly ContextoSQL _db;
-
-    public RepoFechaHora(ContextoSQL db)
-    {
-        _db = db;
-    }
-
     public DateTime? ObtenerFechaHoraConfigurada()
     {
-        return _db.FechasHoraConfiguradas
+        return db.FechasHoraConfiguradas
             .AsNoTracking()
             .FirstOrDefault(x => x.Id == 1)
             ?.FechaHora;
@@ -22,11 +15,11 @@ public class RepoFechaHora : IRepoFechaHora
 
     public void EstablecerConfigurada(DateTime esperado)
     {
-        FechaHoraConfigurada? fila = _db.FechasHoraConfiguradas.FirstOrDefault(x => x.Id == 1);
+        FechaHoraConfigurada? fila = db.FechasHoraConfiguradas.FirstOrDefault(x => x.Id == 1);
 
         if(fila is null)
         {
-            _db.FechasHoraConfiguradas.Add(new FechaHoraConfigurada
+            db.FechasHoraConfiguradas.Add(new FechaHoraConfigurada
             {
                 Id = 1, // fila única
                 FechaHora = esperado,
@@ -39,6 +32,6 @@ public class RepoFechaHora : IRepoFechaHora
             fila.ActualizadoEn = DateTime.UtcNow;
         }
 
-        _db.SaveChanges();
+        db.SaveChanges();
     }
 }
