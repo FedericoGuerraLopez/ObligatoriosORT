@@ -22,6 +22,23 @@ public class RepoFechaHora : IRepoFechaHora
 
     public void EstablecerConfigurada(DateTime esperado)
     {
-        throw new NotImplementedException();
+        var fila = _db.FechasHoraConfiguradas.FirstOrDefault(x => x.Id == 1);
+
+        if (fila is null)
+        {
+            _db.FechasHoraConfiguradas.Add(new FechaHoraConfigurada
+            {
+                Id = 1,                        // fila única
+                FechaHora = esperado,
+                ActualizadoEn = DateTime.UtcNow
+            });
+        }
+        else
+        {
+            fila.FechaHora = esperado;
+            fila.ActualizadoEn = DateTime.UtcNow;
+        }
+
+        _db.SaveChanges();
     }
 }
