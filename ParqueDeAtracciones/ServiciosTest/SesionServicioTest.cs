@@ -169,4 +169,23 @@ public class SesionServicioTest
 
         servicio.ObtenerUsuarioIdPorToken(token);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void GetUserByToken_SesionSinUsuario_LanzaNotFound()
+    {
+        var token = Guid.NewGuid();
+        var usuarioId = Guid.NewGuid();
+        var sesion = new Sesion { Token = token, UsuarioId = usuarioId };
+
+        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
+        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesion);
+
+        var repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
+        repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns((Usuario?)null);
+
+        var servicio = new SesionServicio(repoUsuario.Object, repoSesion.Object);
+
+        servicio.ObtenerUsuarioIdPorToken(token);
+    }
 }
