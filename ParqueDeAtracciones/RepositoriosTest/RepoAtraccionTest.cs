@@ -6,6 +6,7 @@ namespace DataAccess.Repositorios;
 public class RepoAtraccionTest
 {
     private Atraccion? _atraccion;
+    private Atraccion? _atraccion2;
     private RepoAtraccion? _repoAtraccion;
     private ContextoSQL? _contexto;
     private InMemoryContextoSQLFactory? _contextFactory;
@@ -34,6 +35,8 @@ public class RepoAtraccionTest
 
         _atraccion = new Atraccion(_nombreAtraccion, _tipoAtraccion, _edadMinima, _aforoActual, _capacidadMaxima,
             _descripcion, _cantidadIncidencias);
+        _atraccion2 = new Atraccion(_nombreAtraccion, _tipoAtraccion, _edadMinima, _aforoActual, _capacidadMaxima,
+            _descripcion, _cantidadIncidencias);
     }
 
     [TestCleanup]
@@ -45,10 +48,18 @@ public class RepoAtraccionTest
     [TestMethod]
     public void AgregarAtraccion_CuandoAtraccionEsValida_EntoncesAgregaAtraccion()
     {
-        _repoAtraccion.AgregarAtraccion(_atraccion!);
-        List<Atraccion>? atracciones = _repoAtraccion.ObtenerAtracciones();
+        _repoAtraccion?.AgregarAtraccion(_atraccion!);
+        List<Atraccion>? atracciones = _repoAtraccion?.ObtenerAtracciones();
         Assert.IsNotNull(atracciones);
         Assert.AreEqual(atracciones.Count, 1);
         Assert.AreEqual(atracciones.First().Id, _atraccion!.Id);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AgregarAtraccion_CuandoYaExisteAtraccionConEseID_EntoncesTiraExcepcion()
+    {
+        _repoAtraccion?.AgregarAtraccion(_atraccion!);
+        _repoAtraccion?.AgregarAtraccion(_atraccion2!);
     }
 }
