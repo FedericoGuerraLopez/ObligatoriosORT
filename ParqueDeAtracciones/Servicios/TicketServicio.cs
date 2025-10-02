@@ -24,7 +24,22 @@ public class TicketServicio(IRepoTicket repoTicket) : ITicketServicio
 
     public void ModificarTicket(Guid qr, Ticket ticket)
     {
-        throw new NotImplementedException();
+        if(!repoTicket.ExisteTicket(qr))
+        {
+            throw new InvalidOperationException("El ticket no existe");
+        }
+
+        Ticket ticketAModificar = repoTicket.ObtenerTicketPorQr(qr);
+        try
+        {
+            ticketAModificar.Tipo = ticket.Tipo;
+            ticketAModificar.FechaDeVisita = ticket.FechaDeVisita;
+            ticketAModificar.EventoTematico = ticket.EventoTematico;
+        }
+        catch(Exception ex)
+        {
+            throw new InvalidOperationException("No podes modificar el ticket con esos datos", ex);
+        }
     }
 
     public Ticket ObtenerTicketPorQr(Guid qr)
