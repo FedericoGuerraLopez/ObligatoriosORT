@@ -50,4 +50,10 @@ public class TicketControllerTest
         Assert.IsInstanceOfType(respuestaController, typeof(NoContentResult));
         _ticketServicioMock.Verify(u => u.EliminarTicket(idTicketBorrar), Times.Once);
     }
+
+    [TestMethod]
+    public void ModificarTicket_LlamaCorrectamenteAlServicio_EntoncesLoModificaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
