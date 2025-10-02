@@ -14,7 +14,10 @@ public class RepoFechaHora : IRepoFechaHora
 
     public DateTime? ObtenerFechaHoraConfigurada()
     {
-       throw new NotImplementedException();
+        return _db.FechasHoraConfiguradas
+            .AsNoTracking()
+            .FirstOrDefault(x => x.Id == 1)
+            ?.FechaHora;
     }
 
     public void EstablecerConfigurada(DateTime esperado)
