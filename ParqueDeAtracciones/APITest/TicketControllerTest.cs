@@ -70,4 +70,10 @@ public class TicketControllerTest
         Assert.IsInstanceOfType(respuestaController, typeof(OkObjectResult));
         _ticketServicioMock.Verify(u => u.ObtenerTicketPorQr(qrTicketRetorno), Times.Once);
     }
+
+    [TestMethod]
+    public void ObtenerTickets_LlamaCorrectamenteAlServicio_EntoncesRetornaLosTicketsCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
