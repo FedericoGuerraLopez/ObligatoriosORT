@@ -1,0 +1,43 @@
+using DataAccess;
+using DataAccess.Repositorios;
+using Dominio;
+
+namespace RepositoriosTest;
+[TestClass]
+public class RepoEventoTematicoTest
+{
+    private InMemoryContextoSQLFactory? _contextFactory;
+    private ContextoSQL? _contexto;
+    private RepoEventoTematico? _repo;
+
+    // Datos base
+    private string _nombre1 = "Noche de Dinosaurios";
+    private string _nombre2 = "CyberPunk Fest";
+    private DateTime _fecha1 = new DateTime(2025, 10, 10, 20, 0, 0);
+    private DateTime _fecha2 = new DateTime(2025, 12, 31, 22, 30, 0);
+    private int _aforo1 = 100;
+    private int _aforo2 = 250;
+    private int _costo1 = 500;
+    private int _costo2 = 1200;
+
+    private EventoTematico _ev1 = null!;
+    private EventoTematico _ev2 = null!;
+
+    [TestInitialize]
+    public void Setup()
+    {
+        _contextFactory = new InMemoryContextoSQLFactory();
+        _contexto = _contextFactory.CreateContextoDB();
+        _repo = new RepoEventoTematico(_contexto);
+
+        _ev1 = new EventoTematico(_nombre1, _fecha1, _aforo1, _costo1);
+        _ev2 = new EventoTematico(_nombre2, _fecha2, _aforo2, _costo2);
+    }
+
+    [TestCleanup]
+    public void Cleanup()
+    {
+        _contexto?.Database.EnsureDeleted();
+    }
+
+}
