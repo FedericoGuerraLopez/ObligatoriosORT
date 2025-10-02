@@ -31,7 +31,8 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 
         modelBuilder.Entity<EventoTematico>(entity =>
         {
-            entity.HasKey(e => e.Nombre);
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Nombre);
             entity.Property(e => e.Nombre).HasMaxLength(25).IsRequired();
             entity.Property(e => e.FechaHora).IsRequired();
             entity.Property(e => e.Aforo).IsRequired();
