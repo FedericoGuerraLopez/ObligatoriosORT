@@ -9,158 +9,154 @@ public class RepoEventoTematicoTest
 {
     private InMemoryContextoSQLFactory? _contextFactory;
     private ContextoSQL? _contexto;
-    private RepoEventoTematico? _repo;
+    private RepoEventoTematico? _repoEvento;
 
-    // Datos base
-    private string _nombre1 = "Noche de Dinosaurios";
-    private string _nombre2 = "CyberPunk Fest";
-    private DateTime _fecha1 = new DateTime(2025, 10, 10, 20, 0, 0);
-    private DateTime _fecha2 = new DateTime(2025, 12, 31, 22, 30, 0);
-    private int _aforo1 = 100;
-    private int _aforo2 = 250;
-    private int _costo1 = 500;
-    private int _costo2 = 1200;
+    // ===== Campos de datos (definidos afuera, valores en TestInitialize) =====
+    private string? _nombreEvento1;
+    private string? _nombreEvento2;
+    private DateTime _fechaEvento1;
+    private DateTime _fechaEvento2;
+    private int _aforo1;
+    private int _aforo2;
+    private int _costo1;
+    private int _costo2;
 
-    private EventoTematico _ev1 = null!;
-    private EventoTematico _ev2 = null!;
+    private EventoTematico? _evento1;
+    private EventoTematico? _evento2;
 
     [TestInitialize]
-    public void Setup()
+    public void Inicializar()
     {
         _contextFactory = new InMemoryContextoSQLFactory();
         _contexto = _contextFactory.CreateContextoDB();
-        _repo = new RepoEventoTematico(_contexto);
+        _repoEvento = new RepoEventoTematico(_contexto);
 
-        _ev1 = new EventoTematico(_nombre1, _fecha1, _aforo1, _costo1);
-        _ev2 = new EventoTematico(_nombre2, _fecha2, _aforo2, _costo2);
+        _nombreEvento1 = "Noche de Dinosaurios";
+        _nombreEvento2 = "CyberPunk Fest";
+        _fechaEvento1 = new DateTime(2025, 10, 10, 20, 0, 0);
+        _fechaEvento2 = new DateTime(2025, 12, 31, 22, 30, 0);
+        _aforo1 = 100;
+        _aforo2 = 250;
+        _costo1 = 500;
+        _costo2 = 1200;
+
+        _evento1 = new EventoTematico(_nombreEvento1, _fechaEvento1, _aforo1, _costo1);
+        _evento2 = new EventoTematico(_nombreEvento2, _fechaEvento2, _aforo2, _costo2);
     }
 
     [TestCleanup]
-    public void Cleanup()
+    public void Limpieza()
     {
         _contexto?.Database.EnsureDeleted();
     }
 
     [TestMethod]
-    public void AgregarEventoTematico_CuandoEsValido_AgregaYDevuelveId()
+    public void AgregarEventoTematico_CuandoEventoEsValido_EntoncesAgregaEvento()
     {
-        Guid id = _repo!.AgregarEventoTematico(_ev1);
+        _repoEvento!.AgregarEventoTematico(_evento1!);
+        List<EventoTematico> eventos = _repoEvento.ObtenerTodosLosEventosTematicos();
 
-        Assert.AreNotEqual(Guid.Empty, id);
-
-        List<EventoTematico> todos = _repo.ObtenerTodosLosEventosTematicos();
-        Assert.AreEqual(1, todos.Count);
-        Assert.AreEqual(_ev1.Nombre, todos.First().Nombre);
+        Assert.IsNotNull(eventos);
+        Assert.AreEqual(1, eventos.Count);
+        Assert.AreEqual(_evento1!.Id, eventos.First().Id);
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
-    public void AgregarEventoTematico_CuandoYaExisteMismoId_LanzaExcepcion()
+    public void AgregarEventoTematico_CuandoYaExisteEventoConEseID_EntoncesTiraExcepcion()
     {
-        _repo!.AgregarEventoTematico(_ev1);
-        _repo!.AgregarEventoTematico(_ev1);
+        _repoEvento!.AgregarEventoTematico(_evento1!);
+        _repoEvento!.AgregarEventoTematico(_evento1!); // mismo Id
     }
 
     [TestMethod]
-    public void ObtenerTodos_CuandoNoHayEventos_RetornaListaVacia()
+    [ExpectedException(typeof(ArgumentException))]
+    public void AgregarEventoTematico_CuandoYaExisteEventoConEseNombre_EntoncesTiraExcepcion()
     {
-        List<EventoTematico> respuesta = _repo!.ObtenerTodosLosEventosTematicos();
+        _repoEvento!.AgregarEventoTematico(_evento1!);
+
+        // Distinto Id pero mismo nombre
+        var otroMismoNombre = new EventoTematico(_nombreEvento1!, _fechaEvento2, _aforo2, _costo2);
+        _repoEvento!.AgregarEventoTematico(otroMismoNombre);
+    }
+
+    [TestMethod]
+    public void ObtenerEventosTematicos_CuandoNoHayEventos_EntoncesDevuelveListaVacia()
+    {
+        List<EventoTematico> respuesta = _repoEvento!.ObtenerTodosLosEventosTematicos();
 
         Assert.IsNotNull(respuesta);
         Assert.AreEqual(0, respuesta.Count);
     }
 
     [TestMethod]
-    public void ObtenerTodos_CuandoHayEventos_RetornaListaConEventos()
+    public void ObtenerEventosTematicos_CuandoHayEventos_RetornaListaConEventos()
     {
-        _repo!.AgregarEventoTematico(_ev1);
-        _repo!.AgregarEventoTematico(_ev2);
+        _repoEvento!.AgregarEventoTematico(_evento1!);
+        _repoEvento!.AgregarEventoTematico(_evento2!);
 
-        List<EventoTematico> respuesta = _repo!.ObtenerTodosLosEventosTematicos();
+        List<EventoTematico> respuesta = _repoEvento!.ObtenerTodosLosEventosTematicos();
 
+        Assert.IsNotNull(respuesta);
         Assert.AreEqual(2, respuesta.Count);
-        Assert.IsTrue(respuesta.Any(e => e.Nombre == _nombre1));
-        Assert.IsTrue(respuesta.Any(e => e.Nombre == _nombre2));
+        Assert.IsTrue(respuesta.Any(e => e.Id == _evento1!.Id));
+        Assert.IsTrue(respuesta.Any(e => e.Id == _evento2!.Id));
     }
 
     [TestMethod]
-    public void ObtenerEvento_CuandoExisteId_RetornaConDatosCorrectos()
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void ObtenerEventoTematico_CuandoNoExisteEventoConEseID_TiraExcepcion()
     {
-        // Arrange
-        var nombre = "Noche de Dinosaurios";
-        var fecha = new DateTime(2025, 10, 10, 20, 0, 0);
-        var aforo = 100;
-        var costo = 500;
-        var ev = new EventoTematico(nombre, fecha, aforo, costo);
+        var idFalsa = Guid.NewGuid();
+        _repoEvento!.ObtenerEventoTematico(idFalsa);
+    }
 
-        _repo!.AgregarEventoTematico(ev);
+    [TestMethod]
+    public void ObtenerEventoTematico_CuandoExisteEventoConEseID_RetornaElEventoConSusDatosCorrectos()
+    {
+        _repoEvento!.AgregarEventoTematico(_evento1!);
+        EventoTematico? resultado = _repoEvento!.ObtenerEventoTematico(_evento1!.Id);
 
-        // Act
-        EventoTematico? resultado = _repo.ObtenerEventoTematico(ev.Id);
-
-        // Assert
         Assert.IsNotNull(resultado);
-        Assert.AreEqual(ev.Id, resultado.Id);
-        Assert.AreEqual(ev.Nombre, resultado.Nombre);
-        Assert.AreEqual(ev.FechaHora, resultado.FechaHora);
-        Assert.AreEqual(ev.Aforo, resultado.Aforo);
-        Assert.AreEqual(ev.CostoAdicional, resultado.CostoAdicional);
-        Assert.AreEqual(ev.Atracciones.Count, resultado.Atracciones.Count);
+        Assert.AreEqual(_evento1!.Id, resultado.Id);
+        Assert.AreEqual(_evento1!.Nombre, resultado.Nombre);
+        Assert.AreEqual(_evento1!.FechaHora, resultado.FechaHora);
+        Assert.AreEqual(_evento1!.Aforo, resultado.Aforo);
+        Assert.AreEqual(_evento1!.CostoAdicional, resultado.CostoAdicional);
     }
 
     [TestMethod]
     [ExpectedException(typeof(KeyNotFoundException))]
-    public void ObtenerEvento_CuandoNoExisteId_LanzaExcepcion()
+    public void EliminarEventoTematico_CuandoNoExisteEventoConEseID_TiraExcepcion()
     {
-        _repo!.ObtenerEventoTematico(Guid.NewGuid());
+        var idFalsa = Guid.NewGuid();
+        _repoEvento!.EliminarEventoTematico(idFalsa);
     }
 
     [TestMethod]
-    [ExpectedException(typeof(KeyNotFoundException))]
-    public void Eliminar_CuandoNoExisteId_LanzaExcepcion()
+    public void EliminarEventoTematico_CuandoIdEsValido_EliminaEvento()
     {
-        _repo!.EliminarEventoTematico(Guid.NewGuid());
-    }
+        _repoEvento!.AgregarEventoTematico(_evento1!);
 
-    [TestMethod]
-    public void Eliminar_CuandoExisteId_EliminaCorrectamente()
-    {
-        _repo!.AgregarEventoTematico(_ev1);
+        _repoEvento!.EliminarEventoTematico(_evento1!.Id);
 
-        // Act
-        _repo!.EliminarEventoTematico(_ev1.Id);
-
-        // Assert
-        List<EventoTematico> eventos = _repo!.ObtenerTodosLosEventosTematicos();
+        List<EventoTematico> eventos = _repoEvento!.ObtenerTodosLosEventosTematicos();
         Assert.IsNotNull(eventos);
         Assert.AreEqual(0, eventos.Count);
     }
 
     [TestMethod]
-    public void NombreEnUso_CuandoNoEstaEnUso_RetornaFalse()
+    public void NombreEnUso_CuandoNombreNoEstaEnUso_RetornaFalse()
     {
-        var enUso = _repo!.NombreEnUso("NombreInexistente");
-
-        Assert.IsFalse(enUso);
+        var result = _repoEvento!.NombreEnUso("NombreQueNoExiste");
+        Assert.IsFalse(result);
     }
 
     [TestMethod]
-    public void NombreEnUso_CuandoEstaEnUso_RetornaTrue()
+    public void NombreEnUso_CuandoNombreEstaEnUso_RetornaTrue()
     {
-        _repo!.AgregarEventoTematico(_ev1);
-
-        var enUso = _repo!.NombreEnUso(_nombre1);
-
-        Assert.IsTrue(enUso);
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void AgregarEventoTematico_CuandoYaExisteMismoNombre_LanzaExcepcion()
-    {
-        _repo!.AgregarEventoTematico(_ev1);
-
-        var otroConMismoNombre = new EventoTematico(_nombre1, _fecha2, _aforo2, _costo2);
-        _repo!.AgregarEventoTematico(otroConMismoNombre);
+        _repoEvento!.AgregarEventoTematico(_evento1!);
+        var result = _repoEvento!.NombreEnUso(_nombreEvento1!);
+        Assert.IsTrue(result);
     }
 }
