@@ -2,14 +2,14 @@ namespace Dominio;
 
 public class Atraccion
 {
+    private int _aforoActual;
+    private int _cantidadIncidencias;
+    private int _capacidadMaxima;
+    private string? _descripcion;
+    private int _edadMinima;
     private Guid? _id;
     private string? _nombre;
     private string? _tipo;
-    private int _edadMinima;
-    private int _capacidadMaxima;
-    private int _aforoActual;
-    private string? _descripcion;
-    private int _cantidadIncidencias;
 
     public Atraccion()
     {
