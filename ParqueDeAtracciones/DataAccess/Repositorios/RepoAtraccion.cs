@@ -1,3 +1,4 @@
+using System.Data.Entity;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
 
@@ -34,6 +35,14 @@ public class RepoAtraccion : IRepoAtraccion
 
     public Guid AgregarAtraccion(Atraccion atraccion)
     {
+        var id = atraccion.Id;
+        var yaExisteId = _contexto.Set<Atraccion>().AsNoTracking().Any(a => a.Id == id);
+
+        if(yaExisteId)
+        {
+            throw new ArgumentException();
+        }
+
         _contexto.Set<Atraccion>().Add(atraccion);
         _contexto.SaveChanges();
 

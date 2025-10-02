@@ -60,6 +60,6 @@ public class RepoAtraccionTest
     public void AgregarAtraccion_CuandoYaExisteAtraccionConEseID_EntoncesTiraExcepcion()
     {
         _repoAtraccion?.AgregarAtraccion(_atraccion!);
-        _repoAtraccion?.AgregarAtraccion(_atraccion2!);
+        _repoAtraccion?.AgregarAtraccion(_atraccion!);
     }
 }
