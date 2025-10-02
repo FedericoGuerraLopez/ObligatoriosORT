@@ -44,7 +44,8 @@ public class SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion) : 
 
     public Usuario ObtenerUsuarioIdPorToken(Guid tokenParseado)
     {
-        Sesion sesion = repoSesion.ObtenerPorToken(tokenParseado);
+        Sesion sesion = repoSesion.ObtenerPorToken(tokenParseado) ??
+                        throw new UnauthorizedAccessException("Sesión no encontrada para el token");
 
         Usuario usuario = repoUsuario.ObtenerUsuarioPorID(sesion.UsuarioId);
 
