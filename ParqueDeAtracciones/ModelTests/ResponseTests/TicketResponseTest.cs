@@ -22,4 +22,10 @@ public class TicketResponseTest
         Assert.IsNull(ticketResponse.Evento);
         Assert.IsInstanceOfType<TicketResponse>(ticketResponse);
     }
+
+    [TestMethod]
+    public void Constructor_CuandoTicketTieneEventoTematico_CreaTicketResponseConEvento()
+    {
+        throw new NotImplementedException();
+    }
 }
