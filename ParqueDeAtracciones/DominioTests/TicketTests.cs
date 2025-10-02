@@ -103,9 +103,10 @@ public class TicketTests
     [ExpectedException(typeof(InvalidOperationException))]
     public void NuevoTicket_CuandoTipoEsEventoEspecialYEventoTematicoEsNull_EntoncesLanzaExcepcion()
     {
-        var ticket = new Ticket();
-        ticket.Tipo = "Evento Especial";
-        ticket.EventoTematico = null;
+        var tipo = "Evento Especial";
+        EventoTematico eventoTematico = null!;
+        var ticket = new Ticket(tipo, DateTime.Now, eventoTematico);
+        Assert.IsNull(ticket.EventoTematico);
     }
 
     [TestMethod]
