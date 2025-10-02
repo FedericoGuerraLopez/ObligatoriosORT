@@ -114,4 +114,12 @@ public class RepoAtraccionTest
         Assert.AreEqual(resultado.Tipo, _atraccion!.Tipo);
         Assert.AreEqual(resultado.EdadMinima, _atraccion!.EdadMinima);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EliminarAtraccion_CuandoNoExisteAtraccionConEseID_TiraExcepcion()
+    {
+        var idFalsa = Guid.NewGuid();
+        _repoAtraccion?.EliminarAtraccion(idFalsa);
+    }
 }
