@@ -46,7 +46,7 @@ public class TicketControllerTest
     {
         var idTicketBorrar = Guid.NewGuid();
         _ticketServicioMock.Setup(metodoInterfaz => metodoInterfaz.EliminarTicket(idTicketBorrar));
-        IActionResult? respuestaController = _ticketController.EliminarTicket(idTicketBorrar);
+        IActionResult respuestaController = _ticketController.EliminarTicket(idTicketBorrar);
         Assert.IsInstanceOfType(respuestaController, typeof(NoContentResult));
         _ticketServicioMock.Verify(u => u.EliminarTicket(idTicketBorrar), Times.Once);
     }
@@ -54,6 +54,10 @@ public class TicketControllerTest
     [TestMethod]
     public void ModificarTicket_LlamaCorrectamenteAlServicio_EntoncesLoModificaCorrectamente()
     {
-        throw new NotImplementedException();
+        var qrTicketModificar = Guid.NewGuid();
+        _ticketServicioMock.Setup(metodoInterfaz => metodoInterfaz.ModificarTicket(qrTicketModificar, It.IsAny<Ticket>()));
+        IActionResult respuestaController = _ticketController.ModificarTicket(qrTicketModificar, _ticketRequest);
+        Assert.IsInstanceOfType(respuestaController, typeof(NoContentResult));
+        _ticketServicioMock.Verify(u => u.ModificarTicket(qrTicketModificar, It.IsAny<Ticket>()), Times.Once);
     }
 }

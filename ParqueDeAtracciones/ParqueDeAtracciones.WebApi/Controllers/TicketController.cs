@@ -21,4 +21,11 @@ public class TicketController(ITicketServicio ticketServicio) : ControllerBase
         ticketServicio.EliminarTicket(qrTicket);
         return NoContent();
     }
+
+    [HttpPut("{qrTicket}")]
+    public IActionResult ModificarTicket(Guid qrTicket, [FromBody] TicketRequest ticket)
+    {
+        ticketServicio.ModificarTicket(qrTicket, ticket.ToEntity());
+        return NoContent();
+    }
 }
