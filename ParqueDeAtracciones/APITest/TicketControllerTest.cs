@@ -74,6 +74,9 @@ public class TicketControllerTest
     [TestMethod]
     public void ObtenerTickets_LlamaCorrectamenteAlServicio_EntoncesRetornaLosTicketsCorrectamente()
     {
-        throw new NotImplementedException();
+        _ticketServicioMock.Setup(metodoInterfaz => metodoInterfaz.ObtenerTickets()).Returns([_ticket]);
+        IActionResult respuestaController = _ticketController.ObtenerTickets();
+        Assert.IsInstanceOfType(respuestaController, typeof(OkObjectResult));
+        _ticketServicioMock.Verify(t => t.ObtenerTickets(), Times.Once);
     }
 }

@@ -37,4 +37,13 @@ public class TicketController(ITicketServicio ticketServicio) : ControllerBase
 
         return Ok(ticketResponse);
     }
+
+    [HttpGet]
+    public IActionResult ObtenerTickets()
+    {
+        List<TicketResponse> tickets = ticketServicio.ObtenerTickets()
+            .ConvertAll(ticketResponse => new TicketResponse(ticketResponse));
+
+        return Ok(tickets);
+    }
 }
