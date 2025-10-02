@@ -28,7 +28,7 @@ public class FiltroExcepcionTest
                 new Mock<HttpContext>(MockBehavior.Strict).Object,
                 new RouteData(),
                 new ActionDescriptor()),
-            new List<IFilterMetadata>());
+            new List<IFilterMetadata>{});
     }
 
     [TestMethod]

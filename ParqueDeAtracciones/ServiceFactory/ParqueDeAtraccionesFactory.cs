@@ -1,10 +1,12 @@
-﻿using DataAccess.Repositorios;
+﻿using System.Diagnostics.CodeAnalysis;
+using DataAccess.Repositorios;
 using DataAccess.Repositorios.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
 using Servicios;
 using Servicios.Interfaces;
 
 namespace ServiceFactory;
+[ExcludeFromCodeCoverage]
 
 public static class ParqueDeAtraccionesFactory
 {
