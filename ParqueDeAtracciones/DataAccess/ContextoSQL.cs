@@ -9,6 +9,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 {
     public DbSet<Atraccion>? Atracciones { get; set; }
     public DbSet<EventoTematico> EventosTematicos { get; set; }
+    public DbSet<FechaHoraConfigurada> FechasHoraConfiguradas { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -51,5 +52,14 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
                     .WithMany()
                     .HasForeignKey("EventoTematicoNombre")
                     .OnDelete(DeleteBehavior.Cascade));
+
+        modelBuilder.Entity<FechaHoraConfigurada>(entity =>
+        {
+            entity.ToTable("FechaHoraConfigurada");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Id).ValueGeneratedNever(); // Id fijo (1)
+            entity.Property(x => x.FechaHora).IsRequired(); // DateTime2 por default en SQL Server
+            entity.Property(x => x.ActualizadoEn).IsRequired();
+        });
     }
 }

@@ -33,7 +33,10 @@ public class FiltroAutorizacionTests
                 _httpContextMock.Object,
                 new RouteData(),
                 new ActionDescriptor()),
-            new List<IFilterMetadata>());
+            new List<IFilterMetadata>
+            {
+                Capacity = 0
+            });
     }
 
     [TestMethod]
