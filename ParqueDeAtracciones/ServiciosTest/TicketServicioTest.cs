@@ -29,4 +29,10 @@ public class TicketServicioTest
         Assert.AreEqual(qrEsperado, qrRetorno);
         _ticketServicioMock.Verify(x => x.CrearTicket(_ticket), Times.Once);
     }
+
+    [TestMethod]
+    public void CrearTicket_CuandoTicketEsNull_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
