@@ -26,7 +26,14 @@ public class RepoAtraccion : IRepoAtraccion
 
     public Atraccion ObtenerAtraccion(Guid idAtraccion)
     {
-        throw new NotImplementedException();
+        var atr = _contexto.Set<Atraccion>().Find(idAtraccion);
+
+        if(atr is null)
+        {
+            throw new KeyNotFoundException($"No se encontró la atracción {idAtraccion}.");
+        }
+
+        return null!;
     }
 
     public bool NombreEnUso(string nombreEnUso)

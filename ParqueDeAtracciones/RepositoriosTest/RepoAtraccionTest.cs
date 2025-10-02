@@ -92,7 +92,7 @@ public class RepoAtraccionTest
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
+    [ExpectedException(typeof(KeyNotFoundException))]
     public void ObtenerAtraccion_CuandoNoExisteAtraccionConEseID_TiraExcepcion()
     {
         var idFalsa = Guid.NewGuid();
