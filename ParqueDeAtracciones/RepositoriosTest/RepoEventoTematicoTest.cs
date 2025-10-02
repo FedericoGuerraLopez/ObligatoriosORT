@@ -85,15 +85,25 @@ public class RepoEventoTematicoTest
     [TestMethod]
     public void ObtenerEvento_CuandoExisteId_RetornaConDatosCorrectos()
     {
-        _repo!.AgregarEventoTematico(_ev1);
-        var guardado = _repo!.ObtenerTodosLosEventosTematicos().First(e => e.Nombre == _nombre1);
-        var resultado = _repo.ObtenerEventoTematico(guardado.GetType()
-            .GetProperty("Id")!.GetValue(guardado) as Guid? ?? Guid.Empty);
+        // Arrange
+        var nombre = "Noche de Dinosaurios";
+        var fecha = new DateTime(2025, 10, 10, 20, 0, 0);
+        var aforo = 100;
+        var costo = 500;
+        var ev = new EventoTematico(nombre, fecha, aforo, costo);
 
+        _repo!.AgregarEventoTematico(ev);
+
+        // Act
+        EventoTematico? resultado = _repo.ObtenerEventoTematico(ev.Id);
+
+        // Assert
         Assert.IsNotNull(resultado);
-        Assert.AreEqual(_ev1.Nombre, resultado.Nombre);
-        Assert.AreEqual(_ev1.FechaHora, resultado.FechaHora);
-        Assert.AreEqual(_ev1.Aforo, resultado.Aforo);
-        Assert.AreEqual(_ev1.CostoAdicional, resultado.CostoAdicional);
+        Assert.AreEqual(ev.Id, resultado.Id);
+        Assert.AreEqual(ev.Nombre, resultado.Nombre);
+        Assert.AreEqual(ev.FechaHora, resultado.FechaHora);
+        Assert.AreEqual(ev.Aforo, resultado.Aforo);
+        Assert.AreEqual(ev.CostoAdicional, resultado.CostoAdicional);
+        Assert.AreEqual(ev.Atracciones.Count, resultado.Atracciones.Count);
     }
 }

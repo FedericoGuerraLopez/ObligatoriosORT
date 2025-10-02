@@ -29,7 +29,9 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
 
     public EventoTematico ObtenerEventoTematico(Guid idEvento)
     {
-        throw new NotImplementedException();
+        var ev = contexto.Set<EventoTematico>().Find(idEvento);
+
+        return ev;
     }
 
     public List<EventoTematico> ObtenerTodosLosEventosTematicos()
