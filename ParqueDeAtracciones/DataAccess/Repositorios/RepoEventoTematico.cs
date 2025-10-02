@@ -30,6 +30,10 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
     public EventoTematico ObtenerEventoTematico(Guid idEvento)
     {
         var ev = contexto.Set<EventoTematico>().Find(idEvento);
+        if(ev == null)
+        {
+            throw new KeyNotFoundException();
+        }
 
         return ev;
     }
