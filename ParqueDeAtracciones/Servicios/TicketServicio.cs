@@ -14,7 +14,12 @@ public class TicketServicio(IRepoTicket repoTicket) : ITicketServicio
 
     public void EliminarTicket(Guid qr)
     {
-        throw new NotImplementedException();
+        if(!repoTicket.ExisteTicket(qr))
+        {
+            throw new InvalidOperationException("El ticket no existe");
+        }
+
+        repoTicket.EliminarTicket(qr);
     }
 
     public void ModificarTicket(Guid qr, Ticket ticket)

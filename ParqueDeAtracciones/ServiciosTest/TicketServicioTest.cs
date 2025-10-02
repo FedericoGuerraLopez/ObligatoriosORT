@@ -40,6 +40,11 @@ public class TicketServicioTest
     [TestMethod]
     public void EliminarTicket_CuandoTicketExiste_EntoncesLoEliminaCorrectamente()
     {
-        throw new NotImplementedException();
+        var qrEliminar = Guid.NewGuid();
+        _ticketServicioMock.Setup(x => x.ExisteTicket(qrEliminar)).Returns(true);
+        _ticketServicioMock.Setup(x => x.EliminarTicket(qrEliminar));
+        _ticketServicio.EliminarTicket(qrEliminar);
+        _ticketServicioMock.Verify(x => x.ExisteTicket(qrEliminar), Times.Once);
+        _ticketServicioMock.Verify(x => x.EliminarTicket(qrEliminar), Times.Once);
     }
 }
