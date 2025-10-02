@@ -59,4 +59,15 @@ public class RepoEventoTematicoTest
         _repo!.AgregarEventoTematico(_ev1);
         _repo!.AgregarEventoTematico(_ev1);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AgregarEventoTematico_CuandoYaExisteMismoNombre_LanzaExcepcion()
+    {
+        _repo!.AgregarEventoTematico(_ev1);
+
+        // Distinto Id pero mismo nombre → debe fallar por nombre en uso
+        var otroConMismoNombre = new EventoTematico(_nombre1, _fecha2, _aforo2, _costo2);
+        _repo!.AgregarEventoTematico(otroConMismoNombre);
+    }
 }
