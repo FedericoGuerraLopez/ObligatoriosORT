@@ -122,4 +122,16 @@ public class RepoAtraccionTest
         var idFalsa = Guid.NewGuid();
         _repoAtraccion?.EliminarAtraccion(idFalsa);
     }
+
+    [TestMethod]
+    public void EliminarAtraccion_CuandoIdEsValido_EliminaAtraccion()
+    {
+        _repoAtraccion!.AgregarAtraccion(_atraccion!);
+
+        _repoAtraccion!.EliminarAtraccion(_atraccion!.Id);
+
+        var atracciones = _repoAtraccion.ObtenerAtracciones();
+        Assert.IsNotNull(atracciones);
+        Assert.AreEqual(atracciones.Count, 0);
+    }
 }
