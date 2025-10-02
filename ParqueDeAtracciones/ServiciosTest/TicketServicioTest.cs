@@ -36,4 +36,10 @@ public class TicketServicioTest
         Assert.ThrowsException<ArgumentNullException>(() => _ticketServicio.CrearTicket(null!));
         _ticketServicioMock.Verify(x => x.CrearTicket(It.IsAny<Ticket>()), Times.Never);
     }
+
+    [TestMethod]
+    public void EliminarTicket_CuandoTicketExiste_EntoncesLoEliminaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
