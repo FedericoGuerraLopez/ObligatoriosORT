@@ -70,4 +70,14 @@ public class RepoEventoTematicoTest
         var otroConMismoNombre = new EventoTematico(_nombre1, _fecha2, _aforo2, _costo2);
         _repo!.AgregarEventoTematico(otroConMismoNombre);
     }
+
+    [TestMethod]
+    public void ObtenerTodos_CuandoNoHayEventos_RetornaListaVacia()
+    {
+        List<EventoTematico> respuesta = _repo!.ObtenerTodosLosEventosTematicos();
+
+        Assert.IsNotNull(respuesta);
+        Assert.AreEqual(0, respuesta.Count);
+    }
+
 }
