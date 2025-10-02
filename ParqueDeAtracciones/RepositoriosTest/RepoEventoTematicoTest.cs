@@ -106,4 +106,11 @@ public class RepoEventoTematicoTest
         Assert.AreEqual(ev.CostoAdicional, resultado.CostoAdicional);
         Assert.AreEqual(ev.Atracciones.Count, resultado.Atracciones.Count);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void ObtenerEvento_CuandoNoExisteId_LanzaExcepcion()
+    {
+        _repo!.ObtenerEventoTematico(Guid.NewGuid());
+    }
 }
