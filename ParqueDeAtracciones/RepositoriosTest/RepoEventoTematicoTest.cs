@@ -133,4 +133,5 @@ public class RepoEventoTematicoTest
         List<EventoTematico> eventos = _repo!.ObtenerTodosLosEventosTematicos();
         Assert.IsNotNull(eventos);
         Assert.AreEqual(0, eventos.Count);
+    }
 }

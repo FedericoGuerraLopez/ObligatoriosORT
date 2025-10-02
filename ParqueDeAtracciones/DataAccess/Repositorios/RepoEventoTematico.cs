@@ -1,4 +1,5 @@
 using System.Data.Entity;
+using System.Data.Entity.Infrastructure;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
 
@@ -24,7 +25,16 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
 
     public void EliminarEventoTematico(Guid idEvento)
     {
-        throw new NotImplementedException();
+        try
+        {
+            var ev = ObtenerEventoTematico(idEvento);
+            contexto.Set<EventoTematico>().Remove(ev);
+            contexto.SaveChanges();
+        }
+        catch (DbUpdateException e)
+        {
+            throw new DbUpdateException(e.Message, e);
+        }
     }
 
     public EventoTematico ObtenerEventoTematico(Guid idEvento)
