@@ -134,4 +134,11 @@ public class RepoAtraccionTest
         Assert.IsNotNull(atracciones);
         Assert.AreEqual(atracciones.Count, 0);
     }
+
+    [TestMethod]
+    public void NombreEnUso_CuandoNombreNoEstaEnUso_RetornaFalse()
+    {
+        var result = _repoAtraccion!.NombreEnUso("Goku");
+        Assert.IsFalse(result);
+    }
 }
