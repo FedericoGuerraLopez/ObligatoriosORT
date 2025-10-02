@@ -71,6 +71,15 @@ public class TicketServicioTest
     [TestMethod]
     public void ModificarTicket_CuandoTicketExiste_EntoncesModificaCorrectamente()
     {
-        throw new NotImplementedException();
+        var qrTicket = Guid.NewGuid();
+        var ticketExistente = new Ticket("General", DateTime.Now, null);
+        var ticketNuevo = new Ticket("General", DateTime.Now.AddDays(1), null);
+        _ticketServicioMock.Setup(repo => repo.ExisteTicket(qrTicket)).Returns(true);
+        _ticketServicioMock.Setup(repo => repo.ObtenerTicketPorQr(qrTicket)).Returns(ticketExistente);
+        _ticketServicioMock.Setup(repo => repo.ModificarTicket(qrTicket, It.IsAny<Ticket>()));
+        _ticketServicio.ModificarTicket(qrTicket, ticketNuevo);
+        _ticketServicioMock.Verify(repo => repo.ModificarTicket(qrTicket, ticketExistente), Times.Once);
+        _ticketServicioMock.Verify(repo => repo.ExisteTicket(qrTicket), Times.Once);
+        _ticketServicioMock.Verify(repo => repo.ObtenerTicketPorQr(qrTicket), Times.Once);
     }
 }

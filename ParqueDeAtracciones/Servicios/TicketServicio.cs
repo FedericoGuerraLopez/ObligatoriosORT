@@ -35,6 +35,7 @@ public class TicketServicio(IRepoTicket repoTicket) : ITicketServicio
             ticketAModificar.Tipo = ticket.Tipo;
             ticketAModificar.FechaDeVisita = ticket.FechaDeVisita;
             ticketAModificar.EventoTematico = ticket.EventoTematico;
+            repoTicket.ModificarTicket(qr, ticketAModificar);
         }
         catch(Exception ex)
         {
