@@ -51,4 +51,12 @@ public class RepoEventoTematicoTest
         Assert.AreEqual(1, todos.Count);
         Assert.AreEqual(_ev1.Nombre, todos.First().Nombre);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AgregarEventoTematico_CuandoYaExisteMismoId_LanzaExcepcion()
+    {
+        _repo!.AgregarEventoTematico(_ev1);
+        _repo!.AgregarEventoTematico(_ev1);
+    }
 }
