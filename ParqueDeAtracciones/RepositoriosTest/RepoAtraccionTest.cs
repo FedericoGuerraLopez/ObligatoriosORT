@@ -98,4 +98,20 @@ public class RepoAtraccionTest
         var idFalsa = Guid.NewGuid();
         _repoAtraccion?.ObtenerAtraccion(idFalsa);
     }
+
+    [TestMethod]
+    public void ObtenerAtraccion_CuandoExisteAtraccionConEseID_RetornaLaAtraccionConSusDatosCorrectos()
+    {
+        _repoAtraccion?.AgregarAtraccion(_atraccion!);
+        var resultado = _repoAtraccion?.ObtenerAtraccion(_atraccion!.Id);
+
+        Assert.IsNotNull(resultado);
+        Assert.AreEqual(resultado.Id, _atraccion!.Id);
+        Assert.AreEqual(resultado.Nombre, _atraccion!.Nombre);
+        Assert.AreEqual(resultado.CantidadIncidencias, _atraccion!.CantidadIncidencias);
+        Assert.AreEqual(resultado.AforoActual, _atraccion!.AforoActual);
+        Assert.AreEqual(resultado.Descripcion, _atraccion!.Descripcion);
+        Assert.AreEqual(resultado.Tipo, _atraccion!.Tipo);
+        Assert.AreEqual(resultado.EdadMinima, _atraccion!.EdadMinima);
+    }
 }
