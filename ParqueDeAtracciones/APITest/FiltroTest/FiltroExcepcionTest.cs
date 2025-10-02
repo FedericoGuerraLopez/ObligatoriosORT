@@ -1,21 +1,23 @@
 using System.Net;
-using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Abstractions;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Moq;
+using ParqueDeAtracciones.WebApi.Filtros;
+using RouteData = Microsoft.AspNetCore.Routing.RouteData;
 
 namespace APITest.FiltroTest;
 
+[TestClass]
 public class FiltroExcepcionTest
 {
-    private ExceptionContext _context;
-    private FiltroExcepcion _attribute;
+    private readonly FiltroExcepcion _attribute = null!;
+    private ExceptionContext _context = null!;
 
     public FiltroExcepcionTest()
     {
-        _attribute = new ExceptionFilter();
+        _attribute = new FiltroExcepcion();
     }
 
     [TestInitialize]
@@ -35,7 +37,7 @@ public class FiltroExcepcionTest
         _context.Exception = new Exception("Not registered");
         _attribute.OnException(_context);
 
-        var response = _context.Result;
+        IActionResult? response = _context.Result;
         var concreteResponse = response as ObjectResult;
 
         Assert.IsNotNull(response);
@@ -45,11 +47,13 @@ public class FiltroExcepcionTest
         Assert.AreEqual("An unexpected error occurred", GetMessage(concreteResponse.Value));
     }
 
-    private string GetStatusCode(object value) =>
-        value.GetType().GetProperty("StatusCode").GetValue(value).ToString();
+    private string GetStatusCode(object? value)
+    {
+        return value.GetType().GetProperty("StatusCode").GetValue(value).ToString();
+    }
 
-    private string GetMessage(object value) =>
-        value.GetType().GetProperty("Message").GetValue(value).ToString();
-
-}
+    private string GetMessage(object? value)
+    {
+        return value.GetType().GetProperty("Message").GetValue(value).ToString();
+    }
 }
