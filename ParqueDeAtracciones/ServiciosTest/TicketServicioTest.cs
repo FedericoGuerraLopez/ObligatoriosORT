@@ -108,6 +108,10 @@ public class TicketServicioTest
     [TestMethod]
     public void ObtenerTickets_CuandoHayTickets_EntoncesRetornaLista()
     {
-        throw new NotImplementedException();
+        var listaEsperada = new List<Ticket> { _ticket };
+        _ticketServicioMock.Setup(metodoRepo => metodoRepo.ObtenerTickets()).Returns(listaEsperada);
+        List<Ticket> listaRetorno = _ticketServicio.ObtenerTickets();
+        _ticketServicioMock.Verify(metodoRepo => metodoRepo.ObtenerTickets(), Times.Once);
+        CollectionAssert.AreEqual(listaEsperada, listaRetorno);
     }
 }

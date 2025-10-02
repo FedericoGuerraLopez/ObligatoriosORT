@@ -96,7 +96,7 @@ public class UsuarioServicioTest
     }
 
     [TestMethod]
-    public void ObtenerUsuarios_CuandoHayAtracciones_EntoncesDevuelveListaDeUsuarios()
+    public void ObtenerUsuarios_CuandoHayUsuarios_EntoncesDevuelveListaDeUsuarios()
     {
         var listaEsperada = new List<Usuario> { _usuario };
         _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ObtenerUsuarios()).Returns(listaEsperada);
@@ -106,7 +106,7 @@ public class UsuarioServicioTest
     }
 
     [TestMethod]
-    public void ObtenerUsuarios_CuandoNoHayAtracciones_EntoncesDevuelveListaDeUsuariosVacia()
+    public void ObtenerUsuarios_CuandoNoHayUsuarios_EntoncesDevuelveListaDeUsuariosVacia()
     {
         _usuarioRepositorioMock.Setup(metodoRepo => metodoRepo.ObtenerUsuarios()).Returns([]);
         List<Usuario>? listaRetorno = _usuarioServicio.ObtenerUsuarios();

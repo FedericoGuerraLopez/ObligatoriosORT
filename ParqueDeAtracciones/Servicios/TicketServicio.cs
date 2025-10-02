@@ -55,6 +55,6 @@ public class TicketServicio(IRepoTicket repoTicket) : ITicketServicio
 
     public List<Ticket> ObtenerTickets()
     {
-        throw new NotImplementedException();
+        return repoTicket.ObtenerTickets();
     }
 }

@@ -9,4 +9,5 @@ public interface IRepoTicket
     public void EliminarTicket(Guid qr);
     public void ModificarTicket(Guid qr, Ticket ticket);
     public Ticket ObtenerTicketPorQr(Guid qr);
+    public List<Ticket> ObtenerTickets();
 }
