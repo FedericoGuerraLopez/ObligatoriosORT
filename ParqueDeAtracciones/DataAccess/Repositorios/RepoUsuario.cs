@@ -11,7 +11,7 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
         var existeId = context.Set<Usuario>()
             .AsNoTracking()
             .Any(u => u.Nfc == usuario.Nfc);
-        if (existeId)
+        if(existeId)
         {
             throw new ArgumentException("Ya existe un usuario con ese Id (Nfc).");
         }
@@ -32,7 +32,7 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
     public void EliminarUsuario(Guid id)
     {
         var existente = context.Set<Usuario>().Find(id);
-        if (existente is null)
+        if(existente is null)
         {
             throw new KeyNotFoundException($"No se encontró el usuario {id}.");
         }
@@ -51,7 +51,7 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
     public Usuario ObtenerUsuarioPorID(Guid id)
     {
         var u = context.Set<Usuario>().Find(id);
-        if (u is null)
+        if(u is null)
         {
             throw new KeyNotFoundException($"No se encontró el usuario {id}.");
         }
@@ -67,6 +67,12 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
     public void ModificarUsuario(Guid id, Usuario usuario)
     {
         var existente = context.Set<Usuario>().Find(id);
+        if(!string.Equals(existente.Correo, usuario.Correo, StringComparison.OrdinalIgnoreCase)
+           && EmailEnUso(usuario.Correo!))
+        {
+            throw new ArgumentException("El correo ya está en uso.");
+        }
+
         existente.Nombre = usuario.Nombre;
         existente.Apellido = usuario.Apellido;
         existente.Correo = usuario.Correo;
