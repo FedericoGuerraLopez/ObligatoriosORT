@@ -10,6 +10,8 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
     public DbSet<Atraccion>? Atracciones { get; set; }
     public DbSet<EventoTematico> EventosTematicos { get; set; }
     public DbSet<FechaHoraConfigurada> FechasHoraConfiguradas { get; set; } = default!;
+    public DbSet<Sesion>? Sesiones { get; set; }
+    public DbSet<Rol> Roles { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -61,6 +63,29 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             entity.Property(x => x.Id).ValueGeneratedNever(); // Id fijo (1)
             entity.Property(x => x.FechaHora).IsRequired(); // DateTime2 por default en SQL Server
             entity.Property(x => x.ActualizadoEn).IsRequired();
+        });
+
+        // ----- ROL (TPH) -----
+        modelBuilder.Entity<Rol>(b =>
+        {
+            b.HasKey(r => r.Id);                       // Guid PK
+            b.Property(r => r.Nombre).HasMaxLength(50).IsRequired();
+            b.HasDiscriminator<string>("Discriminator")
+                .HasValue<RolVisitante>(nameof(RolVisitante))
+                .HasValue<RolAdministrador>(nameof(RolAdministrador))
+                .HasValue<RolOperadorDeAtracciones>(nameof(RolOperadorDeAtracciones));
+        });
+
+        modelBuilder.Entity<Sesion>(e =>
+        {
+            e.HasKey(s => s.Token);
+            e.Property(s => s.UsuarioId).IsRequired();
+            e.Property(s => s.Token).IsRequired();
+
+            e.HasOne(s => s.RolPrincipal)
+                .WithMany()
+                .HasForeignKey("RolPrincipalId")
+                .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }
