@@ -118,6 +118,23 @@ public class FiltroExcepcionTest
         Assert.IsTrue(_context.ExceptionHandled);
     }
 
+    [TestMethod]
+    public void OnException_WhenArgumentOutOfRangeException_ShouldResponseBadRequest()
+    {
+        _context.Exception = new ArgumentOutOfRangeException("dummy");
+        _attribute.OnException(_context);
+
+        IActionResult? response = _context.Result;
+        var concreteResponse = response as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.IsNotNull(concreteResponse);
+        Assert.AreEqual((int)HttpStatusCode.BadRequest, concreteResponse!.StatusCode);
+        Assert.AreEqual("400", GetStatusCode(concreteResponse.Value));
+        Assert.AreEqual("An argument was out of range", GetMessage(concreteResponse.Value));
+        Assert.IsTrue(_context.ExceptionHandled);
+    }
+
     private string GetStatusCode(object? value)
     {
         return value.GetType().GetProperty("StatusCode").GetValue(value).ToString();
