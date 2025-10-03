@@ -1,5 +1,9 @@
+using Dominio;
+
 namespace Servicios.Interfaces;
 
 public interface IVisitaServicio
 {
+    public Guid CrearVisita(Guid usuarioId, Guid atraccionId);
+    public Visita ObtenerVisita(Guid id);
 }
