@@ -109,4 +109,20 @@ public class PuntuacionServicioTest
         Assert.ThrowsException<InvalidOperationException>(
             () => _puntuacionServicio.OtorgarPuntos(_atraccion!, _usuario));
     }
+
+    [TestMethod]
+    public void OtorgarPuntos_DevuelveDiferentesValoresSegunEstrategia()
+    {
+        var estr1 = new Mock<IEstrategiaPuntuacion>();
+        estr1.Setup(e => e.CalcularPuntuacion(_atraccion!, _usuario)).Returns(50);
+
+        var estr2 = new Mock<IEstrategiaPuntuacion>();
+        estr2.Setup(e => e.CalcularPuntuacion(_atraccion!, _usuario)).Returns(200);
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerEstrategiaActiva()).Returns(estr1.Object);
+        Assert.AreEqual(50, _puntuacionServicio.OtorgarPuntos(_atraccion!, _usuario));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerEstrategiaActiva()).Returns(estr2.Object);
+        Assert.AreEqual(200, _puntuacionServicio.OtorgarPuntos(_atraccion!, _usuario));
+    }
 }
