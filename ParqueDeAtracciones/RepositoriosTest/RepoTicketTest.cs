@@ -68,4 +68,10 @@ public class RepoTicketTest
         Assert.IsNotNull(ticket);
         Assert.AreEqual(ticket.Id, _ticket!.Id);
     }
+
+    [TestMethod]
+    public void EliminarTicket_CuandoNoExisteTicketConEseQr_TiraExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
