@@ -44,7 +44,7 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
             throw new KeyNotFoundException($"No se encontró el usuario {id}.");
         }
 
-        return null;
+        return u;
     }
 
     public List<Usuario> ObtenerUsuarios()

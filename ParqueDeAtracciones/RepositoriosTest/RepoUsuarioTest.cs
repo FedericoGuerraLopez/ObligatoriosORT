@@ -113,4 +113,5 @@ public class RepoUsuarioTest
         Assert.AreEqual(_u1!.Apellido, resultado.Apellido);
         Assert.AreEqual(_u1!.Correo, resultado.Correo);
         Assert.AreEqual(_u1!.Contrasena, resultado.Contrasena);
+    }
 }
