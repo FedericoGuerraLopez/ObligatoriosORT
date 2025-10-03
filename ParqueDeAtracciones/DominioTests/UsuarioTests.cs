@@ -329,4 +329,10 @@ public class UsuarioTests
         usuario.AgregarTicket(ticket);
         usuario.AgregarTicket(ticket);
     }
+
+    [TestMethod]
+    public void AgregarTicket_CuandoElTicketEsValido_AgregaElTicketCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
