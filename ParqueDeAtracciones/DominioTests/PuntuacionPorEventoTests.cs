@@ -66,4 +66,13 @@ public class PuntuacionPorEventoTests
 
         estr.EsParteDeEvento(null!, _atraccion!, DateTime.Now);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void EsParteDeEvento_CuandoAtraccionEsNull_TiraExcepcion()
+    {
+        var estr = new PuntuacionPorEvento();
+
+        estr.EsParteDeEvento(_usuario!, null!, DateTime.Now);
+    }
 }
