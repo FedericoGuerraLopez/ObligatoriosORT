@@ -10,6 +10,6 @@ public class PuntuacionPorAtraccion : IEstrategiaPuntuacion
 
     public int CalcularPuntuacion(Atraccion atraccion, Usuario ususario)
     {
-        throw new NotImplementedException();
+        return 0;
     }
 }
