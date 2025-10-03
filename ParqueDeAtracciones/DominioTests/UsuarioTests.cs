@@ -333,6 +333,12 @@ public class UsuarioTests
     [TestMethod]
     public void AgregarTicket_CuandoElTicketEsValido_AgregaElTicketCorrectamente()
     {
-        throw new NotImplementedException();
+        var usuario = new Usuario();
+        var ticket1 = new Ticket("General", DateTime.Now, null);
+        var eventoTematico = new EventoTematico("Halloween", DateTime.Now, 100, 50);
+        var ticket2 = new Ticket("Evento Especial", DateTime.Now, eventoTematico);
+        usuario.AgregarTicket(ticket1);
+        usuario.AgregarTicket(ticket2);
+        Assert.AreEqual(2, usuario.Tickets.Count);
     }
 }
