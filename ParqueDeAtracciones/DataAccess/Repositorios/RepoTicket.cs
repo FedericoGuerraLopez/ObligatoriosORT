@@ -24,7 +24,7 @@ public class RepoTicket(ContextoSQL context) : IRepoTicket
 
     public bool ExisteTicket(Guid qr)
     {
-        throw new NotImplementedException();
+        return context.Set<Ticket>().Any(t => t.Id == qr);
     }
 
     public void EliminarTicket(Guid qr)

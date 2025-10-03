@@ -90,6 +90,8 @@ public class RepoTicketTest
     [TestMethod]
     public void ExisteTicket_CuandoTicketExiste_EntoncesRetornaTrue()
     {
-        throw new NotImplementedException();
+        _repoTicket?.CrearTicket(_ticket!);
+        var resultado = _repoTicket?.ExisteTicket(_ticket!.Id);
+        Assert.IsTrue(resultado);
     }
 }
