@@ -1,0 +1,56 @@
+using DataAccess;
+using DataAccess.Repositorios;
+using Dominio;
+
+namespace RepositoriosTest;
+
+public class RepoSesionTest
+{
+    private InMemoryContextoSQLFactory? _contextFactory;
+    private ContextoSQL? _contexto;
+    private RepoSesion? _repoSesion;
+
+    // ===== Campos definidos afuera; valores en TestInitialize =====
+    private Guid _usuarioId1;
+    private Guid _usuarioId2;
+    private Guid _token1;
+    private Guid _token2;
+
+    private Sesion? _sesion1;
+    private Sesion? _sesion2;
+
+    [TestInitialize]
+    public void Inicializar()
+    {
+        _contextFactory = new InMemoryContextoSQLFactory();
+        _contexto = _contextFactory.CreateContextoDB();
+        _repoSesion = new RepoSesion(_contexto);
+
+        _usuarioId1 = Guid.NewGuid();
+        _usuarioId2 = Guid.NewGuid();
+        _token1 = Guid.NewGuid();
+        _token2 = Guid.NewGuid();
+
+        _sesion1 = new Sesion(_usuarioId1, new RolVisitante()) { Token = _token1 };
+        _sesion2 = new Sesion(_usuarioId2, new RolVisitante()) { Token = _token2 };
+    }
+
+    [TestCleanup]
+    public void Limpieza()
+    {
+        _contexto?.Database.EnsureDeleted();
+    }
+
+    [TestMethod]
+    public void Crear_CuandoSesionEsValida_EntoncesSePersisteYSePuedeObtenerPorToken()
+    {
+        _repoSesion!.Crear(_sesion1!);
+
+        var obtenida = _repoSesion!.ObtenerPorToken(_token1);
+
+        Assert.IsNotNull(obtenida);
+        Assert.AreEqual(_sesion1!.UsuarioId, obtenida.UsuarioId);
+        Assert.AreEqual(_sesion1.Token, obtenida.Token);
+        Assert.IsInstanceOfType(obtenida.RolPrincipal, typeof(RolVisitante));
+    }
+}
