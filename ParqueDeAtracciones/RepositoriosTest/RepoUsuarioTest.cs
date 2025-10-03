@@ -121,4 +121,16 @@ public class RepoUsuarioTest
     {
         _repoUsuario!.EliminarUsuario(Guid.NewGuid());
     }
+
+    [TestMethod]
+    public void EliminarUsuario_CuandoExiste_EliminaCorrectamente()
+    {
+        _repoUsuario!.CrearUsuario(_u1!);
+
+        _repoUsuario!.EliminarUsuario(_u1!.Nfc);
+
+        var lista = _repoUsuario!.ObtenerUsuarios();
+        Assert.IsNotNull(lista);
+        Assert.AreEqual(0, lista.Count);
+    }
 }
