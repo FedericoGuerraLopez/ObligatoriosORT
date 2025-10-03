@@ -19,9 +19,21 @@ public class PuntuacionServicioTest
     }
 
     [TestMethod]
-    public void CambiarEstrategiaActiva_CuandoEstrategiaEsRolTiraExcepcion()
+    public void CambiarEstrategiaActiva_CuandoEstrategiaEsNull_TiraExcepcion()
     {
         Assert.ThrowsException<ArgumentNullException>(() => _puntuacionServicio.CambiarEstrategiaActiva(null!));
         _puntuacionRepositorio.Verify(r => r.CambiarEstrategiaActiva(null!), Times.Never);
+    }
+
+    [TestMethod]
+    public void CambiarEstrategiaActiva_Valida_LlamaRepo()
+    {
+        var estr = new Mock<IEstrategiaPuntuacion>().Object;
+
+        _puntuacionRepositorio.Setup(r => r.CambiarEstrategiaActiva(estr));
+
+        _puntuacionServicio.CambiarEstrategiaActiva(estr);
+
+        _puntuacionRepositorio.Verify(r => r.CambiarEstrategiaActiva(estr), Times.Once);
     }
 }
