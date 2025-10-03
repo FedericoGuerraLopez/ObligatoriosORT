@@ -64,4 +64,12 @@ public class RepoUsuarioTest
         Assert.AreEqual(_u1.Nfc, todos.First().Nfc);
         Assert.AreEqual(_u1.Correo, todos.First().Correo);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void CrearUsuario_CuandoYaExisteMismoId_TiraExcepcion()
+    {
+        _repoUsuario!.CrearUsuario(_u1!);
+        _repoUsuario!.CrearUsuario(_u1!);
+    }
 }
