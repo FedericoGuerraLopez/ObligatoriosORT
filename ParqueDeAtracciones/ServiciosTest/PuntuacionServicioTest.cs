@@ -58,4 +58,25 @@ public class PuntuacionServicioTest
 
         Assert.ThrowsException<InvalidOperationException>(() => _puntuacionServicio.ObtenerEstrategiaActiva());
     }
+
+    [TestMethod]
+    public void OtorgarPuntos_UsaEstrategiaActivaYRetornaValor()
+    {
+        var atr = new Atraccion("Montaña Rusa", "descripcion...", 18, 0, 10, "da", 0);
+        var usr = new Usuario();
+
+        var estrategiaMock = new Mock<IEstrategiaPuntuacion>();
+        estrategiaMock
+            .Setup(e => e.CalcularPuntuacion(atr, usr))
+            .Returns(150);
+
+        _puntuacionRepositorio
+            .Setup(r => r.ObtenerEstrategiaActiva())
+            .Returns(estrategiaMock.Object);
+
+        var puntos = _puntuacionServicio.OtorgarPuntos(atr, usr);
+
+        Assert.AreEqual(150, puntos);
+        estrategiaMock.Verify(e => e.CalcularPuntuacion(atr, usr), Times.Once);
+    }
 }
