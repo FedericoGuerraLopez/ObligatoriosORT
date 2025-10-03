@@ -11,6 +11,7 @@ public class RepoTicketTest
     private ContextoSQL? _contexto;
     private RepoTicket? _repoTicket;
     private Ticket? _ticket;
+    private Ticket? _ticket2;
 
     [TestInitialize]
     public void OnTestInitialize()
@@ -20,6 +21,7 @@ public class RepoTicketTest
         _repoTicket = new RepoTicket(_contexto);
         EventoTematico evento = new EventoTematico();
         _ticket = new Ticket("Evento Especial", DateTime.Now, evento);
+        _ticket2 = new Ticket("Evento Especial", DateTime.Now.AddDays(1), evento);
     }
 
     [TestCleanup]
@@ -105,6 +107,9 @@ public class RepoTicketTest
     [TestMethod]
     public void ModificarTicket_CuandoTicketExiste_EntoncesModificaCorrectamente()
     {
-        throw new NotImplementedException();
+        _repoTicket?.CrearTicket(_ticket!);
+        _repoTicket?.ModificarTicket(_ticket!.Id, _ticket2!);
+        Ticket? ticket = _repoTicket?.ObtenerTicketPorQr(_ticket!.Id);
+        Assert.AreEqual(ticket!.FechaDeVisita, _ticket2!.FechaDeVisita);
     }
 }

@@ -43,7 +43,20 @@ public class RepoTicket(ContextoSQL context) : IRepoTicket
 
     public void ModificarTicket(Guid qr, Ticket ticket)
     {
-        throw new NotImplementedException();
+        try
+        {
+            Ticket ticketExistente = ObtenerTicketPorQr(qr);
+
+            ticketExistente.Tipo = ticket.Tipo;
+            ticketExistente.FechaDeVisita = ticket.FechaDeVisita;
+            ticketExistente.EventoTematico = ticket.EventoTematico;
+
+            context.SaveChanges();
+        }
+        catch(DbUpdateException e)
+        {
+            throw new DbUpdateException(e.Message);
+        }
     }
 
     public Ticket ObtenerTicketPorQr(Guid qr)
