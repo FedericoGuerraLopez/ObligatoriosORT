@@ -63,6 +63,9 @@ public class RepoTicketTest
     [TestMethod]
     public void ObtenerAtraccion_CuandoExisteAtraccionConEseID_RetornaLaAtraccionConSusDatosCorrectos()
     {
-        throw new NotImplementedException();
+        _repoTicket?.CrearTicket(_ticket!);
+        Ticket? ticket = _repoTicket?.ObtenerTicketPorQr(_ticket!.Id);
+        Assert.IsNotNull(ticket);
+        Assert.AreEqual(ticket.Id, _ticket!.Id);
     }
 }
