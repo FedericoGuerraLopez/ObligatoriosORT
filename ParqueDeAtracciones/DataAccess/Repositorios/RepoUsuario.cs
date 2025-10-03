@@ -66,6 +66,11 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
 
     public void ModificarUsuario(Guid id, Usuario usuario)
     {
-        throw new NotImplementedException();
+        var existente = context.Set<Usuario>().Find(id);
+        existente.Nombre = usuario.Nombre;
+        existente.Apellido = usuario.Apellido;
+        existente.Correo = usuario.Correo;
+        existente.Contrasena = usuario.Contrasena;
+        context.SaveChanges();
     }
 }
