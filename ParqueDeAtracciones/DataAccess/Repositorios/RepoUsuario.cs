@@ -38,7 +38,13 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
 
     public Usuario ObtenerUsuarioPorID(Guid id)
     {
-        throw new NotImplementedException();
+        var u = context.Set<Usuario>().Find(id);
+        if (u is null)
+        {
+            throw new KeyNotFoundException($"No se encontró el usuario {id}.");
+        }
+
+        return null;
     }
 
     public List<Usuario> ObtenerUsuarios()
