@@ -319,4 +319,10 @@ public class UsuarioTests
         var usuario = new Usuario();
         usuario.AgregarTicket(null!);
     }
+
+    [TestMethod]
+    public void AgregarTicket_CuandoYaTieneEseTicket_TiraExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
