@@ -133,4 +133,11 @@ public class RepoUsuarioTest
         Assert.IsNotNull(lista);
         Assert.AreEqual(0, lista.Count);
     }
+
+    [TestMethod]
+    public void EmailEnUso_CuandoNoEstaEnUso_RetornaFalse()
+    {
+        var r = _repoUsuario!.EmailEnUso("libre@dom.com");
+        Assert.IsFalse(r);
+    }
 }
