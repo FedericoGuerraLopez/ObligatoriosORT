@@ -3,11 +3,13 @@ using Dominio;
 
 namespace DataAccess.Repositorios;
 
-public class RepoUsuario : IRepoUsuario
+public class RepoUsuario(ContextoSQL context) : IRepoUsuario
 {
     public Guid CrearUsuario(Usuario usuario)
     {
-        throw new NotImplementedException();
+        context.Set<Usuario>().Add(usuario);
+        context.SaveChanges();
+        return usuario.Nfc;
     }
 
     public bool EmailEnUso(string email)
@@ -32,7 +34,7 @@ public class RepoUsuario : IRepoUsuario
 
     public List<Usuario> ObtenerUsuarios()
     {
-        throw new NotImplementedException();
+        return context.Set<Usuario>().AsQueryable().ToList();
     }
 
     public void ModificarUsuario(Guid id, Usuario usuario)
