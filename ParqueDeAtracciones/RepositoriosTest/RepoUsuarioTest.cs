@@ -1,0 +1,67 @@
+using DataAccess;
+using DataAccess.Repositorios;
+using Dominio;
+
+namespace RepositoriosTest;
+[TestClass]
+public class RepoUsuarioTest
+{
+    private InMemoryContextoSQLFactory? _contextFactory;
+    private ContextoSQL? _contexto;
+    private RepoUsuario? _repoUsuario;
+
+    // ===== Campos de datos (definidos afuera, valores en TestInitialize) =====
+    private string? _nombre1;
+    private string? _apellido1;
+    private string? _correo1;
+    private string? _pass1;
+
+    private string? _nombre2;
+    private string? _apellido2;
+    private string? _correo2;
+    private string? _pass2;
+
+    private Usuario? _u1;
+    private Usuario? _u2;
+
+    [TestInitialize]
+    public void Inicializar()
+    {
+        _contextFactory = new InMemoryContextoSQLFactory();
+        _contexto = _contextFactory.CreateContextoDB();
+        _repoUsuario = new RepoUsuario(_contexto);
+
+        _nombre1 = "Ana";
+        _apellido1 = "Perez";
+        _correo1 = "ana@x.com";
+        _pass1 = "Passw0rd!";
+
+        _nombre2 = "Juan";
+        _apellido2 = "Lopez";
+        _correo2 = "juan@x.com";
+        _pass2 = "Secr3to!";
+
+        _u1 = new Usuario(_nombre1!, _apellido1!, _correo1!, _pass1!);
+        _u2 = new Usuario(_nombre2!, _apellido2!, _correo2!, _pass2!);
+    }
+
+    [TestCleanup]
+    public void Limpieza()
+    {
+        _contexto?.Database.EnsureDeleted();
+    }
+
+    [TestMethod]
+    public void CrearUsuario_CuandoEsValido_AgregaYDevuelveId()
+    {
+        Guid id = _repoUsuario!.CrearUsuario(_u1!);
+
+        Assert.AreEqual(_u1!.Nfc, id);
+
+        var todos = _repoUsuario.ObtenerUsuarios();
+        Assert.IsNotNull(todos);
+        Assert.AreEqual(1, todos.Count);
+        Assert.AreEqual(_u1.Nfc, todos.First().Nfc);
+        Assert.AreEqual(_u1.Correo, todos.First().Correo);
+    }
+}

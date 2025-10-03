@@ -12,6 +12,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
     public DbSet<FechaHoraConfigurada> FechasHoraConfiguradas { get; set; } = default!;
     public DbSet<Sesion>? Sesiones { get; set; }
     public DbSet<Rol> Roles { get; set; } = default!;
+    public DbSet<Usuario> Usuarios { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -86,6 +87,33 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
                 .WithMany()
                 .HasForeignKey("RolPrincipalId")
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Usuario>(entity =>
+        {
+            entity.HasKey(u => u.Nfc);                                  // PK = Nfc (Guid)
+            entity.Property(u => u.Nombre).HasMaxLength(10).IsRequired();
+            entity.Property(u => u.Apellido).HasMaxLength(15).IsRequired();
+            entity.Property(u => u.Correo).HasMaxLength(35).IsRequired();
+            entity.Property(u => u.Contrasena).HasMaxLength(18).IsRequired();
+
+            entity.HasIndex(u => u.Correo).IsUnique();
+
+            // Relación muchos-a-muchos Usuario <-> Rol (TPH ya configurado)
+            entity.HasMany(u => u.Roles)
+                .WithMany()
+                .UsingEntity<Dictionary<string, object>>(
+                    "UsuarioRol",
+                    right => right
+                        .HasOne<Rol>()
+                        .WithMany()
+                        .HasForeignKey("RolId")
+                        .OnDelete(DeleteBehavior.Cascade),
+                    left => left
+                        .HasOne<Usuario>()
+                        .WithMany()
+                        .HasForeignKey("UsuarioNfc")
+                        .OnDelete(DeleteBehavior.Cascade));
         });
     }
 }
