@@ -1,3 +1,4 @@
+using System.Data.Entity;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
 
@@ -7,6 +8,14 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
 {
     public Guid CrearUsuario(Usuario usuario)
     {
+        var existeId = context.Set<Usuario>()
+            .AsNoTracking()
+            .Any(u => u.Nfc == usuario.Nfc);
+        if (existeId)
+        {
+            throw new ArgumentException("Ya existe un usuario con ese Id (Nfc).");
+        }
+
         context.Set<Usuario>().Add(usuario);
         context.SaveChanges();
         return usuario.Nfc;
