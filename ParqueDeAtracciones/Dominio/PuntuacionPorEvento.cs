@@ -1,18 +1,17 @@
 namespace Dominio;
 
-public class PuntuacionPorEvento : IEstrategiaPuntuacion
+public class PuntuacionPorEvento : EstrategiaPuntuacion
 {
-    public string Nombre { get; }
-    public int PuntosBase { get; }
-    public double Multiplicador { get; }
+    public override string Nombre => "PorEvento";
+    public int PuntosBase { get; private set; }
+    public double Multiplicador { get; private set; }
     public PuntuacionPorEvento(int puntosBase = 50, double multiplicador = 2.0)
     {
-        Nombre = "PorEvento";
         PuntosBase = puntosBase;
         Multiplicador = multiplicador;
     }
 
-    public int CalcularPuntuacion(Atraccion atraccion, Usuario ususario)
+    public override int CalcularPuntuacion(Atraccion atraccion, Usuario ususario)
     {
         throw new NotImplementedException();
     }
