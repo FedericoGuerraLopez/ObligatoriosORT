@@ -114,6 +114,7 @@ public class RepoTicketTest
     }
 
     [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
     public void ModificarTicket_CuandoTicketNoExiste_EntoncesLanzaExcepcion()
     {
         _repoTicket?.ModificarTicket(_ticket!.Id, _ticket2!);
