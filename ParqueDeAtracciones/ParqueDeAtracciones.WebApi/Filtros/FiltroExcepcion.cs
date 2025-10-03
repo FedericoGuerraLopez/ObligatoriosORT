@@ -29,6 +29,13 @@ public class FiltroExcepcion : IExceptionFilter
                 StatusCode = (int)HttpStatusCode.NotFound
             }
         },
+        {
+            typeof(ArgumentNullException),
+            new ObjectResult(new { Message = "A required argument was null or missing", StatusCode = 400 })
+            {
+                StatusCode = (int)HttpStatusCode.BadRequest
+            }
+        }
     };
 
     public void OnException(ExceptionContext context)
