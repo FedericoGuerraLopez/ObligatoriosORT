@@ -341,4 +341,10 @@ public class UsuarioTests
         usuario.AgregarTicket(ticket2);
         Assert.AreEqual(2, usuario.Tickets.Count);
     }
+
+    [TestMethod]
+    public void AgregarTicket_CuandoSeAgregaUnTicket_ElTicketSeEncuentraEnLaLista()
+    {
+        throw new NotImplementedException();
+    }
 }
