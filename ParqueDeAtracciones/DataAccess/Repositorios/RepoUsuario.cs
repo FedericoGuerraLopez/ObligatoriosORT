@@ -23,7 +23,10 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
 
     public bool EmailEnUso(string email)
     {
-        throw new NotImplementedException();
+        return context.Set<Usuario>()
+            .AsNoTracking()
+            .Any(u => u.Correo != null &&
+                      u.Correo.Equals(email, StringComparison.OrdinalIgnoreCase));
     }
 
     public void EliminarUsuario(Guid id)
