@@ -59,4 +59,10 @@ public class RepoTicketTest
         var idFalsa = Guid.NewGuid();
         _repoTicket?.ObtenerTicketPorQr(idFalsa);
     }
+
+    [TestMethod]
+    public void ObtenerAtraccion_CuandoExisteAtraccionConEseID_RetornaLaAtraccionConSusDatosCorrectos()
+    {
+        throw new NotImplementedException();
+    }
 }
