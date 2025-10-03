@@ -70,7 +70,15 @@ public class RepoTicketTest
     }
 
     [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
     public void EliminarTicket_CuandoNoExisteTicketConEseQr_TiraExcepcion()
+    {
+        var idFalsa = Guid.NewGuid();
+        _repoTicket?.EliminarTicket(idFalsa);
+    }
+
+    [TestMethod]
+    public void EliminarTicket_CuandoIdEsValido_EliminaTicket()
     {
         throw new NotImplementedException();
     }

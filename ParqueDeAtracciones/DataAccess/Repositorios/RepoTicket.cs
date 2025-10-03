@@ -29,7 +29,16 @@ public class RepoTicket(ContextoSQL context) : IRepoTicket
 
     public void EliminarTicket(Guid qr)
     {
-        throw new NotImplementedException();
+        try
+        {
+            Ticket ticket = ObtenerTicketPorQr(qr);
+            context.Set<Ticket>().Remove(ticket);
+            context.SaveChanges();
+        }
+        catch(DbUpdateException e)
+        {
+            throw new DbUpdateException(e.Message);
+        }
     }
 
     public void ModificarTicket(Guid qr, Ticket ticket)
@@ -43,7 +52,7 @@ public class RepoTicket(ContextoSQL context) : IRepoTicket
 
         if(ticket is null)
         {
-            throw new KeyNotFoundException($"No se encontró el ticker {qr}.");
+            throw new KeyNotFoundException($"No se encontró el ticket {qr}.");
         }
 
         return ticket;
