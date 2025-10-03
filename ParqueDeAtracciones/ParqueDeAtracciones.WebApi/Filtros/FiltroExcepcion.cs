@@ -28,7 +28,7 @@ public class FiltroExcepcion : IExceptionFilter
             {
                 StatusCode = (int)HttpStatusCode.NotFound
             }
-        }
+        },
     };
 
     public void OnException(ExceptionContext context)
