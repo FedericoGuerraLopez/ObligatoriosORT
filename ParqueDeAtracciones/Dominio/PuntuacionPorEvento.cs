@@ -22,6 +22,6 @@ public class PuntuacionPorEvento : IEstrategiaPuntuacion
         ArgumentNullException.ThrowIfNull(ususario);
         ArgumentNullException.ThrowIfNull(atraccion);
 
-        return false;
+        return true;
     }
 }

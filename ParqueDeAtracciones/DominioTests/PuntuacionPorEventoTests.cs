@@ -75,4 +75,13 @@ public class PuntuacionPorEventoTests
 
         estr.EsParteDeEvento(_usuario!, null!, DateTime.Now);
     }
+
+    [TestMethod]
+    public void EsParteDeEvento_CuandoAtraccionNoEsParteDeEvento_RetornaFalse()
+    {
+        var estr = new PuntuacionPorEvento();
+        var result = estr.EsParteDeEvento(_usuario!, _atraccion!, DateTime.Now);
+
+        Assert.IsFalse(result);
+    }
 }
