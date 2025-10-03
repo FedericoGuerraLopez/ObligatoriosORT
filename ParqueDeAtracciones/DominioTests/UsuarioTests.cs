@@ -345,6 +345,10 @@ public class UsuarioTests
     [TestMethod]
     public void AgregarTicket_CuandoSeAgregaUnTicket_ElTicketSeEncuentraEnLaLista()
     {
-        throw new NotImplementedException();
+        var usuario = new Usuario();
+        var ticket = new Ticket("General", DateTime.Now, null);
+        usuario.AgregarTicket(ticket);
+        Assert.IsTrue(usuario.Tickets.Contains(ticket));
+        Assert.AreEqual(ticket.Id, usuario.Tickets[0].Id);
     }
 }
