@@ -23,7 +23,7 @@ public class EventosTematicosRequest(
     {
         var lista = Atracciones.Select(atraccion => atraccion.ToEntity()).ToList();
         var evento = new EventoTematico(Nombre, FechaHora, Aforo, CostoAdicional);
-        foreach(var atraccion in lista)
+        foreach(Atraccion atraccion in lista)
         {
             evento.AgregarAtraccion(atraccion);
         }

@@ -15,7 +15,7 @@ public class TicketRequest(string tipo, DateTime fechaVisita, EventosTematicosRe
             return new Ticket(Tipo, FechaVisita, null!);
         }
 
-        var evento = EventoRequest.ToEntity();
+        EventoTematico evento = EventoRequest.ToEntity();
         var ticket = new Ticket(Tipo, FechaVisita, evento);
         return ticket;
     }

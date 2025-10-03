@@ -9,6 +9,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 {
     public DbSet<Atraccion>? Atracciones { get; set; }
     public DbSet<EventoTematico> EventosTematicos { get; set; }
+    public DbSet<Ticket> Tickets { get; set; }
     public DbSet<FechaHoraConfigurada> FechasHoraConfiguradas { get; set; } = default!;
     public DbSet<Sesion>? Sesiones { get; set; }
     public DbSet<Rol> Roles { get; set; } = default!;

@@ -34,7 +34,8 @@ public class TicketControllerTest
     public void AgregarTicket_LlamaCorrectamenteAlServicio_EntoncesRetornaCreated()
     {
         var qrEsperadoRetorno = Guid.NewGuid();
-        _ticketServicioMock.Setup(metodoInterfaz => metodoInterfaz.CrearTicket(It.IsAny<Ticket>())).Returns(qrEsperadoRetorno);
+        _ticketServicioMock.Setup(metodoInterfaz => metodoInterfaz.CrearTicket(It.IsAny<Ticket>()))
+            .Returns(qrEsperadoRetorno);
         IActionResult respuestaController = _ticketController.CrearTicket(_ticketRequest);
         _ticketServicioMock.Verify(metodoInterfaz => metodoInterfaz.CrearTicket(It.IsAny<Ticket>()), Times.Once);
         Assert.IsInstanceOfType(respuestaController, typeof(CreatedResult));
@@ -55,7 +56,8 @@ public class TicketControllerTest
     public void ModificarTicket_LlamaCorrectamenteAlServicio_EntoncesLoModificaCorrectamente()
     {
         var qrTicketModificar = Guid.NewGuid();
-        _ticketServicioMock.Setup(metodoInterfaz => metodoInterfaz.ModificarTicket(qrTicketModificar, It.IsAny<Ticket>()));
+        _ticketServicioMock.Setup(metodoInterfaz =>
+            metodoInterfaz.ModificarTicket(qrTicketModificar, It.IsAny<Ticket>()));
         IActionResult respuestaController = _ticketController.ModificarTicket(qrTicketModificar, _ticketRequest);
         Assert.IsInstanceOfType(respuestaController, typeof(NoContentResult));
         _ticketServicioMock.Verify(u => u.ModificarTicket(qrTicketModificar, It.IsAny<Ticket>()), Times.Once);
@@ -65,7 +67,8 @@ public class TicketControllerTest
     public void ObtenerTicketPorQr_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
     {
         var qrTicketRetorno = Guid.NewGuid();
-        _ticketServicioMock.Setup(metodoInterfaz => metodoInterfaz.ObtenerTicketPorQr(qrTicketRetorno)).Returns(_ticket);
+        _ticketServicioMock.Setup(metodoInterfaz => metodoInterfaz.ObtenerTicketPorQr(qrTicketRetorno))
+            .Returns(_ticket);
         IActionResult respuestaController = _ticketController.ObtenerTicket(qrTicketRetorno);
         Assert.IsInstanceOfType(respuestaController, typeof(OkObjectResult));
         _ticketServicioMock.Verify(u => u.ObtenerTicketPorQr(qrTicketRetorno), Times.Once);

@@ -2,6 +2,7 @@ using DataAccess;
 using Microsoft.EntityFrameworkCore;
 using ParqueDeAtracciones.WebApi.Filtros;
 using ServiceFactory;
+
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ContextoSQL>(opts =>
