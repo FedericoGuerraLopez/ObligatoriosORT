@@ -1,3 +1,4 @@
+using System.Data.Entity;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
 
@@ -7,6 +8,12 @@ public class RepoSesion(ContextoSQL context) : IRepoSesion
 {
     public void Crear(Sesion s)
     {
+        var tokenEnUso = context.Set<Sesion>().AsNoTracking().Any(x => x.Token == s.Token);
+        if (tokenEnUso)
+        {
+            throw new ArgumentException("Ya existe una sesión con ese token.");
+        }
+
         context.Set<Sesion>().Add(s);
         context.SaveChanges();
     }
