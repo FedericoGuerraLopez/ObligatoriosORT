@@ -25,6 +25,7 @@ public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion) : IPuntuacionSer
 
     public int OtorgarPuntos(Atraccion atraccion, Usuario usuario)
     {
-        throw new NotImplementedException();
+        var estrategia = repoPuntuacion.ObtenerEstrategiaActiva();
+        return estrategia.CalcularPuntuacion(atraccion, usuario);
     }
 }
