@@ -22,6 +22,12 @@ public class RepoTicketTest
         _ticket = new Ticket("Evento Especial", DateTime.Now, evento);
     }
 
+    [TestCleanup]
+    public void Cleanup()
+    {
+        _contexto?.Database.EnsureDeleted();
+    }
+
     [TestMethod]
     public void ObtenerTodosLosTickets_CuandoLLamoAObtenerTickets_EntoncesDevuelveTodosLosTickets()
     {
@@ -33,6 +39,8 @@ public class RepoTicketTest
     [TestMethod]
     public void CrearTicket_CuandoElTicketEsValido_EntoncesSeAgregaCorrectamenteALaDB()
     {
-        throw new NotImplementedException();
+        _repoTicket?.CrearTicket(_ticket!);
+        List<Ticket> tickets = _repoTicket.ObtenerTickets();
+        Assert.AreEqual(tickets.Count, 1);
     }
 }
