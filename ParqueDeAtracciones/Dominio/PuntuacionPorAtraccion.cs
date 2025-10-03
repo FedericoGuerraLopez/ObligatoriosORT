@@ -1,8 +1,8 @@
 namespace Dominio;
 
-public class PuntuacionPorAtraccion : IEstrategiaPuntuacion
+public class PuntuacionPorAtraccion : EstrategiaPuntuacion
 {
-    public string Nombre { get; }
+    public override string Nombre => "PorAtraccion";
 
     private static readonly Dictionary<string, int> PuntosPorTipo = new()
     {
@@ -12,12 +12,7 @@ public class PuntuacionPorAtraccion : IEstrategiaPuntuacion
         { "Zona interactiva", 40 }
     };
 
-    public PuntuacionPorAtraccion()
-    {
-        Nombre = "PorAtraccion";
-    }
-
-    public int CalcularPuntuacion(Atraccion atraccion, Usuario ususario)
+    public override int CalcularPuntuacion(Atraccion atraccion, Usuario ususario)
     {
         if (PuntosPorTipo.TryGetValue(atraccion.Tipo, out var puntos))
         {

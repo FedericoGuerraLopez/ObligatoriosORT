@@ -1,7 +1,8 @@
 namespace Dominio;
 
-public interface IEstrategiaPuntuacion
+public abstract class EstrategiaPuntuacion
 {
-    public string Nombre => "PorAtraccion";
-    int CalcularPuntuacion(Atraccion atraccion, Usuario ususario );
+    public Guid Id { get; set; }
+    public abstract string Nombre { get; }
+    public abstract int CalcularPuntuacion(Atraccion atraccion, Usuario ususario );
 }
