@@ -36,4 +36,17 @@ public class PuntuacionServicioTest
 
         _puntuacionRepositorio.Verify(r => r.CambiarEstrategiaActiva(estr), Times.Once);
     }
+
+    [TestMethod]
+    public void ObtenerEstrategiaActiva_CuandoHay_SetEnRepo_RetornaEstrategia()
+    {
+        var estr = new Mock<IEstrategiaPuntuacion>();
+        estr.SetupGet(e => e.Nombre).Returns("PorEvento");
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerEstrategiaActiva()).Returns(estr.Object);
+
+        var resultado = _puntuacionServicio.ObtenerEstrategiaActiva();
+
+        Assert.AreEqual("PorEvento", resultado.Nombre);
+    }
 }
