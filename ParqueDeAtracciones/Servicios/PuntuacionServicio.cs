@@ -31,7 +31,6 @@ public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion) : IPuntuacionSer
             throw new InvalidOperationException("No existe el estrategia Activa");
         }
 
-        estrategia.CalcularPuntuacion(atraccion, usuario);
-        return 150;
+        return estrategia.CalcularPuntuacion(atraccion, usuario);
     }
 }
