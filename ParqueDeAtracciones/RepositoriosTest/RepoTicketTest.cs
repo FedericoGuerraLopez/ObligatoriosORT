@@ -7,13 +7,13 @@ namespace RepositoriosTest;
 [TestClass]
 public class RepoTicketTest
 {
-    private InMemoryContextoSQLFactory _contextFactory;
-    private ContextoSQL _contexto;
-    private RepoTicket _repoTicket;
-    private Ticket _ticket;
+    private InMemoryContextoSQLFactory? _contextFactory;
+    private ContextoSQL? _contexto;
+    private RepoTicket? _repoTicket;
+    private Ticket? _ticket;
 
     [TestInitialize]
-    public void setUp()
+    public void OnTestInitialize()
     {
         _contextFactory = new InMemoryContextoSQLFactory();
         _contexto = _contextFactory.CreateContextoDB();
@@ -25,6 +25,8 @@ public class RepoTicketTest
     [TestMethod]
     public void ObtenerTodosLosTickets_CuandoLLamoAObtenerTickets_EntoncesDevuelveTodosLosTickets()
     {
-        throw new NotImplementedException();
+        _repoTicket?.CrearTicket(_ticket!);
+        List<Ticket> tickets = _repoTicket.ObtenerTickets();
+        Assert.AreEqual(tickets.Count, 1);
     }
 }

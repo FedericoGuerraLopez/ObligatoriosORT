@@ -1,3 +1,5 @@
+using System.Data.Entity;
+using System.Data.Entity.Infrastructure;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
 
@@ -7,7 +9,17 @@ public class RepoTicket(ContextoSQL context) : IRepoTicket
 {
     public Guid CrearTicket(Ticket ticket)
     {
-        throw new NotImplementedException();
+        try
+        {
+            context.Tickets.Add(ticket);
+            context.SaveChanges();
+        }
+        catch(Exception ex)
+        {
+            throw new DbUpdateException(ex.Message);
+        }
+
+        return ticket.Id;
     }
 
     public bool ExisteTicket(Guid qr)
@@ -32,6 +44,6 @@ public class RepoTicket(ContextoSQL context) : IRepoTicket
 
     public List<Ticket> ObtenerTickets()
     {
-        throw new NotImplementedException();
+        return context.Set<Ticket>().AsQueryable<Ticket>().ToList();
     }
 }
