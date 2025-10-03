@@ -114,4 +114,11 @@ public class RepoUsuarioTest
         Assert.AreEqual(_u1!.Correo, resultado.Correo);
         Assert.AreEqual(_u1!.Contrasena, resultado.Contrasena);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void EliminarUsuario_CuandoNoExiste_TiraExcepcion()
+    {
+        _repoUsuario!.EliminarUsuario(Guid.NewGuid());
+    }
 }
