@@ -4,7 +4,7 @@ namespace Servicios.Interfaces;
 
 public interface IPuntuacionServicio
 {
-    public void CambiarEstrategiaActiva(IEstrategiaPuntuacion estrategiaNueva);
-    public IEstrategiaPuntuacion ObtenerEstrategiaActiva();
+    public void CambiarEstrategiaActiva(EstrategiaPuntuacion estrategiaNueva);
+    public EstrategiaPuntuacion ObtenerEstrategiaActiva();
     public int OtorgarPuntos(Atraccion atraccion, Usuario usuario);
 }

@@ -5,12 +5,12 @@ namespace DataAccess.Repositorios;
 
 public class RepoPuntuacion() : IRepoPuntuacion
 {
-    public IEstrategiaPuntuacion? ObtenerEstrategiaActiva()
+    public EstrategiaPuntuacion? ObtenerEstrategiaActiva()
     {
         return null;
     }
 
-    public void CambiarEstrategiaActiva(IEstrategiaPuntuacion estrategia)
+    public void CambiarEstrategiaActiva(EstrategiaPuntuacion estrategia)
     {
         throw new NotImplementedException();
     }

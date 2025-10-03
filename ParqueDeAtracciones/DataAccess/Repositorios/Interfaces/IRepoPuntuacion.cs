@@ -4,6 +4,6 @@ namespace DataAccess.Repositorios.Interfaces;
 
 public interface IRepoPuntuacion
 {
-    IEstrategiaPuntuacion? ObtenerEstrategiaActiva();
-    void CambiarEstrategiaActiva(IEstrategiaPuntuacion estrategia);
+    EstrategiaPuntuacion? ObtenerEstrategiaActiva();
+    void CambiarEstrategiaActiva(EstrategiaPuntuacion estrategia);
 }

@@ -50,7 +50,7 @@ public class PuntuacionServicioTest
     [TestMethod]
     public void CambiarEstrategiaActiva_Valida_LlamaRepo()
     {
-        var estr = new Mock<IEstrategiaPuntuacion>().Object;
+        var estr = new Mock<EstrategiaPuntuacion>().Object;
 
         _puntuacionRepositorio.Setup(r => r.CambiarEstrategiaActiva(estr));
 
@@ -62,7 +62,7 @@ public class PuntuacionServicioTest
     [TestMethod]
     public void ObtenerEstrategiaActiva_CuandoHay_SetEnRepo_RetornaEstrategia()
     {
-        var estr = new Mock<IEstrategiaPuntuacion>();
+        var estr = new Mock<EstrategiaPuntuacion>();
         estr.SetupGet(e => e.Nombre).Returns("PorEvento");
 
         _puntuacionRepositorio.Setup(r => r.ObtenerEstrategiaActiva()).Returns(estr.Object);
@@ -76,7 +76,7 @@ public class PuntuacionServicioTest
     public void ObtenerEstrategiaActiva_CuandoNoExiste_TiraInvalidOperation()
     {
         _puntuacionRepositorio.Setup(r => r.ObtenerEstrategiaActiva())
-            .Returns((IEstrategiaPuntuacion)(null!));
+            .Returns((EstrategiaPuntuacion)(null!));
 
         Assert.ThrowsException<InvalidOperationException>(() => _puntuacionServicio.ObtenerEstrategiaActiva());
     }
@@ -84,7 +84,7 @@ public class PuntuacionServicioTest
     [TestMethod]
     public void OtorgarPuntos_UsaEstrategiaActivaYRetornaValor()
     {
-        var estrategiaMock = new Mock<IEstrategiaPuntuacion>();
+        var estrategiaMock = new Mock<EstrategiaPuntuacion>();
         estrategiaMock
             .Setup(e => e.CalcularPuntuacion(_atraccion!, _usuario))
             .Returns(150);
@@ -104,7 +104,7 @@ public class PuntuacionServicioTest
     {
         _puntuacionRepositorio
             .Setup(r => r.ObtenerEstrategiaActiva())
-            .Returns((IEstrategiaPuntuacion?)null);
+            .Returns((EstrategiaPuntuacion?)null);
 
         Assert.ThrowsException<InvalidOperationException>(
             () => _puntuacionServicio.OtorgarPuntos(_atraccion!, _usuario));
@@ -113,10 +113,10 @@ public class PuntuacionServicioTest
     [TestMethod]
     public void OtorgarPuntos_DevuelveDiferentesValoresSegunEstrategia()
     {
-        var estr1 = new Mock<IEstrategiaPuntuacion>();
+        var estr1 = new Mock<EstrategiaPuntuacion>();
         estr1.Setup(e => e.CalcularPuntuacion(_atraccion!, _usuario)).Returns(50);
 
-        var estr2 = new Mock<IEstrategiaPuntuacion>();
+        var estr2 = new Mock<EstrategiaPuntuacion>();
         estr2.Setup(e => e.CalcularPuntuacion(_atraccion!, _usuario)).Returns(200);
 
         _puntuacionRepositorio.Setup(r => r.ObtenerEstrategiaActiva()).Returns(estr1.Object);

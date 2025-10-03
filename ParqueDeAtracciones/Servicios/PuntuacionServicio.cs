@@ -6,13 +6,13 @@ namespace Servicios;
 
 public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion) : IPuntuacionServicio
 {
-    public void CambiarEstrategiaActiva(IEstrategiaPuntuacion estrategiaNueva)
+    public void CambiarEstrategiaActiva(EstrategiaPuntuacion estrategiaNueva)
     {
         ArgumentNullException.ThrowIfNull(estrategiaNueva);
         repoPuntuacion.CambiarEstrategiaActiva(estrategiaNueva);
     }
 
-    public IEstrategiaPuntuacion ObtenerEstrategiaActiva()
+    public EstrategiaPuntuacion ObtenerEstrategiaActiva()
     {
         var estrategia = repoPuntuacion.ObtenerEstrategiaActiva();
         if(estrategia == null)
