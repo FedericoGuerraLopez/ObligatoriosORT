@@ -29,4 +29,10 @@ public class RepoTicketTest
         List<Ticket> tickets = _repoTicket.ObtenerTickets();
         Assert.AreEqual(tickets.Count, 1);
     }
+
+    [TestMethod]
+    public void CrearTicket_CuandoElTicketEsValido_EntoncesSeAgregaCorrectamenteALaDB()
+    {
+        throw new NotImplementedException();
+    }
 }
