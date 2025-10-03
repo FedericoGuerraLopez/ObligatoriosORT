@@ -101,4 +101,10 @@ public class RepoTicketTest
         var resultado = _repoTicket?.ExisteTicket(_ticket!.Id);
         Assert.IsFalse(resultado);
     }
+
+    [TestMethod]
+    public void ModificarTicket_CuandoTicketExiste_EntoncesModificaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
