@@ -311,4 +311,10 @@ public class UsuarioTests
         var usuario = new Usuario();
         Assert.AreEqual(0, usuario.Tickets.Count);
     }
+
+    [TestMethod]
+    public void AgregarTicket_CuandoElTicketEsNulo_TiraExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
