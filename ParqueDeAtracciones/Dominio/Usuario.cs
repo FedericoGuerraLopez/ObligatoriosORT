@@ -6,7 +6,6 @@ public class Usuario
     private string? _contrasena;
     private string? _correo;
     private string? _nombre;
-    private List<Ticket>? tickets;
 
     public Usuario(string nombre, string apellido, string? correo, string? contrasena)
     {
@@ -199,5 +198,12 @@ public class Usuario
     public void AgregarTicket(Ticket? ticket)
     {
         ArgumentNullException.ThrowIfNull(ticket);
+
+        if(Tickets.Any(t => t.Id == ticket.Id))
+        {
+            throw new ArgumentException("El usuario ya tiene ese ticket");
+        }
+
+        Tickets.Add(ticket);
     }
 }

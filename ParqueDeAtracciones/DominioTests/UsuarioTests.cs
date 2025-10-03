@@ -321,8 +321,12 @@ public class UsuarioTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void AgregarTicket_CuandoYaTieneEseTicket_TiraExcepcion()
     {
-        throw new NotImplementedException();
+        var usuario = new Usuario();
+        var ticket = new Ticket("General", DateTime.Now, null);
+        usuario.AgregarTicket(ticket);
+        usuario.AgregarTicket(ticket);
     }
 }
