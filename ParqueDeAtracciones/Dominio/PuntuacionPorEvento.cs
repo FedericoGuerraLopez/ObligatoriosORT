@@ -8,8 +8,8 @@ public class PuntuacionPorEvento : IEstrategiaPuntuacion
     public PuntuacionPorEvento(int puntosBase = 50, double multiplicador = 2.0)
     {
         Nombre = "PorEvento";
-        PuntosBase = 50;
-        Multiplicador = 2.0;
+        PuntosBase = puntosBase;
+        Multiplicador = multiplicador;
     }
 
     public int CalcularPuntuacion(Atraccion atraccion, Usuario ususario)

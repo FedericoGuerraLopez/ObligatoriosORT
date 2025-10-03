@@ -23,7 +23,7 @@ public class PuntuacionPorEventoTests
     {
         var puntosBase = 100;
         var multiplicador = 2.5;
-        var estr = new PuntuacionPorEvento();
+        var estr = new PuntuacionPorEvento(puntosBase, multiplicador);
 
         Assert.IsNotNull(estr);
         Assert.AreEqual("PorEvento", estr.Nombre);
