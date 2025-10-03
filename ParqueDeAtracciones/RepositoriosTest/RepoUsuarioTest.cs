@@ -92,4 +92,11 @@ public class RepoUsuarioTest
         Assert.IsTrue(respuesta.Any(u => u.Nfc == _u1!.Nfc));
         Assert.IsTrue(respuesta.Any(u => u.Nfc == _u2!.Nfc));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void ObtenerUsuarioPorID_CuandoNoExiste_TiraExcepcion()
+    {
+        _repoUsuario!.ObtenerUsuarioPorID(Guid.NewGuid());
+    }
 }
