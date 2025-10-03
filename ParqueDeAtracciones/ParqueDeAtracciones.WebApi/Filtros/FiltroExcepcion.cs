@@ -50,6 +50,13 @@ public class FiltroExcepcion : IExceptionFilter
             {
                 StatusCode = (int)HttpStatusCode.Unauthorized
             }
+        },
+        {
+            typeof(UnauthorizedAccessException),
+            new ObjectResult(new { Message = "Unauthorized access", StatusCode = 401 })
+            {
+                StatusCode = (int)HttpStatusCode.Unauthorized
+            }
         }
     };
 
