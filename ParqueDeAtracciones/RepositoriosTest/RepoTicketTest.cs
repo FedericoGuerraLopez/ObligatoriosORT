@@ -1,0 +1,30 @@
+using DataAccess;
+using DataAccess.Repositorios;
+using Dominio;
+
+namespace RepositoriosTest;
+
+[TestClass]
+public class RepoTicketTest
+{
+    private InMemoryContextoSQLFactory _contextFactory;
+    private ContextoSQL _contexto;
+    private RepoTicket _repoTicket;
+    private Ticket _ticket;
+
+    [TestInitialize]
+    public void setUp()
+    {
+        _contextFactory = new InMemoryContextoSQLFactory();
+        _contexto = _contextFactory.CreateContextoDB();
+        _repoTicket = new RepoTicket(_contexto);
+        EventoTematico evento = new EventoTematico();
+        _ticket = new Ticket("Evento Especial", DateTime.Now, evento);
+    }
+
+    [TestMethod]
+    public void ObtenerTodosLosTickets_CuandoLLamoAObtenerTickets_EntoncesDevuelveTodosLosTickets()
+    {
+        throw new NotImplementedException();
+    }
+}
