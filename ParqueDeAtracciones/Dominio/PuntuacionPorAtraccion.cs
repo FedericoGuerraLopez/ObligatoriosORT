@@ -7,7 +7,8 @@ public class PuntuacionPorAtraccion : IEstrategiaPuntuacion
     private static readonly Dictionary<string, int> PuntosPorTipo = new()
     {
         { "Montaña Rusa", 100 },
-        { "Simulador", 80 }
+        { "Simulador", 80 },
+        { "Espectaculo", 60 }
     };
 
     public PuntuacionPorAtraccion()
