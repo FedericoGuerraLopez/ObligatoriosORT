@@ -180,4 +180,15 @@ public class RepoUsuarioTest
         Assert.AreEqual("carla@x.com", result.Correo);
         Assert.AreEqual("Nuev4Pass!", result.Contrasena);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ModificarUsuario_CuandoCorreoYaEnUso_TiraExcepcion()
+    {
+        _repoUsuario!.CrearUsuario(_u1!);
+        _repoUsuario!.CrearUsuario(_u2!);
+
+        // Intentar cambiar el correo del usuario1 a uno que ya usa usuario2
+        var modificado = new Usuario(_u1!.Nombre!, _u1!.Apellido!, _correo2!, _u1!.Contrasena!);
+        _repoUsuario!.ModificarUsuario(_u1!.Nfc, modificado);
 }
