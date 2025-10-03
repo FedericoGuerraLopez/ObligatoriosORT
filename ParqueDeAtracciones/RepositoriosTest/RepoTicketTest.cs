@@ -35,7 +35,7 @@ public class RepoTicketTest
     public void ObtenerTodosLosTickets_CuandoLLamoAObtenerTickets_EntoncesDevuelveTodosLosTickets()
     {
         _repoTicket?.CrearTicket(_ticket!);
-        List<Ticket> tickets = _repoTicket.ObtenerTickets();
+        List<Ticket> tickets = _repoTicket!.ObtenerTickets();
         Assert.AreEqual(tickets.Count, 1);
     }
 
@@ -43,14 +43,14 @@ public class RepoTicketTest
     public void CrearTicket_CuandoElTicketEsValido_EntoncesSeAgregaCorrectamenteALaDB()
     {
         _repoTicket?.CrearTicket(_ticket!);
-        List<Ticket> tickets = _repoTicket.ObtenerTickets();
+        List<Ticket> tickets = _repoTicket!.ObtenerTickets();
         Assert.AreEqual(tickets.Count, 1);
     }
 
     [TestMethod]
     public void ObtenerTickets_CuandoNoHayTickets_EntoncesDevuelveListaEsVacia()
     {
-        List<Ticket> tickets = _repoTicket.ObtenerTickets();
+        List<Ticket> tickets = _repoTicket!.ObtenerTickets();
         Assert.IsNotNull(tickets);
         Assert.AreEqual(tickets.Count, 0);
     }

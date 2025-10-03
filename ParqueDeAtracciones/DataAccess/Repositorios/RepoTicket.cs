@@ -1,4 +1,3 @@
-using System.Data.Entity;
 using System.Data.Entity.Infrastructure;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
