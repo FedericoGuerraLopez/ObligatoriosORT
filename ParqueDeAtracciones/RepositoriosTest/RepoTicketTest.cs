@@ -53,8 +53,10 @@ public class RepoTicketTest
     }
 
     [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
     public void ObtenerTicket_CuandoNoExisteTicketConEseQr_LanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var idFalsa = Guid.NewGuid();
+        _repoTicket?.ObtenerTicketPorQr(idFalsa);
     }
 }

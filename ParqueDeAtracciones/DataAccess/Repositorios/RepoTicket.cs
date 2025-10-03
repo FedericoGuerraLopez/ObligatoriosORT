@@ -39,7 +39,14 @@ public class RepoTicket(ContextoSQL context) : IRepoTicket
 
     public Ticket ObtenerTicketPorQr(Guid qr)
     {
-        throw new NotImplementedException();
+        Ticket? ticket = context.Set<Ticket>().Find(qr);
+
+        if(ticket is null)
+        {
+            throw new KeyNotFoundException($"No se encontró el ticker {qr}.");
+        }
+
+        return ticket;
     }
 
     public List<Ticket> ObtenerTickets()
