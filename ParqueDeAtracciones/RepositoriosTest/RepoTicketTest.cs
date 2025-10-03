@@ -112,4 +112,10 @@ public class RepoTicketTest
         Ticket? ticket = _repoTicket?.ObtenerTicketPorQr(_ticket!.Id);
         Assert.AreEqual(ticket!.FechaDeVisita, _ticket2!.FechaDeVisita);
     }
+
+    [TestMethod]
+    public void ModificarTicket_CuandoTicketNoExiste_EntoncesLanzaExcepcion()
+    {
+        _repoTicket?.ModificarTicket(_ticket!.Id, _ticket2!);
+    }
 }
