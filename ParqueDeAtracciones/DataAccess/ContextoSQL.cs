@@ -11,6 +11,9 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
     public DbSet<EventoTematico> EventosTematicos { get; set; }
     public DbSet<Ticket> Tickets { get; set; }
     public DbSet<FechaHoraConfigurada> FechasHoraConfiguradas { get; set; } = default!;
+    public DbSet<Sesion>? Sesiones { get; set; }
+    public DbSet<Rol> Roles { get; set; } = default!;
+    public DbSet<Usuario> Usuarios { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -62,6 +65,56 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             entity.Property(x => x.Id).ValueGeneratedNever(); // Id fijo (1)
             entity.Property(x => x.FechaHora).IsRequired(); // DateTime2 por default en SQL Server
             entity.Property(x => x.ActualizadoEn).IsRequired();
+        });
+
+        // ----- ROL (TPH) -----
+        modelBuilder.Entity<Rol>(b =>
+        {
+            b.HasKey(r => r.Id);                       // Guid PK
+            b.Property(r => r.Nombre).HasMaxLength(50).IsRequired();
+            b.HasDiscriminator<string>("Discriminator")
+                .HasValue<RolVisitante>(nameof(RolVisitante))
+                .HasValue<RolAdministrador>(nameof(RolAdministrador))
+                .HasValue<RolOperadorDeAtracciones>(nameof(RolOperadorDeAtracciones));
+        });
+
+        modelBuilder.Entity<Sesion>(e =>
+        {
+            e.HasKey(s => s.Token);
+            e.Property(s => s.UsuarioId).IsRequired();
+            e.Property(s => s.Token).IsRequired();
+
+            e.HasOne(s => s.RolPrincipal)
+                .WithMany()
+                .HasForeignKey("RolPrincipalId")
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Usuario>(entity =>
+        {
+            entity.HasKey(u => u.Nfc);                                  // PK = Nfc (Guid)
+            entity.Property(u => u.Nombre).HasMaxLength(10).IsRequired();
+            entity.Property(u => u.Apellido).HasMaxLength(15).IsRequired();
+            entity.Property(u => u.Correo).HasMaxLength(35).IsRequired();
+            entity.Property(u => u.Contrasena).HasMaxLength(18).IsRequired();
+
+            entity.HasIndex(u => u.Correo).IsUnique();
+
+            // Relación muchos-a-muchos Usuario <-> Rol (TPH ya configurado)
+            entity.HasMany(u => u.Roles)
+                .WithMany()
+                .UsingEntity<Dictionary<string, object>>(
+                    "UsuarioRol",
+                    right => right
+                        .HasOne<Rol>()
+                        .WithMany()
+                        .HasForeignKey("RolId")
+                        .OnDelete(DeleteBehavior.Cascade),
+                    left => left
+                        .HasOne<Usuario>()
+                        .WithMany()
+                        .HasForeignKey("UsuarioNfc")
+                        .OnDelete(DeleteBehavior.Cascade));
         });
     }
 }
