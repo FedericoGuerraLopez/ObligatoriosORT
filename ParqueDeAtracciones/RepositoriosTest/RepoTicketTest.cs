@@ -94,4 +94,10 @@ public class RepoTicketTest
         var resultado = _repoTicket?.ExisteTicket(_ticket!.Id);
         Assert.IsTrue(resultado);
     }
+
+    [TestMethod]
+    public void ExisteTicket_CuandoTicketNoExiste_EntoncesRetornaFalse()
+    {
+        
+    }
 }
