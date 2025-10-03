@@ -98,4 +98,15 @@ public class PuntuacionServicioTest
         Assert.AreEqual(150, puntos);
         estrategiaMock.Verify(e => e.CalcularPuntuacion(_atraccion!, _usuario), Times.Once);
     }
+
+    [TestMethod]
+    public void OtorgarPuntos_SinEstrategiaActiva_TiraInvalidOperation()
+    {
+        _puntuacionRepositorio
+            .Setup(r => r.ObtenerEstrategiaActiva())
+            .Returns((IEstrategiaPuntuacion?)null);
+
+        Assert.ThrowsException<InvalidOperationException>(
+            () => _puntuacionServicio.OtorgarPuntos(_atraccion!, _usuario));
+    }
 }
