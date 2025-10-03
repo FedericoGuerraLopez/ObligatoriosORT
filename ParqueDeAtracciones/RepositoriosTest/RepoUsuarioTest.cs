@@ -99,4 +99,18 @@ public class RepoUsuarioTest
     {
         _repoUsuario!.ObtenerUsuarioPorID(Guid.NewGuid());
     }
+
+    [TestMethod]
+    public void ObtenerUsuarioPorID_CuandoExiste_RetornaConDatosCorrectos()
+    {
+        _repoUsuario!.CrearUsuario(_u1!);
+
+        var resultado = _repoUsuario!.ObtenerUsuarioPorID(_u1!.Nfc);
+
+        Assert.IsNotNull(resultado);
+        Assert.AreEqual(_u1!.Nfc, resultado.Nfc);
+        Assert.AreEqual(_u1!.Nombre, resultado.Nombre);
+        Assert.AreEqual(_u1!.Apellido, resultado.Apellido);
+        Assert.AreEqual(_u1!.Correo, resultado.Correo);
+        Assert.AreEqual(_u1!.Contrasena, resultado.Contrasena);
 }
