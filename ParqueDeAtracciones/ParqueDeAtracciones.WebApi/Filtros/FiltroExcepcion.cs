@@ -35,6 +35,13 @@ public class FiltroExcepcion : IExceptionFilter
             {
                 StatusCode = (int)HttpStatusCode.BadRequest
             }
+        },
+        {
+            typeof(ArgumentOutOfRangeException),
+            new ObjectResult(new { Message = "An argument was out of range", StatusCode = 400 })
+            {
+                StatusCode = (int)HttpStatusCode.BadRequest
+            }
         }
     };
 
