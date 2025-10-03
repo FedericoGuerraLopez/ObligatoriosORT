@@ -25,6 +25,10 @@ public class RepoSesion(ContextoSQL context) : IRepoSesion
 
     public void Eliminar(Sesion ses)
     {
-        throw new NotImplementedException();
+        var existente = context.Set<Sesion>().FirstOrDefault(x => x.Token == ses.Token);
+        if (existente is null)
+        {
+            throw new KeyNotFoundException("Sesión no encontrada");
+        }
     }
 }
