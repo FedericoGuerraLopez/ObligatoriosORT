@@ -20,8 +20,9 @@ public class RepoTicketTest
         _contexto = _contextFactory.CreateContextoDB();
         _repoTicket = new RepoTicket(_contexto);
         EventoTematico evento = new EventoTematico();
+        EventoTematico evento2 = new EventoTematico();
         _ticket = new Ticket("Evento Especial", DateTime.Now, evento);
-        _ticket2 = new Ticket("Evento Especial", DateTime.Now.AddDays(1), evento);
+        _ticket2 = new Ticket("Evento Especial", DateTime.Now.AddDays(1), evento2);
     }
 
     [TestCleanup]
@@ -123,6 +124,8 @@ public class RepoTicketTest
     [TestMethod]
     public void ModificarTicket_CuandoCambioConEventoTematico_EntoncesModificaConEvento()
     {
-        throw new NotImplementedException();
+        _repoTicket?.CrearTicket(_ticket!);
+        _repoTicket?.ModificarTicket(_ticket!.Id, _ticket2!);
+        Assert.AreEqual(_ticket!.EventoTematico!.Id, _ticket2!.EventoTematico!.Id);
     }
 }
