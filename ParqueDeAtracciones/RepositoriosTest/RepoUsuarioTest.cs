@@ -140,4 +140,13 @@ public class RepoUsuarioTest
         var r = _repoUsuario!.EmailEnUso("libre@dom.com");
         Assert.IsFalse(r);
     }
+
+    [TestMethod]
+    public void EmailEnUso_CuandoEstaEnUso_RetornaTrue()
+    {
+        _repoUsuario!.CrearUsuario(_u1!);
+
+        var r = _repoUsuario!.EmailEnUso(_correo1!);
+        Assert.IsTrue(r);
+    }
 }
