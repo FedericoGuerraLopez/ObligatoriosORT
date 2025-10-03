@@ -3,16 +3,17 @@ using Dominio;
 
 namespace DataAccess.Repositorios;
 
-public class RepoSesion : IRepoSesion
+public class RepoSesion(ContextoSQL context) : IRepoSesion
 {
     public void Crear(Sesion s)
     {
-        throw new NotImplementedException();
+        context.Set<Sesion>().Add(s);
+        context.SaveChanges();
     }
 
     public Sesion ObtenerPorToken(Guid token)
     {
-        throw new NotImplementedException();
+        return context.Set<Sesion>().FirstOrDefault(x => x.Token == token)!;
     }
 
     public void Eliminar(Sesion ses)

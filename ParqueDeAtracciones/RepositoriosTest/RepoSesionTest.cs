@@ -3,7 +3,7 @@ using DataAccess.Repositorios;
 using Dominio;
 
 namespace RepositoriosTest;
-
+[TestClass]
 public class RepoSesionTest
 {
     private InMemoryContextoSQLFactory? _contextFactory;
