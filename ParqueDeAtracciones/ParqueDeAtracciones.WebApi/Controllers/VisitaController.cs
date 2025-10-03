@@ -14,4 +14,18 @@ public class VisitaController(IVisitaServicio servicio) : ControllerBase
         var id = servicio.CrearVisita(req.UsuarioId, req.AtraccionId);
         return Created(string.Empty, id);
     }
+
+    [HttpGet("{id:guid}")]
+    public IActionResult ObtenerVisita(Guid id)
+    {
+        var v = servicio.ObtenerVisita(id);
+        var resp = new VisitaResponse
+        {
+            Id = v.Id,
+            UsuarioId = v.UsuarioId,
+            AtraccionId = v.AtraccionId,
+            FechaVisita = v.FechaVisita
+        };
+        return Ok(resp);
+    }
 }

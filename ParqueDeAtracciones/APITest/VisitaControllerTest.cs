@@ -25,7 +25,7 @@ public class VisitaControllerTest
             AtraccionId = Guid.NewGuid()
         };
         _controllerVisita = new VisitaController(_visitaMock.Object);
-        _visita = new Visita(); // usar constructor por defecto, como pediste
+        _visita = new Visita();
     }
 
     [TestMethod]
@@ -51,5 +51,4 @@ public class VisitaControllerTest
 
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
     }
-}
 }
