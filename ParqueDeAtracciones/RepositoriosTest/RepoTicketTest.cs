@@ -47,6 +47,8 @@ public class RepoTicketTest
     [TestMethod]
     public void ObtenerTickets_CuandoNoHayTickets_EntoncesDevuelveListaEsVacia()
     {
-        throw new NotImplementedException();
+        List<Ticket> tickets = _repoTicket.ObtenerTickets();
+        Assert.IsNotNull(tickets);
+        Assert.AreEqual(tickets.Count, 0);
     }
 }
