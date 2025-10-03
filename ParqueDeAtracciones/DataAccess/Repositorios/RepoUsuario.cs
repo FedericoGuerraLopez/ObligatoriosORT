@@ -33,6 +33,9 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
         {
             throw new KeyNotFoundException($"No se encontró el usuario {id}.");
         }
+
+        context.Set<Usuario>().Remove(existente);
+        context.SaveChanges();
     }
 
     public bool ExisteUsuario(Guid id)
