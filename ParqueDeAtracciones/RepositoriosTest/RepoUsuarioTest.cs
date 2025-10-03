@@ -165,4 +165,19 @@ public class RepoUsuarioTest
         var r = _repoUsuario!.ExisteUsuario(_u1!.Nfc);
         Assert.IsTrue(r);
     }
+
+    [TestMethod]
+    public void ModificarUsuario_CuandoExiste_ActualizaCampos()
+    {
+        _repoUsuario!.CrearUsuario(_u1!);
+
+        var modificado = new Usuario("Carla", "Suarez", "carla@x.com", "Nuev4Pass!");
+        _repoUsuario!.ModificarUsuario(_u1!.Nfc, modificado);
+
+        var result = _repoUsuario!.ObtenerUsuarioPorID(_u1!.Nfc);
+        Assert.AreEqual("Carla", result.Nombre);
+        Assert.AreEqual("Suarez", result.Apellido);
+        Assert.AreEqual("carla@x.com", result.Correo);
+        Assert.AreEqual("Nuev4Pass!", result.Contrasena);
+    }
 }
