@@ -101,6 +101,74 @@ public class FiltroExcepcionTest
         Assert.IsTrue(_context.ExceptionHandled);
     }
 
+    [TestMethod]
+    public void OnException_WhenArgumentNullException_ShouldResponseBadRequest()
+    {
+        _context.Exception = new ArgumentNullException("dummy");
+        _attribute.OnException(_context);
+
+        IActionResult? response = _context.Result;
+        var concreteResponse = response as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.IsNotNull(concreteResponse);
+        Assert.AreEqual((int)HttpStatusCode.BadRequest, concreteResponse!.StatusCode);
+        Assert.AreEqual("400", GetStatusCode(concreteResponse.Value));
+        Assert.AreEqual("A required argument was null or missing", GetMessage(concreteResponse.Value));
+        Assert.IsTrue(_context.ExceptionHandled);
+    }
+
+    [TestMethod]
+    public void OnException_WhenArgumentOutOfRangeException_ShouldResponseBadRequest()
+    {
+        _context.Exception = new ArgumentOutOfRangeException("dummy");
+        _attribute.OnException(_context);
+
+        IActionResult? response = _context.Result;
+        var concreteResponse = response as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.IsNotNull(concreteResponse);
+        Assert.AreEqual((int)HttpStatusCode.BadRequest, concreteResponse!.StatusCode);
+        Assert.AreEqual("400", GetStatusCode(concreteResponse.Value));
+        Assert.AreEqual("An argument was out of range", GetMessage(concreteResponse.Value));
+        Assert.IsTrue(_context.ExceptionHandled);
+    }
+
+    [TestMethod]
+    public void OnException_WhenInvalidCredentialException_ShouldResponseUnauthorized()
+    {
+        _context.Exception = new System.Security.Authentication.InvalidCredentialException("Credenciales inválidas");
+        _attribute.OnException(_context);
+
+        IActionResult? response = _context.Result;
+        var concreteResponse = response as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.IsNotNull(concreteResponse);
+        Assert.AreEqual((int)HttpStatusCode.Unauthorized, concreteResponse!.StatusCode);
+        Assert.AreEqual("401", GetStatusCode(concreteResponse.Value));
+        Assert.AreEqual("Invalid credentials", GetMessage(concreteResponse.Value));
+        Assert.IsTrue(_context.ExceptionHandled);
+    }
+
+    [TestMethod]
+    public void OnException_WhenUnauthorizedAccessException_ShouldResponseUnauthorized()
+    {
+        _context.Exception = new UnauthorizedAccessException("Sesión no encontrada para el token");
+        _attribute.OnException(_context);
+
+        IActionResult? response = _context.Result;
+        var concreteResponse = response as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.IsNotNull(concreteResponse);
+        Assert.AreEqual((int)HttpStatusCode.Unauthorized, concreteResponse!.StatusCode);
+        Assert.AreEqual("401", GetStatusCode(concreteResponse.Value));
+        Assert.AreEqual("Unauthorized access", GetMessage(concreteResponse.Value));
+        Assert.IsTrue(_context.ExceptionHandled);
+    }
+
     private string GetStatusCode(object? value)
     {
         return value.GetType().GetProperty("StatusCode").GetValue(value).ToString();
