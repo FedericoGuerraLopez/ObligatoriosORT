@@ -19,7 +19,7 @@ public class PuntuacionPorAtraccionTests
     public void Inicializar()
     {
         _nombreAtraccion = "Salton en el End";
-        _tipoAtraccion = "Montaña Rusa";
+        _tipoAtraccion = "MontañaRusa";
         _edadMinima = 18;
         _capacidadMaxima = 15;
         _aforoActual = 5;
@@ -33,11 +33,21 @@ public class PuntuacionPorAtraccionTests
     }
 
     [TestMethod]
-    public void Ctor_Default_NoLanzaExcepcion_Y_SeteaNombre()
+    public void CtorVacio_CreaPuntuacionPorAtraccionYSetteaNombre()
     {
-        var estr = new PuntucionPorAtraccion();
+        var estr = new PuntuacionPorAtraccion();
 
         Assert.IsNotNull(estr);
         Assert.AreEqual("PorAtraccion", estr.Nombre);
+    }
+
+    [TestMethod]
+    public void CalcularPuntuacion_DiferentesInstancias_RetornanMismoResultado()
+    {
+        var estrat1 = new PuntuacionPorAtraccion();
+        var estrat2 = new PuntuacionPorAtraccion();
+
+        Assert.AreNotSame(estrat1, estrat2);
+        Assert.AreEqual(estrat1.CalcularPuntuacion(_atraccion!, _usuario!), estrat2.CalcularPuntuacion(_atraccion!, _usuario!));
     }
 }

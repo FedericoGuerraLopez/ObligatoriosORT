@@ -1,9 +1,9 @@
 namespace Dominio;
 
-public class PuntucionPorAtraccion : IEstrategiaPuntuacion
+public class PuntuacionPorAtraccion : IEstrategiaPuntuacion
 {
     public string Nombre { get; }
-    public PuntucionPorAtraccion()
+    public PuntuacionPorAtraccion()
     {
         Nombre = "PorAtraccion";
     }
