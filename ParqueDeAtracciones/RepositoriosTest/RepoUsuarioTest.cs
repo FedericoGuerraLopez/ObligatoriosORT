@@ -72,4 +72,24 @@ public class RepoUsuarioTest
         _repoUsuario!.CrearUsuario(_u1!);
         _repoUsuario!.CrearUsuario(_u1!);
     }
+
+    [TestMethod]
+    public void ObtenerUsuarios_CuandoNoHayUsuarios_DevuelveListaVacia()
+    {
+        var respuesta = _repoUsuario!.ObtenerUsuarios();
+        Assert.IsNotNull(respuesta);
+        Assert.AreEqual(0, respuesta.Count);
+    }
+
+    [TestMethod]
+    public void ObtenerUsuarios_CuandoHayUsuarios_RetornaListaConUsuarios()
+    {
+        _repoUsuario!.CrearUsuario(_u1!);
+        _repoUsuario!.CrearUsuario(_u2!);
+
+        var respuesta = _repoUsuario!.ObtenerUsuarios();
+        Assert.AreEqual(2, respuesta.Count);
+        Assert.IsTrue(respuesta.Any(u => u.Nfc == _u1!.Nfc));
+        Assert.IsTrue(respuesta.Any(u => u.Nfc == _u2!.Nfc));
+    }
 }
