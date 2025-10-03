@@ -14,7 +14,13 @@ public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion) : IPuntuacionSer
 
     public IEstrategiaPuntuacion ObtenerEstrategiaActiva()
     {
-        return repoPuntuacion.ObtenerEstrategiaActiva();
+        var estrategia = repoPuntuacion.ObtenerEstrategiaActiva();
+        if(estrategia == null)
+        {
+            throw new InvalidOperationException("No existe el estrategia Activa");
+        }
+
+        return estrategia;
     }
 
     public int OtorgarPuntos(Atraccion atraccion, Usuario usuario)

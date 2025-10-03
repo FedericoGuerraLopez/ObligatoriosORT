@@ -53,7 +53,7 @@ public class PuntuacionServicioTest
     [TestMethod]
     public void ObtenerEstrategiaActiva_CuandoNoExiste_TiraInvalidOperation()
     {
-        _puntuacionRepositorio.SetupGet(r => r.ObtenerEstrategiaActiva())
+        _puntuacionRepositorio.Setup(r => r.ObtenerEstrategiaActiva())
             .Returns((IEstrategiaPuntuacion)(null!));
 
         Assert.ThrowsException<InvalidOperationException>(() => _puntuacionServicio.ObtenerEstrategiaActiva());
