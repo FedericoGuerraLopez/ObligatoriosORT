@@ -95,4 +95,15 @@ public class RepoSesionTest
 
         _repoSesion!.Eliminar(noPersistida);
     }
+
+    [TestMethod]
+    public void Eliminar_CuandoSesionExiste_EliminaCorrectamente()
+    {
+        _repoSesion!.Crear(_sesion1!);
+
+        _repoSesion!.Eliminar(_sesion1!);
+
+        var resultado = _repoSesion!.ObtenerPorToken(_token1);
+        Assert.IsNull(resultado);
+    }
 }
