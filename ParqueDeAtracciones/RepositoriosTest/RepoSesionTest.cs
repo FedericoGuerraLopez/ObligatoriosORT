@@ -74,4 +74,16 @@ public class RepoSesionTest
 
         Assert.IsNull(resultado);
     }
+
+    [TestMethod]
+    public void ObtenerPorToken_CuandoExisteToken_RetornaSesionCorrecta()
+    {
+        _repoSesion!.Crear(_sesion1!);
+
+        var resultado = _repoSesion!.ObtenerPorToken(_token1);
+
+        Assert.IsNotNull(resultado);
+        Assert.AreEqual(_sesion1!.UsuarioId, resultado.UsuarioId);
+        Assert.AreEqual(_sesion1.Token, resultado.Token);
+    }
 }
