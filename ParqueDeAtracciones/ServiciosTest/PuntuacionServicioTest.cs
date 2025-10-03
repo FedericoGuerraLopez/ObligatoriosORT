@@ -10,12 +10,34 @@ public class PuntuacionServicioTest
 {
     private static Mock<IRepoPuntuacion> _puntuacionRepositorio = null!;
     private PuntuacionServicio _puntuacionServicio = null!;
+    private Usuario _usuario = null!;
+    private Atraccion? _atraccion;
+    private int _aforoActual;
+    private int _cantidadIncidencias;
+    private int _capacidadMaxima;
+    private string? _descripcion;
+    private int _edadMinima;
+    private string? _nombreAtraccion;
+    private string? _tipoMontana;
 
     [TestInitialize]
     public void OnInitialized()
     {
         _puntuacionRepositorio = new Mock<IRepoPuntuacion>(MockBehavior.Strict);
         _puntuacionServicio = new PuntuacionServicio(_puntuacionRepositorio.Object);
+
+        _nombreAtraccion = "Salton en el End";
+        _tipoMontana = "Montaña Rusa";
+        _edadMinima = 18;
+        _capacidadMaxima = 15;
+        _aforoActual = 5;
+        _descripcion = "Montaña rusa de minecraft";
+        _cantidadIncidencias = 0;
+
+        _atraccion = new Atraccion(_nombreAtraccion, _tipoMontana, _edadMinima, _aforoActual, _capacidadMaxima,
+            _descripcion, _cantidadIncidencias);
+
+        _usuario = new Usuario();
     }
 
     [TestMethod]
@@ -62,21 +84,18 @@ public class PuntuacionServicioTest
     [TestMethod]
     public void OtorgarPuntos_UsaEstrategiaActivaYRetornaValor()
     {
-        var atr = new Atraccion("Montaña Rusa", "descripcion...", 18, 0, 10, "da", 0);
-        var usr = new Usuario();
-
         var estrategiaMock = new Mock<IEstrategiaPuntuacion>();
         estrategiaMock
-            .Setup(e => e.CalcularPuntuacion(atr, usr))
+            .Setup(e => e.CalcularPuntuacion(_atraccion!, _usuario))
             .Returns(150);
 
         _puntuacionRepositorio
             .Setup(r => r.ObtenerEstrategiaActiva())
             .Returns(estrategiaMock.Object);
 
-        var puntos = _puntuacionServicio.OtorgarPuntos(atr, usr);
+        var puntos = _puntuacionServicio.OtorgarPuntos(_atraccion!, _usuario);
 
         Assert.AreEqual(150, puntos);
-        estrategiaMock.Verify(e => e.CalcularPuntuacion(atr, usr), Times.Once);
+        estrategiaMock.Verify(e => e.CalcularPuntuacion(_atraccion!, _usuario), Times.Once);
     }
 }
