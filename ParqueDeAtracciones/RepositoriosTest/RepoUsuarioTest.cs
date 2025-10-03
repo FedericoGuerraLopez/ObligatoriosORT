@@ -149,4 +149,11 @@ public class RepoUsuarioTest
         var r = _repoUsuario!.EmailEnUso(_correo1!);
         Assert.IsTrue(r);
     }
+
+    [TestMethod]
+    public void ExisteUsuario_CuandoNoExiste_RetornaFalse()
+    {
+        var r = _repoUsuario!.ExisteUsuario(Guid.NewGuid());
+        Assert.IsFalse(r);
+    }
 }
