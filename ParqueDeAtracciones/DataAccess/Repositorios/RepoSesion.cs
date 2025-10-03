@@ -30,5 +30,8 @@ public class RepoSesion(ContextoSQL context) : IRepoSesion
         {
             throw new KeyNotFoundException("Sesión no encontrada");
         }
+
+        context.Set<Sesion>().Remove(existente);
+        context.SaveChanges();
     }
 }
