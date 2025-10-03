@@ -195,4 +195,9 @@ public class Usuario
 
         Roles.Add(rol);
     }
+
+    public void AgregarTicket(Ticket? ticket)
+    {
+        ArgumentNullException.ThrowIfNull(ticket);
+    }
 }

@@ -313,8 +313,10 @@ public class UsuarioTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
     public void AgregarTicket_CuandoElTicketEsNulo_TiraExcepcion()
     {
-        throw new NotImplementedException();
+        var usuario = new Usuario();
+        usuario.AgregarTicket(null!);
     }
 }
