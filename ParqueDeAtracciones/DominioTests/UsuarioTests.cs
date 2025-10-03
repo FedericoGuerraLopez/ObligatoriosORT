@@ -297,6 +297,11 @@ public class UsuarioTests
     [TestMethod]
     public void ConstructorNoVacio_ElUsuarioTieneUnaListaDeTicketsVacia()
     {
-        throw new NotImplementedException();
+        var nombre = "Lamine";
+        var apellido = "Yabien";
+        var contrasena = "Contra!77";
+        var correo = "correoultragod@gmail.comn";
+        var usuario = new Usuario(nombre, apellido, correo, contrasena);
+        Assert.AreEqual(0, usuario.Tickets.Count);
     }
 }

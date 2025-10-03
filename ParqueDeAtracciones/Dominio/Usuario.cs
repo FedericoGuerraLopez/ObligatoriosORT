@@ -6,6 +6,7 @@ public class Usuario
     private string? _contrasena;
     private string? _correo;
     private string? _nombre;
+    private List<Ticket>? tickets;
 
     public Usuario(string nombre, string apellido, string? correo, string? contrasena)
     {
@@ -15,6 +16,7 @@ public class Usuario
         _correo = correo;
         _contrasena = contrasena;
         Roles = [];
+        Tickets = [];
     }
 
     public Usuario()
@@ -25,6 +27,7 @@ public class Usuario
         _correo = "Botazo2005@gmail.com";
         _contrasena = "Botazo!66";
         Roles = [];
+        Tickets = [];
     }
 
     public Guid Nfc { get; set; }
@@ -174,6 +177,7 @@ public class Usuario
     }
 
     public List<Rol> Roles { get; set; }
+    public List<Ticket> Tickets { get; set; }
 
     public void AgregarRol(Rol? rol)
     {
