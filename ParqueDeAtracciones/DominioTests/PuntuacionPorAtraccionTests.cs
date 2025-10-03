@@ -83,4 +83,13 @@ public class PuntuacionPorAtraccionTests
 
         Assert.AreEqual(80, puntos);
     }
+
+    [TestMethod]
+    public void CalcularPuntuacion_VisitarESpectaculo_Retorna60Puntos()
+    {
+        var estrategia = new PuntuacionPorAtraccion();
+        var puntos = estrategia.CalcularPuntuacion(_atraccionEspectaculo!, _usuario!);
+
+        Assert.AreEqual(60, puntos);
+    }
 }
