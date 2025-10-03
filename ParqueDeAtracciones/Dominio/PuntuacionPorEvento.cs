@@ -20,6 +20,7 @@ public class PuntuacionPorEvento : IEstrategiaPuntuacion
     public bool EsParteDeEvento(Usuario ususario, Atraccion atraccion, DateTime fecha)
     {
         ArgumentNullException.ThrowIfNull(ususario);
+        ArgumentNullException.ThrowIfNull(atraccion);
 
         return false;
     }
