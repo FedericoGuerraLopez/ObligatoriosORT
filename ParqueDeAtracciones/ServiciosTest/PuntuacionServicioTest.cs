@@ -49,4 +49,13 @@ public class PuntuacionServicioTest
 
         Assert.AreEqual("PorEvento", resultado.Nombre);
     }
+
+    [TestMethod]
+    public void ObtenerEstrategiaActiva_CuandoNoExiste_TiraInvalidOperation()
+    {
+        _puntuacionRepositorio.SetupGet(r => r.ObtenerEstrategiaActiva())
+            .Returns((IEstrategiaPuntuacion)(null!));
+
+        Assert.ThrowsException<InvalidOperationException>(() => _puntuacionServicio.ObtenerEstrategiaActiva());
+    }
 }
