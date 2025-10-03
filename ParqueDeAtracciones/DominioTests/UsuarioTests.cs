@@ -293,4 +293,62 @@ public class UsuarioTests
         usuario.AgregarRol(rolVisitante);
         Assert.AreEqual(3, usuario.Roles.Count);
     }
+
+    [TestMethod]
+    public void ConstructorNoVacio_ElUsuarioTieneUnaListaDeTicketsVacia()
+    {
+        var nombre = "Lamine";
+        var apellido = "Yabien";
+        var contrasena = "Contra!77";
+        var correo = "correoultragod@gmail.comn";
+        var usuario = new Usuario(nombre, apellido, correo, contrasena);
+        Assert.AreEqual(0, usuario.Tickets.Count);
+    }
+
+    [TestMethod]
+    public void ConstructorVacio_ElUsuarioTieneUnaListaDeTicketsVacia()
+    {
+        var usuario = new Usuario();
+        Assert.AreEqual(0, usuario.Tickets.Count);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void AgregarTicket_CuandoElTicketEsNulo_TiraExcepcion()
+    {
+        var usuario = new Usuario();
+        usuario.AgregarTicket(null!);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AgregarTicket_CuandoYaTieneEseTicket_TiraExcepcion()
+    {
+        var usuario = new Usuario();
+        var ticket = new Ticket("General", DateTime.Now, null);
+        usuario.AgregarTicket(ticket);
+        usuario.AgregarTicket(ticket);
+    }
+
+    [TestMethod]
+    public void AgregarTicket_CuandoElTicketEsValido_AgregaElTicketCorrectamente()
+    {
+        var usuario = new Usuario();
+        var ticket1 = new Ticket("General", DateTime.Now, null);
+        var eventoTematico = new EventoTematico("Halloween", DateTime.Now, 100, 50);
+        var ticket2 = new Ticket("Evento Especial", DateTime.Now, eventoTematico);
+        usuario.AgregarTicket(ticket1);
+        usuario.AgregarTicket(ticket2);
+        Assert.AreEqual(2, usuario.Tickets.Count);
+    }
+
+    [TestMethod]
+    public void AgregarTicket_CuandoSeAgregaUnTicket_ElTicketSeEncuentraEnLaLista()
+    {
+        var usuario = new Usuario();
+        var ticket = new Ticket("General", DateTime.Now, null);
+        usuario.AgregarTicket(ticket);
+        Assert.IsTrue(usuario.Tickets.Contains(ticket));
+        Assert.AreEqual(ticket.Id, usuario.Tickets[0].Id);
+    }
 }
