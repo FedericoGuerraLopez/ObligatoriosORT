@@ -82,8 +82,14 @@ public class RepoTicketTest
     {
        _repoTicket?.CrearTicket(_ticket!);
        _repoTicket?.EliminarTicket(_ticket!.Id);
-       List<Ticket> tickets = _repoTicket.ObtenerTickets();
+       List<Ticket>? tickets = _repoTicket?.ObtenerTickets();
        Assert.IsNotNull(tickets);
        Assert.AreEqual(tickets.Count, 0);
+    }
+
+    [TestMethod]
+    public void ExisteTicket_CuandoTicketExiste_EntoncesRetornaTrue()
+    {
+        throw new NotImplementedException();
     }
 }
