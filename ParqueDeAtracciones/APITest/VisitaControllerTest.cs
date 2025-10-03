@@ -39,4 +39,17 @@ public class VisitaControllerTest
 
         Assert.IsInstanceOfType(result, typeof(CreatedResult));
     }
+
+    [TestMethod]
+    public void ObtenerVisitaPorID_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
+    {
+        var id = Guid.NewGuid();
+        _visitaMock.Setup(s => s.ObtenerVisita(id)).Returns(_visita);
+
+        IActionResult? controllerResponde = _controllerVisita.ObtenerVisita(id);
+        var result = controllerResponde as ObjectResult;
+
+        Assert.IsInstanceOfType(result, typeof(OkObjectResult));
+    }
+}
 }
