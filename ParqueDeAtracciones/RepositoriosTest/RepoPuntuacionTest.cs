@@ -15,13 +15,13 @@ public class RepoPuntuacionTest
     {
         _contextFactory = new InMemoryContextoSQLFactory();
         _contexto = _contextFactory.CreateContextoDB();
-        _repoPuntuacion = new RepoPuntuacion(_contexto);
+        _repoPuntuacion = new RepoPuntuacion();
     }
 
     [TestMethod]
     public void ObtenerEstrategiaActiva_CuandoNoHayEstrategiaActiva_RetornaNull()
     {
-        var respuesta = _repoPuntuacion.ObtenerEstrategiaActiva();
+        var respuesta = _repoPuntuacion!.ObtenerEstrategiaActiva();
         Assert.IsNull(respuesta);
     }
 }

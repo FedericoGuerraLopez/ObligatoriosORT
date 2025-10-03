@@ -10,7 +10,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
     public DbSet<Atraccion>? Atracciones { get; set; }
     public DbSet<EventoTematico> EventosTematicos { get; set; }
     public DbSet<FechaHoraConfigurada> FechasHoraConfiguradas { get; set; } = default!;
-
+    public DbSet<IEstrategiaPuntuacion> EstrategiaActiva { get; set; } = default!;
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         ConfigSchema(modelBuilder);
