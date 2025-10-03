@@ -43,7 +43,9 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
 
     public bool ExisteUsuario(Guid id)
     {
-        throw new NotImplementedException();
+        return context.Set<Usuario>()
+            .AsNoTracking()
+            .Any(u => u.Nfc == id);
     }
 
     public Usuario ObtenerUsuarioPorID(Guid id)
