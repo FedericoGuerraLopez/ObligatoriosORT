@@ -12,7 +12,8 @@ public class EventosTematicosResponse(EventoTematico obtenerEventoTematico)
 
     public int CostoAdicional { get; set; } = obtenerEventoTematico.CostoAdicional;
 
-    public List<AtraccionResponse> Atracciones { get; set; } = ConvertirAtraccionesAResponse(obtenerEventoTematico.Atracciones);
+    public List<AtraccionResponse> Atracciones { get; set; } =
+        ConvertirAtraccionesAResponse(obtenerEventoTematico.Atracciones);
 
     private static List<AtraccionResponse> ConvertirAtraccionesAResponse(List<Atraccion> atracciones)
     {

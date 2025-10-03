@@ -47,7 +47,7 @@ public class RepoTicket(ContextoSQL context) : IRepoTicket
             Ticket ticketExistente = ObtenerTicketPorQr(qr);
             ticketExistente.Tipo = ticket.Tipo;
             ticketExistente.FechaDeVisita = ticket.FechaDeVisita;
-            if (ticket.EventoTematico != null)
+            if(ticket.EventoTematico != null)
             {
                 context.Set<EventoTematico>().Add(ticket.EventoTematico);
             }

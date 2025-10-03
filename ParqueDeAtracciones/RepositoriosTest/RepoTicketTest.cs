@@ -19,8 +19,8 @@ public class RepoTicketTest
         _contextFactory = new InMemoryContextoSQLFactory();
         _contexto = _contextFactory.CreateContextoDB();
         _repoTicket = new RepoTicket(_contexto);
-        EventoTematico evento = new EventoTematico();
-        EventoTematico evento2 = new EventoTematico();
+        var evento = new EventoTematico();
+        var evento2 = new EventoTematico();
         _ticket = new Ticket("Evento Especial", DateTime.Now, evento);
         _ticket2 = new Ticket("Evento Especial", DateTime.Now.AddDays(1), evento2);
     }
@@ -83,11 +83,11 @@ public class RepoTicketTest
     [TestMethod]
     public void EliminarTicket_CuandoIdEsValido_EliminaTicket()
     {
-       _repoTicket?.CrearTicket(_ticket!);
-       _repoTicket?.EliminarTicket(_ticket!.Id);
-       List<Ticket>? tickets = _repoTicket?.ObtenerTickets();
-       Assert.IsNotNull(tickets);
-       Assert.AreEqual(tickets.Count, 0);
+        _repoTicket?.CrearTicket(_ticket!);
+        _repoTicket?.EliminarTicket(_ticket!.Id);
+        List<Ticket>? tickets = _repoTicket?.ObtenerTickets();
+        Assert.IsNotNull(tickets);
+        Assert.AreEqual(tickets.Count, 0);
     }
 
     [TestMethod]
