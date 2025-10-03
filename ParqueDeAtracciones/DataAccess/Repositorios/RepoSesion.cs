@@ -9,7 +9,7 @@ public class RepoSesion(ContextoSQL context) : IRepoSesion
     public void Crear(Sesion s)
     {
         var tokenEnUso = context.Set<Sesion>().AsNoTracking().Any(x => x.Token == s.Token);
-        if (tokenEnUso)
+        if(tokenEnUso)
         {
             throw new ArgumentException("Ya existe una sesión con ese token.");
         }
@@ -26,7 +26,7 @@ public class RepoSesion(ContextoSQL context) : IRepoSesion
     public void Eliminar(Sesion ses)
     {
         var existente = context.Set<Sesion>().FirstOrDefault(x => x.Token == ses.Token);
-        if (existente is null)
+        if(existente is null)
         {
             throw new KeyNotFoundException("Sesión no encontrada");
         }
