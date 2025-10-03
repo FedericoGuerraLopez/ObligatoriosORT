@@ -64,4 +64,14 @@ public class RepoSesionTest
         var otraMismoToken = new Sesion(_usuarioId2, new RolVisitante()) { Token = _token1 };
         _repoSesion!.Crear(otraMismoToken);
     }
+
+    [TestMethod]
+    public void ObtenerPorToken_CuandoNoExisteToken_RetornaNull()
+    {
+        var tokenInexistente = Guid.NewGuid();
+
+        var resultado = _repoSesion!.ObtenerPorToken(tokenInexistente);
+
+        Assert.IsNull(resultado);
+    }
 }
