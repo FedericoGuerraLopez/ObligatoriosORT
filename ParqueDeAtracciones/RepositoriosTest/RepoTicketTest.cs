@@ -119,4 +119,10 @@ public class RepoTicketTest
     {
         _repoTicket?.ModificarTicket(_ticket!.Id, _ticket2!);
     }
+
+    [TestMethod]
+    public void ModificarTicket_CuandoCambioConEventoTematico_EntoncesModificaConEvento()
+    {
+        throw new NotImplementedException();
+    }
 }
