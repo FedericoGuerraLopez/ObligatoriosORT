@@ -156,4 +156,13 @@ public class RepoUsuarioTest
         var r = _repoUsuario!.ExisteUsuario(Guid.NewGuid());
         Assert.IsFalse(r);
     }
+
+    [TestMethod]
+    public void ExisteUsuario_CuandoExiste_RetornaTrue()
+    {
+        _repoUsuario!.CrearUsuario(_u1!);
+
+        var r = _repoUsuario!.ExisteUsuario(_u1!.Nfc);
+        Assert.IsTrue(r);
+    }
 }
