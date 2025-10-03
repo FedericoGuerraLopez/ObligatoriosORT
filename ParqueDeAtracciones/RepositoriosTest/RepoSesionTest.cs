@@ -86,4 +86,13 @@ public class RepoSesionTest
         Assert.AreEqual(_sesion1!.UsuarioId, resultado.UsuarioId);
         Assert.AreEqual(_sesion1.Token, resultado.Token);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void Eliminar_CuandoSesionNoExiste_TiraExcepcion()
+    {
+        var noPersistida = new Sesion(_usuarioId1, new RolVisitante()) { Token = Guid.NewGuid() };
+
+        _repoSesion!.Eliminar(noPersistida);
+    }
 }
