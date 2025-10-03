@@ -8,7 +8,8 @@ public class PuntuacionPorAtraccion : IEstrategiaPuntuacion
     {
         { "Montaña Rusa", 100 },
         { "Simulador", 80 },
-        { "Espectaculo", 60 }
+        { "Espectaculo", 60 },
+        { "Zona interactiva", 40 }
     };
 
     public PuntuacionPorAtraccion()
