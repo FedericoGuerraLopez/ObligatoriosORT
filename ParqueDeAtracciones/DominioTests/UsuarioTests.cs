@@ -293,4 +293,10 @@ public class UsuarioTests
         usuario.AgregarRol(rolVisitante);
         Assert.AreEqual(3, usuario.Roles.Count);
     }
+
+    [TestMethod]
+    public void ConstructorNoVacio_ElUsuarioTieneUnaListaDeTicketsVacia()
+    {
+        throw new NotImplementedException();
+    }
 }
