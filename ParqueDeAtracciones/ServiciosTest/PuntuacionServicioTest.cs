@@ -21,7 +21,7 @@ public class PuntuacionServicioTest
     [TestMethod]
     public void CambiarEstrategiaActiva_CuandoEstrategiaEsRolTiraExcepcion()
     {
-        Assert.ThrowsException<ArgumentException>(() => _puntuacionServicio.CambiarEstrategiaActiva(null!));
+        Assert.ThrowsException<ArgumentNullException>(() => _puntuacionServicio.CambiarEstrategiaActiva(null!));
         _puntuacionRepositorio.Verify(r => r.CambiarEstrategiaActiva(null!), Times.Never);
     }
 }

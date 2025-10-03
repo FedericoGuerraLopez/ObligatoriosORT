@@ -7,7 +7,7 @@ public class PuntuacionServicio() : IPuntuacionServicio
 {
     public void CambiarEstrategiaActiva(IEstrategiaPuntuacion estrategiaNueva)
     {
-        throw new NotImplementedException();
+        ArgumentNullException.ThrowIfNull(estrategiaNueva);
     }
 
     public IEstrategiaPuntuacion ObtenerEstrategiaActiva()
