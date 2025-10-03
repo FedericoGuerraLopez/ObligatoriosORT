@@ -53,4 +53,15 @@ public class RepoSesionTest
         Assert.AreEqual(_sesion1.Token, obtenida.Token);
         Assert.IsInstanceOfType(obtenida.RolPrincipal, typeof(RolVisitante));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Crear_CuandoTokenYaExiste_EntoncesTiraExcepcion()
+    {
+        _repoSesion!.Crear(_sesion1!);
+
+        // Mismo token con otro usuario → no permitido
+        var otraMismoToken = new Sesion(_usuarioId2, new RolVisitante()) { Token = _token1 };
+        _repoSesion!.Crear(otraMismoToken);
+    }
 }
