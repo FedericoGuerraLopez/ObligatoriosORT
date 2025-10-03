@@ -61,5 +61,18 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             entity.Property(x => x.FechaHora).IsRequired(); // DateTime2 por default en SQL Server
             entity.Property(x => x.ActualizadoEn).IsRequired();
         });
+
+        modelBuilder.Entity<EstrategiaPuntuacion>(b =>
+        {
+            b.ToTable("EstrategiaActiva");
+            b.HasKey(e => e.Id);
+            b.HasDiscriminator<string>("Tipo")
+                .HasValue<PuntuacionPorAtraccion>("PorAtraccion")
+                .HasValue<PuntuacionPorEvento>("PorEvento");
+            b.Property<int?>("VentanaMinutos");
+            b.Property<int?>("Bonus");
+            b.Property<int?>("PuntosBase");
+            b.Property<double?>("Multiplicador");
+        });
     }
 }

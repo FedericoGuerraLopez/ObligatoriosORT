@@ -70,7 +70,7 @@ public class PuntuacionPorAtraccionTests
     public void CalcularPuntuacion_VisitarMontañaRusa_Retorna100Puntos()
     {
         var estrategia = new PuntuacionPorAtraccion();
-        var puntos = estrategia.CalcularPuntuacion(_atraccionEspectaculo!, _usuario!);
+        var puntos = estrategia.CalcularPuntuacion(_atraccionMontaña!, _usuario!);
 
         Assert.AreEqual(100, puntos);
     }

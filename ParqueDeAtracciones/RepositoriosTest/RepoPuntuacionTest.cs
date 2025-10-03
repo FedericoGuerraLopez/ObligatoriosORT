@@ -18,6 +18,12 @@ public class RepoPuntuacionTest
         _repoPuntuacion = new RepoPuntuacion();
     }
 
+    [TestCleanup]
+    public void Limpieza()
+    {
+        _contexto?.Database.EnsureDeleted();
+    }
+
     [TestMethod]
     public void ObtenerEstrategiaActiva_CuandoNoHayEstrategiaActiva_RetornaNull()
     {
