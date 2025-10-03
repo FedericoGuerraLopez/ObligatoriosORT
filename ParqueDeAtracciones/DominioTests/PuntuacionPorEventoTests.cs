@@ -13,9 +13,6 @@ public class PuntuacionPorEventoTests
     private int _edadMinima;
     private string? _nombreAtraccion;
     private string? _tipoMontana;
-    private string? _tipoSim;
-    private string? _tipoEsp;
-    private string? _tipoZonaInt;
     private Usuario? _usuario;
 
     [TestInitialize]
@@ -23,9 +20,6 @@ public class PuntuacionPorEventoTests
     {
         _nombreAtraccion = "Salton en el End";
         _tipoMontana = "Montaña Rusa";
-        _tipoSim = "Simulador";
-        _tipoEsp = "Espectaculo";
-        _tipoZonaInt = "Zona interactiva";
         _edadMinima = 18;
         _capacidadMaxima = 15;
         _aforoActual = 5;
