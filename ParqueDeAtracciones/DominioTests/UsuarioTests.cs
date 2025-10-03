@@ -308,6 +308,7 @@ public class UsuarioTests
     [TestMethod]
     public void ConstructorVacio_ElUsuarioTieneUnaListaDeTicketsVacia()
     {
-        throw new NotImplementedException();
+        var usuario = new Usuario();
+        Assert.AreEqual(0, usuario.Tickets.Count);
     }
 }
