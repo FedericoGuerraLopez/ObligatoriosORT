@@ -15,7 +15,7 @@ public class PuntuacionServicioTest
     public void OnInitialized()
     {
         _puntuacionRepositorio = new Mock<IRepoPuntuacion>(MockBehavior.Strict);
-        _puntuacionServicio = new PuntuacionServicio();
+        _puntuacionServicio = new PuntuacionServicio(_puntuacionRepositorio.Object);
     }
 
     [TestMethod]
