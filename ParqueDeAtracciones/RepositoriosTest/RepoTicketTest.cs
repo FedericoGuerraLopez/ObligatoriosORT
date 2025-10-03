@@ -51,4 +51,10 @@ public class RepoTicketTest
         Assert.IsNotNull(tickets);
         Assert.AreEqual(tickets.Count, 0);
     }
+
+    [TestMethod]
+    public void ObtenerTicket_CuandoNoExisteTicketConEseQr_LanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
