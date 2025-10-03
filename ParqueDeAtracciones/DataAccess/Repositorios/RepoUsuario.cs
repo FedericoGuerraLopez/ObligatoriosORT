@@ -28,7 +28,11 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
 
     public void EliminarUsuario(Guid id)
     {
-        throw new NotImplementedException();
+        var existente = context.Set<Usuario>().Find(id);
+        if (existente is null)
+        {
+            throw new KeyNotFoundException($"No se encontró el usuario {id}.");
+        }
     }
 
     public bool ExisteUsuario(Guid id)
