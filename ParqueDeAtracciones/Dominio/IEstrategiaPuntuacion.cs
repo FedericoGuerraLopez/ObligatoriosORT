@@ -2,6 +2,6 @@ namespace Dominio;
 
 public interface IEstrategiaPuntuacion
 {
-    string Nombre { get; }
-    int CalcularPuntuacion();
+    public string Nombre => "PorAtraccion";
+    int CalcularPuntuacion(Atraccion atraccion, Usuario ususario );
 }
