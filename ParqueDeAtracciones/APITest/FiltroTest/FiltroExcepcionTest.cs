@@ -152,6 +152,23 @@ public class FiltroExcepcionTest
         Assert.IsTrue(_context.ExceptionHandled);
     }
 
+    [TestMethod]
+    public void OnException_WhenUnauthorizedAccessException_ShouldResponseUnauthorized()
+    {
+        _context.Exception = new UnauthorizedAccessException("Sesión no encontrada para el token");
+        _attribute.OnException(_context);
+
+        IActionResult? response = _context.Result;
+        var concreteResponse = response as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.IsNotNull(concreteResponse);
+        Assert.AreEqual((int)HttpStatusCode.Unauthorized, concreteResponse!.StatusCode);
+        Assert.AreEqual("401", GetStatusCode(concreteResponse.Value));
+        Assert.AreEqual("Unauthorized access", GetMessage(concreteResponse.Value));
+        Assert.IsTrue(_context.ExceptionHandled);
+    }
+
     private string GetStatusCode(object? value)
     {
         return value.GetType().GetProperty("StatusCode").GetValue(value).ToString();
