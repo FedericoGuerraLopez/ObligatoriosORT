@@ -68,4 +68,12 @@ public class RepoPuntuacionTest
     {
         _repoPuntuacion!.CambiarEstrategiaActiva(null!);
     }
+
+    [TestMethod]
+    public void CambiarEstrategiaActiva_SiEstrategiaEsValida_CambiaEstrategia()
+    {
+        var estrategia = new PuntuacionPorAtraccion();
+        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia);
+        Assert.AreEqual(estrategia, _repoPuntuacion.ObtenerEstrategiaActiva());
+    }
 }
