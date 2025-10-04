@@ -46,6 +46,7 @@ public class VisitaServicio : IVisitaServicio
 
     public Visita ObtenerVisita(Guid id)
     {
-        throw new NotImplementedException();
+        var v = _repo.ObtenerPorId(id);
+        return v;
     }
 }
