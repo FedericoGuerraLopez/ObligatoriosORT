@@ -13,6 +13,6 @@ public class RepoPuntuacion(ContextoSQL context) : IRepoPuntuacion
 
     public void CambiarEstrategiaActiva(EstrategiaPuntuacion estrategia)
     {
-        throw new NotImplementedException();
+        ArgumentNullException.ThrowIfNull(estrategia);
     }
 }
