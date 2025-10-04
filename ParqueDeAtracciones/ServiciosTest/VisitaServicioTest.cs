@@ -121,4 +121,23 @@ public class VisitaServicioTest
 
         _servicio.CrearVisita(usuarioId, atraccionId);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void CrearVisita_AforoCompleto_TiraInvalidOperation()
+    {
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+
+        var atr = new Atraccion();
+        atr.AforoActual = atr.CapacidadMaxima; // lleno
+        atr.CantidadIncidencias = 0;
+
+        _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
+        _repoAtraccion.Setup(r => r.ExisteAtraccion(atraccionId)).Returns(true);
+        _repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(new Usuario());
+        _repoAtraccion.Setup(r => r.ObtenerAtraccion(atraccionId)).Returns(atr);
+
+        _servicio.CrearVisita(usuarioId, atraccionId);
+    }
 }
