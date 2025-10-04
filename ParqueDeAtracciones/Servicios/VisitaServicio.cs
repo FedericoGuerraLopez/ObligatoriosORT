@@ -26,6 +26,11 @@ public class VisitaServicio : IVisitaServicio
             throw new KeyNotFoundException("Usuario no encontrado");
         }
 
+        if (!_repoAtraccion.ExisteAtraccion(atraccionId))
+        {
+            throw new KeyNotFoundException("Atracción no encontrada");
+        }
+
         var ahora = _fechaHora.ObtenerAhora();
 
         var visita = new Visita

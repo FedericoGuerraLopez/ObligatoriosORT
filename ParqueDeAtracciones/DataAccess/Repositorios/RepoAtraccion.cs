@@ -65,4 +65,9 @@ public class RepoAtraccion(ContextoSQL context) : IRepoAtraccion
 
         return atraccion.Id;
     }
+
+    public bool ExisteAtraccion(Guid idAtraccion)
+    {
+        throw new NotImplementedException();
+    }
 }
