@@ -26,7 +26,15 @@ public class Visita
     public Guid Id
     {
         get => (Guid)_id!;
-        set => _id = value;
+        set
+        {
+            if (value == Guid.Empty)
+            {
+                throw new ArgumentException("El Id no puede ser vacío.");
+            }
+
+            _id = value;
+        }
     }
 
     public Guid UsuarioId
@@ -34,6 +42,11 @@ public class Visita
         get => (Guid)_usuarioId!;
         set
         {
+            if (value == Guid.Empty)
+            {
+                throw new ArgumentException("El UsuarioId no puede ser vacío.");
+            }
+
             _usuarioId = value;
         }
     }
