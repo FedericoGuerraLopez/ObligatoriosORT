@@ -1,18 +1,21 @@
+using System.Data.Entity;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
 
 namespace DataAccess;
 
-public class RepoVisita : IRepoVisita
+public class RepoVisita(ContextoSQL ctx) : IRepoVisita
 {
     public Guid Crear(Visita visita)
     {
-        throw new NotImplementedException();
+        ctx.Visitas.Add(visita);
+        ctx.SaveChanges();
+        return visita.Id;
     }
 
     public Visita ObtenerPorId(Guid id)
     {
-        throw new NotImplementedException();
+        return ctx.Visitas.AsNoTracking().FirstOrDefault(v => v.Id == id);
     }
 
     public List<Visita> ObtenerPorUsuario(Guid usuarioId)

@@ -2,7 +2,7 @@ using DataAccess;
 using Dominio;
 
 namespace RepositoriosTest;
-
+[TestClass]
 public class RepoVisitaTest
 {
     private InMemoryContextoSQLFactory? _contextFactory;
