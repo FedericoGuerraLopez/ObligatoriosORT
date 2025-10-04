@@ -57,6 +57,11 @@ public class VisitaServicio : IVisitaServicio
 
     public List<Visita> ObtenerVisitasPorUsuario(Guid usuarioId)
     {
+        if (!_repoUsuario.ExisteUsuario(usuarioId))
+        {
+            throw new KeyNotFoundException("Usuario no encontrado");
+        }
+
         return _repo.ObtenerPorUsuario(usuarioId);
     }
 }
