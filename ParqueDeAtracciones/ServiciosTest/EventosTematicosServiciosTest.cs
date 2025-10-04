@@ -93,4 +93,10 @@ public class EventosTematicosServiciosTest
         _eventosTematicosMock.Verify(r => r.NombreEnUso(_eventosTematico.Nombre), Times.Once);
         _eventosTematicosMock.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    public void DecrementarAforoEvento_CuandoEventoTieneAforo_EntoncesDecrementaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
