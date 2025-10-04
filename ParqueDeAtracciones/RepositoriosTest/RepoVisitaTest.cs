@@ -65,4 +65,23 @@ public class RepoVisitaTest
         _repoVisita!.Crear(_visita1!);
         _repoVisita!.Crear(_visita1!);
     }
+
+    [TestMethod]
+    public void ObtenerPorId_CuandoNoExiste_EntoncesRetornaNull()
+    {
+        var idFalso = Guid.NewGuid();
+
+        var resultado = _repoVisita!.ObtenerPorId(idFalso);
+
+        Assert.IsNull(resultado);
+    }
+
+    [TestMethod]
+    public void ObtenerPorUsuario_CuandoNoHayVisitas_EntoncesDevuelveListaVacia()
+    {
+        var respuesta = _repoVisita!.ObtenerPorUsuario(_usuario1);
+
+        Assert.IsNotNull(respuesta);
+        Assert.AreEqual(0, respuesta.Count);
+    }
 }
