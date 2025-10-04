@@ -130,16 +130,16 @@ public class EventosTematicosTest
     public void EventoTematico_CuandoLlamoAReducirAforo_EntoncesElAforoSeReduce()
     {
         var evento = new EventoTematico();
-        evento.Aforo = 2;
         evento.ReducirAforo();
-        Assert.IsTrue(evento.Aforo == 1);
+        Assert.IsTrue(evento.Aforo == 0);
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
-    public void EventoTematico_CuandoLlamoAReducirAforoSiendoUnoElAforo_EntoncesLanzaExcepcion()
+    public void EventoTematico_CuandoLlamoAReducirAforoSiendoCeroElAforo_EntoncesLanzaExcepcion()
     {
         var evento = new EventoTematico();
+        evento.Aforo = 0;
         evento.ReducirAforo();
     }
 }
