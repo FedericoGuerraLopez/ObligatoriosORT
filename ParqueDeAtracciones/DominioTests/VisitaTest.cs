@@ -110,4 +110,12 @@ public class VisitaTest
         var visita = new Visita();
         visita.Id = Guid.Empty;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NuevaVisita_CuandoSetterAtraccionIdEsGuidVacio_EntoncesLanzaExcepcion()
+    {
+        var visita = new Visita();
+        visita.AtraccionId = Guid.Empty;
+    }
 }
