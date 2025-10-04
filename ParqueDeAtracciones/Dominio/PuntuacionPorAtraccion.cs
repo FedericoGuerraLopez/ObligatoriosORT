@@ -14,6 +14,8 @@ public class PuntuacionPorAtraccion : EstrategiaPuntuacion
 
     public override int CalcularPuntuacion(Atraccion atraccion, Usuario ususario)
     {
+        ArgumentNullException.ThrowIfNull(atraccion);
+
         if (PuntosPorTipo.TryGetValue(atraccion.Tipo, out var puntos))
         {
             return puntos;
