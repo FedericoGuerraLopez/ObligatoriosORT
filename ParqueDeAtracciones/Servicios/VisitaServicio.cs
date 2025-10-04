@@ -23,6 +23,13 @@ public class VisitaServicio(
             throw new KeyNotFoundException("Atracción no encontrada");
         }
 
+        var atraccion = repoAtraccion.ObtenerAtraccion(atraccionId);
+
+        if (atraccion.CantidadIncidencias > 0)
+        {
+            throw new InvalidOperationException("La atracción tiene incidencias activas y no admite ingresos.");
+        }
+
         DateTime ahora = fechaHora.ObtenerAhora();
 
         var visita = new Visita
