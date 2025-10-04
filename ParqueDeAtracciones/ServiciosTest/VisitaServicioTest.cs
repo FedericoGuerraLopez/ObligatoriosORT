@@ -14,6 +14,7 @@ public class VisitaServicioTest
     private Mock<IRepoVisita> _repoMock = null!;
     private Mock<IRepoUsuario> _repoUsuario = null!;
     private VisitaServicio _servicio = null!;
+    private Mock<IUsuarioServicio> _usuarioServicio = null!;
 
     [TestInitialize]
     public void Setup()
@@ -22,7 +23,9 @@ public class VisitaServicioTest
         _fechaMock = new Mock<IFechaHoraServicio>(MockBehavior.Strict);
         _repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
         _repoAtraccion = new Mock<IRepoAtraccion>(MockBehavior.Strict);
-        _servicio = new VisitaServicio(_repoMock.Object, _fechaMock.Object, _repoUsuario.Object, _repoAtraccion.Object);
+        _usuarioServicio = new Mock<IUsuarioServicio>(MockBehavior.Strict);
+        _servicio = new VisitaServicio(_repoMock.Object, _fechaMock.Object, _repoUsuario.Object, _repoAtraccion.Object,
+            _usuarioServicio.Object);
     }
 
     [TestMethod]
@@ -142,39 +145,6 @@ public class VisitaServicioTest
     }
 
     [TestMethod]
-    public void CrearVisita_ConRolVisitante_SinFechaNacimiento_NoValidaEdadYDevuelveId()
-    {
-        var usuarioId = Guid.NewGuid();
-        var atraccionId = Guid.NewGuid();
-        var ahora = new DateTime(2025, 10, 01, 12, 00, 00, DateTimeKind.Utc);
-        var esperado = Guid.NewGuid();
-
-        var usuario = new Usuario { Roles = new List<Rol> { new RolVisitante { FechaNacimiento = default } } };
-        var atr = new Atraccion();
-
-        _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
-        _repoAtraccion.Setup(r => r.ExisteAtraccion(atraccionId)).Returns(true);
-        _repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
-        _repoAtraccion.Setup(r => r.ObtenerAtraccion(atraccionId)).Returns(atr);
-
-        _fechaMock.Setup(f => f.ObtenerAhora()).Returns(ahora);
-
-        _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
-            v.UsuarioId == usuarioId &&
-            v.AtraccionId == atraccionId &&
-            v.FechaVisita == ahora
-        ))).Returns(esperado);
-
-        Guid ret = _servicio.CrearVisita(usuarioId, atraccionId);
-
-        Assert.AreEqual(esperado, ret);
-        _repoUsuario.VerifyAll();
-        _repoAtraccion.VerifyAll();
-        _fechaMock.VerifyAll();
-        _repoMock.VerifyAll();
-    }
-
-    [TestMethod]
     [ExpectedException(typeof(InvalidOperationException))]
     public void CrearVisita_ConRolVisitante_NoCumpleEdadMinima_TiraInvalidOperation()
     {
@@ -223,6 +193,7 @@ public class VisitaServicioTest
         _repoAtraccion.Setup(r => r.ExisteAtraccion(atraccionId)).Returns(true);
         _repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
         _repoAtraccion.Setup(r => r.ObtenerAtraccion(atraccionId)).Returns(atr);
+        _usuarioServicio.Setup(u => u.TieneTicketValidoParaAtraccion(usuarioId, atraccionId)).Returns(true);
 
         _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
             v.UsuarioId == usuarioId &&
@@ -237,5 +208,41 @@ public class VisitaServicioTest
         _repoAtraccion.VerifyAll();
         _fechaMock.VerifyAll();
         _repoMock.VerifyAll();
+        _usuarioServicio.Verify(u => u.TieneTicketValidoParaAtraccion(usuarioId, atraccionId), Times.Once);
+    }
+
+    [TestMethod]
+    public void CrearVisita_ConRolVisitante_SinFechaNacimiento_NoValidaEdadYDevuelveId()
+    {
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+        var ahora = new DateTime(2025, 10, 01, 12, 00, 00, DateTimeKind.Utc);
+        var esperado = Guid.NewGuid();
+
+        var usuario = new Usuario { Roles = new List<Rol> { new RolVisitante { FechaNacimiento = default } } };
+        var atr = new Atraccion();
+
+        _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
+        _repoAtraccion.Setup(r => r.ExisteAtraccion(atraccionId)).Returns(true);
+        _repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
+        _repoAtraccion.Setup(r => r.ObtenerAtraccion(atraccionId)).Returns(atr);
+
+        _fechaMock.Setup(f => f.ObtenerAhora()).Returns(ahora);
+        _usuarioServicio.Setup(u => u.TieneTicketValidoParaAtraccion(usuarioId, atraccionId)).Returns(true);
+
+        _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
+            v.UsuarioId == usuarioId &&
+            v.AtraccionId == atraccionId &&
+            v.FechaVisita == ahora
+        ))).Returns(esperado);
+
+        Guid ret = _servicio.CrearVisita(usuarioId, atraccionId);
+
+        Assert.AreEqual(esperado, ret);
+        _repoUsuario.VerifyAll();
+        _repoAtraccion.VerifyAll();
+        _fechaMock.VerifyAll();
+        _repoMock.VerifyAll();
+        _usuarioServicio.Verify(u => u.TieneTicketValidoParaAtraccion(usuarioId, atraccionId), Times.Once);
     }
 }

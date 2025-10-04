@@ -8,7 +8,8 @@ public class VisitaServicio(
     IRepoVisita repo,
     IFechaHoraServicio fechaHora,
     IRepoUsuario repoUsuario,
-    IRepoAtraccion repoAtraccion)
+    IRepoAtraccion repoAtraccion,
+    IUsuarioServicio usuarioServicio)
     : IVisitaServicio
 {
     public Guid CrearVisita(Guid usuarioId, Guid atraccionId)
@@ -55,6 +56,8 @@ public class VisitaServicio(
                 throw new InvalidOperationException("El visitante no cumple con la edad mínima de la atracción.");
             }
         }
+
+        usuarioServicio.TieneTicketValidoParaAtraccion(usuarioId, atraccionId);
 
         var visita = new Visita
         {
