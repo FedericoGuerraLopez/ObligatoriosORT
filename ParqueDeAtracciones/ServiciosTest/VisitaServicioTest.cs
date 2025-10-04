@@ -173,4 +173,30 @@ public class VisitaServicioTest
         _fechaMock.VerifyAll();
         _repoMock.VerifyAll();
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void CrearVisita_ConRolVisitante_NoCumpleEdadMinima_TiraInvalidOperation()
+    {
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+
+        var hoy = new DateTime(2025, 10, 01, 12, 00, 00, DateTimeKind.Utc);
+        _fechaMock.Setup(f => f.ObtenerAhora()).Returns(hoy);
+
+        var usuario = new Usuario
+        {
+            Roles = new List<Rol> { new RolVisitante { FechaNacimiento = hoy.AddYears(-10).Date } } // 10 años
+        };
+
+        var atr = new Atraccion();
+        atr.EdadMinima = 12;
+
+        _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
+        _repoAtraccion.Setup(r => r.ExisteAtraccion(atraccionId)).Returns(true);
+        _repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
+        _repoAtraccion.Setup(r => r.ObtenerAtraccion(atraccionId)).Returns(atr);
+
+        _servicio.CrearVisita(usuarioId, atraccionId);
+    }
 }
