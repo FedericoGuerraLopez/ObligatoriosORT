@@ -11,13 +11,15 @@ public class VisitaServicioTest
     private Mock<IRepoVisita> _repoMock = null!;
     private Mock<IFechaHoraServicio> _fechaMock = null!;
     private VisitaServicio _servicio = null!;
+    private Mock<IRepoUsuario> _repoUsuario = null!;
 
     [TestInitialize]
     public void Setup()
     {
         _repoMock = new Mock<IRepoVisita>(MockBehavior.Strict);
         _fechaMock = new Mock<IFechaHoraServicio>(MockBehavior.Strict);
-        _servicio = new VisitaServicio(_repoMock.Object, _fechaMock.Object);
+        _repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
+         _servicio = new VisitaServicio(_repoMock.Object, _fechaMock.Object,_repoUsuario.Object);
     }
 
     [TestMethod]

@@ -8,15 +8,22 @@ public class VisitaServicio : IVisitaServicio
 {
     private readonly IRepoVisita _repo;
     private readonly IFechaHoraServicio _fechaHora;
+    private readonly IRepoUsuario _repoUsuario;
 
-    public VisitaServicio(IRepoVisita repo, IFechaHoraServicio fechaHora)
+    public VisitaServicio(IRepoVisita repo, IFechaHoraServicio fechaHora, IRepoUsuario repoUsuario)
     {
         _repo = repo;
         _fechaHora = fechaHora;
+        _repoUsuario = repoUsuario;
     }
 
     public Guid CrearVisita(Guid usuarioId, Guid atraccionId)
     {
+        if (!_repoUsuario.ExisteUsuario(usuarioId))
+        {
+            throw new KeyNotFoundException("Usuario no encontrado");
+        }
+
         var ahora = _fechaHora.ObtenerAhora();
 
         var visita = new Visita
