@@ -7,33 +7,36 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 
 [ApiController]
 [Route("usuarios")]
-public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBase
+public class UsuarioController(IUsuarioServicio userServicio, IVisitaServicio visitServicio)
+    : ControllerBase
 {
+    private readonly IVisitaServicio visitaServicio = visitServicio;
+
     [HttpPost]
     public IActionResult CrearUsuario([FromBody] UsuarioRequest usuario)
     {
-        Guid id = usuarioServicio.CrearUsuario(usuario.ToEntity());
+        Guid id = userServicio.CrearUsuario(usuario.ToEntity());
         return Created(string.Empty, id);
     }
 
     [HttpDelete("{idUsuario}")]
     public IActionResult EliminarUsuario([FromRoute] Guid idUsuario)
     {
-        usuarioServicio.EliminarUsuario(idUsuario);
+        userServicio.EliminarUsuario(idUsuario);
         return NoContent();
     }
 
     [HttpPut("{idUsuario}")]
     public IActionResult ModificarUsuario(Guid idUsuario, [FromBody] UsuarioRequest usuario)
     {
-        usuarioServicio.ModificarUsuario(idUsuario, usuario.ToEntity());
+        userServicio.ModificarUsuario(idUsuario, usuario.ToEntity());
         return NoContent();
     }
 
     [HttpGet("{idUsuario}")]
     public IActionResult ObtenerUsuario([FromRoute] Guid idUsuario)
     {
-        var usuarioResponse = new UsuarioResponse(usuarioServicio.ObtenerUsuarioPorID(idUsuario));
+        var usuarioResponse = new UsuarioResponse(userServicio.ObtenerUsuarioPorID(idUsuario));
 
         return Ok(usuarioResponse);
     }
@@ -41,7 +44,7 @@ public class UsuarioController(IUsuarioServicio usuarioServicio) : ControllerBas
     [HttpGet]
     public IActionResult ObtenerUsuarios()
     {
-        List<UsuarioResponse> usuarios = usuarioServicio.ObtenerUsuarios()
+        List<UsuarioResponse> usuarios = userServicio.ObtenerUsuarios()
             .ConvertAll(usuarioResponse => new UsuarioResponse(usuarioResponse));
 
         return Ok(usuarios);
