@@ -26,6 +26,11 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
         ArgumentNullException.ThrowIfNull(usuario);
         ArgumentNullException.ThrowIfNull(atraccion);
 
-        return false;
+        if (!usuario.Tickets.Any())
+        {
+            return false;
+        }
+
+        return true;
     }
 }

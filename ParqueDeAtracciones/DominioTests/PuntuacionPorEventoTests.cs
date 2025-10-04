@@ -77,7 +77,7 @@ public class PuntuacionPorEventoTests
     }
 
     [TestMethod]
-    public void EsParteDeEvento_CuandoAtraccionNoEsParteDeEvento_RetornaFalse()
+    public void EsParteDeEvento_CuandoUsuarioNoTienTickets_RetornaFalse()
     {
         var estr = new PuntuacionPorEvento();
         var result = estr.EsParteDeEvento(_usuario!, _atraccion!);
