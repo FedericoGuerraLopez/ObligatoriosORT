@@ -43,4 +43,22 @@ public class RepoPuntuacionTest
         Assert.IsNotNull(result);
         Assert.AreEqual(result, estrategia);
     }
+
+    [TestMethod]
+    public void ObtenerEstrategiaACtiva_CuandoSeCambioMuchasVEcesLaEstrategia_RetornaLaEstrategiaCorrecta()
+    {
+        var estrategia = new PuntuacionPorAtraccion();
+        var estrategia2 = new PuntuacionPorEvento();
+        var estrategia3 = new PuntuacionPorAtraccion();
+        var estrategia4 = new PuntuacionPorEvento(30, 4.0);
+        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia);
+        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia2);
+        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia3);
+        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia4);
+
+        var result = _repoPuntuacion!.ObtenerEstrategiaActiva();
+
+        Assert.IsNotNull(result);
+        Assert.AreEqual(result, estrategia4);
+    }
 }
