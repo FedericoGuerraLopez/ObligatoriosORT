@@ -56,6 +56,11 @@ public class Visita
         get => (Guid)_atraccionId!;
         set
         {
+            if (value == Guid.Empty)
+            {
+                throw new ArgumentException("El AtraccionId no puede ser vacío.");
+            }
+
             _atraccionId = value;
         }
     }
