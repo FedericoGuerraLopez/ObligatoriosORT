@@ -134,4 +134,10 @@ public class EventosTematicosTest
         evento.ReducirAforo();
         Assert.IsTrue(evento.Aforo == 1);
     }
+
+    [TestMethod]
+    public void EventoTematico_CuandoLlamoAReducirAforoSiendoUnoElAforo_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
