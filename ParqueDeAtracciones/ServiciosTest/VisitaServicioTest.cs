@@ -31,15 +31,9 @@ public class VisitaServicioTest
         var atraccionId = Guid.NewGuid();
         var ahora = new DateTime(2025, 09, 02, 14, 45, 00, DateTimeKind.Utc);
         var esperado = Guid.NewGuid();
-
-        // NEW: existen usuario y atracción
         _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
         _repoAtraccion.Setup(r => r.ExisteAtraccion(atraccionId)).Returns(true);
-
-        // hora “en uso”
         _fechaMock.Setup(f => f.ObtenerAhora()).Returns(ahora);
-
-        // repo guarda con la fecha provista
         _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
             v.UsuarioId == usuarioId &&
             v.AtraccionId == atraccionId &&
