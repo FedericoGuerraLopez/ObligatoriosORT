@@ -1,5 +1,6 @@
 using DataAccess;
 using DataAccess.Repositorios;
+using Dominio;
 
 namespace RepositoriosTest;
 
@@ -15,7 +16,7 @@ public class RepoPuntuacionTest
     {
         _contextFactory = new InMemoryContextoSQLFactory();
         _contexto = _contextFactory.CreateContextoDB();
-        _repoPuntuacion = new RepoPuntuacion();
+        _repoPuntuacion = new RepoPuntuacion(_contexto);
     }
 
     [TestCleanup]
@@ -29,5 +30,17 @@ public class RepoPuntuacionTest
     {
         var respuesta = _repoPuntuacion!.ObtenerEstrategiaActiva();
         Assert.IsNull(respuesta);
+    }
+
+    [TestMethod]
+    public void ObtenerEstrategiaACtiva_CuandoHayEstrategiaActiva_RetornaLaEstrategia()
+    {
+        var estrategia = new PuntuacionPorAtraccion();
+        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia);
+
+        var result = _repoPuntuacion!.ObtenerEstrategiaActiva();
+
+        Assert.IsNotNull(result);
+        Assert.AreEqual(result, estrategia);
     }
 }

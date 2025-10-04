@@ -121,6 +121,6 @@ public class PuntuacionPorAtraccionTests
     public void CalcularPuntuacion_AtraccionEsNull_TiraExcepcion()
     {
         var estrategia = new PuntuacionPorAtraccion();
-        var puntos = estrategia.CalcularPuntuacion(null!, _usuario!);
+        estrategia.CalcularPuntuacion(null!, _usuario!);
     }
 }

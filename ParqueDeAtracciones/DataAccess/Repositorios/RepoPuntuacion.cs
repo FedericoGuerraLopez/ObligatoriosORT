@@ -3,7 +3,7 @@ using Dominio;
 
 namespace DataAccess.Repositorios;
 
-public class RepoPuntuacion() : IRepoPuntuacion
+public class RepoPuntuacion(ContextoSQL context) : IRepoPuntuacion
 {
     public EstrategiaPuntuacion? ObtenerEstrategiaActiva()
     {
@@ -12,6 +12,7 @@ public class RepoPuntuacion() : IRepoPuntuacion
 
     public void CambiarEstrategiaActiva(EstrategiaPuntuacion estrategia)
     {
-        throw new NotImplementedException();
+        context.Set<EstrategiaPuntuacion>().Add(estrategia);
+        context.SaveChanges();
     }
 }
