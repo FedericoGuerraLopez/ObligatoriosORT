@@ -9,12 +9,14 @@ public class VisitaServicio : IVisitaServicio
     private readonly IRepoVisita _repo;
     private readonly IFechaHoraServicio _fechaHora;
     private readonly IRepoUsuario _repoUsuario;
+    private readonly IRepoAtraccion _repoAtraccion;
 
-    public VisitaServicio(IRepoVisita repo, IFechaHoraServicio fechaHora, IRepoUsuario repoUsuario)
+    public VisitaServicio(IRepoVisita repo, IFechaHoraServicio fechaHora, IRepoUsuario repoUsuario, IRepoAtraccion repoAtraccion)
     {
         _repo = repo;
         _fechaHora = fechaHora;
         _repoUsuario = repoUsuario;
+        _repoAtraccion = repoAtraccion;
     }
 
     public Guid CrearVisita(Guid usuarioId, Guid atraccionId)

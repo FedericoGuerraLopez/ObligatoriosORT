@@ -11,6 +11,7 @@ public class VisitaServicioTest
     private Mock<IRepoVisita> _repoMock = null!;
     private Mock<IFechaHoraServicio> _fechaMock = null!;
     private VisitaServicio _servicio = null!;
+    private Mock<IRepoAtraccion> _repoAtraccion = null!;
     private Mock<IRepoUsuario> _repoUsuario = null!;
 
     [TestInitialize]
@@ -19,7 +20,8 @@ public class VisitaServicioTest
         _repoMock = new Mock<IRepoVisita>(MockBehavior.Strict);
         _fechaMock = new Mock<IFechaHoraServicio>(MockBehavior.Strict);
         _repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
-         _servicio = new VisitaServicio(_repoMock.Object, _fechaMock.Object,_repoUsuario.Object);
+        _repoAtraccion = new Mock<IRepoAtraccion>(MockBehavior.Strict);
+         _servicio = new VisitaServicio(_repoMock.Object, _fechaMock.Object,_repoUsuario.Object, _repoAtraccion.Object);
     }
 
     [TestMethod]
@@ -53,6 +55,19 @@ public class VisitaServicioTest
         var atraccionId = Guid.NewGuid();
 
         _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(false);
+
+        _servicio.CrearVisita(usuarioId, atraccionId);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void CrearVisita_AtraccionNoExiste_TiraKeyNotFound()
+    {
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+
+        _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
+        _repoAtraccion.Setup(r => r.ExisteAtraccion(atraccionId)).Returns(false);
 
         _servicio.CrearVisita(usuarioId, atraccionId);
     }
