@@ -24,6 +24,7 @@ public class VisitaServicio(
         }
 
         var atraccion = repoAtraccion.ObtenerAtraccion(atraccionId);
+        var usuario = repoUsuario.ObtenerUsuarioPorID(usuarioId);
 
         if (atraccion.CantidadIncidencias > 0)
         {
@@ -36,6 +37,24 @@ public class VisitaServicio(
         }
 
         DateTime ahora = fechaHora.ObtenerAhora();
+        var rolVisitante = usuario.Roles
+            .OfType<RolVisitante>()
+            .FirstOrDefault();
+
+        if(rolVisitante != null && rolVisitante.FechaNacimiento != default)
+        {
+            var hoy = fechaHora.ObtenerAhora().Date;
+            var edad = hoy.Year - rolVisitante.FechaNacimiento.Year
+                                - (hoy < rolVisitante.FechaNacimiento.AddYears(hoy.Year -
+                                                                               rolVisitante.FechaNacimiento.Year)
+                                    ? 1
+                                    : 0);
+
+            if(edad < atraccion.EdadMinima)
+            {
+                throw new InvalidOperationException("El visitante no cumple con la edad mínima de la atracción.");
+            }
+        }
 
         var visita = new Visita
         {
