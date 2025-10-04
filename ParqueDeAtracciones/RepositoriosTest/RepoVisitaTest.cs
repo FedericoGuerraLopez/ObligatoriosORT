@@ -1,4 +1,5 @@
 using DataAccess;
+using DataAccess.Repositorios;
 using Dominio;
 
 namespace RepositoriosTest;

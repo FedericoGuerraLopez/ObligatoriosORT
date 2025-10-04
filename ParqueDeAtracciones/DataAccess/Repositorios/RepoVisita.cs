@@ -2,7 +2,7 @@ using System.Data.Entity;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
 
-namespace DataAccess;
+namespace DataAccess.Repositorios;
 
 public class RepoVisita(ContextoSQL ctx) : IRepoVisita
 {
