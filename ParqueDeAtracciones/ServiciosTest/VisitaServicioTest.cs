@@ -85,4 +85,15 @@ public class VisitaServicioTest
         Assert.IsNotNull(result);
         _repoMock.VerifyAll();
     }
+
+    [TestMethod]
+    public void ObtenerVisita_NoExiste_TiraKeyNotFound()
+    {
+        var id = Guid.NewGuid();
+        _repoMock.Setup(r => r.ObtenerPorId(id)).Returns((Visita?)null);
+
+        Assert.ThrowsException<KeyNotFoundException>(() => _servicio.ObtenerVisita(id));
+
+        _repoMock.VerifyAll();
+    }
 }
