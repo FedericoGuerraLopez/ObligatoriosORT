@@ -8,9 +8,9 @@ namespace ServiciosTest;
 [TestClass]
 public class TicketServicioTest
 {
-    private Mock<IRepoTicket> _ticketServicioMock = null!;
-    private TicketServicio _ticketServicio = null!;
     private Ticket _ticket = null!;
+    private TicketServicio _ticketServicio = null!;
+    private Mock<IRepoTicket> _ticketServicioMock = null!;
 
     [TestInitialize]
     public void OnTestInitialize()

@@ -9,16 +9,16 @@ namespace ServiciosTest;
 public class PuntuacionServicioTest
 {
     private static Mock<IRepoPuntuacion> _puntuacionRepositorio = null!;
-    private PuntuacionServicio _puntuacionServicio = null!;
-    private Usuario _usuario = null!;
-    private Atraccion? _atraccion;
     private int _aforoActual;
+    private Atraccion? _atraccion;
     private int _cantidadIncidencias;
     private int _capacidadMaxima;
     private string? _descripcion;
     private int _edadMinima;
     private string? _nombreAtraccion;
+    private PuntuacionServicio _puntuacionServicio = null!;
     private string? _tipoMontana;
+    private Usuario _usuario = null!;
 
     [TestInitialize]
     public void OnInitialized()
@@ -50,7 +50,7 @@ public class PuntuacionServicioTest
     [TestMethod]
     public void CambiarEstrategiaActiva_Valida_LlamaRepo()
     {
-        var estr = new Mock<EstrategiaPuntuacion>().Object;
+        EstrategiaPuntuacion estr = new Mock<EstrategiaPuntuacion>().Object;
 
         _puntuacionRepositorio.Setup(r => r.CambiarEstrategiaActiva(estr));
 
@@ -67,7 +67,7 @@ public class PuntuacionServicioTest
 
         _puntuacionRepositorio.Setup(r => r.ObtenerEstrategiaActiva()).Returns(estr.Object);
 
-        var resultado = _puntuacionServicio.ObtenerEstrategiaActiva();
+        EstrategiaPuntuacion resultado = _puntuacionServicio.ObtenerEstrategiaActiva();
 
         Assert.AreEqual("PorEvento", resultado.Nombre);
     }
@@ -76,7 +76,7 @@ public class PuntuacionServicioTest
     public void ObtenerEstrategiaActiva_CuandoNoExiste_TiraInvalidOperation()
     {
         _puntuacionRepositorio.Setup(r => r.ObtenerEstrategiaActiva())
-            .Returns((EstrategiaPuntuacion)(null!));
+            .Returns((EstrategiaPuntuacion)null!);
 
         Assert.ThrowsException<InvalidOperationException>(() => _puntuacionServicio.ObtenerEstrategiaActiva());
     }

@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Dominio;
 using Microsoft.EntityFrameworkCore;
+using Ticket = Dominio.Ticket;
 
 namespace DataAccess;
 
@@ -69,7 +70,6 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             entity.Property(x => x.ActualizadoEn).IsRequired();
         });
 
-
         modelBuilder.Entity<EstrategiaPuntuacion>(b =>
         {
             b.ToTable("EstrategiaActiva");
@@ -81,12 +81,13 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             b.Property<int?>("Bonus");
             b.Property<int?>("PuntosBase");
             b.Property<double?>("Multiplicador");
-        // ----- ROL (TPH) -----
-        modelBuilder.Entity<Rol>(b =>
+        });
+
+        modelBuilder.Entity<Rol>(builder =>
         {
-            b.HasKey(r => r.Id);                       // Guid PK
-            b.Property(r => r.Nombre).HasMaxLength(50).IsRequired();
-            b.HasDiscriminator<string>("Discriminator")
+            builder.HasKey(r => r.Id);                       // Guid PK
+            builder.Property(r => r.Nombre).HasMaxLength(50).IsRequired();
+            builder.HasDiscriminator<string>("Discriminator")
                 .HasValue<RolVisitante>(nameof(RolVisitante))
                 .HasValue<RolAdministrador>(nameof(RolAdministrador))
                 .HasValue<RolOperadorDeAtracciones>(nameof(RolOperadorDeAtracciones));

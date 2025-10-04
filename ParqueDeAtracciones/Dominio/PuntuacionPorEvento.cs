@@ -2,22 +2,23 @@ namespace Dominio;
 
 public class PuntuacionPorEvento : EstrategiaPuntuacion
 {
-    public override string Nombre => "PorEvento";
-    public int PuntosBase { get; private set; } = 50;
-    public double Multiplicador { get; private set; } = 2.0;
     public PuntuacionPorEvento(int puntosBase = 50, double multiplicador = 2.0)
     {
         PuntosBase = puntosBase;
         Multiplicador = multiplicador;
     }
 
+    public PuntuacionPorEvento()
+    {
+    }
+
+    public override string Nombre => "PorEvento";
+    public int PuntosBase { get; private set; } = 50;
+    public double Multiplicador { get; private set; } = 2.0;
+
     public override int CalcularPuntuacion(Atraccion atraccion, Usuario ususario)
     {
         throw new NotImplementedException();
-    }
-
-    public PuntuacionPorEvento()
-    {
     }
 
     public bool EsParteDeEvento(Usuario usuario, Atraccion atraccion, DateTime fecha)
