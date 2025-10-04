@@ -1,10 +1,11 @@
+using DataAccess.Repositorios.Interfaces;
 using Dominio;
 using Moq;
 using Servicios;
 using Servicios.Interfaces;
 
 namespace ServiciosTest;
-
+[TestClass]
 public class VisitaServicioTest
 {
     private Mock<IRepoVisita> _repoMock = null!;
