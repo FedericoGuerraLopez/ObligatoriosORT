@@ -42,4 +42,16 @@ public class VisitaServicioTest
         _fechaMock.VerifyAll();
         _repoMock.VerifyAll();
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void CrearVisita_UsuarioNoExiste_TiraKeyNotFound()
+    {
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+
+        _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(false);
+
+        _servicio.CrearVisita(usuarioId, atraccionId);
+    }
 }
