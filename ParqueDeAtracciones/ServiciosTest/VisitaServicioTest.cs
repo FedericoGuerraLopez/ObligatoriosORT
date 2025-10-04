@@ -1,0 +1,44 @@
+using Dominio;
+using Moq;
+using Servicios;
+using Servicios.Interfaces;
+
+namespace ServiciosTest;
+
+public class VisitaServicioTest
+{
+    private Mock<IRepoVisita> _repoMock = null!;
+    private Mock<IFechaHoraServicio> _fechaMock = null!;
+    private VisitaServicio _servicio = null!;
+
+    [TestInitialize]
+    public void Setup()
+    {
+        _repoMock = new Mock<IRepoVisita>(MockBehavior.Strict);
+        _fechaMock = new Mock<IFechaHoraServicio>(MockBehavior.Strict);
+        _servicio = new VisitaServicio(_repoMock.Object, _fechaMock.Object);
+    }
+
+    [TestMethod]
+    public void CrearVisita_LlamaRepoConFechaDeReloj_YDevuelveId()
+    {
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+        var ahora = new DateTime(2025, 09, 02, 14, 45, 00, DateTimeKind.Utc);
+        var esperado = Guid.NewGuid();
+
+        _fechaMock.Setup(f => f.ObtenerAhora()).Returns(ahora);
+
+        _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
+            v.UsuarioId == usuarioId &&
+            v.AtraccionId == atraccionId &&
+            v.FechaVisita == ahora
+        ))).Returns(esperado);
+
+        var ret = _servicio.CrearVisita(usuarioId, atraccionId);
+
+        Assert.AreEqual(esperado, ret);
+        _fechaMock.VerifyAll();
+        _repoMock.VerifyAll();
+    }
+}
