@@ -136,8 +136,10 @@ public class EventosTematicosTest
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void EventoTematico_CuandoLlamoAReducirAforoSiendoUnoElAforo_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var evento = new EventoTematico();
+        evento.ReducirAforo();
     }
 }
