@@ -37,8 +37,7 @@ public class VisitaServicioTest
         _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
             v.UsuarioId == usuarioId &&
             v.AtraccionId == atraccionId &&
-            v.FechaVisita == ahora
-        ))).Returns(esperado);
+            v.FechaVisita == ahora))).Returns(esperado);
 
         var ret = _servicio.CrearVisita(usuarioId, atraccionId);
 
