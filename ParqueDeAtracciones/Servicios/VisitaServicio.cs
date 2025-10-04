@@ -13,12 +13,12 @@ public class VisitaServicio(
 {
     public Guid CrearVisita(Guid usuarioId, Guid atraccionId)
     {
-        if(!repoUsuario.ExisteUsuario(usuarioId))
+        if (!repoUsuario.ExisteUsuario(usuarioId))
         {
             throw new KeyNotFoundException("Usuario no encontrado");
         }
 
-        if(!repoAtraccion.ExisteAtraccion(atraccionId))
+        if (!repoAtraccion.ExisteAtraccion(atraccionId))
         {
             throw new KeyNotFoundException("Atracción no encontrada");
         }
