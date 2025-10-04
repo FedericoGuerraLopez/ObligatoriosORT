@@ -107,4 +107,9 @@ public class EventoTematico
     {
         return Atracciones.Count == 0;
     }
+
+    public void ReducirAforo()
+    {
+        Aforo = _aforo - 1;
+    }
 }

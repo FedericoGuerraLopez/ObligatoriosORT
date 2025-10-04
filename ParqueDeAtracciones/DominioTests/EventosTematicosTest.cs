@@ -129,6 +129,9 @@ public class EventosTematicosTest
     [TestMethod]
     public void EventoTematico_CuandoLlamoAReducirAforo_EntoncesElAforoSeReduce()
     {
-        throw new NotImplementedException();
+        var evento = new EventoTematico();
+        evento.Aforo = 2;
+        evento.ReducirAforo();
+        Assert.IsTrue(evento.Aforo == 1);
     }
 }
