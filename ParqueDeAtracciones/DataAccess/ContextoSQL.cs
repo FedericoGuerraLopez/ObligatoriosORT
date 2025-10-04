@@ -129,8 +129,6 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             // Índices útiles
             e.HasIndex(v => new { v.UsuarioId, v.FechaVisita }); // listar por usuario/orden fecha
             e.HasIndex(v => v.AtraccionId);
-
-            // Relaciones sin navegaciones (opcional pero recomendado)
             e.HasOne<Usuario>()
                 .WithMany()
                 .HasForeignKey(v => v.UsuarioId)   // Visita.UsuarioId -> Usuario.Nfc (PK)

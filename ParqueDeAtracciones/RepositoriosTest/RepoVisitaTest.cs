@@ -57,4 +57,12 @@ public class RepoVisitaTest
         Assert.AreEqual(_visita1!.AtraccionId, obtenida.AtraccionId);
         Assert.AreEqual(_visita1!.FechaVisita, obtenida.FechaVisita);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AgregarVisita_CuandoYaExisteVisitaConEseID_EntoncesTiraExcepcion()
+    {
+        _repoVisita!.Crear(_visita1!);
+        _repoVisita!.Crear(_visita1!);
+    }
 }
