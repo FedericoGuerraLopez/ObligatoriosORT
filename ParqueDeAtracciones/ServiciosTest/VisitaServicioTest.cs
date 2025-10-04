@@ -71,4 +71,18 @@ public class VisitaServicioTest
 
         _servicio.CrearVisita(usuarioId, atraccionId);
     }
+
+    [TestMethod]
+    public void ObtenerVisita_Existe_DevuelveEntidad()
+    {
+        var id = Guid.NewGuid();
+        var visita = new Visita();
+
+        _repoMock.Setup(r => r.ObtenerPorId(id)).Returns(visita);
+
+        var result = _servicio.ObtenerVisita(id);
+
+        Assert.IsNotNull(result);
+        _repoMock.VerifyAll();
+    }
 }
