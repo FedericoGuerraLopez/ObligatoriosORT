@@ -47,6 +47,11 @@ public class VisitaServicio : IVisitaServicio
     public Visita ObtenerVisita(Guid id)
     {
         var v = _repo.ObtenerPorId(id);
+        if(v == null)
+        {
+            throw new KeyNotFoundException("Visita no encontrada");
+        }
+
         return v;
     }
 }
