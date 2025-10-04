@@ -46,6 +46,8 @@ public class PuntuacionPorAtraccionTests
             _descripcion, _cantidadIncidencias);
         _atraccionZonaInteractiva = new Atraccion(_nombreAtraccion, _tipoZonaInt, _edadMinima, _aforoActual, _capacidadMaxima,
             _descripcion, _cantidadIncidencias);
+        _atraccionTipoIncorrecto = new Atraccion(_nombreAtraccion, _tipoIncorrecto, _edadMinima, _aforoActual, _capacidadMaxima,
+            _descripcion, _cantidadIncidencias);
 
         _usuario = new Usuario();
     }
