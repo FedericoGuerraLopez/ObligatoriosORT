@@ -77,6 +77,7 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
         existente.Apellido = usuario.Apellido;
         existente.Correo = usuario.Correo;
         existente.Contrasena = usuario.Contrasena;
+        existente.Tickets = usuario.Tickets;
         context.SaveChanges();
     }
 }
