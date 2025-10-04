@@ -22,6 +22,7 @@ public class UsuarioControllerTest
     public void OnInitialize()
     {
         _usuarioServicioMock = new Mock<IUsuarioServicio>(MockBehavior.Strict);
+        _visitaServicioMock = new Mock<IVisitaServicio>(MockBehavior.Strict);
         _controllerUsuario = new UsuarioController(_usuarioServicioMock.Object,_visitaServicioMock.Object);
         _rolRequest = new RolRequest("RolAdministrador", null, null);
         _rolRequests = [_rolRequest];

@@ -54,4 +54,9 @@ public class VisitaServicio : IVisitaServicio
 
         return v;
     }
+
+    public List<Visita> ObtenerVisitasPorUsuario(Guid usuarioId)
+    {
+        throw new NotImplementedException();
+    }
 }

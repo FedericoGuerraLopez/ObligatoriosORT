@@ -7,36 +7,33 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 
 [ApiController]
 [Route("usuarios")]
-public class UsuarioController(IUsuarioServicio userServicio, IVisitaServicio visitServicio)
-    : ControllerBase
+public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio visitaServicio) : ControllerBase
 {
-    private readonly IVisitaServicio visitaServicio = visitServicio;
-
     [HttpPost]
     public IActionResult CrearUsuario([FromBody] UsuarioRequest usuario)
     {
-        Guid id = userServicio.CrearUsuario(usuario.ToEntity());
+        Guid id = usuarioServicio.CrearUsuario(usuario.ToEntity());
         return Created(string.Empty, id);
     }
 
     [HttpDelete("{idUsuario}")]
     public IActionResult EliminarUsuario([FromRoute] Guid idUsuario)
     {
-        userServicio.EliminarUsuario(idUsuario);
+        usuarioServicio.EliminarUsuario(idUsuario);
         return NoContent();
     }
 
     [HttpPut("{idUsuario}")]
     public IActionResult ModificarUsuario(Guid idUsuario, [FromBody] UsuarioRequest usuario)
     {
-        userServicio.ModificarUsuario(idUsuario, usuario.ToEntity());
+        usuarioServicio.ModificarUsuario(idUsuario, usuario.ToEntity());
         return NoContent();
     }
 
     [HttpGet("{idUsuario}")]
     public IActionResult ObtenerUsuario([FromRoute] Guid idUsuario)
     {
-        var usuarioResponse = new UsuarioResponse(userServicio.ObtenerUsuarioPorID(idUsuario));
+        var usuarioResponse = new UsuarioResponse(usuarioServicio.ObtenerUsuarioPorID(idUsuario));
 
         return Ok(usuarioResponse);
     }
@@ -44,9 +41,25 @@ public class UsuarioController(IUsuarioServicio userServicio, IVisitaServicio vi
     [HttpGet]
     public IActionResult ObtenerUsuarios()
     {
-        List<UsuarioResponse> usuarios = userServicio.ObtenerUsuarios()
+        List<UsuarioResponse> usuarios = usuarioServicio.ObtenerUsuarios()
             .ConvertAll(usuarioResponse => new UsuarioResponse(usuarioResponse));
 
         return Ok(usuarios);
+    }
+
+    [HttpGet("{idUsuario}/visitas")]
+    public IActionResult ObtenerVisitasDeUsuario([FromRoute] Guid idUsuario)
+    {
+        var visitas = visitaServicio.ObtenerVisitasPorUsuario(idUsuario);
+
+        var resp = visitas.ConvertAll(v => new VisitaResponse
+        {
+            Id = v.Id,
+            UsuarioId = v.UsuarioId,
+            AtraccionId = v.AtraccionId,
+            FechaVisita = v.FechaVisita
+        });
+
+        return Ok(resp);
     }
 }
