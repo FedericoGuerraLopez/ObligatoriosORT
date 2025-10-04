@@ -125,4 +125,10 @@ public class EventosTematicosTest
         var evento = new EventoTematico();
         evento.FechaHora = default;
     }
+
+    [TestMethod]
+    public void EventoTematico_CuandoLlamoAReducirAforo_EntoncesElAforoSeReduce()
+    {
+        throw new NotImplementedException();
+    }
 }
