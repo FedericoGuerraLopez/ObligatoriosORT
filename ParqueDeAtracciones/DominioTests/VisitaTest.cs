@@ -94,4 +94,20 @@ public class VisitaTest
 
         Assert.AreEqual(nuevoId, visita.Id);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NuevaVisita_CuandoUsuarioIdEsVacio_EntoncesLanzaExcepcion()
+    {
+        var visita = new Visita();
+        visita.UsuarioId = Guid.Empty;
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NuevaVisita_CuandoSetterIdEsGuidVacio_EntoncesLanzaExcepcion()
+    {
+        var visita = new Visita();
+        visita.Id = Guid.Empty;
+    }
 }
