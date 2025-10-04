@@ -25,6 +25,9 @@ public class RepoVisita(ContextoSQL ctx) : IRepoVisita
 
     public List<Visita> ObtenerPorUsuario(Guid usuarioId)
     {
-        throw new NotImplementedException();
+        return ctx.Visitas.AsNoTracking()
+            .Where(v => v.UsuarioId == usuarioId)
+            .OrderBy(v => v.FechaVisita)
+            .ToList();
     }
 }
