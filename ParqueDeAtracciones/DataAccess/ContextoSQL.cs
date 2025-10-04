@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Dominio;
 using Microsoft.EntityFrameworkCore;
+using Ticket = Dominio.Ticket;
 
 namespace DataAccess;
 
@@ -11,9 +12,12 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
     public DbSet<EventoTematico> EventosTematicos { get; set; }
     public DbSet<Ticket> Tickets { get; set; }
     public DbSet<FechaHoraConfigurada> FechasHoraConfiguradas { get; set; } = default!;
+
+    public DbSet<EstrategiaPuntuacion> EstrategiaActiva { get; set; } = default!;
     public DbSet<Sesion>? Sesiones { get; set; }
     public DbSet<Rol> Roles { get; set; } = default!;
     public DbSet<Usuario> Usuarios { get; set; } = default!;
+    public DbSet<Visita> Visitas { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -62,17 +66,29 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
         {
             entity.ToTable("FechaHoraConfigurada");
             entity.HasKey(x => x.Id);
-            entity.Property(x => x.Id).ValueGeneratedNever(); // Id fijo (1)
-            entity.Property(x => x.FechaHora).IsRequired(); // DateTime2 por default en SQL Server
+            entity.Property(x => x.Id).ValueGeneratedNever();
+            entity.Property(x => x.FechaHora).IsRequired();
             entity.Property(x => x.ActualizadoEn).IsRequired();
         });
 
-        // ----- ROL (TPH) -----
-        modelBuilder.Entity<Rol>(b =>
+        modelBuilder.Entity<EstrategiaPuntuacion>(b =>
         {
-            b.HasKey(r => r.Id);                       // Guid PK
-            b.Property(r => r.Nombre).HasMaxLength(50).IsRequired();
-            b.HasDiscriminator<string>("Discriminator")
+            b.ToTable("EstrategiaActiva");
+            b.HasKey(e => e.Id);
+            b.HasDiscriminator<string>("Tipo")
+                .HasValue<PuntuacionPorAtraccion>("PorAtraccion")
+                .HasValue<PuntuacionPorEvento>("PorEvento");
+            b.Property<int?>("VentanaMinutos");
+            b.Property<int?>("Bonus");
+            b.Property<int?>("PuntosBase");
+            b.Property<double?>("Multiplicador");
+        });
+
+        modelBuilder.Entity<Rol>(builder =>
+        {
+            builder.HasKey(r => r.Id); // Guid PK
+            builder.Property(r => r.Nombre).HasMaxLength(50).IsRequired();
+            builder.HasDiscriminator<string>("Discriminator")
                 .HasValue<RolVisitante>(nameof(RolVisitante))
                 .HasValue<RolAdministrador>(nameof(RolAdministrador))
                 .HasValue<RolOperadorDeAtracciones>(nameof(RolOperadorDeAtracciones));
@@ -92,7 +108,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 
         modelBuilder.Entity<Usuario>(entity =>
         {
-            entity.HasKey(u => u.Nfc);                                  // PK = Nfc (Guid)
+            entity.HasKey(u => u.Nfc); // PK = Nfc (Guid)
             entity.Property(u => u.Nombre).HasMaxLength(10).IsRequired();
             entity.Property(u => u.Apellido).HasMaxLength(15).IsRequired();
             entity.Property(u => u.Correo).HasMaxLength(35).IsRequired();
@@ -115,6 +131,29 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
                         .WithMany()
                         .HasForeignKey("UsuarioNfc")
                         .OnDelete(DeleteBehavior.Cascade));
+        });
+
+        modelBuilder.Entity<Visita>(e =>
+        {
+            e.ToTable("Visitas");
+            e.HasKey(v => v.Id);
+
+            e.Property(v => v.UsuarioId).IsRequired();
+            e.Property(v => v.AtraccionId).IsRequired();
+            e.Property(v => v.FechaVisita).IsRequired();
+
+            // Índices útiles
+            e.HasIndex(v => new { v.UsuarioId, v.FechaVisita }); // listar por usuario/orden fecha
+            e.HasIndex(v => v.AtraccionId);
+            e.HasOne<Usuario>()
+                .WithMany()
+                .HasForeignKey(v => v.UsuarioId) // Visita.UsuarioId -> Usuario.Nfc (PK)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            e.HasOne<Atraccion>()
+                .WithMany()
+                .HasForeignKey(v => v.AtraccionId) // Visita.AtraccionId -> Atraccion.Id
+                .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

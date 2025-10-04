@@ -10,14 +10,14 @@ namespace APITest;
 [TestClass]
 public class TicketControllerTest
 {
-    private Mock<ITicketServicio> _ticketServicioMock = null!;
-    private TicketController _ticketController = null!;
-    private TicketRequest _ticketRequest = null!;
-    private EventosTematicosRequest _eventosTematicosRequest = null!;
     private AtraccionRequest _atraccionRequest = null!;
     private List<AtraccionRequest> _atraccionRequests = null!;
+    private EventosTematicosRequest _eventosTematicosRequest = null!;
     private Ticket _ticket = null!;
     private Guid _token;
+    private TicketController _ticketController = null!;
+    private TicketRequest _ticketRequest = null!;
+    private Mock<ITicketServicio> _ticketServicioMock = null!;
 
     [TestInitialize]
     public void OnTestInitialize()

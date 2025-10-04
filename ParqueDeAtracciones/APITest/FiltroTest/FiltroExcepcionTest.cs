@@ -1,4 +1,5 @@
 using System.Net;
+using System.Security.Authentication;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Abstractions;
@@ -135,7 +136,7 @@ public class FiltroExcepcionTest
     [TestMethod]
     public void OnException_WhenInvalidCredentialException_ShouldResponseUnauthorized()
     {
-        _context.Exception = new System.Security.Authentication.InvalidCredentialException("Credenciales inválidas");
+        _context.Exception = new InvalidCredentialException("Credenciales inválidas");
         _attribute.OnException(_context);
 
         IActionResult? response = _context.Result;

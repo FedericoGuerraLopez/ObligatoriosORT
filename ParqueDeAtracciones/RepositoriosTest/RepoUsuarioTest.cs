@@ -3,23 +3,24 @@ using DataAccess.Repositorios;
 using Dominio;
 
 namespace RepositoriosTest;
+
 [TestClass]
 public class RepoUsuarioTest
 {
+    private string? _apellido1;
+    private string? _apellido2;
     private InMemoryContextoSQLFactory? _contextFactory;
     private ContextoSQL? _contexto;
-    private RepoUsuario? _repoUsuario;
+    private string? _correo1;
+    private string? _correo2;
 
     // ===== Campos de datos (definidos afuera, valores en TestInitialize) =====
     private string? _nombre1;
-    private string? _apellido1;
-    private string? _correo1;
-    private string? _pass1;
 
     private string? _nombre2;
-    private string? _apellido2;
-    private string? _correo2;
+    private string? _pass1;
     private string? _pass2;
+    private RepoUsuario? _repoUsuario;
 
     private Usuario? _u1;
     private Usuario? _u2;
@@ -58,7 +59,7 @@ public class RepoUsuarioTest
 
         Assert.AreEqual(_u1!.Nfc, id);
 
-        var todos = _repoUsuario.ObtenerUsuarios();
+        List<Usuario> todos = _repoUsuario.ObtenerUsuarios();
         Assert.IsNotNull(todos);
         Assert.AreEqual(1, todos.Count);
         Assert.AreEqual(_u1.Nfc, todos.First().Nfc);
@@ -76,7 +77,7 @@ public class RepoUsuarioTest
     [TestMethod]
     public void ObtenerUsuarios_CuandoNoHayUsuarios_DevuelveListaVacia()
     {
-        var respuesta = _repoUsuario!.ObtenerUsuarios();
+        List<Usuario> respuesta = _repoUsuario!.ObtenerUsuarios();
         Assert.IsNotNull(respuesta);
         Assert.AreEqual(0, respuesta.Count);
     }
@@ -87,7 +88,7 @@ public class RepoUsuarioTest
         _repoUsuario!.CrearUsuario(_u1!);
         _repoUsuario!.CrearUsuario(_u2!);
 
-        var respuesta = _repoUsuario!.ObtenerUsuarios();
+        List<Usuario> respuesta = _repoUsuario!.ObtenerUsuarios();
         Assert.AreEqual(2, respuesta.Count);
         Assert.IsTrue(respuesta.Any(u => u.Nfc == _u1!.Nfc));
         Assert.IsTrue(respuesta.Any(u => u.Nfc == _u2!.Nfc));
@@ -105,7 +106,7 @@ public class RepoUsuarioTest
     {
         _repoUsuario!.CrearUsuario(_u1!);
 
-        var resultado = _repoUsuario!.ObtenerUsuarioPorID(_u1!.Nfc);
+        Usuario resultado = _repoUsuario!.ObtenerUsuarioPorID(_u1!.Nfc);
 
         Assert.IsNotNull(resultado);
         Assert.AreEqual(_u1!.Nfc, resultado.Nfc);
@@ -129,7 +130,7 @@ public class RepoUsuarioTest
 
         _repoUsuario!.EliminarUsuario(_u1!.Nfc);
 
-        var lista = _repoUsuario!.ObtenerUsuarios();
+        List<Usuario> lista = _repoUsuario!.ObtenerUsuarios();
         Assert.IsNotNull(lista);
         Assert.AreEqual(0, lista.Count);
     }
@@ -174,7 +175,7 @@ public class RepoUsuarioTest
         var modificado = new Usuario("Carla", "Suarez", "carla@x.com", "Nuev4Pass!");
         _repoUsuario!.ModificarUsuario(_u1!.Nfc, modificado);
 
-        var result = _repoUsuario!.ObtenerUsuarioPorID(_u1!.Nfc);
+        Usuario result = _repoUsuario!.ObtenerUsuarioPorID(_u1!.Nfc);
         Assert.AreEqual("Carla", result.Nombre);
         Assert.AreEqual("Suarez", result.Apellido);
         Assert.AreEqual("carla@x.com", result.Correo);
