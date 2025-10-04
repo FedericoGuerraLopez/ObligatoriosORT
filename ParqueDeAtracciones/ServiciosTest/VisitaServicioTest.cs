@@ -114,4 +114,14 @@ public class VisitaServicioTest
         _repoUsuario.VerifyAll();
         _repoMock.VerifyAll();
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void ObtenerVisitasPorUsuario_UsuarioNoExiste_TiraKeyNotFound()
+    {
+        var usuarioId = Guid.NewGuid();
+        _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(false);
+
+        _servicio.ObtenerVisitasPorUsuario(usuarioId);
+    }
 }

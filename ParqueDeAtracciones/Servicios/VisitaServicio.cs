@@ -57,6 +57,6 @@ public class VisitaServicio : IVisitaServicio
 
     public List<Visita> ObtenerVisitasPorUsuario(Guid usuarioId)
     {
-        throw new NotImplementedException();
+        return _repo.ObtenerPorUsuario(usuarioId);
     }
 }
