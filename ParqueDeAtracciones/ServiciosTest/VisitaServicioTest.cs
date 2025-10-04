@@ -21,7 +21,7 @@ public class VisitaServicioTest
         _fechaMock = new Mock<IFechaHoraServicio>(MockBehavior.Strict);
         _repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
         _repoAtraccion = new Mock<IRepoAtraccion>(MockBehavior.Strict);
-         _servicio = new VisitaServicio(_repoMock.Object, _fechaMock.Object, _repoUsuario.Object, _repoAtraccion.Object);
+        _servicio = new VisitaServicio(_repoMock.Object, _fechaMock.Object, _repoUsuario.Object, _repoAtraccion.Object);
     }
 
     [TestMethod]
