@@ -28,7 +28,7 @@ public class RepoPuntuacionTest
     [TestMethod]
     public void ObtenerEstrategiaActiva_CuandoNoHayEstrategiaActiva_RetornaNull()
     {
-        var respuesta = _repoPuntuacion!.ObtenerEstrategiaActiva();
+        EstrategiaPuntuacion? respuesta = _repoPuntuacion!.ObtenerEstrategiaActiva();
         Assert.IsNull(respuesta);
     }
 
@@ -38,7 +38,7 @@ public class RepoPuntuacionTest
         var estrategia = new PuntuacionPorAtraccion();
         _repoPuntuacion!.CambiarEstrategiaActiva(estrategia);
 
-        var result = _repoPuntuacion!.ObtenerEstrategiaActiva();
+        EstrategiaPuntuacion? result = _repoPuntuacion!.ObtenerEstrategiaActiva();
 
         Assert.IsNotNull(result);
         Assert.AreEqual(result, estrategia);
@@ -56,7 +56,7 @@ public class RepoPuntuacionTest
         _repoPuntuacion!.CambiarEstrategiaActiva(estrategia3);
         _repoPuntuacion!.CambiarEstrategiaActiva(estrategia4);
 
-        var result = _repoPuntuacion!.ObtenerEstrategiaActiva();
+        EstrategiaPuntuacion? result = _repoPuntuacion!.ObtenerEstrategiaActiva();
 
         Assert.IsNotNull(result);
         Assert.AreEqual(result, estrategia4);
@@ -90,7 +90,7 @@ public class RepoPuntuacionTest
         _repoPuntuacion!.CambiarEstrategiaActiva(estrategia3);
         _repoPuntuacion!.CambiarEstrategiaActiva(estrategia4);
 
-        var result = _repoPuntuacion!.ObtenerEstrategiaActiva();
+        EstrategiaPuntuacion? result = _repoPuntuacion!.ObtenerEstrategiaActiva();
 
         var total = _contexto!.EstrategiaActiva.Count();
         Assert.AreEqual(1, total);

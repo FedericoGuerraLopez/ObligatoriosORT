@@ -17,6 +17,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
     public DbSet<Sesion>? Sesiones { get; set; }
     public DbSet<Rol> Roles { get; set; } = default!;
     public DbSet<Usuario> Usuarios { get; set; } = default!;
+    public DbSet<Visita> Visitas { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -85,7 +86,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 
         modelBuilder.Entity<Rol>(builder =>
         {
-            builder.HasKey(r => r.Id);                       // Guid PK
+            builder.HasKey(r => r.Id); // Guid PK
             builder.Property(r => r.Nombre).HasMaxLength(50).IsRequired();
             builder.HasDiscriminator<string>("Discriminator")
                 .HasValue<RolVisitante>(nameof(RolVisitante))
@@ -107,7 +108,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 
         modelBuilder.Entity<Usuario>(entity =>
         {
-            entity.HasKey(u => u.Nfc);                                  // PK = Nfc (Guid)
+            entity.HasKey(u => u.Nfc); // PK = Nfc (Guid)
             entity.Property(u => u.Nombre).HasMaxLength(10).IsRequired();
             entity.Property(u => u.Apellido).HasMaxLength(15).IsRequired();
             entity.Property(u => u.Correo).HasMaxLength(35).IsRequired();
@@ -130,6 +131,29 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
                         .WithMany()
                         .HasForeignKey("UsuarioNfc")
                         .OnDelete(DeleteBehavior.Cascade));
+        });
+
+        modelBuilder.Entity<Visita>(e =>
+        {
+            e.ToTable("Visitas");
+            e.HasKey(v => v.Id);
+
+            e.Property(v => v.UsuarioId).IsRequired();
+            e.Property(v => v.AtraccionId).IsRequired();
+            e.Property(v => v.FechaVisita).IsRequired();
+
+            // Índices útiles
+            e.HasIndex(v => new { v.UsuarioId, v.FechaVisita }); // listar por usuario/orden fecha
+            e.HasIndex(v => v.AtraccionId);
+            e.HasOne<Usuario>()
+                .WithMany()
+                .HasForeignKey(v => v.UsuarioId) // Visita.UsuarioId -> Usuario.Nfc (PK)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            e.HasOne<Atraccion>()
+                .WithMany()
+                .HasForeignKey(v => v.AtraccionId) // Visita.AtraccionId -> Atraccion.Id
+                .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

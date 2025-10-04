@@ -14,7 +14,7 @@ public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion) : IPuntuacionSer
 
     public EstrategiaPuntuacion ObtenerEstrategiaActiva()
     {
-        var estrategia = repoPuntuacion.ObtenerEstrategiaActiva();
+        EstrategiaPuntuacion? estrategia = repoPuntuacion.ObtenerEstrategiaActiva();
         if(estrategia == null)
         {
             throw new InvalidOperationException("No existe el estrategia Activa");
@@ -25,7 +25,7 @@ public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion) : IPuntuacionSer
 
     public int OtorgarPuntos(Atraccion atraccion, Usuario usuario)
     {
-        var estrategia = repoPuntuacion.ObtenerEstrategiaActiva();
+        EstrategiaPuntuacion? estrategia = repoPuntuacion.ObtenerEstrategiaActiva();
         if(estrategia == null)
         {
             throw new InvalidOperationException("No existe el estrategia Activa");
