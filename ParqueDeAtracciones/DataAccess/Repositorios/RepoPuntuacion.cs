@@ -14,5 +14,7 @@ public class RepoPuntuacion(ContextoSQL context) : IRepoPuntuacion
     public void CambiarEstrategiaActiva(EstrategiaPuntuacion estrategia)
     {
         ArgumentNullException.ThrowIfNull(estrategia);
+        context.EstrategiaActiva.Add(estrategia);
+        context.SaveChanges();
     }
 }
