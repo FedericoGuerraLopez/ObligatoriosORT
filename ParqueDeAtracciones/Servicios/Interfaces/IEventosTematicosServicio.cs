@@ -10,4 +10,5 @@ public interface IEventosTematicosServicio
     public EventoTematico ObtenerEventoTematico(Guid idEvento);
 
     public List<EventoTematico> ObtenerTodosLosEventosTematicos();
+    public void DecrementarAforoEvento(Guid eventoId);
 }

@@ -71,4 +71,16 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
         return contexto.Set<EventoTematico>()
             .Any(e => e.Nombre == nombre);
     }
+
+    public void DecrementarAforoEvento(Guid eventoId)
+    {
+        EventoTematico? evento = contexto.Set<EventoTematico>().Find(eventoId);
+
+        if(evento == null)
+        {
+            throw new KeyNotFoundException($"No se encontró el evento con ID {eventoId}");
+        }
+
+        contexto.SaveChanges();
+    }
 }
