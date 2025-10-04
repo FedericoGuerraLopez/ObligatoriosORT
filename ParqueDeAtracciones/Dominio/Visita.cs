@@ -10,7 +10,7 @@ public class Visita
     public Visita()
     {
         _id = Guid.NewGuid();
-        _usuarioId = Guid.NewGuid();   // valores por defecto para pruebas
+        _usuarioId = Guid.NewGuid();
         _atraccionId = Guid.NewGuid();
         _fechaVisita = DateTime.UtcNow;
     }
