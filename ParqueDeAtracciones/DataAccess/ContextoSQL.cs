@@ -57,8 +57,8 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
         {
             entity.ToTable("FechaHoraConfigurada");
             entity.HasKey(x => x.Id);
-            entity.Property(x => x.Id).ValueGeneratedNever(); // Id fijo (1)
-            entity.Property(x => x.FechaHora).IsRequired(); // DateTime2 por default en SQL Server
+            entity.Property(x => x.Id).ValueGeneratedNever();
+            entity.Property(x => x.FechaHora).IsRequired();
             entity.Property(x => x.ActualizadoEn).IsRequired();
         });
 

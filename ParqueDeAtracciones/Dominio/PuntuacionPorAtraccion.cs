@@ -16,11 +16,6 @@ public class PuntuacionPorAtraccion : EstrategiaPuntuacion
     {
         ArgumentNullException.ThrowIfNull(atraccion);
 
-        if (PuntosPorTipo.TryGetValue(atraccion.Tipo, out var puntos))
-        {
-            return puntos;
-        }
-
-        return 0;
+        return PuntosPorTipo.TryGetValue(atraccion.Tipo, out var puntos) ? puntos : 0;
     }
 }
