@@ -10,9 +10,11 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 public class TicketController(ITicketServicio ticketServicio) : ControllerBase
 {
     [HttpPost]
-    public IActionResult CrearTicket([FromBody] TicketRequest ticket)
+    public IActionResult CrearTicket(
+        [FromBody] TicketRequest ticket,
+        [FromHeader(Name = "Authorization")] Guid token)
     {
-        Guid qr = ticketServicio.CrearTicket(ticket.ToEntity());
+        Guid qr = ticketServicio.CrearTicketParaUsuarioAutenticado(ticket.ToEntity(), token);
         return Created(string.Empty, qr);
     }
 

@@ -4,12 +4,22 @@ using Servicios.Interfaces;
 
 namespace Servicios;
 
-public class TicketServicio(IRepoTicket repoTicket) : ITicketServicio
+public class TicketServicio(IRepoTicket repoTicket, IRepoUsuario repoUsuario, ISesionServicio sesionServicio) : ITicketServicio
 {
-    public Guid CrearTicket(Ticket ticket)
+    public Guid CrearTicketParaUsuarioAutenticado(Ticket ticket, Guid token)
     {
         ArgumentNullException.ThrowIfNull(ticket);
-        return repoTicket.CrearTicket(ticket);
+        Usuario usuario = sesionServicio.ObtenerUsuarioIdPorToken(token);
+        if(!repoUsuario.ExisteUsuario(usuario.Nfc))
+        {
+            throw new KeyNotFoundException($"No se encontró el usuario {usuario.Nfc}.");
+        }
+
+        Guid ticketId = repoTicket.CrearTicket(ticket);
+        Usuario usuarioActualizado = repoUsuario.ObtenerUsuarioPorID(usuario.Nfc);
+        usuarioActualizado.AgregarTicket(ticket);
+        repoUsuario.ModificarUsuario(usuario.Nfc, usuarioActualizado);
+        return ticketId;
     }
 
     public void EliminarTicket(Guid qr)

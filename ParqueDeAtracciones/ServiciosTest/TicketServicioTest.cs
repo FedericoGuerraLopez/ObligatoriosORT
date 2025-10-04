@@ -2,71 +2,104 @@ using DataAccess.Repositorios.Interfaces;
 using Dominio;
 using Moq;
 using Servicios;
+using Servicios.Interfaces;
 
 namespace ServiciosTest;
 
 [TestClass]
 public class TicketServicioTest
 {
-    private Mock<IRepoTicket> _ticketServicioMock = null!;
+    private Mock<IRepoTicket> _ticketRepoMock = null!;
+    private Mock<IRepoUsuario> _usuarioRepoMock = null!;
+    private Mock<ISesionServicio> _sesionServicioMock = null!;
     private TicketServicio _ticketServicio = null!;
     private Ticket _ticket = null!;
+    private Usuario _usuario = null!;
+    private Guid _token;
+    private Guid _usuarioId;
 
     [TestInitialize]
     public void OnTestInitialize()
     {
-        _ticketServicioMock = new Mock<IRepoTicket>(MockBehavior.Strict);
-        _ticketServicio = new TicketServicio(_ticketServicioMock.Object);
+        _ticketRepoMock = new Mock<IRepoTicket>(MockBehavior.Strict);
+        _usuarioRepoMock = new Mock<IRepoUsuario>(MockBehavior.Strict);
+        _sesionServicioMock = new Mock<ISesionServicio>(MockBehavior.Strict);
+        _ticketServicio = new TicketServicio(
+            _ticketRepoMock.Object,
+            _usuarioRepoMock.Object,
+            _sesionServicioMock.Object);
         _ticket = new Ticket();
+        _token = Guid.NewGuid();
+        _usuarioId = Guid.NewGuid();
+        _usuario = new Usuario("Juan", "Perez", "juanperez@gmail.com", "Password1!");
+
+        // Setear el Nfc del usuario usando reflection
+        typeof(Usuario).GetProperty("Nfc")!.SetValue(_usuario, _usuarioId);
     }
 
     [TestMethod]
-    public void CrearTicket_CuandoTicketEsValido_EntoncesRetornaQrCorrectamente()
+    public void CrearTicketParaUsuarioAutenticado_CuandoTicketEsValido_EntoncesRetornaQrCorrectamente()
     {
         var qrEsperado = Guid.NewGuid();
-        _ticketServicioMock.Setup(x => x.CrearTicket(_ticket)).Returns(qrEsperado);
-        Guid qrRetorno = _ticketServicio.CrearTicket(_ticket);
+        _sesionServicioMock.Setup(s => s.ObtenerUsuarioIdPorToken(_token)).Returns(_usuario);
+        _usuarioRepoMock.Setup(r => r.ExisteUsuario(_usuarioId)).Returns(true);
+        _ticketRepoMock.Setup(r => r.CrearTicket(_ticket)).Returns(qrEsperado);
+        _usuarioRepoMock.Setup(r => r.ObtenerUsuarioPorID(_usuarioId)).Returns(_usuario);
+        _usuarioRepoMock.Setup(r => r.ModificarUsuario(_usuarioId, It.IsAny<Usuario>()));
+        Guid qrRetorno = _ticketServicio.CrearTicketParaUsuarioAutenticado(_ticket, _token);
         Assert.AreEqual(qrEsperado, qrRetorno);
-        _ticketServicioMock.Verify(x => x.CrearTicket(_ticket), Times.Once);
+        _sesionServicioMock.Verify(s => s.ObtenerUsuarioIdPorToken(_token), Times.Once);
+        _usuarioRepoMock.Verify(r => r.ExisteUsuario(_usuarioId), Times.Once);
+        _ticketRepoMock.Verify(r => r.CrearTicket(_ticket), Times.Once);
+        _usuarioRepoMock.Verify(r => r.ObtenerUsuarioPorID(_usuarioId), Times.Once);
+        _usuarioRepoMock.Verify(r => r.ModificarUsuario(_usuarioId, It.IsAny<Usuario>()), Times.Once);
     }
 
     [TestMethod]
-    public void CrearTicket_CuandoTicketEsNull_EntoncesLanzaExcepcion()
+    public void CrearTicketParaUsuarioAutenticado_CuandoTicketEsNull_EntoncesLanzaExcepcion()
     {
-        Assert.ThrowsException<ArgumentNullException>(() => _ticketServicio.CrearTicket(null!));
-        _ticketServicioMock.Verify(x => x.CrearTicket(It.IsAny<Ticket>()), Times.Never);
+        Assert.ThrowsException<ArgumentNullException>(() => _ticketServicio.CrearTicketParaUsuarioAutenticado(null!, _token));
+    }
+
+    [TestMethod]
+    public void CrearTicketParaUsuarioAutenticado_CuandoUsuarioNoExiste_EntoncesLanzaExcepcion()
+    {
+        _sesionServicioMock.Setup(s => s.ObtenerUsuarioIdPorToken(_token)).Returns(_usuario);
+        _usuarioRepoMock.Setup(r => r.ExisteUsuario(_usuarioId)).Returns(false);
+        Assert.ThrowsException<KeyNotFoundException>(() => _ticketServicio.CrearTicketParaUsuarioAutenticado(_ticket, _token));
+        _sesionServicioMock.Verify(s => s.ObtenerUsuarioIdPorToken(_token), Times.Once);
+        _usuarioRepoMock.Verify(r => r.ExisteUsuario(_usuarioId), Times.Once);
     }
 
     [TestMethod]
     public void EliminarTicket_CuandoTicketExiste_EntoncesLoEliminaCorrectamente()
     {
         var qrEliminar = Guid.NewGuid();
-        _ticketServicioMock.Setup(x => x.ExisteTicket(qrEliminar)).Returns(true);
-        _ticketServicioMock.Setup(x => x.EliminarTicket(qrEliminar));
+        _ticketRepoMock.Setup(x => x.ExisteTicket(qrEliminar)).Returns(true);
+        _ticketRepoMock.Setup(x => x.EliminarTicket(qrEliminar));
         _ticketServicio.EliminarTicket(qrEliminar);
-        _ticketServicioMock.Verify(x => x.ExisteTicket(qrEliminar), Times.Once);
-        _ticketServicioMock.Verify(x => x.EliminarTicket(qrEliminar), Times.Once);
+        _ticketRepoMock.Verify(x => x.ExisteTicket(qrEliminar), Times.Once);
+        _ticketRepoMock.Verify(x => x.EliminarTicket(qrEliminar), Times.Once);
     }
 
     [TestMethod]
     public void EliminarTicket_CuandoTicketNoExiste_EntoncesLanzaExcepcion()
     {
         var qrInexistente = Guid.NewGuid();
-        _ticketServicioMock.Setup(x => x.ExisteTicket(qrInexistente)).Returns(false);
+        _ticketRepoMock.Setup(x => x.ExisteTicket(qrInexistente)).Returns(false);
         Assert.ThrowsException<InvalidOperationException>(() => _ticketServicio.EliminarTicket(qrInexistente));
-        _ticketServicioMock.Verify(x => x.ExisteTicket(qrInexistente), Times.Once);
-        _ticketServicioMock.Verify(x => x.EliminarTicket(qrInexistente), Times.Never);
+        _ticketRepoMock.Verify(x => x.ExisteTicket(qrInexistente), Times.Once);
+        _ticketRepoMock.Verify(x => x.EliminarTicket(qrInexistente), Times.Never);
     }
 
     [TestMethod]
     public void ModificarTicket_CuandoTicketNoExiste_EntoncesLanzaExcepcion()
     {
         var qrInexistente = Guid.NewGuid();
-        _ticketServicioMock.Setup(repo => repo.ExisteTicket(qrInexistente)).Returns(false);
-        Assert.ThrowsException<InvalidOperationException>(() =>
-            _ticketServicio.ModificarTicket(qrInexistente, _ticket));
-        _ticketServicioMock.Verify(repo => repo.ExisteTicket(qrInexistente), Times.Once);
-        _ticketServicioMock.Verify(repo => repo.ModificarTicket(It.IsAny<Guid>(), It.IsAny<Ticket>()), Times.Never);
+        _ticketRepoMock.Setup(repo => repo.ExisteTicket(qrInexistente)).Returns(false);
+        Assert.ThrowsException<InvalidOperationException>(() => _ticketServicio.ModificarTicket(qrInexistente, _ticket));
+        _ticketRepoMock.Verify(repo => repo.ExisteTicket(qrInexistente), Times.Once);
+        _ticketRepoMock.Verify(repo => repo.ModificarTicket(It.IsAny<Guid>(), It.IsAny<Ticket>()), Times.Never);
     }
 
     [TestMethod]
@@ -75,53 +108,53 @@ public class TicketServicioTest
         var qrTicket = Guid.NewGuid();
         var ticketExistente = new Ticket("General", DateTime.Now, null);
         var ticketNuevo = new Ticket("General", DateTime.Now.AddDays(1), null);
-        _ticketServicioMock.Setup(repo => repo.ExisteTicket(qrTicket)).Returns(true);
-        _ticketServicioMock.Setup(repo => repo.ObtenerTicketPorQr(qrTicket)).Returns(ticketExistente);
-        _ticketServicioMock.Setup(repo => repo.ModificarTicket(qrTicket, It.IsAny<Ticket>()));
+        _ticketRepoMock.Setup(repo => repo.ExisteTicket(qrTicket)).Returns(true);
+        _ticketRepoMock.Setup(repo => repo.ObtenerTicketPorQr(qrTicket)).Returns(ticketExistente);
+        _ticketRepoMock.Setup(repo => repo.ModificarTicket(qrTicket, It.IsAny<Ticket>()));
         _ticketServicio.ModificarTicket(qrTicket, ticketNuevo);
-        _ticketServicioMock.Verify(repo => repo.ModificarTicket(qrTicket, ticketExistente), Times.Once);
-        _ticketServicioMock.Verify(repo => repo.ExisteTicket(qrTicket), Times.Once);
-        _ticketServicioMock.Verify(repo => repo.ObtenerTicketPorQr(qrTicket), Times.Once);
+        _ticketRepoMock.Verify(repo => repo.ModificarTicket(qrTicket, ticketExistente), Times.Once);
+        _ticketRepoMock.Verify(repo => repo.ExisteTicket(qrTicket), Times.Once);
+        _ticketRepoMock.Verify(repo => repo.ObtenerTicketPorQr(qrTicket), Times.Once);
     }
 
     [TestMethod]
     public void ObtenerTicketPorQr_CuandoTicketExiste_EntoncesRetornaTicket()
     {
         var qrTicket = Guid.NewGuid();
-        _ticketServicioMock.Setup(repo => repo.ExisteTicket(qrTicket)).Returns(true);
-        _ticketServicioMock.Setup(repo => repo.ObtenerTicketPorQr(qrTicket)).Returns(_ticket);
+        _ticketRepoMock.Setup(repo => repo.ExisteTicket(qrTicket)).Returns(true);
+        _ticketRepoMock.Setup(repo => repo.ObtenerTicketPorQr(qrTicket)).Returns(_ticket);
         Ticket? ticketRecibido = _ticketServicio.ObtenerTicketPorQr(qrTicket);
         Assert.AreEqual(_ticket, ticketRecibido);
-        _ticketServicioMock.Verify(repo => repo.ExisteTicket(qrTicket), Times.Once);
-        _ticketServicioMock.Verify(repo => repo.ObtenerTicketPorQr(qrTicket), Times.Once);
+        _ticketRepoMock.Verify(repo => repo.ExisteTicket(qrTicket), Times.Once);
+        _ticketRepoMock.Verify(repo => repo.ObtenerTicketPorQr(qrTicket), Times.Once);
     }
 
     [TestMethod]
     public void ObtenerTicketPorQr_CuandoTicketNoExiste_EntoncesLanzaExcepcion()
     {
         var qrInexistente = Guid.NewGuid();
-        _ticketServicioMock.Setup(repo => repo.ExisteTicket(qrInexistente)).Returns(false);
+        _ticketRepoMock.Setup(repo => repo.ExisteTicket(qrInexistente)).Returns(false);
         Assert.ThrowsException<InvalidOperationException>(() => _ticketServicio.ObtenerTicketPorQr(qrInexistente));
-        _ticketServicioMock.Verify(repo => repo.ExisteTicket(qrInexistente), Times.Once);
-        _ticketServicioMock.Verify(repo => repo.ObtenerTicketPorQr(qrInexistente), Times.Never);
+        _ticketRepoMock.Verify(repo => repo.ExisteTicket(qrInexistente), Times.Once);
+        _ticketRepoMock.Verify(repo => repo.ObtenerTicketPorQr(qrInexistente), Times.Never);
     }
 
     [TestMethod]
     public void ObtenerTickets_CuandoHayTickets_EntoncesRetornaLista()
     {
         var listaEsperada = new List<Ticket> { _ticket };
-        _ticketServicioMock.Setup(metodoRepo => metodoRepo.ObtenerTickets()).Returns(listaEsperada);
+        _ticketRepoMock.Setup(metodoRepo => metodoRepo.ObtenerTickets()).Returns(listaEsperada);
         List<Ticket> listaRetorno = _ticketServicio.ObtenerTickets();
-        _ticketServicioMock.Verify(metodoRepo => metodoRepo.ObtenerTickets(), Times.Once);
+        _ticketRepoMock.Verify(metodoRepo => metodoRepo.ObtenerTickets(), Times.Once);
         CollectionAssert.AreEqual(listaEsperada, listaRetorno);
     }
 
     [TestMethod]
     public void ObtenerTickets_CuandoNoHayTickets_EntoncesRetornaListaVacia()
     {
-        _ticketServicioMock.Setup(metodoRepo => metodoRepo.ObtenerTickets()).Returns([]);
+        _ticketRepoMock.Setup(metodoRepo => metodoRepo.ObtenerTickets()).Returns([]);
         List<Ticket> listaRetorno = _ticketServicio.ObtenerTickets();
-        _ticketServicioMock.Verify(metodoRepo => metodoRepo.ObtenerTickets(), Times.Once);
+        _ticketRepoMock.Verify(metodoRepo => metodoRepo.ObtenerTickets(), Times.Once);
         Assert.AreEqual(0, listaRetorno.Count);
     }
 }
