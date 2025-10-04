@@ -30,6 +30,11 @@ public class VisitaServicio(
             throw new InvalidOperationException("La atracción tiene incidencias activas y no admite ingresos.");
         }
 
+        if (atraccion.AforoActual >= atraccion.CapacidadMaxima)
+        {
+            throw new InvalidOperationException("Aforo completo: no se permite el ingreso a la atracción.");
+        }
+
         DateTime ahora = fechaHora.ObtenerAhora();
 
         var visita = new Visita
