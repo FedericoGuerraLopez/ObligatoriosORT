@@ -199,4 +199,43 @@ public class VisitaServicioTest
 
         _servicio.CrearVisita(usuarioId, atraccionId);
     }
+
+    [TestMethod]
+    public void CrearVisita_ConRolVisitante_CumpleEdadMinima_CreaYDevuelveId()
+    {
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+
+        var ahora = new DateTime(2025, 10, 01, 12, 00, 00, DateTimeKind.Utc);
+        _fechaMock.Setup(f => f.ObtenerAhora()).Returns(ahora);
+
+        var usuario = new Usuario
+        {
+            Roles = new List<Rol> { new RolVisitante { FechaNacimiento = ahora.AddYears(-12).Date } }
+        };
+
+        var atr = new Atraccion();
+        atr.EdadMinima = 12;
+
+        var esperado = Guid.NewGuid();
+
+        _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
+        _repoAtraccion.Setup(r => r.ExisteAtraccion(atraccionId)).Returns(true);
+        _repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
+        _repoAtraccion.Setup(r => r.ObtenerAtraccion(atraccionId)).Returns(atr);
+
+        _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
+            v.UsuarioId == usuarioId &&
+            v.AtraccionId == atraccionId &&
+            v.FechaVisita == ahora
+        ))).Returns(esperado);
+
+        Guid ret = _servicio.CrearVisita(usuarioId, atraccionId);
+
+        Assert.AreEqual(esperado, ret);
+        _repoUsuario.VerifyAll();
+        _repoAtraccion.VerifyAll();
+        _fechaMock.VerifyAll();
+        _repoMock.VerifyAll();
+    }
 }
