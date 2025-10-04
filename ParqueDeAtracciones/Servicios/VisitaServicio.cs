@@ -13,24 +13,21 @@ public class VisitaServicio(
 {
     public Guid CrearVisita(Guid usuarioId, Guid atraccionId)
     {
-        if (!repoUsuario.ExisteUsuario(usuarioId))
+        if(!repoUsuario.ExisteUsuario(usuarioId))
         {
             throw new KeyNotFoundException("Usuario no encontrado");
         }
 
-        if (!repoAtraccion.ExisteAtraccion(atraccionId))
+        if(!repoAtraccion.ExisteAtraccion(atraccionId))
         {
             throw new KeyNotFoundException("Atracción no encontrada");
         }
 
-        var ahora = fechaHora.ObtenerAhora();
+        DateTime ahora = fechaHora.ObtenerAhora();
 
         var visita = new Visita
         {
-            Id = Guid.NewGuid(),
-            UsuarioId = usuarioId,
-            AtraccionId = atraccionId,
-            FechaVisita = ahora
+            Id = Guid.NewGuid(), UsuarioId = usuarioId, AtraccionId = atraccionId, FechaVisita = ahora
         };
 
         return repo.Crear(visita);
@@ -38,7 +35,7 @@ public class VisitaServicio(
 
     public Visita ObtenerVisita(Guid id)
     {
-        var v = repo.ObtenerPorId(id);
+        Visita? v = repo.ObtenerPorId(id);
         if(v == null)
         {
             throw new KeyNotFoundException("Visita no encontrada");
@@ -49,7 +46,7 @@ public class VisitaServicio(
 
     public List<Visita> ObtenerVisitasPorUsuario(Guid usuarioId)
     {
-        if (!repoUsuario.ExisteUsuario(usuarioId))
+        if(!repoUsuario.ExisteUsuario(usuarioId))
         {
             throw new KeyNotFoundException("Usuario no encontrado");
         }

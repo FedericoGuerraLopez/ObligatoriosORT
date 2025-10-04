@@ -19,9 +19,7 @@ public class SesionController(ISesionServicio sesionServicio) : ControllerBase
 
         var resp = new LoginResponse
         {
-            UsuarioId = sesion.UsuarioId,
-            SessionString = sesion.Token,
-            RolPrincipal = sesion.RolPrincipal.Nombre
+            UsuarioId = sesion.UsuarioId, SessionString = sesion.Token, RolPrincipal = sesion.RolPrincipal.Nombre
         };
 
         return Ok(resp);

@@ -3,6 +3,7 @@ using DataAccess.Repositorios;
 using Dominio;
 
 namespace RepositoriosTest;
+
 [TestClass]
 public class RepoSesionTest
 {
@@ -10,14 +11,14 @@ public class RepoSesionTest
     private ContextoSQL? _contexto;
     private RepoSesion? _repoSesion;
 
-    // ===== Campos definidos afuera; valores en TestInitialize =====
-    private Guid _usuarioId1;
-    private Guid _usuarioId2;
+    private Sesion? _sesion1;
+    private Sesion? _sesion2;
     private Guid _token1;
     private Guid _token2;
 
-    private Sesion? _sesion1;
-    private Sesion? _sesion2;
+    // ===== Campos definidos afuera; valores en TestInitialize =====
+    private Guid _usuarioId1;
+    private Guid _usuarioId2;
 
     [TestInitialize]
     public void Inicializar()
@@ -46,7 +47,7 @@ public class RepoSesionTest
     {
         _repoSesion!.Crear(_sesion1!);
 
-        var obtenida = _repoSesion!.ObtenerPorToken(_token1);
+        Sesion obtenida = _repoSesion!.ObtenerPorToken(_token1);
 
         Assert.IsNotNull(obtenida);
         Assert.AreEqual(_sesion1!.UsuarioId, obtenida.UsuarioId);
@@ -70,7 +71,7 @@ public class RepoSesionTest
     {
         var tokenInexistente = Guid.NewGuid();
 
-        var resultado = _repoSesion!.ObtenerPorToken(tokenInexistente);
+        Sesion resultado = _repoSesion!.ObtenerPorToken(tokenInexistente);
 
         Assert.IsNull(resultado);
     }
@@ -80,7 +81,7 @@ public class RepoSesionTest
     {
         _repoSesion!.Crear(_sesion1!);
 
-        var resultado = _repoSesion!.ObtenerPorToken(_token1);
+        Sesion resultado = _repoSesion!.ObtenerPorToken(_token1);
 
         Assert.IsNotNull(resultado);
         Assert.AreEqual(_sesion1!.UsuarioId, resultado.UsuarioId);
@@ -103,7 +104,7 @@ public class RepoSesionTest
 
         _repoSesion!.Eliminar(_sesion1!);
 
-        var resultado = _repoSesion!.ObtenerPorToken(_token1);
+        Sesion resultado = _repoSesion!.ObtenerPorToken(_token1);
         Assert.IsNull(resultado);
     }
 }

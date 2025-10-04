@@ -7,22 +7,22 @@ namespace RepositoriosTest;
 [TestClass]
 public class RepoEventoTematicoTest
 {
-    private InMemoryContextoSQLFactory? _contextFactory;
-    private ContextoSQL? _contexto;
-    private RepoEventoTematico? _repoEvento;
-
-    // ===== Campos de datos (definidos afuera, valores en TestInitialize) =====
-    private string? _nombreEvento1;
-    private string? _nombreEvento2;
-    private DateTime _fechaEvento1;
-    private DateTime _fechaEvento2;
     private int _aforo1;
     private int _aforo2;
+    private InMemoryContextoSQLFactory? _contextFactory;
+    private ContextoSQL? _contexto;
     private int _costo1;
     private int _costo2;
 
     private EventoTematico? _evento1;
     private EventoTematico? _evento2;
+    private DateTime _fechaEvento1;
+    private DateTime _fechaEvento2;
+
+    // ===== Campos de datos (definidos afuera, valores en TestInitialize) =====
+    private string? _nombreEvento1;
+    private string? _nombreEvento2;
+    private RepoEventoTematico? _repoEvento;
 
     [TestInitialize]
     public void Inicializar()

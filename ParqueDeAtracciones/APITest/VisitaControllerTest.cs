@@ -1,29 +1,25 @@
 using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
-using Modelos.Response;
 using Moq;
 using ParqueDeAtracciones.WebApi.Controllers;
 using Servicios.Interfaces;
 
 namespace APITest;
+
 [TestClass]
 public class VisitaControllerTest
 {
     private static Mock<IVisitaServicio> _visitaMock = new(MockBehavior.Strict);
+    private VisitaController _controllerVisita = new(_visitaMock.Object);
     private Visita _visita = null!;
     private VisitaRequest _visitaRequest = null!;
-    private VisitaController _controllerVisita = new(_visitaMock.Object);
 
     [TestInitialize]
     public void OnInitialized()
     {
         _visitaMock = new Mock<IVisitaServicio>(MockBehavior.Strict);
-        _visitaRequest = new VisitaRequest
-        {
-            UsuarioId = Guid.NewGuid(),
-            AtraccionId = Guid.NewGuid()
-        };
+        _visitaRequest = new VisitaRequest { UsuarioId = Guid.NewGuid(), AtraccionId = Guid.NewGuid() };
         _controllerVisita = new VisitaController(_visitaMock.Object);
         _visita = new Visita();
     }

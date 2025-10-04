@@ -1,3 +1,4 @@
+using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
@@ -50,14 +51,11 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
     [HttpGet("{idUsuario}/visitas")]
     public IActionResult ObtenerVisitasDeUsuario([FromRoute] Guid idUsuario)
     {
-        var visitas = visitaServicio.ObtenerVisitasPorUsuario(idUsuario);
+        List<Visita> visitas = visitaServicio.ObtenerVisitasPorUsuario(idUsuario);
 
-        var resp = visitas.ConvertAll(v => new VisitaResponse
+        List<VisitaResponse> resp = visitas.ConvertAll(v => new VisitaResponse
         {
-            Id = v.Id,
-            UsuarioId = v.UsuarioId,
-            AtraccionId = v.AtraccionId,
-            FechaVisita = v.FechaVisita
+            Id = v.Id, UsuarioId = v.UsuarioId, AtraccionId = v.AtraccionId, FechaVisita = v.FechaVisita
         });
 
         return Ok(resp);

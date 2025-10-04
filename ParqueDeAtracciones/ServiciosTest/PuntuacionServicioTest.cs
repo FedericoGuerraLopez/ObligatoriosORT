@@ -106,8 +106,8 @@ public class PuntuacionServicioTest
             .Setup(r => r.ObtenerEstrategiaActiva())
             .Returns((EstrategiaPuntuacion?)null);
 
-        Assert.ThrowsException<InvalidOperationException>(
-            () => _puntuacionServicio.OtorgarPuntos(_atraccion!, _usuario));
+        Assert.ThrowsException<InvalidOperationException>(() =>
+            _puntuacionServicio.OtorgarPuntos(_atraccion!, _usuario));
     }
 
     [TestMethod]

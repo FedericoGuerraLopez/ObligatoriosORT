@@ -1,6 +1,7 @@
 using Dominio;
 
 namespace DominioTests;
+
 [TestClass]
 public class VisitaTest
 {
@@ -29,9 +30,9 @@ public class VisitaTest
     [TestMethod]
     public void NuevaVisita_CuandoConstructorPorDefecto_EntoncesFechaVisitaEsReciente()
     {
-        var antes = DateTime.UtcNow.AddSeconds(-5);
+        DateTime antes = DateTime.UtcNow.AddSeconds(-5);
         var visita = new Visita();
-        var despues = DateTime.UtcNow.AddSeconds(5);
+        DateTime despues = DateTime.UtcNow.AddSeconds(5);
 
         Assert.IsTrue(visita.FechaVisita >= antes && visita.FechaVisita <= despues);
     }

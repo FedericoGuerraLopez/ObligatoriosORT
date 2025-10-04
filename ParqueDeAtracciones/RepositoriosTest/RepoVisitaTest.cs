@@ -2,20 +2,21 @@ using DataAccess;
 using Dominio;
 
 namespace RepositoriosTest;
+
 [TestClass]
 public class RepoVisitaTest
 {
+    private Guid _atraccion1;
+    private Guid _atraccion2;
     private InMemoryContextoSQLFactory? _contextFactory;
     private ContextoSQL? _contexto;
+    private DateTime _fecha1;
+    private DateTime _fecha2;
     private RepoVisita? _repoVisita;
 
     // ===== Campos de datos =====
     private Guid _usuario1;
     private Guid _usuario2;
-    private Guid _atraccion1;
-    private Guid _atraccion2;
-    private DateTime _fecha1;
-    private DateTime _fecha2;
 
     private Visita? _visita1;
     private Visita? _visita2;
@@ -47,9 +48,9 @@ public class RepoVisitaTest
     [TestMethod]
     public void AgregarVisita_CuandoVisitaEsValida_EntoncesAgregaVisita()
     {
-        var id = _repoVisita!.Crear(_visita1!);
+        Guid id = _repoVisita!.Crear(_visita1!);
 
-        var obtenida = _repoVisita.ObtenerPorId(id);
+        Visita obtenida = _repoVisita.ObtenerPorId(id);
 
         Assert.IsNotNull(obtenida);
         Assert.AreEqual(_visita1!.Id, obtenida!.Id);
@@ -71,7 +72,7 @@ public class RepoVisitaTest
     {
         var idFalso = Guid.NewGuid();
 
-        var resultado = _repoVisita!.ObtenerPorId(idFalso);
+        Visita resultado = _repoVisita!.ObtenerPorId(idFalso);
 
         Assert.IsNull(resultado);
     }
@@ -79,7 +80,7 @@ public class RepoVisitaTest
     [TestMethod]
     public void ObtenerPorUsuario_CuandoNoHayVisitas_EntoncesDevuelveListaVacia()
     {
-        var respuesta = _repoVisita!.ObtenerPorUsuario(_usuario1);
+        List<Visita> respuesta = _repoVisita!.ObtenerPorUsuario(_usuario1);
 
         Assert.IsNotNull(respuesta);
         Assert.AreEqual(0, respuesta.Count);
@@ -96,7 +97,7 @@ public class RepoVisitaTest
         _repoVisita!.Crear(v2);
         _repoVisita!.Crear(v3);
 
-        var lista = _repoVisita.ObtenerPorUsuario(_usuario1);
+        List<Visita> lista = _repoVisita.ObtenerPorUsuario(_usuario1);
 
         Assert.IsNotNull(lista);
         Assert.AreEqual(2, lista.Count);

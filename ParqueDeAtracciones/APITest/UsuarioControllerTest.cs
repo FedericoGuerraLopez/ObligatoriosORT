@@ -23,7 +23,7 @@ public class UsuarioControllerTest
     {
         _usuarioServicioMock = new Mock<IUsuarioServicio>(MockBehavior.Strict);
         _visitaServicioMock = new Mock<IVisitaServicio>(MockBehavior.Strict);
-        _controllerUsuario = new UsuarioController(_usuarioServicioMock.Object,_visitaServicioMock.Object);
+        _controllerUsuario = new UsuarioController(_usuarioServicioMock.Object, _visitaServicioMock.Object);
         _rolRequest = new RolRequest("RolAdministrador", null, null);
         _rolRequests = [_rolRequest];
         _usuarioRequest =
@@ -89,7 +89,7 @@ public class UsuarioControllerTest
     {
         var idUsuario = Guid.NewGuid();
         _visitaServicioMock.Setup(s => s.ObtenerVisitasPorUsuario(idUsuario))
-            .Returns(new List<Visita> { new Visita(), new Visita() });
+            .Returns(new List<Visita> { new(), new() });
 
         IActionResult? response = _controllerUsuario.ObtenerVisitasDeUsuario(idUsuario);
         var result = response as ObjectResult;
