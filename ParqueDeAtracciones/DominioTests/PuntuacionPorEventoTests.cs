@@ -64,7 +64,7 @@ public class PuntuacionPorEventoTests
     {
         var estr = new PuntuacionPorEvento();
 
-        estr.EsParteDeEvento(null!, _atraccion!, DateTime.Now);
+        estr.EsParteDeEvento(null!, _atraccion!);
     }
 
     [TestMethod]
@@ -73,14 +73,14 @@ public class PuntuacionPorEventoTests
     {
         var estr = new PuntuacionPorEvento();
 
-        estr.EsParteDeEvento(_usuario!, null!, DateTime.Now);
+        estr.EsParteDeEvento(_usuario!, null!);
     }
 
     [TestMethod]
     public void EsParteDeEvento_CuandoAtraccionNoEsParteDeEvento_RetornaFalse()
     {
         var estr = new PuntuacionPorEvento();
-        var result = estr.EsParteDeEvento(_usuario!, _atraccion!, DateTime.Now);
+        var result = estr.EsParteDeEvento(_usuario!, _atraccion!);
 
         Assert.IsFalse(result);
     }
