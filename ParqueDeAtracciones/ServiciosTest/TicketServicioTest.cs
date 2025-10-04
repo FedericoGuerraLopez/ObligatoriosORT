@@ -8,9 +8,9 @@ namespace ServiciosTest;
 [TestClass]
 public class TicketServicioTest
 {
-    private Mock<IRepoTicket> _ticketServicioMock = null!;
-    private TicketServicio _ticketServicio = null!;
     private Ticket _ticket = null!;
+    private TicketServicio _ticketServicio = null!;
+    private Mock<IRepoTicket> _ticketServicioMock = null!;
 
     [TestInitialize]
     public void OnTestInitialize()
@@ -25,7 +25,7 @@ public class TicketServicioTest
     {
         var qrEsperado = Guid.NewGuid();
         _ticketServicioMock.Setup(x => x.CrearTicket(_ticket)).Returns(qrEsperado);
-        var qrRetorno = _ticketServicio.CrearTicket(_ticket);
+        Guid qrRetorno = _ticketServicio.CrearTicket(_ticket);
         Assert.AreEqual(qrEsperado, qrRetorno);
         _ticketServicioMock.Verify(x => x.CrearTicket(_ticket), Times.Once);
     }
@@ -63,7 +63,8 @@ public class TicketServicioTest
     {
         var qrInexistente = Guid.NewGuid();
         _ticketServicioMock.Setup(repo => repo.ExisteTicket(qrInexistente)).Returns(false);
-        Assert.ThrowsException<InvalidOperationException>(() => _ticketServicio.ModificarTicket(qrInexistente, _ticket));
+        Assert.ThrowsException<InvalidOperationException>(() =>
+            _ticketServicio.ModificarTicket(qrInexistente, _ticket));
         _ticketServicioMock.Verify(repo => repo.ExisteTicket(qrInexistente), Times.Once);
         _ticketServicioMock.Verify(repo => repo.ModificarTicket(It.IsAny<Guid>(), It.IsAny<Ticket>()), Times.Never);
     }
@@ -89,7 +90,7 @@ public class TicketServicioTest
         var qrTicket = Guid.NewGuid();
         _ticketServicioMock.Setup(repo => repo.ExisteTicket(qrTicket)).Returns(true);
         _ticketServicioMock.Setup(repo => repo.ObtenerTicketPorQr(qrTicket)).Returns(_ticket);
-        var ticketRecibido = _ticketServicio.ObtenerTicketPorQr(qrTicket);
+        Ticket? ticketRecibido = _ticketServicio.ObtenerTicketPorQr(qrTicket);
         Assert.AreEqual(_ticket, ticketRecibido);
         _ticketServicioMock.Verify(repo => repo.ExisteTicket(qrTicket), Times.Once);
         _ticketServicioMock.Verify(repo => repo.ObtenerTicketPorQr(qrTicket), Times.Once);

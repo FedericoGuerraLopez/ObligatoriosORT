@@ -2,13 +2,13 @@ namespace Dominio;
 
 public class Ticket
 {
-    private Guid _id;
-    private string? _tipo;
-    private DateTime _fechaDeVisita;
     private EventoTematico? _eventoTematico;
+    private DateTime _fechaDeVisita;
+    private string? _tipo;
+
     public Ticket()
     {
-        _id = Guid.NewGuid();
+        Id = Guid.NewGuid();
         _tipo = "General";
         _fechaDeVisita = DateTime.Now;
         _eventoTematico = null;
@@ -22,11 +22,7 @@ public class Ticket
         FechaDeVisita = fechaDeVisita;
     }
 
-    public Guid Id
-    {
-        get => _id;
-        private set => _id = value;
-    }
+    public Guid Id { get; private set; }
 
     public string Tipo
     {
@@ -46,12 +42,14 @@ public class Ticket
 
             if(value == "Evento Especial" && _eventoTematico == null)
             {
-                throw new InvalidOperationException("Debe asignar un EventoTematico antes de cambiar el tipo a Evento Especial");
+                throw new InvalidOperationException(
+                    "Debe asignar un EventoTematico antes de cambiar el tipo a Evento Especial");
             }
 
             if(value == "General" && _eventoTematico != null)
             {
-                throw new InvalidOperationException("Un ticket de tipo General no puede tener un EventoTematico asignado");
+                throw new InvalidOperationException(
+                    "Un ticket de tipo General no puede tener un EventoTematico asignado");
             }
 
             _tipo = value;
@@ -75,14 +73,14 @@ public class Ticket
     public EventoTematico? EventoTematico
     {
         get => _eventoTematico;
-        set
-        {
+        set =>
             _eventoTematico = _tipo switch
             {
-                "General" when value != null => throw new InvalidOperationException("Un ticket de tipo General no puede tener un EventoTematico asignado"),
-                "Evento Especial" when value == null => throw new InvalidOperationException("Un ticket de tipo Evento Especial debe tener un EventoTematico asignado"),
+                "General" when value != null => throw new InvalidOperationException(
+                    "Un ticket de tipo General no puede tener un EventoTematico asignado"),
+                "Evento Especial" when value == null => throw new InvalidOperationException(
+                    "Un ticket de tipo Evento Especial debe tener un EventoTematico asignado"),
                 _ => value
             };
-        }
     }
 }

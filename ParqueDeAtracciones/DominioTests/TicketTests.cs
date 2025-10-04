@@ -33,7 +33,7 @@ public class TicketTests
     public void NuevoTicket_CuandoTipoEsEventoEspecial_EntoncesAsignarCorrectamente()
     {
         var tipo = "Evento Especial";
-        var fecha = DateTime.Now;
+        DateTime fecha = DateTime.Now;
         var eventoTematico = new EventoTematico();
         var ticket = new Ticket(tipo, fecha, eventoTematico);
         Assert.AreEqual(tipo, ticket.Tipo);
@@ -92,7 +92,7 @@ public class TicketTests
     public void NuevoTicket_CuandoTipoEsEventoEspecial_EntoncesDebeAceptarEventoTematico()
     {
         var tipo = "Evento Especial";
-        var fecha = DateTime.Now;
+        DateTime fecha = DateTime.Now;
         var eventoTematico = new EventoTematico();
         var ticket = new Ticket(tipo, fecha, eventoTematico);
         Assert.IsNotNull(ticket.EventoTematico);
@@ -114,7 +114,7 @@ public class TicketTests
     public void NuevoTicket_CuandoCambioTipoAGeneralYTieneEventoTematico_EntoncesLanzaExcepcion()
     {
         var tipo = "Evento Especial";
-        var fecha = DateTime.Now;
+        DateTime fecha = DateTime.Now;
         var eventoTematico = new EventoTematico();
         var ticket = new Ticket(tipo, fecha, eventoTematico);
         ticket.Tipo = "General";
@@ -124,7 +124,7 @@ public class TicketTests
     public void NuevoTicket_ConstructorConParametros_EntoncesAsignarCorrectamenteYCreaTicket()
     {
         var tipo = "Evento Especial";
-        var fecha = DateTime.Now;
+        DateTime fecha = DateTime.Now;
         var eventoTematico = new EventoTematico();
         var ticket = new Ticket(tipo, fecha, eventoTematico);
         Assert.AreEqual(tipo, ticket.Tipo);

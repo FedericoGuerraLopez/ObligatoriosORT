@@ -10,7 +10,7 @@ public class TicketResponseTest
     public void ConstructorNoVacio_CreaTicketResponseCorrectamente()
     {
         var tipo = "General";
-        var fecha = DateTime.Now;
+        DateTime fecha = DateTime.Now;
         var ticket = new Ticket(tipo, fecha, null);
         var ticketResponse = new TicketResponse(ticket);
         ticketResponse.Tipo = tipo;
@@ -27,7 +27,7 @@ public class TicketResponseTest
     public void Constructor_CuandoTicketTieneEventoTematico_CreaTicketResponseConEvento()
     {
         var tipo = "Evento Especial";
-        var fecha = DateTime.Now;
+        DateTime fecha = DateTime.Now;
         var eventoTematico = new EventoTematico("Halloween", DateTime.Now, 100, 50);
         var ticket = new Ticket(tipo, fecha, eventoTematico);
         var ticketResponse = new TicketResponse(ticket);

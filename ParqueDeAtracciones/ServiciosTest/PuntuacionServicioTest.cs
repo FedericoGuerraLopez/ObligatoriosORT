@@ -1,0 +1,128 @@
+﻿using DataAccess.Repositorios.Interfaces;
+using Dominio;
+using Moq;
+using Servicios;
+
+namespace ServiciosTest;
+
+[TestClass]
+public class PuntuacionServicioTest
+{
+    private static Mock<IRepoPuntuacion> _puntuacionRepositorio = null!;
+    private int _aforoActual;
+    private Atraccion? _atraccion;
+    private int _cantidadIncidencias;
+    private int _capacidadMaxima;
+    private string? _descripcion;
+    private int _edadMinima;
+    private string? _nombreAtraccion;
+    private PuntuacionServicio _puntuacionServicio = null!;
+    private string? _tipoMontana;
+    private Usuario _usuario = null!;
+
+    [TestInitialize]
+    public void OnInitialized()
+    {
+        _puntuacionRepositorio = new Mock<IRepoPuntuacion>(MockBehavior.Strict);
+        _puntuacionServicio = new PuntuacionServicio(_puntuacionRepositorio.Object);
+
+        _nombreAtraccion = "Salton en el End";
+        _tipoMontana = "Montaña Rusa";
+        _edadMinima = 18;
+        _capacidadMaxima = 15;
+        _aforoActual = 5;
+        _descripcion = "Montaña rusa de minecraft";
+        _cantidadIncidencias = 0;
+
+        _atraccion = new Atraccion(_nombreAtraccion, _tipoMontana, _edadMinima, _aforoActual, _capacidadMaxima,
+            _descripcion, _cantidadIncidencias);
+
+        _usuario = new Usuario();
+    }
+
+    [TestMethod]
+    public void CambiarEstrategiaActiva_CuandoEstrategiaEsNull_TiraExcepcion()
+    {
+        Assert.ThrowsException<ArgumentNullException>(() => _puntuacionServicio.CambiarEstrategiaActiva(null!));
+        _puntuacionRepositorio.Verify(r => r.CambiarEstrategiaActiva(null!), Times.Never);
+    }
+
+    [TestMethod]
+    public void CambiarEstrategiaActiva_Valida_LlamaRepo()
+    {
+        EstrategiaPuntuacion estr = new Mock<EstrategiaPuntuacion>().Object;
+
+        _puntuacionRepositorio.Setup(r => r.CambiarEstrategiaActiva(estr));
+
+        _puntuacionServicio.CambiarEstrategiaActiva(estr);
+
+        _puntuacionRepositorio.Verify(r => r.CambiarEstrategiaActiva(estr), Times.Once);
+    }
+
+    [TestMethod]
+    public void ObtenerEstrategiaActiva_CuandoHay_SetEnRepo_RetornaEstrategia()
+    {
+        var estr = new Mock<EstrategiaPuntuacion>();
+        estr.SetupGet(e => e.Nombre).Returns("PorEvento");
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerEstrategiaActiva()).Returns(estr.Object);
+
+        EstrategiaPuntuacion resultado = _puntuacionServicio.ObtenerEstrategiaActiva();
+
+        Assert.AreEqual("PorEvento", resultado.Nombre);
+    }
+
+    [TestMethod]
+    public void ObtenerEstrategiaActiva_CuandoNoExiste_TiraInvalidOperation()
+    {
+        _puntuacionRepositorio.Setup(r => r.ObtenerEstrategiaActiva())
+            .Returns((EstrategiaPuntuacion)null!);
+
+        Assert.ThrowsException<InvalidOperationException>(_puntuacionServicio.ObtenerEstrategiaActiva);
+    }
+
+    [TestMethod]
+    public void OtorgarPuntos_UsaEstrategiaActivaYRetornaValor()
+    {
+        var estrategiaMock = new Mock<EstrategiaPuntuacion>();
+        estrategiaMock
+            .Setup(e => e.CalcularPuntuacion(_atraccion!, _usuario))
+            .Returns(150);
+
+        _puntuacionRepositorio
+            .Setup(r => r.ObtenerEstrategiaActiva())
+            .Returns(estrategiaMock.Object);
+
+        var puntos = _puntuacionServicio.OtorgarPuntos(_atraccion!, _usuario);
+
+        Assert.AreEqual(150, puntos);
+        estrategiaMock.Verify(e => e.CalcularPuntuacion(_atraccion!, _usuario), Times.Once);
+    }
+
+    [TestMethod]
+    public void OtorgarPuntos_SinEstrategiaActiva_TiraInvalidOperation()
+    {
+        _puntuacionRepositorio
+            .Setup(r => r.ObtenerEstrategiaActiva())
+            .Returns((EstrategiaPuntuacion?)null);
+
+        Assert.ThrowsException<InvalidOperationException>(
+            () => _puntuacionServicio.OtorgarPuntos(_atraccion!, _usuario));
+    }
+
+    [TestMethod]
+    public void OtorgarPuntos_DevuelveDiferentesValoresSegunEstrategia()
+    {
+        var estr1 = new Mock<EstrategiaPuntuacion>();
+        estr1.Setup(e => e.CalcularPuntuacion(_atraccion!, _usuario)).Returns(50);
+
+        var estr2 = new Mock<EstrategiaPuntuacion>();
+        estr2.Setup(e => e.CalcularPuntuacion(_atraccion!, _usuario)).Returns(200);
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerEstrategiaActiva()).Returns(estr1.Object);
+        Assert.AreEqual(50, _puntuacionServicio.OtorgarPuntos(_atraccion!, _usuario));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerEstrategiaActiva()).Returns(estr2.Object);
+        Assert.AreEqual(200, _puntuacionServicio.OtorgarPuntos(_atraccion!, _usuario));
+    }
+}

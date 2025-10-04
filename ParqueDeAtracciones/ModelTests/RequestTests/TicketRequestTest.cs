@@ -10,7 +10,7 @@ public class TicketRequestTest
     public void NuevoTicketRequest_CuandoConstructorNoEsVacio_EntoncesLoCreaCorrectamente()
     {
         var tipo = "General";
-        var fecha = DateTime.Now;
+        DateTime fecha = DateTime.Now;
         var ticket = new TicketRequest(tipo, fecha, null);
         ticket.Tipo = tipo;
         ticket.FechaVisita = fecha;
@@ -25,9 +25,9 @@ public class TicketRequestTest
     public void NuevoTicketRequest_CuandoLlamoAlToEntity_EntoncesCreaTicket()
     {
         var tipo = "General";
-        var fecha = DateTime.Now;
+        DateTime fecha = DateTime.Now;
         var ticket = new TicketRequest(tipo, fecha, null);
-        var ticketDominio = ticket.ToEntity();
+        Ticket ticketDominio = ticket.ToEntity();
         Assert.IsInstanceOfType<Ticket>(ticketDominio);
     }
 
@@ -35,11 +35,11 @@ public class TicketRequestTest
     public void ToEntity_CuandoTieneEventoRequest_CreaTicketConEventoTematico()
     {
         var tipo = "Evento Especial";
-        var fecha = DateTime.Now;
+        DateTime fecha = DateTime.Now;
         var atraccionRequest = new AtraccionRequest("Montaña", "Montaña rusa", "Desc", 50, 12, 0, 0);
         var eventoRequest = new EventosTematicosRequest("Halloween", DateTime.Now, 100, 50, [atraccionRequest]);
         var ticketRequest = new TicketRequest(tipo, fecha, eventoRequest);
-        var ticketDominio = ticketRequest.ToEntity();
+        Ticket ticketDominio = ticketRequest.ToEntity();
         Assert.IsInstanceOfType<Ticket>(ticketDominio);
         Assert.AreEqual(tipo, ticketDominio.Tipo);
         Assert.AreEqual(fecha, ticketDominio.FechaDeVisita);

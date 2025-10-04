@@ -6,8 +6,8 @@ using Servicios;
 using Servicios.Interfaces;
 
 namespace ServiceFactory;
-[ExcludeFromCodeCoverage]
 
+[ExcludeFromCodeCoverage]
 public static class ParqueDeAtraccionesFactory
 {
     public static void AddServices(this IServiceCollection serviceCollection)
