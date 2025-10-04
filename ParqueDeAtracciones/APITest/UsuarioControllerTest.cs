@@ -25,7 +25,7 @@ public class UsuarioControllerTest
         _visitaServicioMock = new Mock<IVisitaServicio>(MockBehavior.Strict);
         _controllerUsuario = new UsuarioController(_usuarioServicioMock.Object, _visitaServicioMock.Object);
         _rolRequest = new RolRequest("RolAdministrador", null, null);
-        _rolRequests = new List<RolRequest> { _rolRequest };
+        _rolRequests = [_rolRequest];
         _usuarioRequest =
             new UsuarioRequest("Hugo", "Silvera", "hugosilvera9@gmail.com", "goleadornato123", _rolRequests);
         _usuario = new Usuario();
@@ -37,7 +37,7 @@ public class UsuarioControllerTest
         var idUsuarioRetorno = Guid.NewGuid();
         _usuarioServicioMock.Setup(metodoInterfaz => metodoInterfaz.CrearUsuario(It.IsAny<Usuario>()))
             .Returns(idUsuarioRetorno);
-        IActionResult? respuestaController = _controllerUsuario.CrearUsuario(_usuarioRequest);
+        IActionResult respuestaController = _controllerUsuario.CrearUsuario(_usuarioRequest);
         _usuarioServicioMock.Verify(u => u.CrearUsuario(It.IsAny<Usuario>()), Times.Once);
         Assert.IsInstanceOfType(respuestaController, typeof(CreatedResult));
         Assert.AreEqual(idUsuarioRetorno, ((CreatedResult)respuestaController).Value);
@@ -59,7 +59,7 @@ public class UsuarioControllerTest
         var idUsuarioModificar = Guid.NewGuid();
         _usuarioServicioMock.Setup(metodoInterfaz =>
             metodoInterfaz.ModificarUsuario(idUsuarioModificar, It.IsAny<Usuario>()));
-        IActionResult? respuestaController = _controllerUsuario.ModificarUsuario(idUsuarioModificar, _usuarioRequest);
+        IActionResult respuestaController = _controllerUsuario.ModificarUsuario(idUsuarioModificar, _usuarioRequest);
         Assert.IsInstanceOfType(respuestaController, typeof(NoContentResult));
         _usuarioServicioMock.Verify(u => u.ModificarUsuario(idUsuarioModificar, It.IsAny<Usuario>()), Times.Once);
     }
@@ -70,7 +70,7 @@ public class UsuarioControllerTest
         var idUsuarioRetorno = Guid.NewGuid();
         _usuarioServicioMock.Setup(metodoInterfaz => metodoInterfaz.ObtenerUsuarioPorID(idUsuarioRetorno))
             .Returns(_usuario);
-        IActionResult? respuestaController = _controllerUsuario.ObtenerUsuario(idUsuarioRetorno);
+        IActionResult respuestaController = _controllerUsuario.ObtenerUsuario(idUsuarioRetorno);
         Assert.IsInstanceOfType(respuestaController, typeof(OkObjectResult));
         _usuarioServicioMock.Verify(u => u.ObtenerUsuarioPorID(idUsuarioRetorno), Times.Once);
     }
@@ -79,7 +79,7 @@ public class UsuarioControllerTest
     public void ObtenerUsuarios_LlamaCorrectamenteAlServicio_EntoncesRetornaLosUsuariosCorrectamente()
     {
         _usuarioServicioMock.Setup(metodoInterfaz => metodoInterfaz.ObtenerUsuarios()).Returns([_usuario]);
-        IActionResult? respuestaController = _controllerUsuario.ObtenerUsuarios();
+        IActionResult respuestaController = _controllerUsuario.ObtenerUsuarios();
         Assert.IsInstanceOfType(respuestaController, typeof(OkObjectResult));
         _usuarioServicioMock.Verify(u => u.ObtenerUsuarios(), Times.Once);
     }
@@ -91,7 +91,7 @@ public class UsuarioControllerTest
         _visitaServicioMock.Setup(s => s.ObtenerVisitasPorUsuario(idUsuario))
             .Returns([new(), new()]);
 
-        IActionResult? response = _controllerUsuario.ObtenerVisitasDeUsuario(idUsuario);
+        IActionResult response = _controllerUsuario.ObtenerVisitasDeUsuario(idUsuario);
         var result = response as ObjectResult;
 
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
