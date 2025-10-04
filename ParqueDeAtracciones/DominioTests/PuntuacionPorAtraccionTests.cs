@@ -10,6 +10,7 @@ public class PuntuacionPorAtraccionTests
     private Atraccion? _atraccionSimulador;
     private Atraccion? _atraccionZonaInteractiva;
     private Atraccion? _atraccionEspectaculo;
+    private Atraccion? _atraccionTipoIncorrecto;
     private int _cantidadIncidencias;
     private int _capacidadMaxima;
     private string? _descripcion;
@@ -18,6 +19,7 @@ public class PuntuacionPorAtraccionTests
     private string? _tipoMontana;
     private string? _tipoSim;
     private string? _tipoEsp;
+    private string? _tipoIncorrecto;
     private string? _tipoZonaInt;
     private Usuario? _usuario;
 
@@ -29,6 +31,7 @@ public class PuntuacionPorAtraccionTests
         _tipoSim = "Simulador";
         _tipoEsp = "Espectaculo";
         _tipoZonaInt = "Zona interactiva";
+        _tipoIncorrecto = "Parkour";
         _edadMinima = 18;
         _capacidadMaxima = 15;
         _aforoActual = 5;
@@ -100,5 +103,14 @@ public class PuntuacionPorAtraccionTests
         var puntos = estrategia.CalcularPuntuacion(_atraccionZonaInteractiva!, _usuario!);
 
         Assert.AreEqual(40, puntos);
+    }
+
+    [TestMethod]
+    public void CalcularPuntuacion_VisitarAtraccionDeOtroTipo_Retorna0Puntos()
+    {
+        var estrategia = new PuntuacionPorAtraccion();
+        var puntos = estrategia.CalcularPuntuacion(_atraccionTipoIncorrecto!, _usuario!);
+
+        Assert.AreEqual(0, puntos);
     }
 }
