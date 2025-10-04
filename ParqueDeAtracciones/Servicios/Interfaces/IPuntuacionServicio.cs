@@ -1,0 +1,10 @@
+﻿using Dominio;
+
+namespace Servicios.Interfaces;
+
+public interface IPuntuacionServicio
+{
+    public void CambiarEstrategiaActiva(EstrategiaPuntuacion estrategiaNueva);
+    public EstrategiaPuntuacion ObtenerEstrategiaActiva();
+    public int OtorgarPuntos(Atraccion atraccion, Usuario usuario);
+}

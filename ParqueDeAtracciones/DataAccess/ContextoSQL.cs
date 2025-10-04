@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Dominio;
 using Microsoft.EntityFrameworkCore;
+using Ticket = Dominio.Ticket;
 
 namespace DataAccess;
 
@@ -11,6 +12,8 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
     public DbSet<EventoTematico> EventosTematicos { get; set; }
     public DbSet<Ticket> Tickets { get; set; }
     public DbSet<FechaHoraConfigurada> FechasHoraConfiguradas { get; set; } = default!;
+
+    public DbSet<EstrategiaPuntuacion> EstrategiaActiva { get; set; } = default!;
     public DbSet<Sesion>? Sesiones { get; set; }
     public DbSet<Rol> Roles { get; set; } = default!;
     public DbSet<Usuario> Usuarios { get; set; } = default!;
@@ -62,17 +65,29 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
         {
             entity.ToTable("FechaHoraConfigurada");
             entity.HasKey(x => x.Id);
-            entity.Property(x => x.Id).ValueGeneratedNever(); // Id fijo (1)
-            entity.Property(x => x.FechaHora).IsRequired(); // DateTime2 por default en SQL Server
+            entity.Property(x => x.Id).ValueGeneratedNever();
+            entity.Property(x => x.FechaHora).IsRequired();
             entity.Property(x => x.ActualizadoEn).IsRequired();
         });
 
-        // ----- ROL (TPH) -----
-        modelBuilder.Entity<Rol>(b =>
+        modelBuilder.Entity<EstrategiaPuntuacion>(b =>
         {
-            b.HasKey(r => r.Id);                       // Guid PK
-            b.Property(r => r.Nombre).HasMaxLength(50).IsRequired();
-            b.HasDiscriminator<string>("Discriminator")
+            b.ToTable("EstrategiaActiva");
+            b.HasKey(e => e.Id);
+            b.HasDiscriminator<string>("Tipo")
+                .HasValue<PuntuacionPorAtraccion>("PorAtraccion")
+                .HasValue<PuntuacionPorEvento>("PorEvento");
+            b.Property<int?>("VentanaMinutos");
+            b.Property<int?>("Bonus");
+            b.Property<int?>("PuntosBase");
+            b.Property<double?>("Multiplicador");
+        });
+
+        modelBuilder.Entity<Rol>(builder =>
+        {
+            builder.HasKey(r => r.Id);                       // Guid PK
+            builder.Property(r => r.Nombre).HasMaxLength(50).IsRequired();
+            builder.HasDiscriminator<string>("Discriminator")
                 .HasValue<RolVisitante>(nameof(RolVisitante))
                 .HasValue<RolAdministrador>(nameof(RolAdministrador))
                 .HasValue<RolOperadorDeAtracciones>(nameof(RolOperadorDeAtracciones));

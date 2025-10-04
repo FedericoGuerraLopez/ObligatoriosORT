@@ -2,12 +2,12 @@ namespace Dominio;
 
 public class EventoTematico
 {
-    private Guid _id;
     private int _aforo;
 
     private int _costoAdicional;
 
     private DateTime _fechaHora;
+    private Guid _id;
     private string _nombre;
 
     public EventoTematico()
@@ -32,7 +32,7 @@ public class EventoTematico
 
     public Guid Id
     {
-        get => (Guid)_id!;
+        get => _id!;
         set => _id = value;
     }
 
