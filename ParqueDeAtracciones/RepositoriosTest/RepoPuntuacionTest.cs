@@ -61,4 +61,11 @@ public class RepoPuntuacionTest
         Assert.IsNotNull(result);
         Assert.AreEqual(result, estrategia4);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void CambiarEstrategiaActiva_SiEstrategiaEsNull_TiraExcepticon()
+    {
+        _repoPuntuacion!.CambiarEstrategiaActiva(null!);
+    }
 }
