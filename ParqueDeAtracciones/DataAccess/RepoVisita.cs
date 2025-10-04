@@ -8,6 +8,11 @@ public class RepoVisita(ContextoSQL ctx) : IRepoVisita
 {
     public Guid Crear(Visita visita)
     {
+        if (ctx.Visitas.AsNoTracking().Any(v => v.Id == visita.Id))
+        {
+            throw new ArgumentException("Ya existe una visita con ese Id.");
+        }
+
         ctx.Visitas.Add(visita);
         ctx.SaveChanges();
         return visita.Id;
