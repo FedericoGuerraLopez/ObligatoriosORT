@@ -96,4 +96,22 @@ public class VisitaServicioTest
 
         _repoMock.VerifyAll();
     }
+
+    [TestMethod]
+    public void ObtenerVisitasPorUsuario_UsuarioExiste_DevuelveListaDelRepo()
+    {
+        var usuarioId = Guid.NewGuid();
+        var lista = new List<Visita> { new Visita(), new Visita() };
+
+        _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
+        _repoMock.Setup(r => r.ObtenerPorUsuario(usuarioId)).Returns(lista);
+
+        var result = _servicio.ObtenerVisitasPorUsuario(usuarioId);
+
+        Assert.IsNotNull(result);
+        Assert.AreEqual(2, result.Count);
+
+        _repoUsuario.VerifyAll();
+        _repoMock.VerifyAll();
+    }
 }
