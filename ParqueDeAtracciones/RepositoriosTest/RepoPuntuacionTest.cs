@@ -76,4 +76,29 @@ public class RepoPuntuacionTest
         _repoPuntuacion!.CambiarEstrategiaActiva(estrategia);
         Assert.AreEqual(estrategia, _repoPuntuacion.ObtenerEstrategiaActiva());
     }
+
+    [TestMethod]
+    public void CambiarEstrategiaActiva_SoloPuedeHaberComoMaximoUnaEstrategiaActiva()
+    {
+        var estrategia1 = new PuntuacionPorAtraccion();
+        var estrategia2 = new PuntuacionPorEvento();
+        var estrategia3 = new PuntuacionPorAtraccion();
+        var estrategia4 = new PuntuacionPorEvento(30, 4.0);
+
+        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia1);
+        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia2);
+        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia3);
+        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia4);
+
+        var result = _repoPuntuacion!.ObtenerEstrategiaActiva();
+
+        var total = _contexto!.EstrategiaActiva.Count();
+        Assert.AreEqual(1, total);
+
+        Assert.IsNotNull(result);
+        Assert.IsInstanceOfType(result, typeof(PuntuacionPorEvento));
+        var ev = (PuntuacionPorEvento)result;
+        Assert.AreEqual(30, ev.PuntosBase);
+        Assert.AreEqual(4.0, ev.Multiplicador);
+    }
 }
