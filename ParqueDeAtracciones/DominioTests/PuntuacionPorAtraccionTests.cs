@@ -115,4 +115,12 @@ public class PuntuacionPorAtraccionTests
 
         Assert.AreEqual(0, puntos);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void CalcularPuntuacion_AtraccionEsNull_TiraExcepcion()
+    {
+        var estrategia = new PuntuacionPorAtraccion();
+        var puntos = estrategia.CalcularPuntuacion(null!, _usuario!);
+    }
 }
