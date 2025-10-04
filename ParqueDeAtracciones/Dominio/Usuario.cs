@@ -15,6 +15,7 @@ public class Usuario
         _correo = correo;
         _contrasena = contrasena;
         Roles = [];
+        Tickets = [];
     }
 
     public Usuario()
@@ -25,6 +26,7 @@ public class Usuario
         _correo = "Botazo2005@gmail.com";
         _contrasena = "Botazo!66";
         Roles = [];
+        Tickets = [];
     }
 
     public Guid Nfc { get; set; }
@@ -174,6 +176,7 @@ public class Usuario
     }
 
     public List<Rol> Roles { get; set; }
+    public List<Ticket> Tickets { get; set; }
 
     public void AgregarRol(Rol? rol)
     {
@@ -190,5 +193,17 @@ public class Usuario
         }
 
         Roles.Add(rol);
+    }
+
+    public void AgregarTicket(Ticket? ticket)
+    {
+        ArgumentNullException.ThrowIfNull(ticket);
+
+        if(Tickets.Any(t => t.Id == ticket.Id))
+        {
+            throw new ArgumentException("El usuario ya tiene ese ticket");
+        }
+
+        Tickets.Add(ticket);
     }
 }

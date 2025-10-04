@@ -7,7 +7,7 @@ public class EventosTematicosRequest(
     DateTime fechaHora,
     int aforo,
     int costoAdicional,
-    List<Atraccion>? atracciones)
+    List<AtraccionRequest> atracciones)
 {
     public string Nombre { get; set; } = nombre;
 
@@ -17,10 +17,17 @@ public class EventosTematicosRequest(
 
     public int CostoAdicional { get; set; } = costoAdicional;
 
-    public List<Atraccion>? Atracciones { get; set; } = atracciones;
+    public List<AtraccionRequest> Atracciones { get; set; } = atracciones;
 
     public EventoTematico ToEntity()
     {
-        return new EventoTematico(Nombre, FechaHora, Aforo, CostoAdicional);
+        var lista = Atracciones.Select(atraccion => atraccion.ToEntity()).ToList();
+        var evento = new EventoTematico(Nombre, FechaHora, Aforo, CostoAdicional);
+        foreach(Atraccion atraccion in lista)
+        {
+            evento.AgregarAtraccion(atraccion);
+        }
+
+        return evento;
     }
 }

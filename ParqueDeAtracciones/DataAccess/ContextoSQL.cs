@@ -9,8 +9,14 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 {
     public DbSet<Atraccion>? Atracciones { get; set; }
     public DbSet<EventoTematico> EventosTematicos { get; set; }
+    public DbSet<Ticket> Tickets { get; set; }
     public DbSet<FechaHoraConfigurada> FechasHoraConfiguradas { get; set; } = default!;
+
     public DbSet<EstrategiaPuntuacion> EstrategiaActiva { get; set; } = default!;
+    public DbSet<Sesion>? Sesiones { get; set; }
+    public DbSet<Rol> Roles { get; set; } = default!;
+    public DbSet<Usuario> Usuarios { get; set; } = default!;
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         ConfigSchema(modelBuilder);
@@ -31,7 +37,8 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 
         modelBuilder.Entity<EventoTematico>(entity =>
         {
-            entity.HasKey(e => e.Nombre);
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Nombre);
             entity.Property(e => e.Nombre).HasMaxLength(25).IsRequired();
             entity.Property(e => e.FechaHora).IsRequired();
             entity.Property(e => e.Aforo).IsRequired();
@@ -62,6 +69,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             entity.Property(x => x.ActualizadoEn).IsRequired();
         });
 
+
         modelBuilder.Entity<EstrategiaPuntuacion>(b =>
         {
             b.ToTable("EstrategiaActiva");
@@ -73,6 +81,54 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             b.Property<int?>("Bonus");
             b.Property<int?>("PuntosBase");
             b.Property<double?>("Multiplicador");
+        // ----- ROL (TPH) -----
+        modelBuilder.Entity<Rol>(b =>
+        {
+            b.HasKey(r => r.Id);                       // Guid PK
+            b.Property(r => r.Nombre).HasMaxLength(50).IsRequired();
+            b.HasDiscriminator<string>("Discriminator")
+                .HasValue<RolVisitante>(nameof(RolVisitante))
+                .HasValue<RolAdministrador>(nameof(RolAdministrador))
+                .HasValue<RolOperadorDeAtracciones>(nameof(RolOperadorDeAtracciones));
+        });
+
+        modelBuilder.Entity<Sesion>(e =>
+        {
+            e.HasKey(s => s.Token);
+            e.Property(s => s.UsuarioId).IsRequired();
+            e.Property(s => s.Token).IsRequired();
+
+            e.HasOne(s => s.RolPrincipal)
+                .WithMany()
+                .HasForeignKey("RolPrincipalId")
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Usuario>(entity =>
+        {
+            entity.HasKey(u => u.Nfc);                                  // PK = Nfc (Guid)
+            entity.Property(u => u.Nombre).HasMaxLength(10).IsRequired();
+            entity.Property(u => u.Apellido).HasMaxLength(15).IsRequired();
+            entity.Property(u => u.Correo).HasMaxLength(35).IsRequired();
+            entity.Property(u => u.Contrasena).HasMaxLength(18).IsRequired();
+
+            entity.HasIndex(u => u.Correo).IsUnique();
+
+            // Relación muchos-a-muchos Usuario <-> Rol (TPH ya configurado)
+            entity.HasMany(u => u.Roles)
+                .WithMany()
+                .UsingEntity<Dictionary<string, object>>(
+                    "UsuarioRol",
+                    right => right
+                        .HasOne<Rol>()
+                        .WithMany()
+                        .HasForeignKey("RolId")
+                        .OnDelete(DeleteBehavior.Cascade),
+                    left => left
+                        .HasOne<Usuario>()
+                        .WithMany()
+                        .HasForeignKey("UsuarioNfc")
+                        .OnDelete(DeleteBehavior.Cascade));
         });
     }
 }

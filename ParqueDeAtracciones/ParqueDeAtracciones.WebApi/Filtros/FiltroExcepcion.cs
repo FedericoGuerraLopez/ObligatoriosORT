@@ -1,4 +1,5 @@
 using System.Net;
+using System.Security.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 
@@ -27,6 +28,34 @@ public class FiltroExcepcion : IExceptionFilter
             new ObjectResult(new { Message = "The specified resource was not found", StatusCode = 404 })
             {
                 StatusCode = (int)HttpStatusCode.NotFound
+            }
+        },
+        {
+            typeof(ArgumentNullException),
+            new ObjectResult(new { Message = "A required argument was null or missing", StatusCode = 400 })
+            {
+                StatusCode = (int)HttpStatusCode.BadRequest
+            }
+        },
+        {
+            typeof(ArgumentOutOfRangeException),
+            new ObjectResult(new { Message = "An argument was out of range", StatusCode = 400 })
+            {
+                StatusCode = (int)HttpStatusCode.BadRequest
+            }
+        },
+        {
+            typeof(InvalidCredentialException),
+            new ObjectResult(new { Message = "Invalid credentials", StatusCode = 401 })
+            {
+                StatusCode = (int)HttpStatusCode.Unauthorized
+            }
+        },
+        {
+            typeof(UnauthorizedAccessException),
+            new ObjectResult(new { Message = "Unauthorized access", StatusCode = 401 })
+            {
+                StatusCode = (int)HttpStatusCode.Unauthorized
             }
         }
     };
