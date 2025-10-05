@@ -55,10 +55,7 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
 
         List<VisitaResponse> resp = visitas.ConvertAll(v => new VisitaResponse
         {
-            Id = v.Id,
-            UsuarioId = v.UsuarioId,
-            AtraccionId = v.AtraccionId,
-            FechaVisita = v.FechaVisita
+            Id = v.Id, UsuarioId = v.UsuarioId, AtraccionId = v.AtraccionId, FechaVisita = v.FechaVisita
         });
 
         return Ok(resp);

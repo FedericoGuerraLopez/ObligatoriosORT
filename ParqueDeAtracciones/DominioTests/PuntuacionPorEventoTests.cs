@@ -5,13 +5,20 @@ namespace DominioTests;
 [TestClass]
 public class PuntuacionPorEventoTests
 {
-    private Atraccion? _atraccion;
     private int _aforoActual;
+    private Atraccion? _atraccionEnEvento;
+    private Atraccion? _atraccionFueraDeEvento;
     private int _cantidadIncidencias;
     private int _capacidadMaxima;
     private string? _descripcion;
     private int _edadMinima;
+    private EventoTematico? _eventoHoy;
+    private EventoTematico? _eventoOtroDia;
+    private DateTime _hoy;
     private string? _nombreAtraccion;
+    private Ticket? _ticketEventoHoy;
+    private Ticket? _ticketEventoOtroDia;
+    private Ticket? _ticketGeneral;
     private string? _tipoMontana;
     private Usuario? _usuario;
 
@@ -25,9 +32,34 @@ public class PuntuacionPorEventoTests
         _aforoActual = 5;
         _descripcion = "Montaña rusa de minecraft";
         _cantidadIncidencias = 0;
+        _hoy = DateTime.Today;
 
-        _atraccion = new Atraccion(_nombreAtraccion, _tipoMontana, _edadMinima, _aforoActual, _capacidadMaxima,
-            _descripcion, _cantidadIncidencias);
+        _eventoHoy = new EventoTematico("Halloween Terror", _hoy, 100, 500);
+        _atraccionEnEvento = new Atraccion("Cucarachas", "Espectaculo", 12, 15, 50, "Terror extremo", 0);
+        _eventoHoy.AgregarAtraccion(_atraccionEnEvento);
+
+        _eventoOtroDia = new EventoTematico(
+            "Navidad Mágica",
+            _hoy.AddDays(30),
+            150,
+            300);
+
+        var atraccionEvento2 = new Atraccion(
+            "Goku vs Alien X en persona",
+            "Simulador",
+            5,
+            10,
+            25,
+            "Esta el omnitrix te juro",
+            0);
+        _eventoOtroDia.AgregarAtraccion(atraccionEvento2);
+
+        _atraccionFueraDeEvento = new Atraccion(_nombreAtraccion, _tipoMontana, _edadMinima, _aforoActual,
+            _capacidadMaxima, _descripcion, _cantidadIncidencias);
+
+        _ticketGeneral = new Ticket("General", _hoy, null);
+        _ticketEventoHoy = new Ticket("Evento Especial", _hoy, _eventoHoy);
+        _ticketEventoOtroDia = new Ticket("Evento Especial", _hoy.AddDays(30), _eventoOtroDia);
 
         _usuario = new Usuario();
     }
@@ -64,7 +96,7 @@ public class PuntuacionPorEventoTests
     {
         var estr = new PuntuacionPorEvento();
 
-        estr.CorrespondeBonificacion(null!, _atraccion!);
+        estr.CorrespondeBonificacion(null!, _atraccionFueraDeEvento!);
     }
 
     [TestMethod]
@@ -80,8 +112,18 @@ public class PuntuacionPorEventoTests
     public void CorrespondeBonificacion_CuandoUsuarioNoTienTickets_RetornaFalse()
     {
         var estr = new PuntuacionPorEvento();
-        var result = estr.CorrespondeBonificacion(_usuario!, _atraccion!);
+        var result = estr.CorrespondeBonificacion(_usuario!, _atraccionFueraDeEvento!);
 
         Assert.IsFalse(result);
+    }
+
+    [TestMethod]
+    public void CorrespondeBonificacion_UsuarioConSoloTicketGeneral_RetornaFalse()
+    {
+        _usuario!.AgregarTicket(_ticketGeneral);
+        var estrategia = new PuntuacionPorEvento();
+        var resultado = estrategia.CorrespondeBonificacion(_usuario!, _atraccionEnEvento!);
+
+        Assert.IsFalse(resultado, "Ticket general no aplica bonificación de evento");
     }
 }
