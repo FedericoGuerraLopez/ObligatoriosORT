@@ -90,4 +90,11 @@ public class PuntuacionPorComboTest
     {
         new PuntuacionPorCombo(100, -5, _atraccionesCombo!);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Ctor_AtraccionesNull_TiraExcepcion()
+    {
+        var estrategia = new PuntuacionPorCombo(100, 15, null);
+    }
 }
