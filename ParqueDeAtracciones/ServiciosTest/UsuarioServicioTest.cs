@@ -304,7 +304,7 @@ public class UsuarioServicioTest
         var usuarioId = Guid.NewGuid();
         var atraccionId = Guid.NewGuid();
         var ahora = new DateTime(2025, 10, 1, 12, 0, 0, DateTimeKind.Utc);
-        _usuario.Tickets = new List<Ticket> { new Ticket("General", ahora.Date, null) };
+        _usuario.Tickets = [new Ticket("General", ahora.Date, null)];
 
         _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
         _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(_usuario);
