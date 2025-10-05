@@ -14,7 +14,7 @@ public class TicketController(ITicketServicio ticketServicio) : ControllerBase
         [FromBody] TicketRequest ticket,
         [FromHeader(Name = "Authorization")] Guid token)
     {
-        Guid qr = ticketServicio.CrearTicketParaUsuarioAutenticado(ticket.ToEntity(), token);
+        Guid qr = ticketServicio.CrearTicketParaUsuarioAutenticado(ticket.ToEntity(), ticket.EventoTematicoId, token);
         return Created(string.Empty, qr);
     }
 
