@@ -112,4 +112,11 @@ public class PuntuacionPorComboTest
     {
         new PuntuacionPorCombo(-100, 5, _atraccionesCombo!);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Ctor_PuntosBonificacionCero_LanzaExcepcion()
+    {
+        new PuntuacionPorCombo(0, 5, _atraccionesCombo!);
+    }
 }
