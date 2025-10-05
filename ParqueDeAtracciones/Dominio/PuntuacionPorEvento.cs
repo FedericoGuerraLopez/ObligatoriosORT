@@ -18,7 +18,7 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
 
     public override int CalcularPuntuacion(Atraccion atraccion, Usuario ususario)
     {
-        throw new NotImplementedException();
+        return 0;
     }
 
     public bool CorrespondeBonificacion(Usuario usuario, Atraccion atraccion)
