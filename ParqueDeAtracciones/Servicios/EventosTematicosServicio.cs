@@ -37,4 +37,18 @@ public class EventosTematicosServicio(IRepoEventoTematico repoEventoTematico) : 
     {
         return repoEventoTematico.ObtenerTodosLosEventosTematicos();
     }
+
+    public void DecrementarAforoEvento(Guid eventoId)
+    {
+        EventoTematico evento = repoEventoTematico.ObtenerEventoTematico(eventoId);
+
+        if(evento.Aforo <= 0)
+        {
+            throw new InvalidOperationException(
+                $"No hay cupos disponibles para el evento '{evento.Nombre}'.");
+        }
+
+        evento.ReducirAforo();
+        repoEventoTematico.DecrementarAforoEvento(eventoId);
+    }
 }
