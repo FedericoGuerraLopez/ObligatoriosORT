@@ -179,4 +179,18 @@ public class PuntuacionPorComboTest
 
         Assert.AreEqual(0, puntos);
     }
+
+    [TestMethod]
+    public void CalcularPuntuacion_VisitasFueraDeLaVentanaDeTiempo_Retorna0()
+    {
+        var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
+        var ahora = DateTime.Now;
+
+        _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-20)));
+        _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion2!.Id, ahora.AddMinutes(-18)));
+
+        var puntos = estrategia.CalcularPuntuacion(_atraccion3!, _usuario!);
+
+        Assert.AreEqual(0, puntos);
+    }
 }

@@ -70,7 +70,9 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
         {
             return 0;
         }
-
-        return 0;
+        else
+        {
+            return 10;
+        }
     }
 }
