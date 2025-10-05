@@ -82,8 +82,7 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
         var ahora = DateTime.Now;
         var ventanaInicio = ahora.AddMinutes(-VentanaMinutos);
 
-        var visitasRecientes = visitante!.Visita!
-            .Where(v => v.FechaVisita >= ventanaInicio && v.FechaVisita <= ahora)
+        var visitasRecientes = visitante.Visita!
             .ToList();
 
         var atraccionesDelComboVisitadas = Atracciones!
