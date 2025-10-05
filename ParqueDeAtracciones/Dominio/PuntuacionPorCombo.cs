@@ -9,6 +9,7 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     public override int CalcularPuntuacion(Atraccion atraccion, Usuario usuario)
     {
         ArgumentNullException.ThrowIfNull(usuario);
+        ArgumentNullException.ThrowIfNull(atraccion);
         return 72;
     }
 
