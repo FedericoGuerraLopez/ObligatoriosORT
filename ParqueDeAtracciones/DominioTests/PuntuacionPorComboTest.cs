@@ -221,4 +221,18 @@ public class PuntuacionPorComboTest
 
         Assert.AreEqual(0, puntos);
     }
+
+    [TestMethod]
+    public void CalcularPuntuacion_ComboEn2Atracciones_FuncionaCorrectamente()
+    {
+        var comboChico = new List<Atraccion> { _atraccion1!, _atraccion2! };
+        var estrategia = new PuntuacionPorCombo(150, 20, comboChico);
+        var ahora = DateTime.Now;
+
+        _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-5)));
+
+        var puntos = estrategia.CalcularPuntuacion(_atraccion2!, _usuario!);
+
+        Assert.AreEqual(150, puntos);
+    }
 }
