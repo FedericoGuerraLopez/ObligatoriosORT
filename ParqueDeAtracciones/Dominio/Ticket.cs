@@ -21,7 +21,7 @@ public class Ticket
         FechaDeVisita = fechaDeVisita;
     }
 
-    public Guid Id { get; private set; }
+    public Guid Id { get; set; }
 
     public string Tipo
     {

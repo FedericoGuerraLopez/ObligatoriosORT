@@ -8,7 +8,8 @@ public class VisitaServicio(
     IRepoVisita repo,
     IFechaHoraServicio fechaHora,
     IRepoUsuario repoUsuario,
-    IRepoAtraccion repoAtraccion)
+    IRepoAtraccion repoAtraccion,
+    IUsuarioServicio usuarioServicio)
     : IVisitaServicio
 {
     public Guid CrearVisita(Guid usuarioId, Guid atraccionId)
@@ -23,7 +24,40 @@ public class VisitaServicio(
             throw new KeyNotFoundException("Atracción no encontrada");
         }
 
+        var atraccion = repoAtraccion.ObtenerAtraccion(atraccionId);
+        var usuario = repoUsuario.ObtenerUsuarioPorID(usuarioId);
+
+        if(atraccion.CantidadIncidencias > 0)
+        {
+            throw new InvalidOperationException("La atracción tiene incidencias activas y no admite ingresos.");
+        }
+
+        if(atraccion.AforoActual >= atraccion.CapacidadMaxima)
+        {
+            throw new InvalidOperationException("Aforo completo: no se permite el ingreso a la atracción.");
+        }
+
         DateTime ahora = fechaHora.ObtenerAhora();
+        var rolVisitante = usuario.Roles
+            .OfType<RolVisitante>()
+            .FirstOrDefault();
+
+        if(rolVisitante != null && rolVisitante.FechaNacimiento != default)
+        {
+            var hoy = fechaHora.ObtenerAhora().Date;
+            var edad = hoy.Year - rolVisitante.FechaNacimiento.Year
+                                - (hoy < rolVisitante.FechaNacimiento.AddYears(hoy.Year -
+                                                                               rolVisitante.FechaNacimiento.Year)
+                                    ? 1
+                                    : 0);
+
+            if(edad < atraccion.EdadMinima)
+            {
+                throw new InvalidOperationException("El visitante no cumple con la edad mínima de la atracción.");
+            }
+        }
+
+        usuarioServicio.TieneTicketValidoParaAtraccion(usuarioId, atraccionId);
 
         var visita = new Visita
         {
@@ -55,5 +89,38 @@ public class VisitaServicio(
         }
 
         return repo.ObtenerPorUsuario(usuarioId);
+    }
+
+    public List<Reporte> ReporteUsoAtracciones(DateTime desde, DateTime hasta)
+    {
+        if(hasta < desde)
+        {
+            throw new ArgumentException("'hasta' no puede ser menor que 'desde'.");
+        }
+
+        List<Visita> visitas = repo.ObtenerEntre(desde, hasta);
+
+        var conteos = visitas
+            .GroupBy(v => v.AtraccionId)
+            .Select(g => new { AtraccionId = g.Key, Cantidad = g.Count() })
+            .OrderByDescending(x => x.Cantidad)
+            .ToList();
+
+        var reportes = new List<Reporte>();
+
+        foreach(var c in conteos)
+        {
+            Atraccion? atr = repoAtraccion.ObtenerAtraccion(c.AtraccionId);
+            var nombre = atr?.Nombre ?? "(Atracción no disponible)";
+
+            reportes.Add(new Reporte
+            {
+                AtraccionId = c.AtraccionId,
+                NombreAtraccion = nombre,
+                CantidadVisitas = c.Cantidad
+            });
+        }
+
+        return reportes;
     }
 }

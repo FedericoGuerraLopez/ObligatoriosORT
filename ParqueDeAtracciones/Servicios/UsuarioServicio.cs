@@ -4,7 +4,7 @@ using Servicios.Interfaces;
 
 namespace Servicios;
 
-public class UsuarioServicio(IRepoUsuario usuarioRepositorio) : IUsuarioServicio
+public class UsuarioServicio(IRepoUsuario usuarioRepositorio, IFechaHoraServicio fechaHora) : IUsuarioServicio
 {
     public Guid CrearUsuario(Usuario usuario)
     {
@@ -56,5 +56,52 @@ public class UsuarioServicio(IRepoUsuario usuarioRepositorio) : IUsuarioServicio
     public List<Usuario> ObtenerUsuarios()
     {
         return usuarioRepositorio.ObtenerUsuarios();
+    }
+
+    public bool TieneTicketValidoParaAtraccion(Guid usuarioId, Guid atraccionId)
+    {
+        if(!usuarioRepositorio.ExisteUsuario(usuarioId))
+        {
+            throw new KeyNotFoundException("Usuario no encontrado");
+        }
+
+        var usuario = usuarioRepositorio.ObtenerUsuarioPorID(usuarioId);
+        var ahora = fechaHora.ObtenerAhora();
+
+        if(usuario.Tickets == null || usuario.Tickets.Count == 0)
+        {
+            throw new InvalidOperationException("El usuario no posee tickets.");
+        }
+
+        foreach(var ticket in usuario.Tickets)
+        {
+            if(ticket.Tipo == "General")
+            {
+                if(ticket.FechaDeVisita == default || ticket.FechaDeVisita.Date == ahora.Date)
+                {
+                    return true;
+                }
+            }
+
+            if(ticket.Tipo == "Evento Especial")
+            {
+                if(ticket.EventoTematico != null)
+                {
+                    var mismaFecha = ticket.EventoTematico.FechaHora.Date == ahora.Date;
+
+                    if(mismaFecha)
+                    {
+                        var incluida = ticket.EventoTematico.Atracciones.Any(a => a.Id == atraccionId);
+
+                        if(incluida)
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+
+        throw new InvalidOperationException("El usuario no posee un ticket válido para esta atracción y fecha.");
     }
 }
