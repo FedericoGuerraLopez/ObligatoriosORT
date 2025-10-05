@@ -62,6 +62,14 @@ public class TicketRequestTest
     [TestMethod]
     public void ToEntity_CuandoEsTicketGeneral_EntoncesRetornaTicketSinEvento()
     {
-        throw new NotImplementedException();
+        var tipo = "General";
+        var fecha = DateTime.Now;
+        var ticketRequest = new TicketRequest(tipo, fecha, null);
+        Ticket ticketDominio = ticketRequest.ToEntity();
+        Assert.IsNotNull(ticketDominio);
+        Assert.IsInstanceOfType(ticketDominio, typeof(Ticket));
+        Assert.AreEqual(tipo, ticketDominio.Tipo);
+        Assert.AreEqual(fecha, ticketDominio.FechaDeVisita);
+        Assert.IsNull(ticketDominio.EventoTematico);
     }
 }
