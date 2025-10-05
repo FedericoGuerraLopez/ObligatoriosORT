@@ -125,4 +125,21 @@ public class EventosTematicosTest
         var evento = new EventoTematico();
         evento.FechaHora = default;
     }
+
+    [TestMethod]
+    public void EventoTematico_CuandoLlamoAReducirAforo_EntoncesElAforoSeReduce()
+    {
+        var evento = new EventoTematico();
+        evento.ReducirAforo();
+        Assert.IsTrue(evento.Aforo == 0);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EventoTematico_CuandoLlamoAReducirAforoSiendoCeroElAforo_EntoncesLanzaExcepcion()
+    {
+        var evento = new EventoTematico();
+        evento.Aforo = 0;
+        evento.ReducirAforo();
+    }
 }

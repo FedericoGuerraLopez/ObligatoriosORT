@@ -7,42 +7,123 @@ namespace ModelTests.RequestTests;
 public class TicketRequestTest
 {
     [TestMethod]
-    public void NuevoTicketRequest_CuandoConstructorNoEsVacio_EntoncesLoCreaCorrectamente()
+    public void ConstructorConParametros_CuandoSeInstancia_EntoncesAsignaCorrectamente()
     {
         var tipo = "General";
-        DateTime fecha = DateTime.Now;
-        var ticket = new TicketRequest(tipo, fecha, null);
-        ticket.Tipo = tipo;
-        ticket.FechaVisita = fecha;
-        ticket.EventoRequest = null;
-        Assert.IsNotNull(ticket);
-        Assert.IsNull(ticket.EventoRequest);
-        Assert.AreEqual(tipo, ticket.Tipo);
-        Assert.AreEqual(fecha, ticket.FechaVisita);
+        var fecha = DateTime.Now;
+        Guid? eventoId = null;
+        var ticketRequest = new TicketRequest(tipo, fecha, eventoId);
+        Assert.IsNotNull(ticketRequest);
+        Assert.AreEqual(tipo, ticketRequest.Tipo);
+        Assert.AreEqual(fecha, ticketRequest.FechaVisita);
+        Assert.IsNull(ticketRequest.EventoTematicoId);
     }
 
     [TestMethod]
-    public void NuevoTicketRequest_CuandoLlamoAlToEntity_EntoncesCreaTicket()
-    {
-        var tipo = "General";
-        DateTime fecha = DateTime.Now;
-        var ticket = new TicketRequest(tipo, fecha, null);
-        Ticket ticketDominio = ticket.ToEntity();
-        Assert.IsInstanceOfType<Ticket>(ticketDominio);
-    }
-
-    [TestMethod]
-    public void ToEntity_CuandoTieneEventoRequest_CreaTicketConEventoTematico()
+    public void ConstructorConParametros_CuandoTieneEventoId_EntoncesAsignaCorrectamente()
     {
         var tipo = "Evento Especial";
-        DateTime fecha = DateTime.Now;
-        var atraccionRequest = new AtraccionRequest("Montaña", "Montaña rusa", "Desc", 50, 12, 0, 0);
-        var eventoRequest = new EventosTematicosRequest("Halloween", DateTime.Now, 100, 50, [atraccionRequest]);
-        var ticketRequest = new TicketRequest(tipo, fecha, eventoRequest);
+        var fecha = DateTime.Now;
+        var eventoId = Guid.NewGuid();
+        var ticketRequest = new TicketRequest(tipo, fecha, eventoId);
+        Assert.IsNotNull(ticketRequest);
+        Assert.AreEqual(tipo, ticketRequest.Tipo);
+        Assert.AreEqual(fecha, ticketRequest.FechaVisita);
+        Assert.AreEqual(eventoId, ticketRequest.EventoTematicoId);
+    }
+
+    [TestMethod]
+    public void PropiedadTipo_CuandoSeModifica_EntoncesActualizaCorrectamente()
+    {
+        var ticketRequest = new TicketRequest("General", DateTime.Now, null);
+        var nuevoTipo = "Evento Especial";
+        ticketRequest.Tipo = nuevoTipo;
+        Assert.AreEqual(nuevoTipo, ticketRequest.Tipo);
+    }
+
+    [TestMethod]
+    public void PropiedadFechaVisita_CuandoSeModifica_EntoncesActualizaCorrectamente()
+    {
+        var ticketRequest = new TicketRequest("General", DateTime.Now, null);
+        var nuevaFecha = DateTime.Now.AddDays(5);
+        ticketRequest.FechaVisita = nuevaFecha;
+        Assert.AreEqual(nuevaFecha, ticketRequest.FechaVisita);
+    }
+
+    [TestMethod]
+    public void PropiedadEventoTematicoId_CuandoSeModifica_EntoncesActualizaCorrectamente()
+    {
+        var ticketRequest = new TicketRequest("General", DateTime.Now, null);
+        var eventoId = Guid.NewGuid();
+        ticketRequest.EventoTematicoId = eventoId;
+        Assert.AreEqual(eventoId, ticketRequest.EventoTematicoId);
+    }
+
+    [TestMethod]
+    public void ToEntity_CuandoEsTicketGeneral_EntoncesRetornaTicketSinEvento()
+    {
+        var tipo = "General";
+        var fecha = DateTime.Now;
+        var ticketRequest = new TicketRequest(tipo, fecha, null);
         Ticket ticketDominio = ticketRequest.ToEntity();
-        Assert.IsInstanceOfType<Ticket>(ticketDominio);
+        Assert.IsNotNull(ticketDominio);
+        Assert.IsInstanceOfType(ticketDominio, typeof(Ticket));
         Assert.AreEqual(tipo, ticketDominio.Tipo);
         Assert.AreEqual(fecha, ticketDominio.FechaDeVisita);
-        Assert.IsNotNull(ticketDominio.EventoTematico);
+        Assert.IsNull(ticketDominio.EventoTematico);
+    }
+
+    [TestMethod]
+    public void ToEntity_CuandoEsTicketEventoEspecial_EntoncesRetornaTicketSinEvento()
+    {
+        var tipo = "Evento Especial";
+        var fecha = DateTime.Now;
+        var eventoId = Guid.NewGuid();
+        var ticketRequest = new TicketRequest(tipo, fecha, eventoId);
+        Ticket ticketDominio = ticketRequest.ToEntity();
+        Assert.IsNotNull(ticketDominio);
+        Assert.IsInstanceOfType(ticketDominio, typeof(Ticket));
+        Assert.AreEqual(tipo, ticketDominio.Tipo);
+        Assert.AreEqual(fecha, ticketDominio.FechaDeVisita);
+        Assert.IsNull(ticketDominio.EventoTematico);
+    }
+
+    [TestMethod]
+    public void ToEntity_CuandoTipoEsGeneral_EntoncesGeneraGuidNuevo()
+    {
+        var ticketRequest1 = new TicketRequest("General", DateTime.Now, null);
+        var ticketRequest2 = new TicketRequest("General", DateTime.Now, null);
+        Ticket ticket1 = ticketRequest1.ToEntity();
+        Ticket ticket2 = ticketRequest2.ToEntity();
+        Assert.AreNotEqual(ticket1.Id, ticket2.Id);
+        Assert.AreNotEqual(Guid.Empty, ticket1.Id);
+        Assert.AreNotEqual(Guid.Empty, ticket2.Id);
+    }
+
+    [TestMethod]
+    public void ToEntity_CuandoSeInvocaMultiplesVeces_EntoncesGeneraDiferentesTickets()
+    {
+        var ticketRequest = new TicketRequest("General", DateTime.Now, null);
+        Ticket ticket1 = ticketRequest.ToEntity();
+        Ticket ticket2 = ticketRequest.ToEntity();
+        Assert.AreNotEqual(ticket1.Id, ticket2.Id);
+        Assert.AreNotSame(ticket1, ticket2);
+    }
+
+    [TestMethod]
+    public void TicketRequest_CuandoEventoIdEsNull_EntoncesEventoTematicoIdEsNull()
+    {
+        var ticketRequest = new TicketRequest("General", DateTime.Now, null);
+        Assert.IsNull(ticketRequest.EventoTematicoId);
+    }
+
+    [TestMethod]
+    public void TicketRequest_CuandoEventoIdNoEsNull_EntoncesEventoTematicoIdTieneValor()
+    {
+        var eventoId = Guid.NewGuid();
+        var ticketRequest = new TicketRequest("Evento Especial", DateTime.Now, eventoId);
+        Assert.IsNotNull(ticketRequest.EventoTematicoId);
+        Assert.IsTrue(ticketRequest.EventoTematicoId.HasValue);
+        Assert.AreEqual(eventoId, ticketRequest.EventoTematicoId.Value);
     }
 }

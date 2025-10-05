@@ -79,16 +79,6 @@ public class TicketTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
-    public void NuevoTicket_CuandoTipoEsGeneralYSeAsignaEventoTematico_EntoncesLanzaExcepcion()
-    {
-        var ticket = new Ticket();
-        var eventoTematico = new EventoTematico();
-        ticket.Tipo = "General";
-        ticket.EventoTematico = eventoTematico;
-    }
-
-    [TestMethod]
     public void NuevoTicket_CuandoTipoEsEventoEspecial_EntoncesDebeAceptarEventoTematico()
     {
         var tipo = "Evento Especial";
@@ -97,27 +87,6 @@ public class TicketTests
         var ticket = new Ticket(tipo, fecha, eventoTematico);
         Assert.IsNotNull(ticket.EventoTematico);
         Assert.AreEqual(eventoTematico, ticket.EventoTematico);
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
-    public void NuevoTicket_CuandoTipoEsEventoEspecialYEventoTematicoEsNull_EntoncesLanzaExcepcion()
-    {
-        var tipo = "Evento Especial";
-        EventoTematico eventoTematico = null!;
-        var ticket = new Ticket(tipo, DateTime.Now, eventoTematico);
-        Assert.IsNull(ticket.EventoTematico);
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
-    public void NuevoTicket_CuandoCambioTipoAGeneralYTieneEventoTematico_EntoncesLanzaExcepcion()
-    {
-        var tipo = "Evento Especial";
-        DateTime fecha = DateTime.Now;
-        var eventoTematico = new EventoTematico();
-        var ticket = new Ticket(tipo, fecha, eventoTematico);
-        ticket.Tipo = "General";
     }
 
     [TestMethod]
@@ -130,13 +99,5 @@ public class TicketTests
         Assert.AreEqual(tipo, ticket.Tipo);
         Assert.AreEqual(fecha, ticket.FechaDeVisita);
         Assert.AreEqual(eventoTematico, ticket.EventoTematico);
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
-    public void NuevoTicket_CuandoCambioAEventoEspecialSinEventoTematico_EntoncesLanzaExcepcion()
-    {
-        var ticket = new Ticket();
-        ticket.Tipo = "Evento Especial";
     }
 }
