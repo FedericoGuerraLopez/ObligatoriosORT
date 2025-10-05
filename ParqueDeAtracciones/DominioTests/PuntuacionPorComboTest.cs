@@ -1,0 +1,67 @@
+using Dominio;
+
+namespace DominioTests;
+
+[TestClass]
+public class PuntuacionPorComboTest
+{
+    private int _aforoActual;
+    private Usuario? _usuario;
+    private Atraccion? _atraccion1;
+    private Atraccion? _atraccion2;
+    private Atraccion? _atraccion3;
+    private Atraccion? _atraccion4;
+    private List<Atraccion>? _atraccionesCombo;
+    private int _cantidadIncidencias;
+    private int _capacidadMaxima;
+    private string? _descripcion;
+    private int _edadMinima;
+    private string? _nombreAtraccion1;
+    private string? _nombreAtraccion2;
+    private string? _nombreAtraccion3;
+    private string? _nombreAtraccion4;
+    private string? _tipoAtraccion1;
+    private string? _tipoAtraccion2;
+    private string? _tipoAtraccion3;
+    private string? _tipoAtraccion4;
+
+    [TestInitialize]
+    public void Inicializar()
+    {
+        _nombreAtraccion1 = "Salton en el End";
+        _nombreAtraccion2 = "Montarse en un ghast";
+        _nombreAtraccion3 = "Matar al ender dragon";
+        _nombreAtraccion4 = "Picar ancient debris";
+        _tipoAtraccion1 = "Montaña Rusa";
+        _tipoAtraccion2 = "Simulador";
+        _tipoAtraccion3 = "Zona interactiva";
+        _tipoAtraccion4 = "Simulador";
+        _edadMinima = 18;
+        _capacidadMaxima = 15;
+        _aforoActual = 5;
+        _descripcion = "cosa epica de minecraft";
+        _cantidadIncidencias = 0;
+
+        _usuario = new Usuario("Juan", "Perez", "juan@test.com", "Password123!");
+
+        _atraccion1 = new Atraccion(_nombreAtraccion1, _tipoAtraccion1, _edadMinima, _aforoActual, _capacidadMaxima, _descripcion, _cantidadIncidencias);
+        _atraccion2 = new Atraccion(_nombreAtraccion2, _tipoAtraccion2, _edadMinima, _aforoActual, _capacidadMaxima, _descripcion, _cantidadIncidencias);
+        _atraccion3 = new Atraccion(_nombreAtraccion3, _tipoAtraccion3, _edadMinima, _aforoActual, _capacidadMaxima, _descripcion, _cantidadIncidencias);
+        _atraccion4 = new Atraccion(_nombreAtraccion4, _tipoAtraccion4, _edadMinima, _aforoActual, _capacidadMaxima, _descripcion, _cantidadIncidencias);
+
+        _atraccionesCombo = new List<Atraccion> { _atraccion1!, _atraccion2!, _atraccion3! };
+    }
+
+    [TestMethod]
+    public void CtorVacio_CreaPuntuacionComboConValoresPorDefecto()
+    {
+        var estrategia = new PuntuacionCombo();
+
+        Assert.IsNotNull(estrategia);
+        Assert.AreEqual("PorCombo", estrategia.Nombre);
+        Assert.AreEqual(15, estrategia.VentanaMinutos);
+        Assert.AreEqual(100, estrategia.Bonificacion);
+        Assert.IsNotNull(estrategia.AtraccionesRequeridas);
+        Assert.AreEqual(0, estrategia.AtraccionesRequeridas.Count);
+    }
+}
