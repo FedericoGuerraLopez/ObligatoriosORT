@@ -103,6 +103,10 @@ public class TicketRequestTest
     [TestMethod]
     public void ToEntity_CuandoSeInvocaMultiplesVeces_EntoncesGeneraDiferentesTickets()
     {
-        throw new NotImplementedException();
+        var ticketRequest = new TicketRequest("General", DateTime.Now, null);
+        Ticket ticket1 = ticketRequest.ToEntity();
+        Ticket ticket2 = ticketRequest.ToEntity();
+        Assert.AreNotEqual(ticket1.Id, ticket2.Id);
+        Assert.AreNotSame(ticket1, ticket2);
     }
 }
