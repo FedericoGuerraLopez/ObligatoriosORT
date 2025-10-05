@@ -76,4 +76,11 @@ public class PuntuacionPorComboTest
         Assert.AreEqual(150, estrategia.VentanaMinutos);
         Assert.AreEqual(3, estrategia.Atracciones.Count);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Ctor_VentanaMinutosCero_LanzaExcepcion()
+    {
+        new PuntuacionPorCombo(0, 100, _atraccionesCombo!);
+    }
 }
