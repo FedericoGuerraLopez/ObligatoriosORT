@@ -31,4 +31,10 @@ public class TicketRequestTest
         Assert.AreEqual(fecha, ticketRequest.FechaVisita);
         Assert.AreEqual(eventoId, ticketRequest.EventoTematicoId);
     }
+
+    [TestMethod]
+    public void PropiedadTipo_CuandoSeModifica_EntoncesActualizaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
