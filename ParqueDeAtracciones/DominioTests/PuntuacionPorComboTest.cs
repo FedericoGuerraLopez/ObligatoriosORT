@@ -83,4 +83,11 @@ public class PuntuacionPorComboTest
     {
         var puntuacionPorCombo = new PuntuacionPorCombo(10, 0, _atraccionesCombo!);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Ctor_VentanaMinutosNegativa_LanzaExcepcion()
+    {
+        new PuntuacionPorCombo(100, -5, _atraccionesCombo!);
+    }
 }

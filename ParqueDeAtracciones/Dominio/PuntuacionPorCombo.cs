@@ -33,7 +33,7 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
         get => _ventanaMinutos;
         set
         {
-            if (value <= 0)
+            if (value == 0)
             {
                 throw new ArgumentException("La ventana de minutos debe ser mayor a 0");
             }
