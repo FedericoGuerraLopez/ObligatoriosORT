@@ -40,4 +40,10 @@ public class TicketRequestTest
         ticketRequest.Tipo = nuevoTipo;
         Assert.AreEqual(nuevoTipo, ticketRequest.Tipo);
     }
+
+    [TestMethod]
+    public void PropiedadFechaVisita_CuandoSeModifica_EntoncesActualizaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
