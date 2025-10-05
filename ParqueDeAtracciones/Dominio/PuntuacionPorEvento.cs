@@ -45,14 +45,9 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
                 continue;
             }
 
-            if (ticket.EventoTematico == null)
-            {
-                return true;
-            }
-
             var evento = ticket.EventoTematico;
 
-            if (evento.Atracciones.Any(a => a.Id == atraccion.Id))
+            if (evento!.Atracciones.Any(a => a.Id == atraccion.Id))
             {
                 return true;
             }
