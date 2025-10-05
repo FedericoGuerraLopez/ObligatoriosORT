@@ -90,4 +90,9 @@ public class VisitaServicio(
 
         return repo.ObtenerPorUsuario(usuarioId);
     }
+
+    public List<Reporte> ReporteUsoAtracciones(DateTime desde, DateTime hasta)
+    {
+        throw new NotImplementedException();
+    }
 }

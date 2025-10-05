@@ -1,15 +1,22 @@
+using Dominio;
+using Microsoft.AspNetCore.Mvc;
+using Moq;
+using ParqueDeAtracciones.WebApi.Controllers;
+using Servicios.Interfaces;
+
 namespace APITest;
+[TestClass]
 
 public class ReporteControllerTest
 {
     private Mock<IVisitaServicio> _visitaServicioMock = null!;
-        private ReportesController _controller = null!;
+        private ReporteController _controller = null!;
 
         [TestInitialize]
         public void Setup()
         {
             _visitaServicioMock = new Mock<IVisitaServicio>(MockBehavior.Strict);
-            _controller = new ReportesController(_visitaServicioMock.Object);
+            _controller = new ReporteController(_visitaServicioMock.Object);
         }
 
         [TestMethod]
@@ -59,5 +66,4 @@ public class ReporteControllerTest
             _visitaServicioMock.Verify(s => s.ReporteUsoAtracciones(desde, hasta), Times.Once);
             _visitaServicioMock.VerifyNoOtherCalls();
         }
-
 }
