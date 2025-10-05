@@ -66,6 +66,10 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     {
         ArgumentNullException.ThrowIfNull(usuario);
         ArgumentNullException.ThrowIfNull(atraccion);
+        if(!Atracciones!.Any(a => a.Id == atraccion.Id))
+        {
+            return 30;
+        }
 
         return 0;
     }
