@@ -10,7 +10,10 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     {
         ArgumentNullException.ThrowIfNull(usuario);
         ArgumentNullException.ThrowIfNull(atraccion);
-        return 72;
+
+        List<Visita> visitasUsuario = new List<Visita>();
+
+        return 0;
     }
 
     public PuntuacionPorCombo(int puntosBonificacion = 120, int ventanaMinutos = 15, List<Atraccion>? atracciones = null)
