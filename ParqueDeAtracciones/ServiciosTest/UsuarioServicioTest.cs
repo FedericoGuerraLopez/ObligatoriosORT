@@ -211,4 +211,110 @@ public class UsuarioServicioTest
         _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(usuarioId), Times.Once);
         _fechaHoraMock.Verify(f => f.ObtenerAhora(), Times.Once);
     }
+
+    [TestMethod]
+    public void TieneTicketValidoParaAtraccion_CuandoUsuarioNoExiste_EntoncesLanzaKeyNotFound()
+    {
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(false);
+
+        Assert.ThrowsException<KeyNotFoundException>(() =>
+            _usuarioServicio.TieneTicketValidoParaAtraccion(usuarioId, atraccionId));
+
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(It.IsAny<Guid>()), Times.Never);
+        _fechaHoraMock.Verify(f => f.ObtenerAhora(), Times.Never);
+    }
+
+    [TestMethod]
+    public void TieneTicketValidoParaAtraccion_CuandoTicketGeneralHoy_EntoncesDevuelveTrue()
+    {
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+        var ahora = new DateTime(2025, 10, 1, 12, 0, 0, DateTimeKind.Utc);
+
+        _usuario.Tickets = [new Ticket("General", ahora.Date, null)];
+
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(_usuario);
+        _fechaHoraMock.Setup(f => f.ObtenerAhora()).Returns(ahora);
+
+        var result = _usuarioServicio.TieneTicketValidoParaAtraccion(usuarioId, atraccionId);
+
+        Assert.IsTrue(result);
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(usuarioId), Times.Once);
+        _fechaHoraMock.Verify(f => f.ObtenerAhora(), Times.Once);
+    }
+
+    [TestMethod]
+    public void TieneTicketValidoParaAtraccion_CuandoTicketGeneralOtraFecha_EntoncesLanzaInvalidOperation()
+    {
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+        var ahora = new DateTime(2025, 10, 1, 12, 0, 0, DateTimeKind.Utc);
+
+        // General con fecha distinta de hoy => no valida; al no haber otros tickets válidos, debe lanzar
+        _usuario.Tickets = [new Ticket("General", ahora.AddDays(1).Date, null)];
+
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(_usuario);
+        _fechaHoraMock.Setup(f => f.ObtenerAhora()).Returns(ahora);
+
+        Assert.ThrowsException<InvalidOperationException>(() =>
+            _usuarioServicio.TieneTicketValidoParaAtraccion(usuarioId, atraccionId));
+
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(usuarioId), Times.Once);
+        _fechaHoraMock.Verify(f => f.ObtenerAhora(), Times.Once);
+    }
+
+    [TestMethod]
+    public void TieneTicketValidoParaAtraccion_CuandoTicketEventoHoyIncluyeAtraccion_EntoncesDevuelveTrue()
+    {
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+        var ahora = new DateTime(2025, 10, 1, 12, 0, 0, DateTimeKind.Utc);
+
+        var evento = new EventoTematico("Noche X", ahora, 100, 0);
+
+        var atrIncluida = new Atraccion();
+        atrIncluida.Id = atraccionId;
+        evento.Atracciones.Add(atrIncluida);
+
+        _usuario.Tickets = [new Ticket("Evento Especial", evento.FechaHora.Date, evento)];
+
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(_usuario);
+        _fechaHoraMock.Setup(f => f.ObtenerAhora()).Returns(ahora);
+
+        var result = _usuarioServicio.TieneTicketValidoParaAtraccion(usuarioId, atraccionId);
+
+        Assert.IsTrue(result);
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(usuarioId), Times.Once);
+        _fechaHoraMock.Verify(f => f.ObtenerAhora(), Times.Once);
+    }
+
+    [TestMethod]
+    public void TieneTicketValidoParaAtraccion_CuandoTicketGeneralConFechaDeHoy_EntoncesDevuelveTrue()
+    {
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+        var ahora = new DateTime(2025, 10, 1, 12, 0, 0, DateTimeKind.Utc);
+        _usuario.Tickets = new List<Ticket> { new Ticket("General", ahora.Date, null) };
+
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(_usuario);
+        _fechaHoraMock.Setup(f => f.ObtenerAhora()).Returns(ahora);
+
+        var result = _usuarioServicio.TieneTicketValidoParaAtraccion(usuarioId, atraccionId);
+
+        Assert.IsTrue(result);
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(usuarioId), Times.Once);
+        _fechaHoraMock.Verify(f => f.ObtenerAhora(), Times.Once);
+    }
 }
