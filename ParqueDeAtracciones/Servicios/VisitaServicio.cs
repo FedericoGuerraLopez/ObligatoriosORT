@@ -27,7 +27,7 @@ public class VisitaServicio(
         Atraccion? atraccion = repoAtraccion.ObtenerAtraccion(atraccionId);
         Usuario usuario = repoUsuario.ObtenerUsuarioPorID(usuarioId);
 
-        if(atraccion.CantidadIncidencias > 0)
+        if(atraccion!.CantidadIncidencias > 0)
         {
             throw new InvalidOperationException("La atracción tiene incidencias activas y no admite ingresos.");
         }

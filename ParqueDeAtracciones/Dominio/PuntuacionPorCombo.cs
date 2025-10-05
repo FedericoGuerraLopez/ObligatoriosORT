@@ -23,7 +23,7 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     public int PuntosBonificacion
     {
         get => _puntosBonificacion;
-        set
+        private set
         {
             if(value <= 0)
             {
@@ -37,7 +37,7 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     public List<Atraccion>? Atracciones
     {
         get => _atracciones;
-        set
+        private set
         {
             if(value == null || value.Count == 0)
             {
@@ -51,7 +51,7 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     public int VentanaMinutos
     {
         get => _ventanaMinutos;
-        set
+        private set
         {
             if(value <= 0)
             {
@@ -66,8 +66,6 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     {
         ArgumentNullException.ThrowIfNull(usuario);
         ArgumentNullException.ThrowIfNull(atraccion);
-
-        List<Visita> visitasUsuario = new List<Visita>();
 
         return 0;
     }
