@@ -8,4 +8,6 @@ public interface IRepoVisita
     public Visita ObtenerPorId(Guid id);
 
     public List<Visita> ObtenerPorUsuario(Guid usuarioId);
+
+    List<Visita> ObtenerEntre(DateTime desde, DateTime hasta);
 }

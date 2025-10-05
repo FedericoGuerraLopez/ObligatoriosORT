@@ -30,4 +30,9 @@ public class RepoVisita(ContextoSQL ctx) : IRepoVisita
             .OrderBy(v => v.FechaVisita)
             .ToList();
     }
+
+    public List<Visita> ObtenerEntre(DateTime desde, DateTime hasta)
+    {
+        throw new NotImplementedException();
+    }
 }
