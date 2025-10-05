@@ -21,7 +21,7 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
         ArgumentNullException.ThrowIfNull(usuario);
         ArgumentNullException.ThrowIfNull(atraccion);
 
-        var puntosRetornar = 0;
+        var puntosRetornar = PuntosBase;
         if(CorrespondeBonificacion(usuario, atraccion))
         {
             puntosRetornar = (int)Math.Round(PuntosBase * Multiplicador);

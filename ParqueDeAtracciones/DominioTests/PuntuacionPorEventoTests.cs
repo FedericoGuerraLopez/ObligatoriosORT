@@ -253,7 +253,6 @@ public class PuntuacionPorEventoTests
     [TestMethod]
     public void CalcularPuntuacion_ConValoresPersonalizadosNoCorrespondeBonificacionTrue_RetornaValorCorrecto()
     {
-        _usuario!.AgregarTicket(_ticketEventoHoy);
         var estrategia = new PuntuacionPorEvento(2, 100);
 
         var puntos = estrategia.CalcularPuntuacion(_atraccionEnEvento!, _usuario!);
