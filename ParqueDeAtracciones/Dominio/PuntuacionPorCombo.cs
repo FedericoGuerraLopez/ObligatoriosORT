@@ -67,6 +67,6 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
         ArgumentNullException.ThrowIfNull(usuario);
         ArgumentNullException.ThrowIfNull(atraccion);
 
-        return 0;
+        return 2;
     }
 }
