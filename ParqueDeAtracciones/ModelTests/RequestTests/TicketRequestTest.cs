@@ -91,6 +91,12 @@ public class TicketRequestTest
     [TestMethod]
     public void ToEntity_CuandoTipoEsGeneral_EntoncesGeneraGuidNuevo()
     {
-        throw new NotImplementedException();
+        var ticketRequest1 = new TicketRequest("General", DateTime.Now, null);
+        var ticketRequest2 = new TicketRequest("General", DateTime.Now, null);
+        Ticket ticket1 = ticketRequest1.ToEntity();
+        Ticket ticket2 = ticketRequest2.ToEntity();
+        Assert.AreNotEqual(ticket1.Id, ticket2.Id);
+        Assert.AreNotEqual(Guid.Empty, ticket1.Id);
+        Assert.AreNotEqual(Guid.Empty, ticket2.Id);
     }
 }
