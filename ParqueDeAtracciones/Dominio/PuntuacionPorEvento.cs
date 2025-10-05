@@ -16,8 +16,9 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
     public int PuntosBase { get; private set; } = 50;
     public double Multiplicador { get; private set; } = 2.0;
 
-    public override int CalcularPuntuacion(Atraccion atraccion, Usuario ususario)
+    public override int CalcularPuntuacion(Atraccion atraccion, Usuario usuario)
     {
+        ArgumentNullException.ThrowIfNull(usuario);
         return 0;
     }
 
