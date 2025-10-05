@@ -66,12 +66,18 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     {
         ArgumentNullException.ThrowIfNull(usuario);
         ArgumentNullException.ThrowIfNull(atraccion);
+
         if(!Atracciones!.Any(a => a.Id == atraccion.Id))
         {
             return 0;
         }
 
         var visitante = usuario.Roles.OfType<RolVisitante>().FirstOrDefault();
+
+        if(visitante == null)
+        {
+            throw new ArgumentException("El usuario debe ser visitante");
+        }
 
         var ahora = DateTime.Now;
         var ventanaInicio = ahora.AddMinutes(-VentanaMinutos);

@@ -202,7 +202,7 @@ public class PuntuacionPorComboTest
     public void CalcularPuntuacion_ElUsuarioNoEsVisitante_TiraExcepcion()
     {
         var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
-        var puntos = estrategia.CalcularPuntuacion(_atraccion3!, _usuario!);
+        var puntos = estrategia.CalcularPuntuacion(_atraccion3!, _usuarioNoVisitante!);
     }
 
     [TestMethod]
