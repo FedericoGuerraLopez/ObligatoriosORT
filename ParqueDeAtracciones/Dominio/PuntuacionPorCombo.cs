@@ -33,7 +33,7 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
         get => _atracciones;
         set
         {
-            if (value == null)
+            if (value == null || value.Count == 0)
             {
                 throw new ArgumentException("Debe haber alguna atracción necesaria");
             }
