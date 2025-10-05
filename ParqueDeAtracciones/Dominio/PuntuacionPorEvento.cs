@@ -35,10 +35,16 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
 
         foreach (var ticket in usuario.Tickets)
         {
-            // Solo considerar tickets de tipo "Evento Especial"
             if (ticket.Tipo != "Evento Especial")
             {
                 continue;
+            }
+
+            var evento = ticket.EventoTematico;
+
+            if (evento.Atracciones.Any(a => a.Id == atraccion.Id))
+            {
+                return true;
             }
         }
 
