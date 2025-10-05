@@ -49,4 +49,10 @@ public class TicketRequestTest
         ticketRequest.FechaVisita = nuevaFecha;
         Assert.AreEqual(nuevaFecha, ticketRequest.FechaVisita);
     }
+
+    [TestMethod]
+    public void PropiedadEventoTematicoId_CuandoSeModifica_EntoncesActualizaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
