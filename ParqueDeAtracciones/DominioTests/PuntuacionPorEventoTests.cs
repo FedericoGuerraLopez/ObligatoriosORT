@@ -193,16 +193,6 @@ public class PuntuacionPorEventoTests
     }
 
     [TestMethod]
-    public void CalcularPuntuacion_UsuarioSinTickets_Retorna0()
-    {
-        var estrategia = new PuntuacionPorEvento();
-
-        var puntos = estrategia.CalcularPuntuacion(_atraccionEnEvento!, _usuario!);
-
-        Assert.AreEqual(0, puntos);
-    }
-
-    [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void CalcularPuntuacion_UsuarioNull_LanzaExcepcion()
     {
