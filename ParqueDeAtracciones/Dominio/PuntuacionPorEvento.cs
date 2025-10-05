@@ -37,7 +37,7 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
         {
             if (ticket.Tipo != "Evento Especial")
             {
-                continue;
+                return false;
             }
 
             var evento = ticket.EventoTematico;

@@ -136,4 +136,14 @@ public class PuntuacionPorEventoTests
 
         Assert.IsTrue(resultado);
     }
+
+    [TestMethod]
+    public void CorrespondeBonificacion_TicketEventoHoyConAtraccionFueraDelEvento_RetornaFalse()
+    {
+        _usuario!.AgregarTicket(_ticketEventoHoy);
+        var estrategia = new PuntuacionPorEvento();
+        var resultado = estrategia.CorrespondeBonificacion(_usuario!, _atraccionFueraDeEvento!);
+
+        Assert.IsFalse(resultado, "La atracción no está en el evento");
+    }
 }
