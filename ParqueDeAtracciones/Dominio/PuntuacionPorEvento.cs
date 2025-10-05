@@ -24,7 +24,7 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
         var puntosRetornar = 0;
         if(CorrespondeBonificacion(usuario, atraccion))
         {
-            puntosRetornar = (int)Math.Round(PuntosBase * Multiplicador);
+            puntosRetornar = (int)Math.Round(50 * 2.0);
         }
 
         return 50;
