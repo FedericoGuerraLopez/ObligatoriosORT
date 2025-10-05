@@ -113,6 +113,7 @@ public class TicketRequestTest
     [TestMethod]
     public void TicketRequest_CuandoEventoIdEsNull_EntoncesEventoTematicoIdEsNull()
     {
-        throw new NotImplementedException();
+        var ticketRequest = new TicketRequest("General", DateTime.Now, null);
+        Assert.IsNull(ticketRequest.EventoTematicoId);
     }
 }
