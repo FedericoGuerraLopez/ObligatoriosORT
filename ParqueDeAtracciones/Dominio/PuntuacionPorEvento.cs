@@ -21,7 +21,7 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
         throw new NotImplementedException();
     }
 
-    public bool EsParteDeEvento(Usuario usuario, Atraccion atraccion)
+    public bool CorrespondeBonificacion(Usuario usuario, Atraccion atraccion)
     {
         ArgumentNullException.ThrowIfNull(usuario);
         ArgumentNullException.ThrowIfNull(atraccion);

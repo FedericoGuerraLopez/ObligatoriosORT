@@ -5,8 +5,8 @@ namespace DominioTests;
 [TestClass]
 public class PuntuacionPorEventoTests
 {
-    private int _aforoActual;
     private Atraccion? _atraccion;
+    private int _aforoActual;
     private int _cantidadIncidencias;
     private int _capacidadMaxima;
     private string? _descripcion;
@@ -60,27 +60,27 @@ public class PuntuacionPorEventoTests
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
-    public void EsParteDeEvento_CuandoUsuarioEsNull_TiraExcepcion()
+    public void CorrespondeBonificacion_CuandoUsuarioEsNull_TiraExcepcion()
     {
         var estr = new PuntuacionPorEvento();
 
-        estr.EsParteDeEvento(null!, _atraccion!);
+        estr.CorrespondeBonificacion(null!, _atraccion!);
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
-    public void EsParteDeEvento_CuandoAtraccionEsNull_TiraExcepcion()
+    public void CorrespondeBonificacion_CuandoAtraccionEsNull_TiraExcepcion()
     {
         var estr = new PuntuacionPorEvento();
 
-        estr.EsParteDeEvento(_usuario!, null!);
+        estr.CorrespondeBonificacion(_usuario!, null!);
     }
 
     [TestMethod]
-    public void EsParteDeEvento_CuandoUsuarioNoTienTickets_RetornaFalse()
+    public void CorrespondeBonificacion_CuandoUsuarioNoTienTickets_RetornaFalse()
     {
         var estr = new PuntuacionPorEvento();
-        var result = estr.EsParteDeEvento(_usuario!, _atraccion!);
+        var result = estr.CorrespondeBonificacion(_usuario!, _atraccion!);
 
         Assert.IsFalse(result);
     }
