@@ -87,4 +87,10 @@ public class TicketRequestTest
         Assert.AreEqual(fecha, ticketDominio.FechaDeVisita);
         Assert.IsNull(ticketDominio.EventoTematico);
     }
+
+    [TestMethod]
+    public void ToEntity_CuandoTipoEsGeneral_EntoncesGeneraGuidNuevo()
+    {
+        throw new NotImplementedException();
+    }
 }
