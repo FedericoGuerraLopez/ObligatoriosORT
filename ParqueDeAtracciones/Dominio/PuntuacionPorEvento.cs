@@ -42,7 +42,7 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
 
             if (ticket.FechaDeVisita.Date != hoy)
             {
-                return true;
+                return false;
             }
 
             if (ticket.EventoTematico == null)
