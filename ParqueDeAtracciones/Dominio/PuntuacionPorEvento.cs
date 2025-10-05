@@ -19,6 +19,7 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
     public override int CalcularPuntuacion(Atraccion atraccion, Usuario usuario)
     {
         ArgumentNullException.ThrowIfNull(usuario);
+        ArgumentNullException.ThrowIfNull(atraccion);
         return 0;
     }
 
