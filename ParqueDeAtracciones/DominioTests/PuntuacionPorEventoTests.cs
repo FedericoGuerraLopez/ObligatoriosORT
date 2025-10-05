@@ -217,4 +217,15 @@ public class PuntuacionPorEventoTests
         var estrategia = new PuntuacionPorEvento();
         estrategia.CalcularPuntuacion(null!, _usuario!);
     }
+
+    [TestMethod]
+    public void CalcularPuntuacion_CorrespondeBonificacionTrue_RetornaPuntosBasePorMultiplicador()
+    {
+        _usuario!.AgregarTicket(_ticketEventoHoy);
+        var estrategia = new PuntuacionPorEvento();
+
+        var puntos = estrategia.CalcularPuntuacion(_atraccionEnEvento!, _usuario!);
+
+        Assert.AreEqual(50, puntos);
+    }
 }
