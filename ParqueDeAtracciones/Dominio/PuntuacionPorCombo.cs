@@ -92,7 +92,7 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
 
         if(atraccionesDelComboVisitadas == Atracciones!.Count - 1)
         {
-            return PuntosBonificacion-1;
+            return PuntosBonificacion;
         }
 
         return 0;
