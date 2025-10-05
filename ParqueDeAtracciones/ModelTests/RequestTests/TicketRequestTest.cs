@@ -22,6 +22,13 @@ public class TicketRequestTest
     [TestMethod]
     public void ConstructorConParametros_CuandoTieneEventoId_EntoncesAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        var tipo = "Evento Especial";
+        var fecha = DateTime.Now;
+        var eventoId = Guid.NewGuid();
+        var ticketRequest = new TicketRequest(tipo, fecha, eventoId);
+        Assert.IsNotNull(ticketRequest);
+        Assert.AreEqual(tipo, ticketRequest.Tipo);
+        Assert.AreEqual(fecha, ticketRequest.FechaVisita);
+        Assert.AreEqual(eventoId, ticketRequest.EventoTematicoId);
     }
 }
