@@ -106,4 +106,96 @@ public class RepoVisitaTest
         Assert.IsTrue(lista.Any(v => v.Id == v2.Id));
         Assert.IsFalse(lista.Any(v => v.Id == v3.Id));
     }
+
+    [TestMethod]
+    public void ObtenerEntre_CuandoHayVisitasEnElRango_DevuelveSoloLasDelRango()
+    {
+        // Arrange
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+
+        var visitas = new List<Visita>
+        {
+            new()
+            {
+                Id = Guid.NewGuid(),
+                UsuarioId = usuarioId,
+                AtraccionId = atraccionId,
+                FechaVisita = new DateTime(2025, 01, 01)
+            },
+            new()
+            {
+                Id = Guid.NewGuid(),
+                UsuarioId = usuarioId,
+                AtraccionId = atraccionId,
+                FechaVisita = new DateTime(2025, 01, 05)
+            },
+            new()
+            {
+                Id = Guid.NewGuid(),
+                UsuarioId = usuarioId,
+                AtraccionId = atraccionId,
+                FechaVisita = new DateTime(2025, 02, 01)
+            }
+        };
+
+        _contexto.Visitas.AddRange(visitas);
+        _contexto.SaveChanges();
+
+        var desde = new DateTime(2025, 01, 01);
+        var hasta = new DateTime(2025, 01, 31);
+
+        // Act
+        List<Visita> result = _repoVisita.ObtenerEntre(desde, hasta);
+
+        // Assert
+        Assert.IsNotNull(result);
+        Assert.AreEqual(2, result.Count, "Deben devolverse solo las visitas dentro del rango.");
+        Assert.IsTrue(result.All(v => v.FechaVisita >= desde && v.FechaVisita <= hasta));
+    }
+
+    [TestMethod]
+    public void ObtenerEntre_CuandoNoHayVisitasEnElRango_DevuelveListaVacia()
+    {
+        // Arrange
+        var visitas = new List<Visita>
+        {
+            new() { Id = Guid.NewGuid(), FechaVisita = new DateTime(2024, 12, 31) },
+            new() { Id = Guid.NewGuid(), FechaVisita = new DateTime(2025, 02, 02) }
+        };
+
+        _contexto.Visitas.AddRange(visitas);
+        _contexto.SaveChanges();
+
+        var desde = new DateTime(2025, 01, 01);
+        var hasta = new DateTime(2025, 01, 31);
+
+        // Act
+        List<Visita> result = _repoVisita.ObtenerEntre(desde, hasta);
+
+        // Assert
+        Assert.IsNotNull(result);
+        Assert.AreEqual(0, result.Count, "Debe devolver lista vacía si no hay visitas en el rango.");
+    }
+
+    [TestMethod]
+    public void ObtenerEntre_CuandoFechasCoincidenExactamenteConVisita_DevuelveLasCoincidentes()
+    {
+        // Arrange
+        var fechaExacta = new DateTime(2025, 03, 15);
+        var visitaExacta = new Visita { Id = Guid.NewGuid(), FechaVisita = fechaExacta };
+
+        _contexto.Visitas.Add(visitaExacta);
+        _contexto.SaveChanges();
+
+        var desde = new DateTime(2025, 03, 15);
+        var hasta = new DateTime(2025, 03, 15);
+
+        // Act
+        List<Visita> result = _repoVisita.ObtenerEntre(desde, hasta);
+
+        // Assert
+        Assert.AreEqual(1, result.Count, "Debe incluir la visita que cae exactamente en los límites del rango.");
+        Assert.AreEqual(fechaExacta, result.First().FechaVisita);
+    }
 }

@@ -68,6 +68,6 @@ public class RepoAtraccion(ContextoSQL context) : IRepoAtraccion
 
     public bool ExisteAtraccion(Guid idAtraccion)
     {
-        throw new NotImplementedException();
+        return QueryableExtensions.AsNoTracking(context.Set<Atraccion>()).Any(a => a.Id == idAtraccion);
     }
 }

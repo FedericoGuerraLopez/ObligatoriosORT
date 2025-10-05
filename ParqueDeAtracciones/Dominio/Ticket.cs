@@ -2,7 +2,6 @@ namespace Dominio;
 
 public class Ticket
 {
-    private EventoTematico? _eventoTematico;
     private DateTime _fechaDeVisita;
     private string? _tipo;
 
@@ -11,7 +10,7 @@ public class Ticket
         Id = Guid.NewGuid();
         _tipo = "General";
         _fechaDeVisita = DateTime.Now;
-        _eventoTematico = null;
+        EventoTematico = null;
     }
 
     public Ticket(string? tipo, DateTime fechaDeVisita, EventoTematico? eventoTematico)
@@ -22,7 +21,7 @@ public class Ticket
         FechaDeVisita = fechaDeVisita;
     }
 
-    public Guid Id { get; private set; }
+    public Guid Id { get; set; }
 
     public string Tipo
     {
@@ -38,18 +37,6 @@ public class Ticket
             if(!tiposPosibles.Contains(value))
             {
                 throw new ArgumentException("El tipo no puede ser uno distinto a: General o Evento Especial");
-            }
-
-            if(value == "Evento Especial" && _eventoTematico == null)
-            {
-                throw new InvalidOperationException(
-                    "Debe asignar un EventoTematico antes de cambiar el tipo a Evento Especial");
-            }
-
-            if(value == "General" && _eventoTematico != null)
-            {
-                throw new InvalidOperationException(
-                    "Un ticket de tipo General no puede tener un EventoTematico asignado");
             }
 
             _tipo = value;
@@ -70,17 +57,5 @@ public class Ticket
         }
     }
 
-    public EventoTematico? EventoTematico
-    {
-        get => _eventoTematico;
-        set =>
-            _eventoTematico = _tipo switch
-            {
-                "General" when value != null => throw new InvalidOperationException(
-                    "Un ticket de tipo General no puede tener un EventoTematico asignado"),
-                "Evento Especial" when value == null => throw new InvalidOperationException(
-                    "Un ticket de tipo Evento Especial debe tener un EventoTematico asignado"),
-                _ => value
-            };
-    }
+    public EventoTematico? EventoTematico { get; set; }
 }

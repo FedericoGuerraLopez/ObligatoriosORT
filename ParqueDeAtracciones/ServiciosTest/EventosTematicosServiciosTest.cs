@@ -93,4 +93,14 @@ public class EventosTematicosServiciosTest
         _eventosTematicosMock.Verify(r => r.NombreEnUso(_eventosTematico.Nombre), Times.Once);
         _eventosTematicosMock.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    public void DecrementarAforoEvento_CuandoEventoTieneAforo_EntoncesDecrementaCorrectamente()
+    {
+        Guid id = _eventosTematico.Id;
+        _eventosTematicosMock.Setup(r => r.DecrementarAforoEvento(id));
+        _eventosTematicosMock.Setup(r => r.ObtenerEventoTematico(id)).Returns(_eventosTematico);
+        _eventosTematicosServicio.DecrementarAforoEvento(id);
+        Assert.AreEqual(0, _eventosTematico.Aforo);
+    }
 }

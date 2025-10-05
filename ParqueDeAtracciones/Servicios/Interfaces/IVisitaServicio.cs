@@ -8,4 +8,6 @@ public interface IVisitaServicio
     public Visita ObtenerVisita(Guid id);
 
     public List<Visita> ObtenerVisitasPorUsuario(Guid usuarioId);
+
+    public List<Reporte> ReporteUsoAtracciones(DateTime desde, DateTime hasta);
 }
