@@ -61,10 +61,7 @@ public class VisitaServicio(
 
         var visita = new Visita
         {
-            Id = Guid.NewGuid(),
-            UsuarioId = usuarioId,
-            AtraccionId = atraccionId,
-            FechaVisita = ahora
+            Id = Guid.NewGuid(), UsuarioId = usuarioId, AtraccionId = atraccionId, FechaVisita = ahora
         };
 
         return repo.Crear(visita);
