@@ -71,6 +71,24 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
             return 0;
         }
 
+        var visitante = usuario.Roles.OfType<RolVisitante>().FirstOrDefault();
+
+        var ahora = DateTime.Now;
+        var ventanaInicio = ahora.AddMinutes(-VentanaMinutos);
+
+        var visitasRecientes = visitante!.Visita!
+            .Where(v => v.FechaVisita >= ventanaInicio && v.FechaVisita <= ahora)
+            .ToList();
+
+        var atraccionesDelComboVisitadas = Atracciones!
+            .Where(a => a.Id != atraccion.Id)
+            .Count(a => visitasRecientes.Any(v => v.AtraccionId == a.Id));
+
+        if(atraccionesDelComboVisitadas == Atracciones!.Count - 1)
+        {
+            return PuntosBonificacion;
+        }
+
         return 0;
     }
 }
