@@ -27,7 +27,7 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
         get => _puntosBonificacion;
         set
         {
-            if (value < 0)
+            if (value <= 0)
             {
                 throw new ArgumentException("Los puntos de bonificacion deben ser mayor a 0");
             }
