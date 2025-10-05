@@ -1,6 +1,7 @@
 using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
+using Modelos.Response;
 using Moq;
 using ParqueDeAtracciones.WebApi.Controllers;
 using Servicios.Interfaces;
@@ -11,11 +12,11 @@ namespace APITest;
 public class TicketControllerTest
 {
     private Ticket _ticket = null!;
-    private Guid _token;
     private TicketController _ticketController = null!;
-    private TicketRequest _ticketRequestGeneral = null!;
     private TicketRequest _ticketRequestEventoEspecial = null!;
+    private TicketRequest _ticketRequestGeneral = null!;
     private Mock<ITicketServicio> _ticketServicioMock = null!;
+    private Guid _token;
 
     [TestInitialize]
     public void OnTestInitialize()
@@ -32,31 +33,44 @@ public class TicketControllerTest
     public void CrearTicket_CuandoEsTicketGeneral_EntoncesRetornaCreated()
     {
         var qrEsperado = Guid.NewGuid();
-        _ticketServicioMock.Setup(s => s.CrearTicketParaUsuarioAutenticado(It.IsAny<Ticket>(), null, _token)).Returns(qrEsperado);
+        _ticketServicioMock.Setup(s => s.CrearTicketParaUsuarioAutenticado(It.IsAny<Ticket>(), null, _token))
+            .Returns(qrEsperado);
         IActionResult resultado = _ticketController.CrearTicket(_ticketRequestGeneral, _token);
         Assert.IsInstanceOfType(resultado, typeof(CreatedResult));
         Assert.AreEqual(qrEsperado, ((CreatedResult)resultado).Value);
-        _ticketServicioMock.Verify(s => s.CrearTicketParaUsuarioAutenticado(It.IsAny<Ticket>(), null, _token), Times.Once);
+        _ticketServicioMock.Verify(s => s.CrearTicketParaUsuarioAutenticado(It.IsAny<Ticket>(), null, _token),
+            Times.Once);
     }
 
     [TestMethod]
     public void CrearTicket_CuandoEsTicketEventoEspecial_EntoncesRetornaCreated()
     {
         var qrEsperado = Guid.NewGuid();
-        _ticketServicioMock.Setup(s => s.CrearTicketParaUsuarioAutenticado(It.IsAny<Ticket>(), _ticketRequestEventoEspecial.EventoTematicoId, _token)).Returns(qrEsperado);
+        _ticketServicioMock
+            .Setup(s => s.CrearTicketParaUsuarioAutenticado(It.IsAny<Ticket>(),
+                _ticketRequestEventoEspecial.EventoTematicoId, _token)).Returns(qrEsperado);
         IActionResult resultado = _ticketController.CrearTicket(_ticketRequestEventoEspecial, _token);
         Assert.IsInstanceOfType(resultado, typeof(CreatedResult));
         Assert.AreEqual(qrEsperado, ((CreatedResult)resultado).Value);
-        _ticketServicioMock.Verify(s => s.CrearTicketParaUsuarioAutenticado(It.IsAny<Ticket>(), _ticketRequestEventoEspecial.EventoTematicoId, _token), Times.Once);
+        _ticketServicioMock.Verify(
+            s => s.CrearTicketParaUsuarioAutenticado(It.IsAny<Ticket>(), _ticketRequestEventoEspecial.EventoTematicoId,
+                _token), Times.Once);
     }
 
     [TestMethod]
     public void CrearTicket_CuandoSeInvoca_EntoncesLlamaAToEntity()
     {
         var qrEsperado = Guid.NewGuid();
-        _ticketServicioMock.Setup(s => s.CrearTicketParaUsuarioAutenticado(It.Is<Ticket>(t => t.Tipo == _ticketRequestGeneral.Tipo && t.EventoTematico == null), null, _token)).Returns(qrEsperado);
+        _ticketServicioMock
+            .Setup(s => s.CrearTicketParaUsuarioAutenticado(
+                It.Is<Ticket>(t => t.Tipo == _ticketRequestGeneral.Tipo && t.EventoTematico == null), null, _token))
+            .Returns(qrEsperado);
         _ticketController.CrearTicket(_ticketRequestGeneral, _token);
-        _ticketServicioMock.Verify(s => s.CrearTicketParaUsuarioAutenticado(It.Is<Ticket>(t => t.Tipo == _ticketRequestGeneral.Tipo && t.FechaDeVisita == _ticketRequestGeneral.FechaVisita && t.EventoTematico == null), null, _token), Times.Once);
+        _ticketServicioMock.Verify(
+            s => s.CrearTicketParaUsuarioAutenticado(
+                It.Is<Ticket>(t =>
+                    t.Tipo == _ticketRequestGeneral.Tipo && t.FechaDeVisita == _ticketRequestGeneral.FechaVisita &&
+                    t.EventoTematico == null), null, _token), Times.Once);
     }
 
     [TestMethod]
@@ -76,7 +90,8 @@ public class TicketControllerTest
         _ticketServicioMock.Setup(s => s.ModificarTicket(qrTicket, It.IsAny<Ticket>()));
         IActionResult resultado = _ticketController.ModificarTicket(qrTicket, _ticketRequestGeneral);
         Assert.IsInstanceOfType(resultado, typeof(NoContentResult));
-        _ticketServicioMock.Verify(s => s.ModificarTicket(qrTicket, It.Is<Ticket>(t => t.Tipo == _ticketRequestGeneral.Tipo)), Times.Once);
+        _ticketServicioMock.Verify(
+            s => s.ModificarTicket(qrTicket, It.Is<Ticket>(t => t.Tipo == _ticketRequestGeneral.Tipo)), Times.Once);
     }
 
     [TestMethod]
@@ -85,7 +100,11 @@ public class TicketControllerTest
         var qrTicket = Guid.NewGuid();
         _ticketServicioMock.Setup(s => s.ModificarTicket(qrTicket, It.IsAny<Ticket>()));
         _ticketController.ModificarTicket(qrTicket, _ticketRequestGeneral);
-        _ticketServicioMock.Verify(s => s.ModificarTicket(qrTicket, It.Is<Ticket>(t => t.Tipo == _ticketRequestGeneral.Tipo && t.FechaDeVisita == _ticketRequestGeneral.FechaVisita)), Times.Once);
+        _ticketServicioMock.Verify(
+            s => s.ModificarTicket(qrTicket,
+                It.Is<Ticket>(t =>
+                    t.Tipo == _ticketRequestGeneral.Tipo && t.FechaDeVisita == _ticketRequestGeneral.FechaVisita)),
+            Times.Once);
     }
 
     [TestMethod]
@@ -119,7 +138,7 @@ public class TicketControllerTest
         IActionResult resultado = _ticketController.ObtenerTickets();
         Assert.IsInstanceOfType(resultado, typeof(OkObjectResult));
         var okResult = (OkObjectResult)resultado;
-        var lista = okResult.Value as List<Modelos.Response.TicketResponse>;
+        var lista = okResult.Value as List<TicketResponse>;
         Assert.IsNotNull(lista);
         Assert.AreEqual(0, lista.Count);
         _ticketServicioMock.Verify(s => s.ObtenerTickets(), Times.Once);

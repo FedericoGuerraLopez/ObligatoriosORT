@@ -65,15 +65,15 @@ public class UsuarioServicio(IRepoUsuario usuarioRepositorio, IFechaHoraServicio
             throw new KeyNotFoundException("Usuario no encontrado");
         }
 
-        var usuario = usuarioRepositorio.ObtenerUsuarioPorID(usuarioId);
-        var ahora = fechaHora.ObtenerAhora();
+        Usuario usuario = usuarioRepositorio.ObtenerUsuarioPorID(usuarioId);
+        DateTime ahora = fechaHora.ObtenerAhora();
 
         if(usuario.Tickets == null || usuario.Tickets.Count == 0)
         {
             throw new InvalidOperationException("El usuario no posee tickets.");
         }
 
-        foreach(var ticket in usuario.Tickets)
+        foreach(Ticket ticket in usuario.Tickets)
         {
             if(ticket.Tipo == "General")
             {

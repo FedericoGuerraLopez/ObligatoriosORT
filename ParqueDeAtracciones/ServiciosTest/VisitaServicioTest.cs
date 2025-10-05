@@ -179,10 +179,7 @@ public class VisitaServicioTest
         var ahora = new DateTime(2025, 10, 01, 12, 00, 00, DateTimeKind.Utc);
         _fechaMock.Setup(f => f.ObtenerAhora()).Returns(ahora);
 
-        var usuario = new Usuario
-        {
-            Roles = [new RolVisitante { FechaNacimiento = ahora.AddYears(-12).Date }]
-        };
+        var usuario = new Usuario { Roles = [new RolVisitante { FechaNacimiento = ahora.AddYears(-12).Date }] };
 
         var atr = new Atraccion();
         atr.EdadMinima = 12;

@@ -116,9 +116,27 @@ public class RepoVisitaTest
 
         var visitas = new List<Visita>
         {
-            new Visita { Id = Guid.NewGuid(), UsuarioId = usuarioId, AtraccionId = atraccionId, FechaVisita = new DateTime(2025, 01, 01) },
-            new Visita { Id = Guid.NewGuid(), UsuarioId = usuarioId, AtraccionId = atraccionId, FechaVisita = new DateTime(2025, 01, 05) },
-            new Visita { Id = Guid.NewGuid(), UsuarioId = usuarioId, AtraccionId = atraccionId, FechaVisita = new DateTime(2025, 02, 01) }
+            new()
+            {
+                Id = Guid.NewGuid(),
+                UsuarioId = usuarioId,
+                AtraccionId = atraccionId,
+                FechaVisita = new DateTime(2025, 01, 01)
+            },
+            new()
+            {
+                Id = Guid.NewGuid(),
+                UsuarioId = usuarioId,
+                AtraccionId = atraccionId,
+                FechaVisita = new DateTime(2025, 01, 05)
+            },
+            new()
+            {
+                Id = Guid.NewGuid(),
+                UsuarioId = usuarioId,
+                AtraccionId = atraccionId,
+                FechaVisita = new DateTime(2025, 02, 01)
+            }
         };
 
         _contexto.Visitas.AddRange(visitas);
@@ -128,7 +146,7 @@ public class RepoVisitaTest
         var hasta = new DateTime(2025, 01, 31);
 
         // Act
-        var result = _repoVisita.ObtenerEntre(desde, hasta);
+        List<Visita> result = _repoVisita.ObtenerEntre(desde, hasta);
 
         // Assert
         Assert.IsNotNull(result);
@@ -142,8 +160,8 @@ public class RepoVisitaTest
         // Arrange
         var visitas = new List<Visita>
         {
-            new Visita { Id = Guid.NewGuid(), FechaVisita = new DateTime(2024, 12, 31) },
-            new Visita { Id = Guid.NewGuid(), FechaVisita = new DateTime(2025, 02, 02) }
+            new() { Id = Guid.NewGuid(), FechaVisita = new DateTime(2024, 12, 31) },
+            new() { Id = Guid.NewGuid(), FechaVisita = new DateTime(2025, 02, 02) }
         };
 
         _contexto.Visitas.AddRange(visitas);
@@ -153,7 +171,7 @@ public class RepoVisitaTest
         var hasta = new DateTime(2025, 01, 31);
 
         // Act
-        var result = _repoVisita.ObtenerEntre(desde, hasta);
+        List<Visita> result = _repoVisita.ObtenerEntre(desde, hasta);
 
         // Assert
         Assert.IsNotNull(result);
@@ -174,7 +192,7 @@ public class RepoVisitaTest
         var hasta = new DateTime(2025, 03, 15);
 
         // Act
-        var result = _repoVisita.ObtenerEntre(desde, hasta);
+        List<Visita> result = _repoVisita.ObtenerEntre(desde, hasta);
 
         // Assert
         Assert.AreEqual(1, result.Count, "Debe incluir la visita que cae exactamente en los límites del rango.");

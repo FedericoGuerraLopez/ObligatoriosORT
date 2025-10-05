@@ -2,21 +2,12 @@ namespace Dominio;
 
 public class PuntuacionPorCombo : EstrategiaPuntuacion
 {
-    public override string Nombre => "PorCombo";
+    private List<Atraccion>? _atracciones = new();
     private int _puntosBonificacion = 120;
     private int _ventanaMinutos = 15;
-    private List<Atraccion>? _atracciones = new List<Atraccion>();
-    public override int CalcularPuntuacion(Atraccion atraccion, Usuario usuario)
-    {
-        ArgumentNullException.ThrowIfNull(usuario);
-        ArgumentNullException.ThrowIfNull(atraccion);
 
-        List<Visita> visitasUsuario = new List<Visita>();
-
-        return 0;
-    }
-
-    public PuntuacionPorCombo(int puntosBonificacion = 120, int ventanaMinutos = 15, List<Atraccion>? atracciones = null)
+    public PuntuacionPorCombo(int puntosBonificacion = 120, int ventanaMinutos = 15,
+        List<Atraccion>? atracciones = null)
     {
         PuntosBonificacion = puntosBonificacion;
         Atracciones = atracciones;
@@ -27,12 +18,14 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     {
     }
 
+    public override string Nombre => "PorCombo";
+
     public int PuntosBonificacion
     {
         get => _puntosBonificacion;
         set
         {
-            if (value <= 0)
+            if(value <= 0)
             {
                 throw new ArgumentException("Los puntos de bonificacion deben ser mayor a 0");
             }
@@ -46,7 +39,7 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
         get => _atracciones;
         set
         {
-            if (value == null || value.Count == 0)
+            if(value == null || value.Count == 0)
             {
                 throw new ArgumentException("Debe haber alguna atracción necesaria");
             }
@@ -60,12 +53,22 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
         get => _ventanaMinutos;
         set
         {
-            if (value <= 0)
+            if(value <= 0)
             {
                 throw new ArgumentException("La ventana de minutos debe ser mayor a 0");
             }
 
             _ventanaMinutos = value;
         }
+    }
+
+    public override int CalcularPuntuacion(Atraccion atraccion, Usuario usuario)
+    {
+        ArgumentNullException.ThrowIfNull(usuario);
+        ArgumentNullException.ThrowIfNull(atraccion);
+
+        List<Visita> visitasUsuario = new List<Visita>();
+
+        return 0;
     }
 }

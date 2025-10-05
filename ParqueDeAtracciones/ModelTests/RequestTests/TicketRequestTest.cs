@@ -10,7 +10,7 @@ public class TicketRequestTest
     public void ConstructorConParametros_CuandoSeInstancia_EntoncesAsignaCorrectamente()
     {
         var tipo = "General";
-        var fecha = DateTime.Now;
+        DateTime fecha = DateTime.Now;
         Guid? eventoId = null;
         var ticketRequest = new TicketRequest(tipo, fecha, eventoId);
         Assert.IsNotNull(ticketRequest);
@@ -23,7 +23,7 @@ public class TicketRequestTest
     public void ConstructorConParametros_CuandoTieneEventoId_EntoncesAsignaCorrectamente()
     {
         var tipo = "Evento Especial";
-        var fecha = DateTime.Now;
+        DateTime fecha = DateTime.Now;
         var eventoId = Guid.NewGuid();
         var ticketRequest = new TicketRequest(tipo, fecha, eventoId);
         Assert.IsNotNull(ticketRequest);
@@ -45,7 +45,7 @@ public class TicketRequestTest
     public void PropiedadFechaVisita_CuandoSeModifica_EntoncesActualizaCorrectamente()
     {
         var ticketRequest = new TicketRequest("General", DateTime.Now, null);
-        var nuevaFecha = DateTime.Now.AddDays(5);
+        DateTime nuevaFecha = DateTime.Now.AddDays(5);
         ticketRequest.FechaVisita = nuevaFecha;
         Assert.AreEqual(nuevaFecha, ticketRequest.FechaVisita);
     }
@@ -63,7 +63,7 @@ public class TicketRequestTest
     public void ToEntity_CuandoEsTicketGeneral_EntoncesRetornaTicketSinEvento()
     {
         var tipo = "General";
-        var fecha = DateTime.Now;
+        DateTime fecha = DateTime.Now;
         var ticketRequest = new TicketRequest(tipo, fecha, null);
         Ticket ticketDominio = ticketRequest.ToEntity();
         Assert.IsNotNull(ticketDominio);
@@ -77,7 +77,7 @@ public class TicketRequestTest
     public void ToEntity_CuandoEsTicketEventoEspecial_EntoncesRetornaTicketSinEvento()
     {
         var tipo = "Evento Especial";
-        var fecha = DateTime.Now;
+        DateTime fecha = DateTime.Now;
         var eventoId = Guid.NewGuid();
         var ticketRequest = new TicketRequest(tipo, fecha, eventoId);
         Ticket ticketDominio = ticketRequest.ToEntity();

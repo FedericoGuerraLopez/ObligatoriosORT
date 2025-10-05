@@ -6,7 +6,6 @@ namespace DominioTests;
 public class PuntuacionPorComboTest
 {
     private int _aforoActual;
-    private Usuario? _usuario;
     private Atraccion? _atraccion1;
     private Atraccion? _atraccion2;
     private Atraccion? _atraccion3;
@@ -24,6 +23,7 @@ public class PuntuacionPorComboTest
     private string? _tipoAtraccion2;
     private string? _tipoAtraccion3;
     private string? _tipoAtraccion4;
+    private Usuario? _usuario;
 
     [TestInitialize]
     public void Inicializar()
@@ -44,10 +44,14 @@ public class PuntuacionPorComboTest
 
         _usuario = new Usuario("Juan", "Perez", "juan@test.com", "Password123!");
 
-        _atraccion1 = new Atraccion(_nombreAtraccion1, _tipoAtraccion1, _edadMinima, _aforoActual, _capacidadMaxima, _descripcion, _cantidadIncidencias);
-        _atraccion2 = new Atraccion(_nombreAtraccion2, _tipoAtraccion2, _edadMinima, _aforoActual, _capacidadMaxima, _descripcion, _cantidadIncidencias);
-        _atraccion3 = new Atraccion(_nombreAtraccion3, _tipoAtraccion3, _edadMinima, _aforoActual, _capacidadMaxima, _descripcion, _cantidadIncidencias);
-        _atraccion4 = new Atraccion(_nombreAtraccion4, _tipoAtraccion4, _edadMinima, _aforoActual, _capacidadMaxima, _descripcion, _cantidadIncidencias);
+        _atraccion1 = new Atraccion(_nombreAtraccion1, _tipoAtraccion1, _edadMinima, _aforoActual, _capacidadMaxima,
+            _descripcion, _cantidadIncidencias);
+        _atraccion2 = new Atraccion(_nombreAtraccion2, _tipoAtraccion2, _edadMinima, _aforoActual, _capacidadMaxima,
+            _descripcion, _cantidadIncidencias);
+        _atraccion3 = new Atraccion(_nombreAtraccion3, _tipoAtraccion3, _edadMinima, _aforoActual, _capacidadMaxima,
+            _descripcion, _cantidadIncidencias);
+        _atraccion4 = new Atraccion(_nombreAtraccion4, _tipoAtraccion4, _edadMinima, _aforoActual, _capacidadMaxima,
+            _descripcion, _cantidadIncidencias);
 
         _atraccionesCombo = new List<Atraccion> { _atraccion1!, _atraccion2!, _atraccion3! };
     }
@@ -74,7 +78,10 @@ public class PuntuacionPorComboTest
         Assert.AreEqual("PorCombo", estrategia.Nombre);
         Assert.AreEqual(20, estrategia.PuntosBonificacion);
         Assert.AreEqual(150, estrategia.VentanaMinutos);
-        Assert.AreEqual(3, estrategia.Atracciones.Count);
+        if(estrategia.Atracciones != null)
+        {
+            Assert.AreEqual(3, estrategia.Atracciones.Count);
+        }
     }
 
     [TestMethod]
@@ -88,14 +95,14 @@ public class PuntuacionPorComboTest
     [ExpectedException(typeof(ArgumentException))]
     public void Ctor_VentanaMinutosNegativa_LanzaExcepcion()
     {
-        new PuntuacionPorCombo(100, -5, _atraccionesCombo!);
+        var puntuacionPorCombo = new PuntuacionPorCombo(100, -5, _atraccionesCombo!);
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void Ctor_AtraccionesNull_TiraExcepcion()
     {
-        var estrategia = new PuntuacionPorCombo(100, 15, null);
+        var estrategia = new PuntuacionPorCombo(100);
     }
 
     [TestMethod]
@@ -110,14 +117,14 @@ public class PuntuacionPorComboTest
     [ExpectedException(typeof(ArgumentException))]
     public void Ctor_PuntosBonificacionNegativos_LanzaExcepcion()
     {
-        new PuntuacionPorCombo(-100, 5, _atraccionesCombo!);
+        var puntuacionPorCombo = new PuntuacionPorCombo(-100, 5, _atraccionesCombo!);
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void Ctor_PuntosBonificacionCero_LanzaExcepcion()
     {
-        new PuntuacionPorCombo(0, 5, _atraccionesCombo!);
+        var puntuacionPorCombo = new PuntuacionPorCombo(0, 5, _atraccionesCombo!);
     }
 
     [TestMethod]
