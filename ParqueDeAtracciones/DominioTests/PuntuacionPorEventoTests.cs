@@ -178,4 +178,17 @@ public class PuntuacionPorEventoTests
 
         Assert.IsTrue(resultado);
     }
+
+    [TestMethod]
+    public void CorrespondeBonificacion_VariosTicketsEventoPeroNingunoEsHoy_RetornaFalse()
+    {
+        _usuario!.AgregarTicket(_ticketEventoOtroDia);
+        var otroTicket = new Ticket("Evento Especial", _hoy.AddDays(-10), _eventoOtroDia);
+        _usuario!.AgregarTicket(otroTicket);
+
+        var estrategia = new PuntuacionPorEvento();
+        var resultado = estrategia.CorrespondeBonificacion(_usuario!, _atraccionEnEvento!);
+
+        Assert.IsFalse(resultado);
+    }
 }

@@ -42,7 +42,7 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
 
             if (ticket.FechaDeVisita.Date != hoy)
             {
-                return false;
+                continue;
             }
 
             if (ticket.EventoTematico == null)
@@ -58,6 +58,6 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
             }
         }
 
-        return false;
+        return true;
     }
 }
