@@ -48,6 +48,6 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
             }
         }
 
-        return true;
+        return false;
     }
 }
