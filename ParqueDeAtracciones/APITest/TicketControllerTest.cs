@@ -115,7 +115,7 @@ public class TicketControllerTest
     [TestMethod]
     public void ObtenerTickets_CuandoNoHayTickets_EntoncesRetornaListaVacia()
     {
-        _ticketServicioMock.Setup(s => s.ObtenerTickets()).Returns(new List<Ticket>());
+        _ticketServicioMock.Setup(s => s.ObtenerTickets()).Returns([]);
         IActionResult resultado = _ticketController.ObtenerTickets();
         Assert.IsInstanceOfType(resultado, typeof(OkObjectResult));
         var okResult = (OkObjectResult)resultado;
