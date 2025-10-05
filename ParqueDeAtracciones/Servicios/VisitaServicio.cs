@@ -14,12 +14,12 @@ public class VisitaServicio(
 {
     public Guid CrearVisita(Guid usuarioId, Guid atraccionId)
     {
-        if (!repoUsuario.ExisteUsuario(usuarioId))
+        if(!repoUsuario.ExisteUsuario(usuarioId))
         {
             throw new KeyNotFoundException("Usuario no encontrado");
         }
 
-        if (!repoAtraccion.ExisteAtraccion(atraccionId))
+        if(!repoAtraccion.ExisteAtraccion(atraccionId))
         {
             throw new KeyNotFoundException("Atracción no encontrada");
         }
@@ -27,12 +27,12 @@ public class VisitaServicio(
         var atraccion = repoAtraccion.ObtenerAtraccion(atraccionId);
         var usuario = repoUsuario.ObtenerUsuarioPorID(usuarioId);
 
-        if (atraccion.CantidadIncidencias > 0)
+        if(atraccion.CantidadIncidencias > 0)
         {
             throw new InvalidOperationException("La atracción tiene incidencias activas y no admite ingresos.");
         }
 
-        if (atraccion.AforoActual >= atraccion.CapacidadMaxima)
+        if(atraccion.AforoActual >= atraccion.CapacidadMaxima)
         {
             throw new InvalidOperationException("Aforo completo: no se permite el ingreso a la atracción.");
         }
@@ -61,10 +61,7 @@ public class VisitaServicio(
 
         var visita = new Visita
         {
-            Id = Guid.NewGuid(),
-            UsuarioId = usuarioId,
-            AtraccionId = atraccionId,
-            FechaVisita = ahora
+            Id = Guid.NewGuid(), UsuarioId = usuarioId, AtraccionId = atraccionId, FechaVisita = ahora
         };
 
         return repo.Crear(visita);
