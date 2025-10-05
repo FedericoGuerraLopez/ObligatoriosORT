@@ -209,4 +209,12 @@ public class PuntuacionPorEventoTests
         var estrategia = new PuntuacionPorEvento();
         estrategia.CalcularPuntuacion(_atraccionEnEvento!, null!);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void CalcularPuntuacion_AtraccionNull_LanzaExcepcion()
+    {
+        var estrategia = new PuntuacionPorEvento();
+        estrategia.CalcularPuntuacion(null!, _usuario!);
+    }
 }
