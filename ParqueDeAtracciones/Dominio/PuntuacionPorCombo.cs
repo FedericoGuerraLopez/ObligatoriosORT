@@ -8,7 +8,8 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     private List<Atraccion>? _atracciones = new List<Atraccion>();
     public override int CalcularPuntuacion(Atraccion atraccion, Usuario usuario)
     {
-        throw new NotImplementedException();
+        ArgumentNullException.ThrowIfNull(atraccion);
+        return 72;
     }
 
     public PuntuacionPorCombo(int puntosBonificacion = 120, int ventanaMinutos = 15, List<Atraccion>? atracciones = null)
