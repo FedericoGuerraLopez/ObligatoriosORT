@@ -124,6 +124,6 @@ public class PuntuacionPorEventoTests
         var estrategia = new PuntuacionPorEvento();
         var resultado = estrategia.CorrespondeBonificacion(_usuario!, _atraccionEnEvento!);
 
-        Assert.IsFalse(resultado, "Ticket general no aplica bonificación de evento");
+        Assert.IsFalse(resultado);
     }
 }

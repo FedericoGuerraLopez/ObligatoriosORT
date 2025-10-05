@@ -31,6 +31,17 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
             return false;
         }
 
+        var hoy = DateTime.Today;
+
+        foreach (var ticket in usuario.Tickets)
+        {
+            // Solo considerar tickets de tipo "Evento Especial"
+            if (ticket.Tipo != "Evento Especial")
+            {
+                return false;
+            }
+        }
+
         return true;
     }
 }
