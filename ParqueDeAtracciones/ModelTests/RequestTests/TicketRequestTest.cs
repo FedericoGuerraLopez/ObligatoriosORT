@@ -120,6 +120,10 @@ public class TicketRequestTest
     [TestMethod]
     public void TicketRequest_CuandoEventoIdNoEsNull_EntoncesEventoTematicoIdTieneValor()
     {
-        throw new NotImplementedException();
+        var eventoId = Guid.NewGuid();
+        var ticketRequest = new TicketRequest("Evento Especial", DateTime.Now, eventoId);
+        Assert.IsNotNull(ticketRequest.EventoTematicoId);
+        Assert.IsTrue(ticketRequest.EventoTematicoId.HasValue);
+        Assert.AreEqual(eventoId, ticketRequest.EventoTematicoId.Value);
     }
 }
