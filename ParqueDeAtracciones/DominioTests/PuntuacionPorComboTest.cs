@@ -105,4 +105,11 @@ public class PuntuacionPorComboTest
         var atracciones = new List<Atraccion>();
         var estrategia = new PuntuacionPorCombo(100, 15, atracciones);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Ctor_PuntosBonificacionNegativos_LanzaExcepcion()
+    {
+        new PuntuacionPorCombo(-100, 5, _atraccionesCombo!);
+    }
 }
