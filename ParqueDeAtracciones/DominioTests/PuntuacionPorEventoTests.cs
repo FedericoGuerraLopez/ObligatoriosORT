@@ -249,4 +249,15 @@ public class PuntuacionPorEventoTests
 
         Assert.AreEqual(200, puntos);
     }
+
+    [TestMethod]
+    public void CalcularPuntuacion_ConValoresPersonalizadosNoCorrespondeBonificacionTrue_RetornaValorCorrecto()
+    {
+        _usuario!.AgregarTicket(_ticketEventoHoy);
+        var estrategia = new PuntuacionPorEvento(2, 100);
+
+        var puntos = estrategia.CalcularPuntuacion(_atraccionEnEvento!, _usuario!);
+
+        Assert.AreEqual(2, puntos);
+    }
 }
