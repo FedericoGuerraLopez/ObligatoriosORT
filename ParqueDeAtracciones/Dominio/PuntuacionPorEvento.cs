@@ -37,7 +37,7 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
         {
             if (ticket.Tipo != "Evento Especial")
             {
-                return false;
+                continue;
             }
 
             if (ticket.FechaDeVisita.Date != hoy)
