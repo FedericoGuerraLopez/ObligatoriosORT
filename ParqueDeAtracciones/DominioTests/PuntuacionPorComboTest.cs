@@ -119,4 +119,12 @@ public class PuntuacionPorComboTest
     {
         new PuntuacionPorCombo(0, 5, _atraccionesCombo!);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void CalcularPuntuacion_AtraccionNull_LanzaExcepcion()
+    {
+        var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
+        estrategia.CalcularPuntuacion(null!, _usuario!);
+    }
 }
