@@ -4,7 +4,7 @@ using Servicios.Interfaces;
 
 namespace Servicios;
 
-public class UsuarioServicio(IRepoUsuario usuarioRepositorio , IFechaHoraServicio fechaHora) : IUsuarioServicio
+public class UsuarioServicio(IRepoUsuario usuarioRepositorio, IFechaHoraServicio fechaHora) : IUsuarioServicio
 {
     public Guid CrearUsuario(Usuario usuario)
     {

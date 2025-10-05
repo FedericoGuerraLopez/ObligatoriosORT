@@ -156,7 +156,7 @@ public class VisitaServicioTest
 
         var usuario = new Usuario
         {
-            Roles = new List<Rol> { new RolVisitante { FechaNacimiento = hoy.AddYears(-10).Date } } // 10 años
+            Roles = [new RolVisitante { FechaNacimiento = hoy.AddYears(-10).Date }] // 10 años
         };
 
         var atr = new Atraccion();
@@ -181,7 +181,7 @@ public class VisitaServicioTest
 
         var usuario = new Usuario
         {
-            Roles = new List<Rol> { new RolVisitante { FechaNacimiento = ahora.AddYears(-12).Date } }
+            Roles = [new RolVisitante { FechaNacimiento = ahora.AddYears(-12).Date }]
         };
 
         var atr = new Atraccion();
@@ -198,8 +198,7 @@ public class VisitaServicioTest
         _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
             v.UsuarioId == usuarioId &&
             v.AtraccionId == atraccionId &&
-            v.FechaVisita == ahora
-        ))).Returns(esperado);
+            v.FechaVisita == ahora))).Returns(esperado);
 
         Guid ret = _servicio.CrearVisita(usuarioId, atraccionId);
 
@@ -219,7 +218,7 @@ public class VisitaServicioTest
         var ahora = new DateTime(2025, 10, 01, 12, 00, 00, DateTimeKind.Utc);
         var esperado = Guid.NewGuid();
 
-        var usuario = new Usuario { Roles = new List<Rol> { new RolVisitante { FechaNacimiento = default } } };
+        var usuario = new Usuario { Roles = [new RolVisitante { FechaNacimiento = default }] };
         var atr = new Atraccion();
 
         _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
@@ -233,8 +232,7 @@ public class VisitaServicioTest
         _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
             v.UsuarioId == usuarioId &&
             v.AtraccionId == atraccionId &&
-            v.FechaVisita == ahora
-        ))).Returns(esperado);
+            v.FechaVisita == ahora))).Returns(esperado);
 
         Guid ret = _servicio.CrearVisita(usuarioId, atraccionId);
 
@@ -266,7 +264,7 @@ public class VisitaServicioTest
         var hasta = new DateTime(2025, 01, 31);
 
         _repoMock.Setup(r => r.ObtenerEntre(desde, hasta))
-            .Returns(new List<Visita>());
+            .Returns([]);
 
         // Act
         List<Reporte> result = _servicio.ReporteUsoAtracciones(desde, hasta);
