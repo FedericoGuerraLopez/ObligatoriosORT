@@ -50,6 +50,7 @@ public class ReporteTest
     public void NuevoReporte_CuandoAtraccionIdEsGuidEmpty_EntoncesLanzaExcepcion()
     {
         var reporte = new Reporte();
+        
         reporte.AtraccionId = Guid.Empty;
     }
 
