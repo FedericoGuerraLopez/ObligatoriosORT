@@ -93,12 +93,12 @@ public class VisitaServicio(
 
     public List<Reporte> ReporteUsoAtracciones(DateTime desde, DateTime hasta)
     {
-        if (hasta < desde)
+        if(hasta < desde)
         {
             throw new ArgumentException("'hasta' no puede ser menor que 'desde'.");
         }
 
-        var visitas = repo.ObtenerEntre(desde, hasta);
+        List<Visita> visitas = repo.ObtenerEntre(desde, hasta);
 
         var conteos = visitas
             .GroupBy(v => v.AtraccionId)
@@ -108,16 +108,14 @@ public class VisitaServicio(
 
         var reportes = new List<Reporte>();
 
-        foreach (var c in conteos)
+        foreach(var c in conteos)
         {
-            var atr = repoAtraccion.ObtenerAtraccion(c.AtraccionId);
+            Atraccion? atr = repoAtraccion.ObtenerAtraccion(c.AtraccionId);
             var nombre = atr?.Nombre ?? "(Atracción no disponible)";
 
             reportes.Add(new Reporte
             {
-                AtraccionId = c.AtraccionId,
-                NombreAtraccion = nombre,
-                CantidadVisitas = c.Cantidad
+                AtraccionId = c.AtraccionId, NombreAtraccion = nombre, CantidadVisitas = c.Cantidad
             });
         }
 

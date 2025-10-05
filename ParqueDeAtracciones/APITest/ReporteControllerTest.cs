@@ -5,65 +5,65 @@ using ParqueDeAtracciones.WebApi.Controllers;
 using Servicios.Interfaces;
 
 namespace APITest;
-[TestClass]
 
+[TestClass]
 public class ReporteControllerTest
 {
+    private ReporteController _controller = null!;
     private Mock<IVisitaServicio> _visitaServicioMock = null!;
-        private ReporteController _controller = null!;
 
-        [TestInitialize]
-        public void Setup()
+    [TestInitialize]
+    public void Setup()
+    {
+        _visitaServicioMock = new Mock<IVisitaServicio>(MockBehavior.Strict);
+        _controller = new ReporteController(_visitaServicioMock.Object);
+    }
+
+    [TestMethod]
+    public void GetUsoAtracciones_ValidRange_ReturnsOkWithData()
+    {
+        // Arrange
+        var desde = new DateTime(2025, 01, 01);
+        var hasta = new DateTime(2025, 01, 31);
+
+        var a1 = Guid.NewGuid();
+        var a2 = Guid.NewGuid();
+
+        var esperado = new List<Reporte>
         {
-            _visitaServicioMock = new Mock<IVisitaServicio>(MockBehavior.Strict);
-            _controller = new ReporteController(_visitaServicioMock.Object);
-        }
+            new() { AtraccionId = a1, NombreAtraccion = "Montaña Rusa", CantidadVisitas = 7 },
+            new() { AtraccionId = a2, NombreAtraccion = "Casa del Terror", CantidadVisitas = 3 }
+        };
 
-        [TestMethod]
-        public void GetUsoAtracciones_ValidRange_ReturnsOkWithData()
-        {
-            // Arrange
-            var desde = new DateTime(2025, 01, 01);
-            var hasta = new DateTime(2025, 01, 31);
+        _visitaServicioMock
+            .Setup(s => s.ReporteUsoAtracciones(desde, hasta))
+            .Returns(esperado);
 
-            var a1 = Guid.NewGuid();
-            var a2 = Guid.NewGuid();
+        // Act
+        IActionResult actionResult = _controller.GetUsoAtracciones(desde, hasta);
 
-            var esperado = new List<Reporte>
-            {
-                new Reporte { AtraccionId = a1, NombreAtraccion = "Montaña Rusa", CantidadVisitas = 7 },
-                new Reporte { AtraccionId = a2, NombreAtraccion = "Casa del Terror", CantidadVisitas = 3 }
-            };
+        // Assert
+        Assert.IsNotNull(actionResult, "El ActionResult no debería ser null.");
 
-            _visitaServicioMock
-                .Setup(s => s.ReporteUsoAtracciones(desde, hasta))
-                .Returns(esperado);
+        var ok = actionResult as OkObjectResult;
+        Assert.IsNotNull(ok, "Se esperaba un OkObjectResult.");
+        Assert.AreEqual(200, ok.StatusCode ?? 200, "Código HTTP esperado 200.");
 
-            // Act
-            var actionResult = _controller.GetUsoAtracciones(desde, hasta);
+        var cuerpo = ok.Value as IEnumerable<Reporte>;
+        Assert.IsNotNull(cuerpo, "El cuerpo debería ser una colección de Reporte.");
 
-            // Assert
-            Assert.IsNotNull(actionResult, "El ActionResult no debería ser null.");
+        var lista = cuerpo!.ToList();
+        Assert.AreEqual(2, lista.Count, "Cantidad de ítems devueltos no coincide.");
 
-            var ok = actionResult as OkObjectResult;
-            Assert.IsNotNull(ok, "Se esperaba un OkObjectResult.");
-            Assert.AreEqual(200, ok.StatusCode ?? 200, "Código HTTP esperado 200.");
+        Assert.AreEqual(a1, lista[0].AtraccionId);
+        Assert.AreEqual("Montaña Rusa", lista[0].NombreAtraccion);
+        Assert.AreEqual(7, lista[0].CantidadVisitas);
 
-            var cuerpo = ok.Value as IEnumerable<Reporte>;
-            Assert.IsNotNull(cuerpo, "El cuerpo debería ser una colección de Reporte.");
+        Assert.AreEqual(a2, lista[1].AtraccionId);
+        Assert.AreEqual("Casa del Terror", lista[1].NombreAtraccion);
+        Assert.AreEqual(3, lista[1].CantidadVisitas);
 
-            var lista = cuerpo!.ToList();
-            Assert.AreEqual(2, lista.Count, "Cantidad de ítems devueltos no coincide.");
-
-            Assert.AreEqual(a1, lista[0].AtraccionId);
-            Assert.AreEqual("Montaña Rusa", lista[0].NombreAtraccion);
-            Assert.AreEqual(7, lista[0].CantidadVisitas);
-
-            Assert.AreEqual(a2, lista[1].AtraccionId);
-            Assert.AreEqual("Casa del Terror", lista[1].NombreAtraccion);
-            Assert.AreEqual(3, lista[1].CantidadVisitas);
-
-            _visitaServicioMock.Verify(s => s.ReporteUsoAtracciones(desde, hasta), Times.Once);
-            _visitaServicioMock.VerifyNoOtherCalls();
-        }
+        _visitaServicioMock.Verify(s => s.ReporteUsoAtracciones(desde, hasta), Times.Once);
+        _visitaServicioMock.VerifyNoOtherCalls();
+    }
 }

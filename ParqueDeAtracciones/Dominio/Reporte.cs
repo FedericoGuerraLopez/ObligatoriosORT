@@ -3,8 +3,8 @@ namespace Dominio;
 public class Reporte
 {
     private Guid _atraccionId;
-    private string? _nombreAtraccion;
     private int _cantidadVisitas;
+    private string? _nombreAtraccion;
 
     public Reporte()
     {
@@ -22,7 +22,7 @@ public class Reporte
         get => _atraccionId;
         set
         {
-            if (value == Guid.Empty)
+            if(value == Guid.Empty)
             {
                 throw new ArgumentException("El AtraccionId no puede ser Guid.Empty.");
             }
@@ -36,7 +36,7 @@ public class Reporte
         get => _nombreAtraccion!;
         set
         {
-            if (string.IsNullOrEmpty(value))
+            if(string.IsNullOrEmpty(value))
             {
                 throw new ArgumentNullException("El nombre de la atracción no puede ser nulo ni vacío.");
             }
@@ -50,7 +50,7 @@ public class Reporte
         get => _cantidadVisitas;
         set
         {
-            if (value < 0)
+            if(value < 0)
             {
                 throw new ArgumentException("La cantidad de visitas no puede ser menor a 0.");
             }

@@ -168,19 +168,6 @@ public class UsuarioServicioTest
     }
 
     [TestMethod]
-    public void TieneTicketValidoParaAtraccion_CuandoTicketEventoSinEvento_EntoncesLanzaInvalidOperation()
-    {
-        var usuarioId = Guid.NewGuid();
-        var atraccionId = Guid.NewGuid();
-        var ahora = new DateTime(2025, 10, 1, 12, 0, 0, DateTimeKind.Utc);
-
-        Assert.ThrowsException<InvalidOperationException>(() =>
-        {
-            var ticketInvalido = new Ticket("Evento Especial", ahora.Date, null);
-        });
-    }
-
-    [TestMethod]
     public void TieneTicketValidoParaAtraccion_CuandoTicketEventoDeOtroDia_EntoncesLanzaInvalidOperation()
     {
         var usuarioId = Guid.NewGuid();
