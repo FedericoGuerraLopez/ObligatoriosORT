@@ -53,6 +53,9 @@ public class TicketRequestTest
     [TestMethod]
     public void PropiedadEventoTematicoId_CuandoSeModifica_EntoncesActualizaCorrectamente()
     {
-        throw new NotImplementedException();
+        var ticketRequest = new TicketRequest("General", DateTime.Now, null);
+        var eventoId = Guid.NewGuid();
+        ticketRequest.EventoTematicoId = eventoId;
+        Assert.AreEqual(eventoId, ticketRequest.EventoTematicoId);
     }
 }
