@@ -1,10 +1,11 @@
 using Dominio;
 
 namespace DominioTests;
+
 [TestClass]
 public class ReporteTest
 {
-     [TestMethod]
+    [TestMethod]
     public void NuevoReporte_CuandoConstructorNoEsNulo_EntoncesEsCreado()
     {
         var reporte = new Reporte();
