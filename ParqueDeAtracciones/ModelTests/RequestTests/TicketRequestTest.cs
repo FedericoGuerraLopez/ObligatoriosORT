@@ -18,4 +18,10 @@ public class TicketRequestTest
         Assert.AreEqual(fecha, ticketRequest.FechaVisita);
         Assert.IsNull(ticketRequest.EventoTematicoId);
     }
+
+    [TestMethod]
+    public void ConstructorConParametros_CuandoTieneEventoId_EntoncesAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
