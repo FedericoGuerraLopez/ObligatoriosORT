@@ -53,7 +53,7 @@ public class PuntuacionPorComboTest
         _atraccion4 = new Atraccion(_nombreAtraccion4, _tipoAtraccion4, _edadMinima, _aforoActual, _capacidadMaxima,
             _descripcion, _cantidadIncidencias);
 
-        _atraccionesCombo = new List<Atraccion> { _atraccion1!, _atraccion2!, _atraccion3! };
+        _atraccionesCombo = [_atraccion1!, _atraccion2!, _atraccion3!];
     }
 
     [TestMethod]
@@ -88,21 +88,21 @@ public class PuntuacionPorComboTest
     [ExpectedException(typeof(ArgumentException))]
     public void Ctor_VentanaMinutosCero_LanzaExcepcion()
     {
-        var puntuacionPorCombo = new PuntuacionPorCombo(10, 0, _atraccionesCombo!);
+        _ = new PuntuacionPorCombo(10, 0, _atraccionesCombo!);
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void Ctor_VentanaMinutosNegativa_LanzaExcepcion()
     {
-        var puntuacionPorCombo = new PuntuacionPorCombo(100, -5, _atraccionesCombo!);
+        _ = new PuntuacionPorCombo(100, -5, _atraccionesCombo!);
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void Ctor_AtraccionesNull_TiraExcepcion()
     {
-        var estrategia = new PuntuacionPorCombo(100);
+        _ = new PuntuacionPorCombo(100);
     }
 
     [TestMethod]
@@ -110,21 +110,21 @@ public class PuntuacionPorComboTest
     public void Ctor_AtraccionesListaVacia_TiraExcepcion()
     {
         var atracciones = new List<Atraccion>();
-        var estrategia = new PuntuacionPorCombo(100, 15, atracciones);
+        _ = new PuntuacionPorCombo(100, 15, atracciones);
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void Ctor_PuntosBonificacionNegativos_LanzaExcepcion()
     {
-        var puntuacionPorCombo = new PuntuacionPorCombo(-100, 5, _atraccionesCombo!);
+        _ = new PuntuacionPorCombo(-100, 5, _atraccionesCombo!);
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void Ctor_PuntosBonificacionCero_LanzaExcepcion()
     {
-        var puntuacionPorCombo = new PuntuacionPorCombo(0, 5, _atraccionesCombo!);
+        _ = new PuntuacionPorCombo(0, 5, _atraccionesCombo!);
     }
 
     [TestMethod]

@@ -2,7 +2,7 @@ namespace Dominio;
 
 public class PuntuacionPorCombo : EstrategiaPuntuacion
 {
-    private List<Atraccion>? _atracciones = new();
+    private List<Atraccion>? _atracciones = [];
     private int _puntosBonificacion = 120;
     private int _ventanaMinutos = 15;
 

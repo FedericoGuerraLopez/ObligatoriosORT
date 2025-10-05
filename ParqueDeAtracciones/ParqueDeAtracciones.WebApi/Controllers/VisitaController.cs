@@ -23,7 +23,10 @@ public class VisitaController(IVisitaServicio servicio) : ControllerBase
         Visita v = servicio.ObtenerVisita(id);
         var resp = new VisitaResponse
         {
-            Id = v.Id, UsuarioId = v.UsuarioId, AtraccionId = v.AtraccionId, FechaVisita = v.FechaVisita
+            Id = v.Id,
+            UsuarioId = v.UsuarioId,
+            AtraccionId = v.AtraccionId,
+            FechaVisita = v.FechaVisita
         };
         return Ok(resp);
     }
