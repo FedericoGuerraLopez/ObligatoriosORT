@@ -24,6 +24,7 @@ public class PuntuacionPorComboTest
     private string? _tipoAtraccion3;
     private string? _tipoAtraccion4;
     private Usuario? _usuario;
+    private Usuario? _usuarioNoVisitante;
     private RolVisitante? _rolVisitante;
 
     [TestInitialize]
@@ -46,6 +47,8 @@ public class PuntuacionPorComboTest
         _usuario = new Usuario("Juan", "Perez", "juan@test.com", "Password123!");
         _rolVisitante = new RolVisitante(DateTime.Now.AddYears(-20), "Estándar");
         _usuario.AgregarRol(_rolVisitante);
+
+        _usuarioNoVisitante = new Usuario();
 
         _atraccion1 = new Atraccion(_nombreAtraccion1, _tipoAtraccion1, _edadMinima, _aforoActual, _capacidadMaxima,
             _descripcion, _cantidadIncidencias);
@@ -192,6 +195,14 @@ public class PuntuacionPorComboTest
         var puntos = estrategia.CalcularPuntuacion(_atraccion3!, _usuario!);
 
         Assert.AreEqual(0, puntos);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void CalcularPuntuacion_ElUsuarioNoEsVisitante_TiraExcepcion()
+    {
+        var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
+        var puntos = estrategia.CalcularPuntuacion(_atraccion3!, _usuario!);
     }
 
     [TestMethod]
