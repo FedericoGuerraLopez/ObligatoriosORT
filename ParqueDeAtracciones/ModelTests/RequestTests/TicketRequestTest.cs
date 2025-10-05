@@ -99,4 +99,10 @@ public class TicketRequestTest
         Assert.AreNotEqual(Guid.Empty, ticket1.Id);
         Assert.AreNotEqual(Guid.Empty, ticket2.Id);
     }
+
+    [TestMethod]
+    public void ToEntity_CuandoSeInvocaMultiplesVeces_EntoncesGeneraDiferentesTickets()
+    {
+        throw new NotImplementedException();
+    }
 }
