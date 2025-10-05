@@ -109,4 +109,10 @@ public class TicketRequestTest
         Assert.AreNotEqual(ticket1.Id, ticket2.Id);
         Assert.AreNotSame(ticket1, ticket2);
     }
+
+    [TestMethod]
+    public void TicketRequest_CuandoEventoIdEsNull_EntoncesEventoTematicoIdEsNull()
+    {
+        throw new NotImplementedException();
+    }
 }
