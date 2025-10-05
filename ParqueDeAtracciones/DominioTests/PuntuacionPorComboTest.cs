@@ -55,13 +55,13 @@ public class PuntuacionPorComboTest
     [TestMethod]
     public void CtorVacio_CreaPuntuacionComboConValoresPorDefecto()
     {
-        var estrategia = new PuntuacionCombo();
+        var estrategia = new PuntuacionPorCombo();
 
         Assert.IsNotNull(estrategia);
         Assert.AreEqual("PorCombo", estrategia.Nombre);
         Assert.AreEqual(15, estrategia.VentanaMinutos);
-        Assert.AreEqual(100, estrategia.Bonificacion);
-        Assert.IsNotNull(estrategia.AtraccionesRequeridas);
-        Assert.AreEqual(0, estrategia.AtraccionesRequeridas.Count);
+        Assert.AreEqual(120, estrategia.PuntosBonificacion);
+        Assert.IsNotNull(estrategia.Atracciones);
+        Assert.AreEqual(0, estrategia.Atracciones.Count);
     }
 }
