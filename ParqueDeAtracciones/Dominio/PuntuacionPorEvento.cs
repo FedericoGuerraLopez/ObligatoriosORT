@@ -40,6 +40,16 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
                 return false;
             }
 
+            if (ticket.FechaDeVisita.Date != hoy)
+            {
+                return true;
+            }
+
+            if (ticket.EventoTematico == null)
+            {
+                return true;
+            }
+
             var evento = ticket.EventoTematico;
 
             if (evento.Atracciones.Any(a => a.Id == atraccion.Id))
