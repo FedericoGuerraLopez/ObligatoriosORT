@@ -58,4 +58,10 @@ public class TicketRequestTest
         ticketRequest.EventoTematicoId = eventoId;
         Assert.AreEqual(eventoId, ticketRequest.EventoTematicoId);
     }
+
+    [TestMethod]
+    public void ToEntity_CuandoEsTicketGeneral_EntoncesRetornaTicketSinEvento()
+    {
+        throw new NotImplementedException();
+    }
 }
