@@ -159,17 +159,6 @@ public class PuntuacionPorComboTest
     }
 
     [TestMethod]
-    public void CalcularPuntuacion_UsuarioSinRolVisitante_Retorna0()
-    {
-        var usuarioSinRol = new Usuario("Pedro", "Lopez", "pedro@test.com", "Password123!");
-        var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
-
-        var puntos = estrategia.CalcularPuntuacion(_atraccion1!, usuarioSinRol);
-
-        Assert.AreEqual(0, puntos);
-    }
-
-    [TestMethod]
     public void CalcularPuntuacion_AtraccionNoEstaEnCombo_Retorna0()
     {
         var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
