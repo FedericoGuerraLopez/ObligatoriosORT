@@ -64,4 +64,16 @@ public class PuntuacionPorComboTest
         Assert.IsNotNull(estrategia.Atracciones);
         Assert.AreEqual(0, estrategia.Atracciones.Count);
     }
+
+    [TestMethod]
+    public void CtorConParametros_CreaPuntuacionComboCorrectamente()
+    {
+        var estrategia = new PuntuacionPorCombo(20, 150, _atraccionesCombo!);
+
+        Assert.IsNotNull(estrategia);
+        Assert.AreEqual("PorCombo", estrategia.Nombre);
+        Assert.AreEqual(20, estrategia.VentanaMinutos);
+        Assert.AreEqual(150, estrategia.PuntosBonificacion);
+        Assert.AreEqual(3, estrategia.Atracciones.Count);
+    }
 }
