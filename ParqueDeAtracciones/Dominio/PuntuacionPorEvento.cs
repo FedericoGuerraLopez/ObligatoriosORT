@@ -20,7 +20,14 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
     {
         ArgumentNullException.ThrowIfNull(usuario);
         ArgumentNullException.ThrowIfNull(atraccion);
-        return 0;
+
+        var puntosRetornar = 0;
+        if(CorrespondeBonificacion(usuario, atraccion))
+        {
+            puntosRetornar = (int)Math.Round(PuntosBase * Multiplicador);
+        }
+
+        return puntosRetornar;
     }
 
     public bool CorrespondeBonificacion(Usuario usuario, Atraccion atraccion)

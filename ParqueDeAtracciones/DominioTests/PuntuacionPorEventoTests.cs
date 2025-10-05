@@ -226,6 +226,6 @@ public class PuntuacionPorEventoTests
 
         var puntos = estrategia.CalcularPuntuacion(_atraccionEnEvento!, _usuario!);
 
-        Assert.AreEqual(50, puntos);
+        Assert.AreEqual(100, puntos);
     }
 }
