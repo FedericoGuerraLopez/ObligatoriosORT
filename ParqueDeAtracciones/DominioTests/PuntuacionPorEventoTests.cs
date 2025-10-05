@@ -228,4 +228,14 @@ public class PuntuacionPorEventoTests
 
         Assert.AreEqual(100, puntos);
     }
+
+    [TestMethod]
+    public void CalcularPuntuacion_NoCorrespondeBonificacionTrue_RetornaPuntosBase()
+    {
+        var estrategia = new PuntuacionPorEvento();
+
+        var puntos = estrategia.CalcularPuntuacion(_atraccionEnEvento!, _usuario!);
+
+        Assert.AreEqual(50, puntos);
+    }
 }
