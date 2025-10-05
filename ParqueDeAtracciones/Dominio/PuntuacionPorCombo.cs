@@ -25,7 +25,15 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     public int PuntosBonificacion
     {
         get => _puntosBonificacion;
-        set => _puntosBonificacion = value;
+        set
+        {
+            if (value < 0)
+            {
+                throw new ArgumentException("Los puntos de bonificacion deben ser mayor a 0");
+            }
+
+            _ventanaMinutos = value;
+        }
     }
 
     public List<Atraccion>? Atracciones
