@@ -33,6 +33,9 @@ public class RepoVisita(ContextoSQL ctx) : IRepoVisita
 
     public List<Visita> ObtenerEntre(DateTime desde, DateTime hasta)
     {
-        throw new NotImplementedException();
+        return ctx.Visitas
+            .AsNoTracking()
+            .Where(v => v.FechaVisita >= desde && v.FechaVisita <= hasta)
+            .ToList();
     }
 }
