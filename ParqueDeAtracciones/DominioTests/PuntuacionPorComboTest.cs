@@ -135,4 +135,13 @@ public class PuntuacionPorComboTest
         var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
         estrategia.CalcularPuntuacion(null!, _usuario!);
     }
+
+    [TestMethod]
+    public void CalcularPuntuacion_UsuarioSinVisitasPrevias_Retorna0()
+    {
+        var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
+        var puntos = estrategia.CalcularPuntuacion(_atraccion1!, _usuario!);
+
+        Assert.AreEqual(0, puntos);
+    }
 }
