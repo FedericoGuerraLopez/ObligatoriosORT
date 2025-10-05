@@ -21,6 +21,5 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
 
     public int PuntosBonificacion { get; private set; } = 120;
     public List<Atraccion> Atracciones { get; private set; } = new List<Atraccion>();
-
     public int VentanaMinutos { get; private set; } = 15;
 }

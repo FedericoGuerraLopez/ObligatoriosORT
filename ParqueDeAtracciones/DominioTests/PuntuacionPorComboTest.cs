@@ -72,8 +72,8 @@ public class PuntuacionPorComboTest
 
         Assert.IsNotNull(estrategia);
         Assert.AreEqual("PorCombo", estrategia.Nombre);
-        Assert.AreEqual(20, estrategia.VentanaMinutos);
-        Assert.AreEqual(150, estrategia.PuntosBonificacion);
+        Assert.AreEqual(20, estrategia.PuntosBonificacion);
+        Assert.AreEqual(150, estrategia.VentanaMinutos);
         Assert.AreEqual(3, estrategia.Atracciones.Count);
     }
 }
