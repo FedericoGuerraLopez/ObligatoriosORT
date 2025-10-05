@@ -35,6 +35,9 @@ public class TicketRequestTest
     [TestMethod]
     public void PropiedadTipo_CuandoSeModifica_EntoncesActualizaCorrectamente()
     {
-        throw new NotImplementedException();
+        var ticketRequest = new TicketRequest("General", DateTime.Now, null);
+        var nuevoTipo = "Evento Especial";
+        ticketRequest.Tipo = nuevoTipo;
+        Assert.AreEqual(nuevoTipo, ticketRequest.Tipo);
     }
 }
