@@ -38,7 +38,7 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
             // Solo considerar tickets de tipo "Evento Especial"
             if (ticket.Tipo != "Evento Especial")
             {
-                return false;
+                continue;
             }
         }
 

@@ -126,4 +126,14 @@ public class PuntuacionPorEventoTests
 
         Assert.IsFalse(resultado);
     }
+
+    [TestMethod]
+    public void CorrespondeBonificacion_TicketEventoHoyConAtraccionDelEvento_RetornaTrue()
+    {
+        _usuario!.AgregarTicket(_ticketEventoHoy);
+        var estrategia = new PuntuacionPorEvento();
+        var resultado = estrategia.CorrespondeBonificacion(_usuario!, _atraccionEnEvento!);
+
+        Assert.IsTrue(resultado);
+    }
 }
