@@ -44,6 +44,9 @@ public class TicketRequestTest
     [TestMethod]
     public void PropiedadFechaVisita_CuandoSeModifica_EntoncesActualizaCorrectamente()
     {
-        throw new NotImplementedException();
+        var ticketRequest = new TicketRequest("General", DateTime.Now, null);
+        var nuevaFecha = DateTime.Now.AddDays(5);
+        ticketRequest.FechaVisita = nuevaFecha;
+        Assert.AreEqual(nuevaFecha, ticketRequest.FechaVisita);
     }
 }
