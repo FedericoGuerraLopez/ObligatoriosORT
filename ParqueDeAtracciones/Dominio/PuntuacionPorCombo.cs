@@ -5,6 +5,7 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     public override string Nombre => "PorCombo";
     private int _puntosBonificacion = 120;
     private int _ventanaMinutos = 15;
+    private List<Atraccion>? _atracciones;
     public override int CalcularPuntuacion(Atraccion atraccion, Usuario usuario)
     {
         throw new NotImplementedException();
@@ -13,7 +14,7 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     public PuntuacionPorCombo(int puntosBonificacion = 120, int ventanaMinutos = 15, List<Atraccion>? atracciones = null)
     {
         PuntosBonificacion = puntosBonificacion;
-        Atracciones = atracciones ?? new List<Atraccion>();
+        Atracciones = atracciones;
         VentanaMinutos = ventanaMinutos;
     }
 
@@ -27,7 +28,18 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
         set => _puntosBonificacion = value;
     }
 
-    public List<Atraccion> Atracciones { get; private set; } = new List<Atraccion>();
+    public List<Atraccion>? Atracciones
+    {
+        get => _atracciones;
+        set
+        {
+            if (value == null)
+            {
+                throw new ArgumentException("Debe haber alguna atracción necesaria");
+            }
+        }
+    }
+
     public int VentanaMinutos
     {
         get => _ventanaMinutos;
