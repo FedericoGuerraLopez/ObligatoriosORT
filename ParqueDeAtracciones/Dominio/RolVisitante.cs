@@ -16,7 +16,7 @@ public class RolVisitante : Rol
     {
         NivelMembresia = nivelMembresia;
         FechaNacimiento = fechaNacimiento;
-        _visitas = [];
+        Visita = [];
     }
 
     public DateTime FechaNacimiento
