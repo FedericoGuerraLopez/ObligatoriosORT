@@ -85,4 +85,16 @@ public class EstrategiaPuntuacionRequestTest
         Assert.AreEqual(50, evento.PuntosBase);
         Assert.AreEqual(2.0, evento.Multiplicador);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ToEntity_ConTipoPorCombo_LanzaInvalidOperationException()
+    {
+        _requestTest.TipoEstrategia = "PorCombo";
+        _requestTest.AtraccionesIds = new List<Guid> { Guid.NewGuid(), Guid.NewGuid() };
+        _requestTest.PuntosBonificacion = 150;
+        _requestTest.VentanaMinutos = 20;
+
+        _requestTest.ToEntity();
+    }
 }
