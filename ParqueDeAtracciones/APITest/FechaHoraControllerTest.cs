@@ -51,16 +51,11 @@ public class FechaHoraControllerTest
     [TestMethod]
     public void ConfigurarFechaHora_FormatoValido_EntoncesLlamaServicioYRetornaNoContent()
     {
-        // Arrange
-        var esperado = new DateTime(2025, 9, 2, 14, 45, 0);
-        _fechaMock.Setup(s => s.ConfigurarFechaHora(esperado.ToString()));
-
-        // Act
+        var fechaFormateada = "2025-09-02T14:45";
+        _fechaMock.Setup(s => s.ConfigurarFechaHora(fechaFormateada));
         IActionResult resp = _controllerFecha.ConfigurarFechaHora(_request);
-
-        // Assert
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));
-        _fechaMock.Verify(s => s.ConfigurarFechaHora(esperado.ToString()), Times.Once);
+        _fechaMock.Verify(s => s.ConfigurarFechaHora(fechaFormateada), Times.Once);
         _fechaMock.VerifyNoOtherCalls();
     }
 }
