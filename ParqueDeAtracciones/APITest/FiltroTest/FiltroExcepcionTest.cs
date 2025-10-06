@@ -177,4 +177,10 @@ public class FiltroExcepcionTest
     {
         return value!.GetType().GetProperty("Message")!.GetValue(value)!.ToString()!;
     }
+
+    [TestMethod]
+    public void OnException_CuandoLaExcepcionEsRegistrada_SeteaExceptionHandledTrue()
+    {
+        throw new NotImplementedException();
+    }
 }
