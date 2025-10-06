@@ -24,4 +24,10 @@ public class AtraccionResponseTest
         Assert.IsInstanceOfType<DateTime>(resultado.FechaCreado);
         Assert.IsInstanceOfType<AtraccionResponse>(resultado);
     }
+
+    [TestMethod]
+    public void Setters_PermiteModificarPropiedades()
+    {
+        throw new NotImplementedException();
+    }
 }

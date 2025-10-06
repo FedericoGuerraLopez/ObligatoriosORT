@@ -10,12 +10,14 @@ public class UsuarioResponse
         Apellido = usuario.Apellido;
         Email = usuario.Correo;
         Roles = ConvertirRolARolResponse(usuario.Roles);
+        Tickets = ConvertirTicketResponse(usuario.Tickets);
     }
 
     public string? Nombre { get; set; }
     public string? Apellido { get; set; }
     public string? Email { get; set; }
     public List<RolResponse> Roles { get; set; }
+    public List<TicketResponse> Tickets { get; set; }
 
     private List<RolResponse> ConvertirRolARolResponse(List<Rol> roles)
     {
@@ -35,5 +37,10 @@ public class UsuarioResponse
         }
 
         return retorno;
+    }
+
+    private List<TicketResponse> ConvertirTicketResponse(List<Ticket> tickets)
+    {
+        return tickets.Select(t => new TicketResponse(t)).ToList();
     }
 }

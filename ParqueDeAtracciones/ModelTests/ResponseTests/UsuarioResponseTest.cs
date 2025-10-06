@@ -31,6 +31,7 @@ public class UsuarioResponseTest
         Assert.AreEqual(rol1.Nombre, usuarioResponse.Roles[0].Nombre);
         Assert.AreEqual(rol2.Nombre, usuarioResponse.Roles[1].Nombre);
         Assert.AreEqual(rol3.Nombre, usuarioResponse.Roles[2].Nombre);
+        Assert.AreEqual(usuarioResponse.Tickets.Count, 0);
     }
 
     [TestMethod]
