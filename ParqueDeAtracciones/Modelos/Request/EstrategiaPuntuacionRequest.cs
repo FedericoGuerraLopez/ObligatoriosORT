@@ -21,6 +21,8 @@ public class EstrategiaPuntuacionRequest
             "PorEvento" => (PuntosBase.HasValue && Multiplicador.HasValue)
                 ? new PuntuacionPorEvento(PuntosBase.Value, Multiplicador.Value)
                 : new PuntuacionPorEvento(),
+            "PorCombo" => throw new InvalidOperationException(
+                "La estrategia PorCombo se construye en el Controller porque requiere resolver AtraccionesIds."),
         };
     }
 }
