@@ -13,27 +13,27 @@ public class Atraccion
 
     public Atraccion()
     {
-        _id = Guid.NewGuid();
-        _nombre = "Atraccion1";
-        _tipo = "Montaña rusa";
-        _descripcion = "Descripcion1";
-        _edadMinima = 15;
-        _capacidadMaxima = 15;
-        _aforoActual = 5;
-        _cantidadIncidencias = 0;
+        Id = Guid.NewGuid();
+        Nombre = "Atraccion1";
+        Tipo = "Montaña rusa";
+        Descripcion = "Descripcion1";
+        EdadMinima = 15;
+        CapacidadMaxima = 15;
+        AforoActual = 5;
+        CantidadIncidencias = 0;
     }
 
     public Atraccion(string? nombre, string? tipo, int edadMinima, int aforoActual, int capacidadMaxima,
         string? descripcion, int cantidadIncidencias)
     {
-        _id = Guid.NewGuid();
-        _nombre = nombre;
-        _tipo = tipo;
-        _edadMinima = edadMinima;
-        _capacidadMaxima = capacidadMaxima;
-        _aforoActual = aforoActual;
-        _descripcion = descripcion;
-        _cantidadIncidencias = cantidadIncidencias;
+        Id = Guid.NewGuid();
+        Nombre = nombre;
+        Tipo = tipo;
+        EdadMinima = edadMinima;
+        CapacidadMaxima = capacidadMaxima;
+        AforoActual = aforoActual;
+        Descripcion = descripcion;
+        CantidadIncidencias = cantidadIncidencias;
     }
 
     public Guid Id
@@ -42,7 +42,7 @@ public class Atraccion
         set => _id = value;
     }
 
-    public string Nombre
+    public string? Nombre
     {
         get => _nombre!;
         set
@@ -79,7 +79,7 @@ public class Atraccion
         }
     }
 
-    public string Descripcion
+    public string? Descripcion
     {
         get => _descripcion!;
         set

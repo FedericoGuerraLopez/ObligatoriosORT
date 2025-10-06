@@ -24,7 +24,7 @@ public class AtraccionServicioTest
     public void AgregarAtraccion_LlamaAlRepositorioCorrectamente_EntoncesRetornaAtraccionCorrespondiente()
     {
         var expectedId = Guid.NewGuid();
-        _atraccionRepositorio.Setup(r => r.NombreEnUso(_atraccion.Nombre)).Returns(false);
+        _atraccionRepositorio.Setup(r => r.NombreEnUso(_atraccion.Nombre!)).Returns(false);
         _atraccionRepositorio.Setup(r => r.AgregarAtraccion(_atraccion)).Returns(expectedId);
         Guid id = _atraccionServicio.AgregarAtraccion(_atraccion);
         Assert.AreEqual(expectedId, id);
@@ -42,11 +42,11 @@ public class AtraccionServicioTest
     public void AgregarAtraccion_CuandoElNombreYaEstaEnUso_TiraArgumentException()
     {
         _atraccionRepositorio
-            .Setup(r => r.NombreEnUso(_atraccion.Nombre))
+            .Setup(r => r.NombreEnUso(_atraccion.Nombre!))
             .Returns(true);
         Assert.ThrowsException<ArgumentException>(() => _atraccionServicio.AgregarAtraccion(_atraccion));
         _atraccionRepositorio.Verify(r => r.AgregarAtraccion(It.IsAny<Atraccion>()), Times.Never);
-        _atraccionRepositorio.Verify(r => r.NombreEnUso(_atraccion.Nombre), Times.Once);
+        _atraccionRepositorio.Verify(r => r.NombreEnUso(_atraccion.Nombre!), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
     }
 

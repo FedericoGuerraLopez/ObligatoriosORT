@@ -10,7 +10,7 @@ public class AtraccionResponseTest
     public void ConstructorNoVacio_CreaAtraccionResponseCorrectamente()
     {
         var nombre = "nombre de la atraccion request";
-        var tipo = "tipo";
+        var tipo = "Simulador";
         var descripcion = "descripcion";
         var atraccion = new Atraccion(nombre, tipo, 4, 3, 5, descripcion, 0);
         var resultado = new AtraccionResponse(atraccion);

@@ -4,7 +4,7 @@ public class PuntuacionPorAtraccion : EstrategiaPuntuacion
 {
     private static readonly Dictionary<string, int> PuntosPorTipo = new()
     {
-        { "Montaña Rusa", 100 }, { "Simulador", 80 }, { "Espectaculo", 60 }, { "Zona interactiva", 40 }
+        { "Montaña rusa", 100 }, { "Simulador", 80 }, { "Espectaculo", 60 }, { "Zona interactiva", 40 }
     };
 
     public override string Nombre => "PorAtraccion";

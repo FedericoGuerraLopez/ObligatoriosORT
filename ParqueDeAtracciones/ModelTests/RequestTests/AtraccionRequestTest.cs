@@ -27,7 +27,7 @@ public class AtraccionRequestTest
     public void ToEntity_DevuleveUnaAtraccionConLosDatosCorrectos()
     {
         var nombre = "nombre de la atraccion request";
-        var tipo = "tipo";
+        var tipo = "Simulador";
         var descripcion = "descripcion";
         var atrReq = new AtraccionRequest(nombre, tipo, descripcion, 5, 4, 3, 0);
         Atraccion result = atrReq.ToEntity();
