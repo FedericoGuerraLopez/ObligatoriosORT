@@ -99,11 +99,6 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             e.HasKey(s => s.Token);
             e.Property(s => s.UsuarioId).IsRequired();
             e.Property(s => s.Token).IsRequired();
-
-            e.HasOne(s => s.RolPrincipal)
-                .WithMany()
-                .HasForeignKey("RolPrincipalId")
-                .OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<Usuario>(entity =>

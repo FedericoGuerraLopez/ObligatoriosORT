@@ -12,17 +12,33 @@ public class SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion) : 
         Usuario? usuario = repoUsuario.ObtenerUsuarios()
             .FirstOrDefault(u => u.Correo == correo && u.Contrasena == contrasena);
 
-        if(usuario is null)
+        if (usuario is null)
         {
             throw new InvalidCredentialException("Credenciales inválidas");
         }
 
-        Rol? rolActivo = usuario.Roles.FirstOrDefault();
+        var roles = usuario.Roles.ToList();
+        if (roles.Count == 0)
+        {
+            throw new InvalidOperationException("El usuario no tiene roles asignados.");
+        }
 
-        var sesion = new Sesion { Token = Guid.NewGuid(), UsuarioId = usuario.Nfc, RolPrincipal = rolActivo };
+        var sesion = new Sesion
+        {
+            Token = Guid.NewGuid(),
+            UsuarioId = usuario.Nfc,
+            Roles = roles
+        };
 
         repoSesion.Crear(sesion);
         return sesion;
+    }
+
+    public List<string> ObtenerRolesPorSession(Guid token)
+    {
+        Sesion sesion = repoSesion.ObtenerPorToken(token)
+                        ?? throw new UnauthorizedAccessException("Sesión no encontrada para el token");
+        return sesion.Roles.Select(r => r.Nombre).ToList();
     }
 
     public void Logout(Guid guid)
@@ -34,12 +50,6 @@ public class SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion) : 
     public bool EsValida(Guid token)
     {
         return repoSesion.ObtenerPorToken(token) is not null;
-    }
-
-    public string ObtenerRolPorSession(Guid token)
-    {
-        Sesion sesion = repoSesion.ObtenerPorToken(token);
-        return sesion.RolPrincipal.Nombre;
     }
 
     public Usuario ObtenerUsuarioIdPorToken(Guid tokenParseado)
