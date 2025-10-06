@@ -181,6 +181,15 @@ public class FiltroExcepcionTest
     [TestMethod]
     public void OnException_CuandoLaExcepcionEsRegistrada_SeteaExceptionHandledTrue()
     {
+        _context.Exception = new ArgumentException("Test");
+        _attribute.OnException(_context);
+        Assert.IsTrue(_context.ExceptionHandled);
+        Assert.IsNotNull(_context.Result);
+    }
+
+    [TestMethod]
+    public void OnException_WhenExceptionIsNotRegistered_ShouldSetExceptionHandledTrue()
+    {
         throw new NotImplementedException();
     }
 }
