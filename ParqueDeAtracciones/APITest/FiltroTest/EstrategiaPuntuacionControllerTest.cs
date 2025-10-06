@@ -1,0 +1,34 @@
+using Dominio;
+using Microsoft.AspNetCore.Mvc;
+using Moq;
+using ParqueDeAtracciones.WebApi.Controllers;
+using Servicios.Interfaces;
+
+namespace APITest.FiltroTest;
+
+[TestClass]
+public class EstrategiaPuntuacionControllerTest
+{
+    private Mock<IPuntuacionServicio> _puntuacionMock = null!;
+    private EstrategiaPuntuacionController _controller = null!;
+    private EstrategiaPuntuacion _estrategia = null!;
+
+    [TestInitialize]
+    public void OnInitialized()
+    {
+        _puntuacionMock = new Mock<IPuntuacionServicio>(MockBehavior.Strict);
+        _controller = new EstrategiaPuntuacionController(_puntuacionMock.Object);
+        _estrategia = new PuntuacionPorAtraccion();
+    }
+
+    [TestMethod]
+    public void ObtenerEstrategiaActiva_LlamaCorrectamenteAlServicio_RetornaCorrectamente()
+    {
+        _puntuacionMock.Setup(s => s.ObtenerEstrategiaActiva()).Returns(_estrategia);
+
+        IActionResult? controllerResponde = _controller.ObtenerEstrategiaActiva();
+        var result = controllerResponde as ObjectResult;
+
+        Assert.IsInstanceOfType(result, typeof(OkObjectResult));
+    }
+}
