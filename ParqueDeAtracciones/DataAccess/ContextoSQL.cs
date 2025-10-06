@@ -99,6 +99,22 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             e.HasKey(s => s.Token);
             e.Property(s => s.UsuarioId).IsRequired();
             e.Property(s => s.Token).IsRequired();
+
+            e.HasMany(s => s.Roles)
+                .WithMany()
+                .UsingEntity<Dictionary<string, object>>(
+                    "SesionRol",
+                    right => right
+                        .HasOne<Rol>()
+                        .WithMany()
+                        .HasForeignKey("RolId")
+                        .OnDelete(DeleteBehavior.Cascade),
+                    left => left
+                        .HasOne<Sesion>()
+                        .WithMany()
+                        .HasForeignKey("SesionToken")
+                        .OnDelete(DeleteBehavior.Cascade)
+                );
         });
 
         modelBuilder.Entity<Usuario>(entity =>
