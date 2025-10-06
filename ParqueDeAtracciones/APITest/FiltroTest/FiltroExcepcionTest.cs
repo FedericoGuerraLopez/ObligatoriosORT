@@ -190,6 +190,9 @@ public class FiltroExcepcionTest
     [TestMethod]
     public void OnException_WhenExceptionIsNotRegistered_ShouldSetExceptionHandledTrue()
     {
-        throw new NotImplementedException();
+        _context.Exception = new NotImplementedException("Test");
+        _attribute.OnException(_context);
+        Assert.IsTrue(_context.ExceptionHandled);
+        Assert.IsNotNull(_context.Result);
     }
 }
