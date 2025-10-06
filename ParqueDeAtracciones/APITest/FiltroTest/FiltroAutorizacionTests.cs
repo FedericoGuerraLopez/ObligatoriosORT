@@ -151,4 +151,10 @@ public class FiltroAutorizacionTests
     {
         Assert.ThrowsException<ArgumentException>(() => new FiltroAutorizacion(null!));
     }
+
+    [TestMethod]
+    public void OnAuthorization_CuandoRolCoincideConSegundoRolPermitido_Autoriza()
+    {
+        throw new NotImplementedException();
+    }
 }
