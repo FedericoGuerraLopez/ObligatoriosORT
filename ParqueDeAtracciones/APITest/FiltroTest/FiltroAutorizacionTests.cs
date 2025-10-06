@@ -143,6 +143,6 @@ public class FiltroAutorizacionTests
     [TestMethod]
     public void Constructor_CuandoArrayVacio_LanzaArgumentException()
     {
-        throw new NotImplementedException();
+        Assert.ThrowsException<ArgumentException>(() => new FiltroAutorizacion());
     }
 }
