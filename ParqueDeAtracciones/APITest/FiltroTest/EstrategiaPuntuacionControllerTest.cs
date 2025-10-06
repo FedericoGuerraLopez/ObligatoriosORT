@@ -42,7 +42,7 @@ public class EstrategiaPuntuacionControllerTest
     {
         _puntuacionMock.Setup(s => s.ObtenerEstrategiaActiva()).Returns(_estrategia);
 
-        IActionResult? controllerResponde = _controller.ObtenerEstrategiaActiva();
+        IActionResult controllerResponde = _controller.ObtenerEstrategiaActiva();
         var result = controllerResponde as ObjectResult;
 
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
@@ -75,7 +75,7 @@ public class EstrategiaPuntuacionControllerTest
 
         _puntuacionMock.Setup(s => s.CambiarEstrategiaActiva(It.IsAny<PuntuacionPorAtraccion>()));
 
-        IActionResult? controllerResponde = _controller.CambiarEstrategiaActiva(req);
+        var controllerResponde = _controller.CambiarEstrategiaActiva(req);
 
         Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
         _puntuacionMock.Verify(s => s.CambiarEstrategiaActiva(It.IsAny<PuntuacionPorAtraccion>()), Times.Once);
@@ -94,7 +94,7 @@ public class EstrategiaPuntuacionControllerTest
         _puntuacionMock.Setup(s => s.CambiarEstrategiaActiva(
             It.Is<PuntuacionPorEvento>(e => e.PuntosBase == 30 && e.Multiplicador == 4.0)));
 
-        IActionResult? controllerResponde = _controller.CambiarEstrategiaActiva(req);
+        var controllerResponde = _controller.CambiarEstrategiaActiva(req);
 
         Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
         _puntuacionMock.Verify(s => s.CambiarEstrategiaActiva(It.IsAny<PuntuacionPorEvento>()), Times.Once);
@@ -122,7 +122,7 @@ public class EstrategiaPuntuacionControllerTest
                 e.VentanaMinutos == 20 &&
                 e.Atracciones!.Count == 2)));
 
-        IActionResult? controllerResponde = _controller.CambiarEstrategiaActiva(req);
+        var controllerResponde = _controller.CambiarEstrategiaActiva(req);
 
         Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
         _puntuacionMock.Verify(s => s.CambiarEstrategiaActiva(It.IsAny<PuntuacionPorCombo>()), Times.Once);
@@ -157,7 +157,7 @@ public class EstrategiaPuntuacionControllerTest
         _puntuacionMock.Setup(s => s.OtorgarPuntos(_atraccion, _usuario))
             .Returns(150);
 
-        IActionResult? controllerResponde = _controller.OtorgarPuntos(_request);
+        var controllerResponde = _controller.OtorgarPuntos(_request);
         var result = controllerResponde as OkObjectResult;
 
         Assert.IsNotNull(result);

@@ -15,19 +15,6 @@ public class EstrategiaPuntuacionRequest
 
     public EstrategiaPuntuacion ToEntity()
     {
-        return TipoEstrategia switch
-        {
-            "PorAtraccion" => new PuntuacionPorAtraccion(),
-
-            "PorEvento" => (PuntosBase.HasValue && Multiplicador.HasValue)
-                ? new PuntuacionPorEvento(PuntosBase.Value, Multiplicador.Value)
-                : new PuntuacionPorEvento(),   // defaults de tu entidad
-
-            "PorCombo" => throw new InvalidOperationException(
-                "La estrategia PorCombo se construye en el Controller porque requiere resolver AtraccionesIds."
-            ),
-
-            _ => throw new ArgumentException($"Tipo de estrategia no válido: {TipoEstrategia}")
-        };
+        return new PuntuacionPorAtraccion();
     }
 }
