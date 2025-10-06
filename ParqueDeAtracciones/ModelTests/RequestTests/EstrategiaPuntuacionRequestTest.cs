@@ -39,4 +39,20 @@ public class EstrategiaPuntuacionRequestTest
         Assert.AreEqual(50, evento.PuntosBase);
         Assert.AreEqual(2.0, evento.Multiplicador);
     }
+
+    [TestMethod]
+    public void ToEntity_ConTipoPorEventoConParametros_RetornaPuntuacionPorEventoConValoresPersonalizados()
+    {
+        _requestTest.TipoEstrategia = "PorEvento";
+        _requestTest.PuntosBase = 30;
+        _requestTest.Multiplicador = 4.0;
+
+        EstrategiaPuntuacion estrategia = _requestTest.ToEntity();
+
+        Assert.IsNotNull(estrategia);
+        Assert.IsInstanceOfType(estrategia, typeof(PuntuacionPorEvento));
+        var evento = (PuntuacionPorEvento)estrategia;
+        Assert.AreEqual(30, evento.PuntosBase);
+        Assert.AreEqual(4.0, evento.Multiplicador);
+    }
 }
