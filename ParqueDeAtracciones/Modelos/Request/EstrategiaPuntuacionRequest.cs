@@ -23,6 +23,7 @@ public class EstrategiaPuntuacionRequest
                 : new PuntuacionPorEvento(),
             "PorCombo" => throw new InvalidOperationException(
                 "La estrategia PorCombo se construye en el Controller porque requiere resolver AtraccionesIds."),
+            _ => throw new ArgumentException($"Tipo de estrategia no válido: {TipoEstrategia}")
         };
     }
 }
