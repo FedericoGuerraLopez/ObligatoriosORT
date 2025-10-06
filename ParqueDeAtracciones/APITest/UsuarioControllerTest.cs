@@ -41,7 +41,8 @@ public class UsuarioControllerTest
     public void AgregarUsuario_LlamaCorrectamenteAlServicio_EntoncesRetornaCreated()
     {
         var idUsuarioRetorno = Guid.NewGuid();
-        _usuarioServicioMock.Setup(metodoInterfaz => metodoInterfaz.CrearUsuario(It.IsAny<Usuario>(), It.IsAny<List<Guid>?>()))
+        _usuarioServicioMock.Setup(metodoInterfaz =>
+                metodoInterfaz.CrearUsuario(It.IsAny<Usuario>(), It.IsAny<List<Guid>?>()))
             .Returns(idUsuarioRetorno);
         IActionResult respuestaController = _controllerUsuario.CrearUsuario(_usuarioRequest);
         _usuarioServicioMock.Verify(u => u.CrearUsuario(It.IsAny<Usuario>(), It.IsAny<List<Guid>?>()), Times.Once);

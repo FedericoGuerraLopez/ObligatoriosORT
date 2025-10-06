@@ -9,9 +9,9 @@ namespace ServiciosTest;
 [TestClass]
 public class EventosTematicosServiciosTest
 {
-    private Mock<IRepoEventoTematico> _eventosTematicosMock = null!;
     private Mock<IAtraccionServicio> _atraccionServicioMock = null!;
     private EventoTematico _eventosTematico = null!;
+    private Mock<IRepoEventoTematico> _eventosTematicosMock = null!;
     private EventosTematicosServicio _eventosTematicosServicio = null!;
 
     [TestInitialize]
@@ -70,7 +70,7 @@ public class EventosTematicosServiciosTest
         _eventosTematicosMock.Setup(r => r.NombreEnUso(_eventosTematico.Nombre)).Returns(false);
         _atraccionServicioMock.Setup(s => s.ObtenerAtraccion(atraccionIdInexistente))
             .Throws(new KeyNotFoundException());
-        var excepcion = Assert.ThrowsException<InvalidOperationException>(() =>
+        InvalidOperationException? excepcion = Assert.ThrowsException<InvalidOperationException>(() =>
             _eventosTematicosServicio.AgregarEventoTematico(_eventosTematico, atraccionesIds));
         Assert.IsTrue(excepcion.Message.Contains("no existe en el sistema"));
         _eventosTematicosMock.Verify(r => r.AgregarEventoTematico(It.IsAny<EventoTematico>()), Times.Never);
@@ -79,7 +79,8 @@ public class EventosTematicosServiciosTest
     [TestMethod]
     public void AgregarEventoTematico_CuandoEsNull_TiraExcepcionArgumentNullException()
     {
-        Assert.ThrowsException<ArgumentNullException>(() => _eventosTematicosServicio.AgregarEventoTematico(null!, null));
+        Assert.ThrowsException<ArgumentNullException>(
+            () => _eventosTematicosServicio.AgregarEventoTematico(null!, null));
         _eventosTematicosMock.Verify(r => r.AgregarEventoTematico(It.IsAny<EventoTematico>()), Times.Never);
     }
 

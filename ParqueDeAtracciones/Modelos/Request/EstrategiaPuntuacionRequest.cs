@@ -1,6 +1,7 @@
 using Dominio;
 
 namespace Modelos.Request;
+
 public class EstrategiaPuntuacionRequest
 {
     public Guid? AtraccionId { get; set; }
@@ -18,7 +19,7 @@ public class EstrategiaPuntuacionRequest
         return TipoEstrategia switch
         {
             "PorAtraccion" => new PuntuacionPorAtraccion(),
-            "PorEvento" => (PuntosBase.HasValue && Multiplicador.HasValue)
+            "PorEvento" => PuntosBase.HasValue && Multiplicador.HasValue
                 ? new PuntuacionPorEvento(PuntosBase.Value, Multiplicador.Value)
                 : new PuntuacionPorEvento(),
             "PorCombo" => throw new InvalidOperationException(

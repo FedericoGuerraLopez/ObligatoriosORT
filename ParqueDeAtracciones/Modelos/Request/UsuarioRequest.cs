@@ -22,16 +22,16 @@ public class UsuarioRequest(
         var usuarioDominio = new Usuario(Nombre, Apellido, Email, Contrasena);
         foreach(RolRequest rolRequest in Roles)
         {
-            Rol? rol = ConvertirRol(rolRequest);
+            Rol rol = ConvertirRol(rolRequest);
             usuarioDominio.AgregarRol(rol);
         }
 
         return usuarioDominio;
     }
 
-    private Rol? ConvertirRol(RolRequest rol)
+    private Rol ConvertirRol(RolRequest rol)
     {
-        Rol? rolDominio = null;
+        Rol? rolDominio;
         if(rol.Nombre.Equals("RolAdministrador"))
         {
             rolDominio = new RolAdministrador();

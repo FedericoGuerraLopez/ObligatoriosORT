@@ -31,7 +31,7 @@ public class FechaHoraServicio(IRepoFechaHora repo, Func<DateTime> reloj) : IFec
                formato,
                CultureInfo.InvariantCulture,
                DateTimeStyles.AllowWhiteSpaces,
-               out var fechaHora))
+               out DateTime fechaHora))
         {
             throw new ArgumentException(
                 $"Formato inválido. Use {formato} (ej: 2025-09-02T14:45)." + fechaHoraTexto,

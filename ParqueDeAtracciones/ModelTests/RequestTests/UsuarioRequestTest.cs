@@ -83,7 +83,7 @@ public class UsuarioRequestTest
     [TestMethod]
     public void UsuarioRequest_ConListaTicketsVacia_CreaCorrectamente()
     {
-        var rolRequests = new List<RolRequest> { new RolRequest("RolAdministrador", null, null) };
+        var rolRequests = new List<RolRequest> { new("RolAdministrador", null, null) };
         var usuario = new UsuarioRequest("Diego", "Herazo", "Diego@mail.com", "Pass123!", rolRequests, []);
         Assert.IsNotNull(usuario.TicketsIds);
         Assert.AreEqual(0, usuario.TicketsIds.Count);

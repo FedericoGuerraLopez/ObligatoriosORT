@@ -13,7 +13,7 @@ namespace ServiceFactory;
 [ExcludeFromCodeCoverage]
 public static class ParqueDeAtraccionesFactory
 {
-    public static void AddServices(this IServiceCollection serviceCollection,IConfiguration configuration)
+    public static void AddServices(this IServiceCollection serviceCollection, IConfiguration configuration)
     {
         serviceCollection.AddScoped<IRepoFechaHora, RepoFechaHora>();
         serviceCollection.AddScoped<IFechaHoraServicio>(sp =>

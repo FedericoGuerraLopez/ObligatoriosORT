@@ -62,7 +62,7 @@ public class FiltroExcepcion : IExceptionFilter
 
     public void OnException(ExceptionContext context)
     {
-        if (_errors.TryGetValue(context.Exception.GetType(), out IActionResult? result))
+        if(_errors.TryGetValue(context.Exception.GetType(), out IActionResult? result))
         {
             var statusCode = (result as ObjectResult)?.StatusCode ?? (int)HttpStatusCode.InternalServerError;
             context.Result =
@@ -79,9 +79,7 @@ public class FiltroExcepcion : IExceptionFilter
                 context.Exception.Message,
                 StatusCode = (int)HttpStatusCode.InternalServerError
             })
-            {
-                StatusCode = (int)HttpStatusCode.InternalServerError
-            };
+            { StatusCode = (int)HttpStatusCode.InternalServerError };
             context.ExceptionHandled = true;
         }
     }

@@ -19,13 +19,13 @@ public class PuntuacionPorComboTest
     private string? _nombreAtraccion2;
     private string? _nombreAtraccion3;
     private string? _nombreAtraccion4;
+    private RolVisitante? _rolVisitante;
     private string? _tipoAtraccion1;
     private string? _tipoAtraccion2;
     private string? _tipoAtraccion3;
     private string? _tipoAtraccion4;
     private Usuario? _usuario;
     private Usuario? _usuarioNoVisitante;
-    private RolVisitante? _rolVisitante;
 
     [TestInitialize]
     public void Inicializar()
@@ -162,7 +162,7 @@ public class PuntuacionPorComboTest
     public void CalcularPuntuacion_AtraccionNoEstaEnCombo_Retorna0()
     {
         var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
-        var ahora = DateTime.Now;
+        DateTime ahora = DateTime.Now;
 
         _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-10)));
         _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion2!.Id, ahora.AddMinutes(-5)));
@@ -176,7 +176,7 @@ public class PuntuacionPorComboTest
     public void CalcularPuntuacion_VisitasFueraDeLaVentanaDeTiempo_Retorna0()
     {
         var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
-        var ahora = DateTime.Now;
+        DateTime ahora = DateTime.Now;
 
         _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-20)));
         _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion2!.Id, ahora.AddMinutes(-18)));
@@ -198,7 +198,7 @@ public class PuntuacionPorComboTest
     public void CalcularPuntuacion_ComboCompletoDentroDelTiempo_RetornaBonificacion()
     {
         var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
-        var ahora = DateTime.Now;
+        DateTime ahora = DateTime.Now;
 
         _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-10)));
         _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion2!.Id, ahora.AddMinutes(-5)));
@@ -212,7 +212,7 @@ public class PuntuacionPorComboTest
     public void CalcularPuntuacion_UnaVisitaDentroYOtraFuera_Retorna0()
     {
         var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
-        var ahora = DateTime.Now;
+        DateTime ahora = DateTime.Now;
 
         _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-10))); // Dentro
         _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion2!.Id, ahora.AddMinutes(-20))); // Fuera
@@ -227,7 +227,7 @@ public class PuntuacionPorComboTest
     {
         var comboChico = new List<Atraccion> { _atraccion1!, _atraccion2! };
         var estrategia = new PuntuacionPorCombo(150, 20, comboChico);
-        var ahora = DateTime.Now;
+        DateTime ahora = DateTime.Now;
 
         _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-5)));
 

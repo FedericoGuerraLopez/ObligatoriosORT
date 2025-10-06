@@ -72,15 +72,15 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
             return 0;
         }
 
-        var visitante = usuario.Roles.OfType<RolVisitante>().FirstOrDefault();
+        RolVisitante? visitante = usuario.Roles.OfType<RolVisitante>().FirstOrDefault();
 
         if(visitante == null)
         {
             throw new ArgumentException("El usuario debe ser visitante");
         }
 
-        var ahora = DateTime.Now;
-        var ventanaInicio = ahora.AddMinutes(-VentanaMinutos);
+        DateTime ahora = DateTime.Now;
+        DateTime ventanaInicio = ahora.AddMinutes(-VentanaMinutos);
 
         var visitasRecientes = visitante.Visita!
             .Where(v => v.FechaVisita >= ventanaInicio && v.FechaVisita <= ahora)
