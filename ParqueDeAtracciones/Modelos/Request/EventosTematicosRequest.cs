@@ -2,32 +2,30 @@ using Dominio;
 
 namespace Modelos.Request;
 
-public class EventosTematicosRequest(
-    string nombre,
-    DateTime fechaHora,
-    int aforo,
-    int costoAdicional,
-    List<AtraccionRequest> atracciones)
+public class EventosTematicosRequest
 {
-    public string Nombre { get; set; } = nombre;
+    public string Nombre { get; set; }
+    public DateTime FechaHora { get; set; }
+    public int Aforo { get; set; }
+    public int CostoAdicional { get; set; }
+    public List<Guid> AtraccionesIds { get; set; }
 
-    public DateTime FechaHora { get; set; } = fechaHora;
-
-    public int Aforo { get; set; } = aforo;
-
-    public int CostoAdicional { get; set; } = costoAdicional;
-
-    public List<AtraccionRequest> Atracciones { get; set; } = atracciones;
+    public EventosTematicosRequest(
+        string nombre,
+        DateTime fechaHora,
+        int aforo,
+        int costoAdicional,
+        List<Guid> atraccionesIds)
+    {
+        Nombre = nombre;
+        FechaHora = fechaHora;
+        Aforo = aforo;
+        CostoAdicional = costoAdicional;
+        AtraccionesIds = atraccionesIds;
+    }
 
     public EventoTematico ToEntity()
     {
-        var lista = Atracciones.Select(atraccion => atraccion.ToEntity()).ToList();
-        var evento = new EventoTematico(Nombre, FechaHora, Aforo, CostoAdicional);
-        foreach(Atraccion atraccion in lista)
-        {
-            evento.AgregarAtraccion(atraccion);
-        }
-
-        return evento;
+        return new EventoTematico(Nombre, FechaHora, Aforo, CostoAdicional);
     }
 }
