@@ -27,7 +27,7 @@ public class PuntuacionServicioTest
         _puntuacionServicio = new PuntuacionServicio(_puntuacionRepositorio.Object);
 
         _nombreAtraccion = "Salton en el End";
-        _tipoMontana = "Montaña Rusa";
+        _tipoMontana = "Montaña rusa";
         _edadMinima = 18;
         _capacidadMaxima = 15;
         _aforoActual = 5;

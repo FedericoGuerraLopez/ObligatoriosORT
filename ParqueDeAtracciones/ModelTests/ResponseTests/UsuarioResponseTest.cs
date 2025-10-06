@@ -12,7 +12,7 @@ public class UsuarioResponseTest
         var nombre = "Diego";
         var apellido = "Herazo";
         var email = "diegoherazo76@gmail.com";
-        var contrasena = "Contrasena123";
+        var contrasena = "Contrasena123.";
         var fechaNacimiento = new DateTime(2020, 12, 12);
         var membresia = "VIP";
         var rol1 = new RolVisitante(fechaNacimiento, membresia);
@@ -31,6 +31,7 @@ public class UsuarioResponseTest
         Assert.AreEqual(rol1.Nombre, usuarioResponse.Roles[0].Nombre);
         Assert.AreEqual(rol2.Nombre, usuarioResponse.Roles[1].Nombre);
         Assert.AreEqual(rol3.Nombre, usuarioResponse.Roles[2].Nombre);
+        Assert.AreEqual(usuarioResponse.Tickets.Count, 0);
     }
 
     [TestMethod]
@@ -40,7 +41,7 @@ public class UsuarioResponseTest
         var nombre = "Diego";
         var apellido = "Herazo";
         var email = "diegoherazo76@gmail.com";
-        var contrasena = "Contrasena123";
+        var contrasena = "Contrasena123.";
         Rol? rol1 = null;
         var usuario = new Usuario(nombre, apellido, email, contrasena);
         usuario.AgregarRol(rol1);
@@ -52,7 +53,7 @@ public class UsuarioResponseTest
         var nombre = "Diego";
         var apellido = "Herazo";
         var email = "diegoherazo76@gmail.com";
-        var contrasena = "Contrasena123";
+        var contrasena = "Contrasena123.";
         var fechaNacimiento = new DateTime(2020, 12, 12);
         var membresia = "VIP";
         var rol1 = new RolVisitante(fechaNacimiento, membresia);

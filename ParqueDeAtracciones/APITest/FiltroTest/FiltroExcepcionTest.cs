@@ -4,9 +4,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Abstractions;
 using Microsoft.AspNetCore.Mvc.Filters;
-using Moq;
+using Microsoft.AspNetCore.Routing;
 using ParqueDeAtracciones.WebApi.Filtros;
-using RouteData = Microsoft.AspNetCore.Routing.RouteData;
 
 namespace APITest.FiltroTest;
 
@@ -24,12 +23,13 @@ public class FiltroExcepcionTest
     [TestInitialize]
     public void Initialize()
     {
+        // Usamos DefaultHttpContext para evitar problemas con MockBehavior.Strict
+        var httpContext = new DefaultHttpContext();
+        var actionContext = new ActionContext(httpContext, new RouteData(), new ActionDescriptor());
+
         _context = new ExceptionContext(
-            new ActionContext(
-                new Mock<HttpContext>(MockBehavior.Strict).Object,
-                new RouteData(),
-                new ActionDescriptor()),
-            new List<IFilterMetadata> { Capacity = 0 });
+            actionContext,
+            []);
     }
 
     [TestMethod]
@@ -43,9 +43,10 @@ public class FiltroExcepcionTest
 
         Assert.IsNotNull(response);
         Assert.IsNotNull(concreteResponse);
-        Assert.AreEqual((int)HttpStatusCode.InternalServerError, concreteResponse.StatusCode);
+        Assert.AreEqual((int)HttpStatusCode.InternalServerError, concreteResponse!.StatusCode);
         Assert.AreEqual("500", GetStatusCode(concreteResponse.Value));
-        Assert.AreEqual("An unexpected error occurred", GetMessage(concreteResponse.Value));
+        Assert.AreEqual("Not registered", GetMessage(concreteResponse.Value));
+        Assert.IsTrue(_context.ExceptionHandled);
     }
 
     [TestMethod]
@@ -61,7 +62,7 @@ public class FiltroExcepcionTest
         Assert.IsNotNull(concreteResponse);
         Assert.AreEqual((int)HttpStatusCode.BadRequest, concreteResponse!.StatusCode);
         Assert.AreEqual("400", GetStatusCode(concreteResponse.Value));
-        Assert.AreEqual("There was a problem with the provided arguments", GetMessage(concreteResponse.Value));
+        Assert.AreEqual("dummy", GetMessage(concreteResponse.Value));
         Assert.IsTrue(_context.ExceptionHandled);
     }
 
@@ -78,7 +79,7 @@ public class FiltroExcepcionTest
         Assert.IsNotNull(concreteResponse);
         Assert.AreEqual((int)HttpStatusCode.Conflict, concreteResponse!.StatusCode);
         Assert.AreEqual("409", GetStatusCode(concreteResponse.Value));
-        Assert.AreEqual("The operation is not valid", GetMessage(concreteResponse.Value));
+        Assert.AreEqual("dummy", GetMessage(concreteResponse.Value));
         Assert.IsTrue(_context.ExceptionHandled);
     }
 
@@ -95,7 +96,7 @@ public class FiltroExcepcionTest
         Assert.IsNotNull(concreteResponse);
         Assert.AreEqual((int)HttpStatusCode.NotFound, concreteResponse!.StatusCode);
         Assert.AreEqual("404", GetStatusCode(concreteResponse.Value));
-        Assert.AreEqual("The specified resource was not found", GetMessage(concreteResponse.Value));
+        Assert.AreEqual("dummy", GetMessage(concreteResponse.Value));
         Assert.IsTrue(_context.ExceptionHandled);
     }
 
@@ -112,7 +113,7 @@ public class FiltroExcepcionTest
         Assert.IsNotNull(concreteResponse);
         Assert.AreEqual((int)HttpStatusCode.BadRequest, concreteResponse!.StatusCode);
         Assert.AreEqual("400", GetStatusCode(concreteResponse.Value));
-        Assert.AreEqual("A required argument was null or missing", GetMessage(concreteResponse.Value));
+        Assert.AreEqual(new ArgumentNullException("dummy").Message, GetMessage(concreteResponse.Value));
         Assert.IsTrue(_context.ExceptionHandled);
     }
 
@@ -129,7 +130,7 @@ public class FiltroExcepcionTest
         Assert.IsNotNull(concreteResponse);
         Assert.AreEqual((int)HttpStatusCode.BadRequest, concreteResponse!.StatusCode);
         Assert.AreEqual("400", GetStatusCode(concreteResponse.Value));
-        Assert.AreEqual("An argument was out of range", GetMessage(concreteResponse.Value));
+        Assert.AreEqual(new ArgumentOutOfRangeException("dummy").Message, GetMessage(concreteResponse.Value));
         Assert.IsTrue(_context.ExceptionHandled);
     }
 
@@ -146,7 +147,7 @@ public class FiltroExcepcionTest
         Assert.IsNotNull(concreteResponse);
         Assert.AreEqual((int)HttpStatusCode.Unauthorized, concreteResponse!.StatusCode);
         Assert.AreEqual("401", GetStatusCode(concreteResponse.Value));
-        Assert.AreEqual("Invalid credentials", GetMessage(concreteResponse.Value));
+        Assert.AreEqual("Credenciales inválidas", GetMessage(concreteResponse.Value));
         Assert.IsTrue(_context.ExceptionHandled);
     }
 
@@ -163,17 +164,35 @@ public class FiltroExcepcionTest
         Assert.IsNotNull(concreteResponse);
         Assert.AreEqual((int)HttpStatusCode.Unauthorized, concreteResponse!.StatusCode);
         Assert.AreEqual("401", GetStatusCode(concreteResponse.Value));
-        Assert.AreEqual("Unauthorized access", GetMessage(concreteResponse.Value));
+        Assert.AreEqual("Sesión no encontrada para el token", GetMessage(concreteResponse.Value));
         Assert.IsTrue(_context.ExceptionHandled);
     }
 
-    private string GetStatusCode(object? value)
+    private static string GetStatusCode(object? value)
     {
-        return value.GetType().GetProperty("StatusCode").GetValue(value).ToString();
+        return value!.GetType().GetProperty("StatusCode")!.GetValue(value)!.ToString()!;
     }
 
-    private string GetMessage(object? value)
+    private static string GetMessage(object? value)
     {
-        return value.GetType().GetProperty("Message").GetValue(value).ToString();
+        return value!.GetType().GetProperty("Message")!.GetValue(value)!.ToString()!;
+    }
+
+    [TestMethod]
+    public void OnException_CuandoLaExcepcionEsRegistrada_SeteaExceptionHandledTrue()
+    {
+        _context.Exception = new ArgumentException("Test");
+        _attribute.OnException(_context);
+        Assert.IsTrue(_context.ExceptionHandled);
+        Assert.IsNotNull(_context.Result);
+    }
+
+    [TestMethod]
+    public void OnException_WhenExceptionIsNotRegistered_ShouldSetExceptionHandledTrue()
+    {
+        _context.Exception = new NotImplementedException("Test");
+        _attribute.OnException(_context);
+        Assert.IsTrue(_context.ExceptionHandled);
+        Assert.IsNotNull(_context.Result);
     }
 }

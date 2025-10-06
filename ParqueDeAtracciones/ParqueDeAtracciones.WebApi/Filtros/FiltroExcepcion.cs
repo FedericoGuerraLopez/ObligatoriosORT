@@ -64,16 +64,24 @@ public class FiltroExcepcion : IExceptionFilter
     {
         if(_errors.TryGetValue(context.Exception.GetType(), out IActionResult? result))
         {
-            context.Result = result;
+            var statusCode = (result as ObjectResult)?.StatusCode ?? (int)HttpStatusCode.InternalServerError;
+            context.Result =
+                new ObjectResult(new { context.Exception.Message, StatusCode = statusCode })
+                {
+                    StatusCode = statusCode
+                };
             context.ExceptionHandled = true;
         }
         else
         {
-            context.Result =
-                new ObjectResult(new { Message = "An unexpected error occurred", StatusCode = 500 })
-                {
-                    StatusCode = (int)HttpStatusCode.InternalServerError
-                };
+            context.Result = new ObjectResult(new
+            {
+                context.Exception.Message,
+                StatusCode = (int)HttpStatusCode.InternalServerError
+            })
+            {
+                StatusCode = (int)HttpStatusCode.InternalServerError
+            };
             context.ExceptionHandled = true;
         }
     }

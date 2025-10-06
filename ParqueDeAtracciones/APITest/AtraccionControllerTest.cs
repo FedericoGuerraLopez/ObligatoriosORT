@@ -22,7 +22,7 @@ public class AtraccionControllerTest
         _atraccionRequest = new AtraccionRequest
         {
             Nombre = "Subi baja supremo",
-            Tipo = "subi baja",
+            Tipo = "Simulador",
             Descripcion = "supermo",
             CapacidadMaxima = 2,
             EdadMinima = 100,
