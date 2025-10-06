@@ -25,13 +25,13 @@ public class FechaHoraServicio(IRepoFechaHora repo, Func<DateTime> reloj) : IFec
 
         fechaHoraTexto = fechaHoraTexto.Trim();
 
-        const string formato = "yyyy-MM-dd'T'HH:mm"; // el 'T' literal entre comillas opcional pero explícito
-        if (!DateTime.TryParseExact(
-                fechaHoraTexto,
-                formato,
-                CultureInfo.InvariantCulture,
-                DateTimeStyles.AllowWhiteSpaces,
-                out var fechaHora))
+        const string formato = "yyyy-MM-dd'T'HH:mm";
+        if(!DateTime.TryParseExact(
+               fechaHoraTexto,
+               formato,
+               CultureInfo.InvariantCulture,
+               DateTimeStyles.AllowWhiteSpaces,
+               out var fechaHora))
         {
             throw new ArgumentException(
                 $"Formato inválido. Use {formato} (ej: 2025-09-02T14:45)." + fechaHoraTexto,

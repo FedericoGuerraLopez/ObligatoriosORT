@@ -2,27 +2,18 @@ using Dominio;
 
 namespace Modelos.Request;
 
-public class EventosTematicosRequest
+public class EventosTematicosRequest(
+    string nombre,
+    DateTime fechaHora,
+    int aforo,
+    int costoAdicional,
+    List<Guid> atraccionesIds)
 {
-    public string Nombre { get; set; }
-    public DateTime FechaHora { get; set; }
-    public int Aforo { get; set; }
-    public int CostoAdicional { get; set; }
-    public List<Guid> AtraccionesIds { get; set; }
-
-    public EventosTematicosRequest(
-        string nombre,
-        DateTime fechaHora,
-        int aforo,
-        int costoAdicional,
-        List<Guid> atraccionesIds)
-    {
-        Nombre = nombre;
-        FechaHora = fechaHora;
-        Aforo = aforo;
-        CostoAdicional = costoAdicional;
-        AtraccionesIds = atraccionesIds;
-    }
+    public string Nombre { get; set; } = nombre;
+    public DateTime FechaHora { get; set; } = fechaHora;
+    public int Aforo { get; set; } = aforo;
+    public int CostoAdicional { get; set; } = costoAdicional;
+    public List<Guid> AtraccionesIds { get; set; } = atraccionesIds;
 
     public EventoTematico ToEntity()
     {

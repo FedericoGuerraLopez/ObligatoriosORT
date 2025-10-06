@@ -62,30 +62,22 @@ public class FiltroExcepcion : IExceptionFilter
 
     public void OnException(ExceptionContext context)
     {
-        if (_errors.TryGetValue(context.Exception.GetType(), out IActionResult? result))
+        if(_errors.TryGetValue(context.Exception.GetType(), out IActionResult? result))
         {
-            // Clonar el resultado pero reemplazando el mensaje con el de la excepciÃ³n real
             var statusCode = (result as ObjectResult)?.StatusCode ?? (int)HttpStatusCode.InternalServerError;
-            context.Result = new ObjectResult(new
-            {
-                context.Exception.Message,
-                StatusCode = statusCode
-            })
-            {
-                StatusCode = statusCode
-            };
+            context.Result =
+                new ObjectResult(new { context.Exception.Message, StatusCode = statusCode })
+                {
+                    StatusCode = statusCode
+                };
             context.ExceptionHandled = true;
         }
         else
         {
             context.Result = new ObjectResult(new
             {
-                context.Exception.Message,
-                StatusCode = (int)HttpStatusCode.InternalServerError
-            })
-            {
-                StatusCode = (int)HttpStatusCode.InternalServerError
-            };
+                context.Exception.Message, StatusCode = (int)HttpStatusCode.InternalServerError
+            }) { StatusCode = (int)HttpStatusCode.InternalServerError };
             context.ExceptionHandled = true;
         }
     }

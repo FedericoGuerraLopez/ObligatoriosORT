@@ -29,7 +29,7 @@ public class FiltroExcepcionTest
 
         _context = new ExceptionContext(
             actionContext,
-            new List<IFilterMetadata>());
+            []);
     }
 
     [TestMethod]

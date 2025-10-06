@@ -77,6 +77,7 @@ public class UsuarioRequestTest
         var ticketsIds = new List<Guid>();
         var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, rolRequests, ticketsIds);
         Usuario usuario = usuarioRequest.ToEntity();
+        Assert.IsNotNull(usuario);
     }
 
     [TestMethod]

@@ -2,30 +2,20 @@ using Dominio;
 
 namespace Modelos.Request;
 
-public class UsuarioRequest
+public class UsuarioRequest(
+    string nombre,
+    string apellido,
+    string email,
+    string contrasena,
+    List<RolRequest> roles,
+    List<Guid>? ticketsIds)
 {
-    public string Nombre { get; set; }
-    public string Apellido { get; set; }
-    public string Email { get; set; }
-    public string Contrasena { get; set; }
-    public List<RolRequest> Roles { get; set; }
-    public List<Guid>? TicketsIds { get; set; }
-
-    public UsuarioRequest(
-        string nombre,
-        string apellido,
-        string email,
-        string contrasena,
-        List<RolRequest> roles,
-        List<Guid>? ticketsIds)
-    {
-        Nombre = nombre;
-        Apellido = apellido;
-        Email = email;
-        Contrasena = contrasena;
-        Roles = roles;
-        TicketsIds = ticketsIds ?? [];
-    }
+    public string Nombre { get; set; } = nombre;
+    public string Apellido { get; set; } = apellido;
+    public string Email { get; set; } = email;
+    public string Contrasena { get; set; } = contrasena;
+    public List<RolRequest> Roles { get; set; } = roles;
+    public List<Guid>? TicketsIds { get; set; } = ticketsIds ?? [];
 
     public Usuario ToEntity()
     {
