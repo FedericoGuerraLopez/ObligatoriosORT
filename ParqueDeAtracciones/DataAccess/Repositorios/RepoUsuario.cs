@@ -25,8 +25,7 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
     {
         return context.Set<Usuario>()
             .AsNoTracking()
-            .Any(u => u.Correo != null &&
-                      u.Correo.Equals(email, StringComparison.OrdinalIgnoreCase));
+            .Any(u => u.Correo != null && u.Correo.ToLower() == email.ToLower());
     }
 
     public void EliminarUsuario(Guid id)

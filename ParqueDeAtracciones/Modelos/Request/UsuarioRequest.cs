@@ -2,14 +2,22 @@ using Dominio;
 
 namespace Modelos.Request;
 
-public class UsuarioRequest(string nombre, string apellido, string email, string contrasena, List<RolRequest> roles)
+public class UsuarioRequest
 {
-    private string Nombre { get; } = nombre;
-    private string Apellido { get; } = apellido;
-    private string Email { get; } = email;
-    private string Contrasena { get; } = contrasena;
+    public UsuarioRequest(string nombre, string apellido, string email, string contrasena, List<RolRequest> roles)
+    {
+        Nombre = nombre;
+        Apellido = apellido;
+        Email = email;
+        Contrasena = contrasena;
+        Roles = roles;
+    }
 
-    private List<RolRequest> Roles { get; } = roles;
+    public string Nombre { get; set; }
+    public string Apellido { get; set; }
+    public string Email { get; set; }
+    public string Contrasena { get; set; }
+    public List<RolRequest> Roles { get; set; }
 
     public Usuario ToEntity()
     {
@@ -43,10 +51,12 @@ public class UsuarioRequest(string nombre, string apellido, string email, string
                 throw new ArgumentException("El rol Visitante requiere nivel de membresía");
             }
 
-            if(fecha != null)
+            if(fecha == null)
             {
-                rolDominio = new RolVisitante(fecha.Value, membresia);
+                throw new ArgumentException("El rol Visitante requiere una fecha de nacimiento");
             }
+
+            rolDominio = new RolVisitante(fecha.Value, membresia);
         }
 
         return rolDominio;
