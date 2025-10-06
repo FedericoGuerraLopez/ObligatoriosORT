@@ -127,4 +127,23 @@ public class EstrategiaPuntuacionControllerTest
         Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
         _puntuacionMock.Verify(s => s.CambiarEstrategiaActiva(It.IsAny<PuntuacionPorCombo>()), Times.Once);
     }
+
+    [TestMethod]
+    public void OtorgarPuntos_LlamaCorrectamenteAlServicio_RetornaOkConPuntos()
+    {
+        _atraccionMock.Setup(s => s.ObtenerAtraccion(_request.AtraccionId!.Value))
+            .Returns(_atraccion);
+        _usuarioMock.Setup(s => s.ObtenerUsuarioPorID(_request.UsuarioId!.Value))
+            .Returns(_usuario);
+        _puntuacionMock.Setup(s => s.OtorgarPuntos(_atraccion, _usuario))
+            .Returns(100);
+
+        IActionResult? controllerResponde = _controller.OtorgarPuntos(_request);
+        var result = controllerResponde as OkObjectResult;
+
+        Assert.IsInstanceOfType(result, typeof(OkObjectResult));
+        _atraccionMock.Verify(s => s.ObtenerAtraccion(_request.AtraccionId!.Value), Times.Once);
+        _usuarioMock.Verify(s => s.ObtenerUsuarioPorID(_request.UsuarioId!.Value), Times.Once);
+        _puntuacionMock.Verify(s => s.OtorgarPuntos(_atraccion, _usuario), Times.Once);
+    }
 }
