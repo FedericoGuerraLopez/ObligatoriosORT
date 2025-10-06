@@ -25,4 +25,18 @@ public class EstrategiaPuntuacionRequestTest
         Assert.IsInstanceOfType(estrategia, typeof(PuntuacionPorAtraccion));
         Assert.AreEqual("PorAtraccion", estrategia.Nombre);
     }
+
+    [TestMethod]
+    public void ToEntity_ConTipoPorEventoSinParametros_RetornaPuntuacionPorEventoConValoresPorDefecto()
+    {
+        _requestTest.TipoEstrategia = "PorEvento";
+
+        EstrategiaPuntuacion estrategia = _requestTest.ToEntity();
+
+        Assert.IsNotNull(estrategia);
+        Assert.IsInstanceOfType(estrategia, typeof(PuntuacionPorEvento));
+        var evento = (PuntuacionPorEvento)estrategia;
+        Assert.AreEqual(50, evento.PuntosBase);
+        Assert.AreEqual(2.0, evento.Multiplicador);
+    }
 }
