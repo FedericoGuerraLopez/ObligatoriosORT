@@ -197,6 +197,11 @@ public class FiltroAutorizacionTests
     [TestMethod]
     public void OnAuthorization_CuandoTokenVacioEnLugarDeNull_Retorna401()
     {
-        throw new NotImplementedException();
+        var headers = new HeaderDictionary { ["Authorization"] = string.Empty };
+        _httpContextMock.Setup(h => h.Request.Headers).Returns(headers);
+        _attribute.OnAuthorization(_context);
+        Assert.IsNotNull(_context.Result);
+        var result = _context.Result as UnauthorizedObjectResult;
+        Assert.IsNotNull(result);
     }
 }
