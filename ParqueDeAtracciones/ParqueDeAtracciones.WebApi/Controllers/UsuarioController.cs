@@ -13,7 +13,8 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
     [HttpPost]
     public IActionResult CrearUsuario([FromBody] UsuarioRequest usuario)
     {
-        Guid id = usuarioServicio.CrearUsuario(usuario.ToEntity());
+        Usuario usuarioEntity = usuario.ToEntity();
+        Guid id = usuarioServicio.CrearUsuario(usuarioEntity, usuario.TicketsIds);
         return Created(string.Empty, id);
     }
 

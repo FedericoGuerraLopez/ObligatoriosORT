@@ -2,21 +2,37 @@ using Dominio;
 
 namespace Modelos.Request;
 
-public class UsuarioRequest(string nombre, string apellido, string email, string contrasena, List<RolRequest> roles)
+public class UsuarioRequest
 {
-    private string Nombre { get; } = nombre;
-    private string Apellido { get; } = apellido;
-    private string Email { get; } = email;
-    private string Contrasena { get; } = contrasena;
+    public string Nombre { get; set; }
+    public string Apellido { get; set; }
+    public string Email { get; set; }
+    public string Contrasena { get; set; }
+    public List<RolRequest> Roles { get; set; }
+    public List<Guid>? TicketsIds { get; set; }
 
-    private List<RolRequest> Roles { get; } = roles;
+    public UsuarioRequest(
+        string nombre,
+        string apellido,
+        string email,
+        string contrasena,
+        List<RolRequest> roles,
+        List<Guid>? ticketsIds)
+    {
+        Nombre = nombre;
+        Apellido = apellido;
+        Email = email;
+        Contrasena = contrasena;
+        Roles = roles;
+        TicketsIds = ticketsIds ?? [];
+    }
 
     public Usuario ToEntity()
     {
         var usuarioDominio = new Usuario(Nombre, Apellido, Email, Contrasena);
-        for(var i = 0; i < Roles.Count; i++)
+        foreach(RolRequest rolRequest in Roles)
         {
-            Rol? rol = ConvertirRol(Roles[i]);
+            Rol? rol = ConvertirRol(rolRequest);
             usuarioDominio.AgregarRol(rol);
         }
 
