@@ -16,5 +16,6 @@ public class RolResponseTest
         Assert.AreEqual(rol.Nombre, rolResponse.Nombre);
         Assert.AreEqual(rolResponse.FechaNacimiento, fecha);
         Assert.AreEqual(rolResponse.Membresia, nivelMembresia);
+        Assert.IsNotNull(rolResponse.Visita);
     }
 }
