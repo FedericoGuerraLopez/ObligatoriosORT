@@ -15,6 +15,9 @@ public class EstrategiaPuntuacionRequest
 
     public EstrategiaPuntuacion ToEntity()
     {
-        return new PuntuacionPorAtraccion();
+        return TipoEstrategia switch
+        {
+            "PorAtraccion" => new PuntuacionPorAtraccion(),
+        };
     }
 }
