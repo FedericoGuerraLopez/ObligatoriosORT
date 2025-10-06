@@ -1,5 +1,3 @@
-// ParqueDeAtracciones.WebApi/Controllers/SesionController.cs
-
 using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
@@ -23,7 +21,6 @@ public class SesionController(ISesionServicio sesionServicio) : ControllerBase
             SessionString = sesion.Token,
             RolPrincipal = sesion.RolPrincipal.Nombre
         };
-
         return Ok(resp);
     }
 

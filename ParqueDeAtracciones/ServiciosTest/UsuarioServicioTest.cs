@@ -176,7 +176,7 @@ public class UsuarioServicioTest
 
         var evento = new EventoTematico("Noche Y", ahora.AddDays(1), 100, 0);
 
-        _usuario.Tickets = [new("Evento Especial", evento.FechaHora.Date, evento)];
+        _usuario.Tickets = [new Ticket("Evento Especial", evento.FechaHora.Date, evento)];
 
         _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
         _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(_usuario);
@@ -198,7 +198,7 @@ public class UsuarioServicioTest
         var ahora = new DateTime(2025, 10, 1, 12, 0, 0, DateTimeKind.Utc);
 
         var evento = new EventoTematico("Noche Z", ahora, 100, 0);
-        _usuario.Tickets = [new("Evento Especial", evento.FechaHora.Date, evento)];
+        _usuario.Tickets = [new Ticket("Evento Especial", evento.FechaHora.Date, evento)];
 
         _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
         _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(_usuario);

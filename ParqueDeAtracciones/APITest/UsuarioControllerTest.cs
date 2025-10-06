@@ -89,7 +89,7 @@ public class UsuarioControllerTest
     {
         var idUsuario = Guid.NewGuid();
         _visitaServicioMock.Setup(s => s.ObtenerVisitasPorUsuario(idUsuario))
-            .Returns([new(), new()]);
+            .Returns([new Visita(), new Visita()]);
 
         IActionResult response = _controllerUsuario.ObtenerVisitasDeUsuario(idUsuario);
         var result = response as ObjectResult;

@@ -6,20 +6,20 @@ namespace DominioTests;
 public class PuntuacionPorAtraccionTests
 {
     private int _aforoActual;
+    private Atraccion? _atraccionEspectaculo;
     private Atraccion? _atraccionMontaña;
     private Atraccion? _atraccionSimulador;
-    private Atraccion? _atraccionZonaInteractiva;
-    private Atraccion? _atraccionEspectaculo;
     private Atraccion? _atraccionTipoIncorrecto;
+    private Atraccion? _atraccionZonaInteractiva;
     private int _cantidadIncidencias;
     private int _capacidadMaxima;
     private string? _descripcion;
     private int _edadMinima;
     private string? _nombreAtraccion;
-    private string? _tipoMontana;
-    private string? _tipoSim;
     private string? _tipoEsp;
     private string? _tipoIncorrecto;
+    private string? _tipoMontana;
+    private string? _tipoSim;
     private string? _tipoZonaInt;
     private Usuario? _usuario;
 
@@ -44,9 +44,11 @@ public class PuntuacionPorAtraccionTests
             _descripcion, _cantidadIncidencias);
         _atraccionEspectaculo = new Atraccion(_nombreAtraccion, _tipoEsp, _edadMinima, _aforoActual, _capacidadMaxima,
             _descripcion, _cantidadIncidencias);
-        _atraccionZonaInteractiva = new Atraccion(_nombreAtraccion, _tipoZonaInt, _edadMinima, _aforoActual, _capacidadMaxima,
+        _atraccionZonaInteractiva = new Atraccion(_nombreAtraccion, _tipoZonaInt, _edadMinima, _aforoActual,
+            _capacidadMaxima,
             _descripcion, _cantidadIncidencias);
-        _atraccionTipoIncorrecto = new Atraccion(_nombreAtraccion, _tipoIncorrecto, _edadMinima, _aforoActual, _capacidadMaxima,
+        _atraccionTipoIncorrecto = new Atraccion(_nombreAtraccion, _tipoIncorrecto, _edadMinima, _aforoActual,
+            _capacidadMaxima,
             _descripcion, _cantidadIncidencias);
 
         _usuario = new Usuario();
@@ -68,7 +70,8 @@ public class PuntuacionPorAtraccionTests
         var estrat2 = new PuntuacionPorAtraccion();
 
         Assert.AreNotSame(estrat1, estrat2);
-        Assert.AreEqual(estrat1.CalcularPuntuacion(_atraccionMontaña!, _usuario!), estrat2.CalcularPuntuacion(_atraccionMontaña!, _usuario!));
+        Assert.AreEqual(estrat1.CalcularPuntuacion(_atraccionMontaña!, _usuario!),
+            estrat2.CalcularPuntuacion(_atraccionMontaña!, _usuario!));
     }
 
     [TestMethod]

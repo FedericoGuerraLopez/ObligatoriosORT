@@ -13,18 +13,54 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
     }
 
     public override string Nombre => "PorEvento";
-    public int PuntosBase { get; private set; } = 50;
-    public double Multiplicador { get; private set; } = 2.0;
+    public int PuntosBase { get; } = 50;
+    public double Multiplicador { get; } = 2.0;
 
-    public override int CalcularPuntuacion(Atraccion atraccion, Usuario ususario)
-    {
-        throw new NotImplementedException();
-    }
-
-    public bool EsParteDeEvento(Usuario usuario, Atraccion atraccion)
+    public override int CalcularPuntuacion(Atraccion atraccion, Usuario usuario)
     {
         ArgumentNullException.ThrowIfNull(usuario);
         ArgumentNullException.ThrowIfNull(atraccion);
+
+        var puntosRetornar = PuntosBase;
+        if(CorrespondeBonificacion(usuario, atraccion))
+        {
+            puntosRetornar = (int)Math.Round(PuntosBase * Multiplicador);
+        }
+
+        return puntosRetornar;
+    }
+
+    public bool CorrespondeBonificacion(Usuario usuario, Atraccion atraccion)
+    {
+        ArgumentNullException.ThrowIfNull(usuario);
+        ArgumentNullException.ThrowIfNull(atraccion);
+
+        if(!usuario.Tickets.Any())
+        {
+            return false;
+        }
+
+        DateTime hoy = DateTime.Today;
+
+        foreach(Ticket? ticket in usuario.Tickets)
+        {
+            if(ticket.Tipo != "Evento Especial")
+            {
+                continue;
+            }
+
+            if(ticket.FechaDeVisita.Date != hoy)
+            {
+                continue;
+            }
+
+            EventoTematico? evento = ticket.EventoTematico;
+
+            if(evento!.Atracciones.Any(a => a.Id == atraccion.Id))
+            {
+                return true;
+            }
+        }
 
         return false;
     }

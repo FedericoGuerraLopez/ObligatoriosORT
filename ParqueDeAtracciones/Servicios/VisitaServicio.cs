@@ -24,10 +24,10 @@ public class VisitaServicio(
             throw new KeyNotFoundException("Atracción no encontrada");
         }
 
-        var atraccion = repoAtraccion.ObtenerAtraccion(atraccionId);
-        var usuario = repoUsuario.ObtenerUsuarioPorID(usuarioId);
+        Atraccion? atraccion = repoAtraccion.ObtenerAtraccion(atraccionId);
+        Usuario usuario = repoUsuario.ObtenerUsuarioPorID(usuarioId);
 
-        if(atraccion.CantidadIncidencias > 0)
+        if(atraccion!.CantidadIncidencias > 0)
         {
             throw new InvalidOperationException("La atracción tiene incidencias activas y no admite ingresos.");
         }
@@ -38,13 +38,13 @@ public class VisitaServicio(
         }
 
         DateTime ahora = fechaHora.ObtenerAhora();
-        var rolVisitante = usuario.Roles
+        RolVisitante? rolVisitante = usuario.Roles
             .OfType<RolVisitante>()
             .FirstOrDefault();
 
         if(rolVisitante != null && rolVisitante.FechaNacimiento != default)
         {
-            var hoy = fechaHora.ObtenerAhora().Date;
+            DateTime hoy = fechaHora.ObtenerAhora().Date;
             var edad = hoy.Year - rolVisitante.FechaNacimiento.Year
                                 - (hoy < rolVisitante.FechaNacimiento.AddYears(hoy.Year -
                                                                                rolVisitante.FechaNacimiento.Year)

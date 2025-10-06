@@ -97,7 +97,7 @@ public class EventosTematicosServiciosTest
     [TestMethod]
     public void DecrementarAforoEvento_CuandoEventoTieneAforo_EntoncesDecrementaCorrectamente()
     {
-        var id = _eventosTematico.Id;
+        Guid id = _eventosTematico.Id;
         _eventosTematicosMock.Setup(r => r.DecrementarAforoEvento(id));
         _eventosTematicosMock.Setup(r => r.ObtenerEventoTematico(id)).Returns(_eventosTematico);
         _eventosTematicosServicio.DecrementarAforoEvento(id);

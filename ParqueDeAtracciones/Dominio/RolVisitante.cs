@@ -55,12 +55,9 @@ public class RolVisitante : Rol
         }
     }
 
-    public List<Visita> Visita
+    public List<Visita>? Visita
     {
         get => _visitas;
-        set
-        {
-            _visitas = value;
-        }
+        set => _visitas = value;
     }
 }
