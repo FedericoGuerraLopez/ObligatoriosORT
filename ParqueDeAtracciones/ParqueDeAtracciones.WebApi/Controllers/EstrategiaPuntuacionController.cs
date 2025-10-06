@@ -1,5 +1,6 @@
 using Dominio;
 using Microsoft.AspNetCore.Mvc;
+using Modelos.Request;
 using Modelos.Response;
 using Servicios.Interfaces;
 
@@ -17,5 +18,12 @@ public class EstrategiaPuntuacionController(IPuntuacionServicio servicio) : Cont
             Nombre = estrategia.Nombre
         };
         return Ok(resp);
+    }
+
+    [HttpPut("activa")]
+    public IActionResult CambiarEstrategiaActiva([FromBody] EstrategiaPuntuacionRequest req)
+    {
+        servicio.CambiarEstrategiaActiva(req.ToEntity());
+        return NoContent();
     }
 }
