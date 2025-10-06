@@ -11,11 +11,7 @@ public class EstrategiaPuntuacionController(IPuntuacionServicio servicio) : Cont
     public IActionResult ObtenerEstrategiaActiva()
     {
         EstrategiaPuntuacion estrategia = servicio.ObtenerEstrategiaActiva();
-        var resp = new EstrategiaPuntuacionResponse
-        {
-            Id = estrategia.Id,
-            Nombre = estrategia.Nombre
-        };
+        var resp = new EstrategiaPuntuacionResponse();
         return Ok(resp);
     }
 }

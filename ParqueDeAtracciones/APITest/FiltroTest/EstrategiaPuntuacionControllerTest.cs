@@ -31,4 +31,21 @@ public class EstrategiaPuntuacionControllerTest
 
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
     }
+
+    [TestMethod]
+    public void ObtenerEstrategiaActiva_RetornaLosDatosCorrectos()
+    {
+        var id = Guid.NewGuid();
+        _estrategia.Id = id;
+        _puntuacionMock.Setup(s => s.ObtenerEstrategiaActiva()).Returns(_estrategia);
+
+        IActionResult? controllerResponde = _controller.ObtenerEstrategiaActiva();
+        var result = controllerResponde as OkObjectResult;
+
+        Assert.IsNotNull(result);
+        var response = result.Value as Modelos.Response.EstrategiaPuntuacionResponse;
+        Assert.IsNotNull(response);
+        Assert.AreEqual(id, response.Id);
+        Assert.AreEqual("PorAtraccion", response.Nombre);
+    }
 }
