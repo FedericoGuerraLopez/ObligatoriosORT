@@ -38,7 +38,8 @@ public class EventosTematicosControllerTest
     public void AgregarEventosTematico_LlamaCorrectamenteAlServicio_SeAgregaCorrectamente()
     {
         var ret = Guid.NewGuid();
-        _eventosTematicosMock.Setup(logic => logic.AgregarEventoTematico(It.IsAny<EventoTematico>(), It.IsAny<List<Guid>?>()))
+        _eventosTematicosMock.Setup(logic =>
+                logic.AgregarEventoTematico(It.IsAny<EventoTematico>(), It.IsAny<List<Guid>?>()))
             .Returns(ret);
         IActionResult controllerResponde = _eventosTematicosController.AgregarEventoTematico(_eventosTematicosRequest);
         Assert.IsInstanceOfType(controllerResponde, typeof(CreatedResult));

@@ -22,16 +22,16 @@ public class UsuarioRequest(
         var usuarioDominio = new Usuario(Nombre, Apellido, Email, Contrasena);
         foreach(RolRequest rolRequest in Roles)
         {
-            Rol? rol = ConvertirRol(rolRequest);
+            Rol rol = ConvertirRol(rolRequest);
             usuarioDominio.AgregarRol(rol);
         }
 
         return usuarioDominio;
     }
 
-    private Rol? ConvertirRol(RolRequest rol)
+    private Rol ConvertirRol(RolRequest rol)
     {
-        Rol? rolDominio = null;
+        Rol? rolDominio;
         if(rol.Nombre.Equals("RolAdministrador"))
         {
             rolDominio = new RolAdministrador();
@@ -49,10 +49,12 @@ public class UsuarioRequest(
                 throw new ArgumentException("El rol Visitante requiere nivel de membresía");
             }
 
-            if(fecha != null)
+            if(fecha == null)
             {
-                rolDominio = new RolVisitante(fecha.Value, membresia);
+                throw new ArgumentException("El rol Visitante requiere una fecha de nacimiento");
             }
+
+            rolDominio = new RolVisitante(fecha.Value, membresia);
         }
 
         return rolDominio;

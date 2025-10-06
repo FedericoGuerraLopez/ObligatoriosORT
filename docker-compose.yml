@@ -1,4 +1,4 @@
-﻿services:
+services:
   sqlserver:
     image: mcr.microsoft.com/azure-sql-edge
     container_name: sqlserver2025DA2

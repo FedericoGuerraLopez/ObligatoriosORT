@@ -6,7 +6,10 @@ using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
 
-public class EstrategiaPuntuacionController(IPuntuacionServicio puntuacionServicio, IAtraccionServicio atraccionServicio, IUsuarioServicio usuarioServicio) : Controller
+public class EstrategiaPuntuacionController(
+    IPuntuacionServicio puntuacionServicio,
+    IAtraccionServicio atraccionServicio,
+    IUsuarioServicio usuarioServicio) : Controller
 {
     [HttpGet("activa")]
     public IActionResult ObtenerEstrategiaActiva()
@@ -48,10 +51,7 @@ public class EstrategiaPuntuacionController(IPuntuacionServicio puntuacionServic
 
         var puntos = puntuacionServicio.OtorgarPuntos(atraccion, usuario);
 
-        var resp = new EstrategiaPuntuacionResponse
-        {
-            Puntos = puntos
-        };
+        var resp = new EstrategiaPuntuacionResponse { Puntos = puntos };
 
         return Ok(resp);
     }

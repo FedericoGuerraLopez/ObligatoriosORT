@@ -88,7 +88,7 @@ public class UsuarioServicioTest
         _usuarioRepositorioMock.Setup(r => r.EmailEnUso(_usuario.Correo)).Returns(false);
         _ticketServicioMock.Setup(s => s.ObtenerTicketPorQr(ticketIdInexistente))
             .Throws(new InvalidOperationException("El ticket no existe"));
-        var excepcion = Assert.ThrowsException<InvalidOperationException>(() =>
+        InvalidOperationException excepcion = Assert.ThrowsException<InvalidOperationException>(() =>
             _usuarioServicio.CrearUsuario(_usuario, ticketsIds));
         Assert.IsTrue(excepcion.Message.Contains("no existe en el sistema"));
         _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Never);

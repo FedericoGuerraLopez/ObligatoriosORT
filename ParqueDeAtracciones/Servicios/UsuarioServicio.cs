@@ -26,25 +26,6 @@ public class UsuarioServicio(
         return usuarioRepositorio.CrearUsuario(usuario);
     }
 
-    private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)
-    {
-        foreach(Guid ticketId in ticketsIds)
-        {
-            Ticket ticketReal;
-            try
-            {
-                ticketReal = ticketServicio.ObtenerTicketPorQr(ticketId);
-            }
-            catch(InvalidOperationException)
-            {
-                throw new InvalidOperationException(
-                    $"El ticket con ID {ticketId} no existe en el sistema.");
-            }
-
-            usuario.AgregarTicket(ticketReal);
-        }
-    }
-
     public void EliminarUsuario(Guid id)
     {
         if(!usuarioRepositorio.ExisteUsuario(id))
@@ -130,5 +111,24 @@ public class UsuarioServicio(
         }
 
         throw new InvalidOperationException("El usuario no posee un ticket válido para esta atracción y fecha.");
+    }
+
+    private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)
+    {
+        foreach(Guid ticketId in ticketsIds)
+        {
+            Ticket ticketReal;
+            try
+            {
+                ticketReal = ticketServicio.ObtenerTicketPorQr(ticketId);
+            }
+            catch(InvalidOperationException)
+            {
+                throw new InvalidOperationException(
+                    $"El ticket con ID {ticketId} no existe en el sistema.");
+            }
+
+            usuario.AgregarTicket(ticketReal);
+        }
     }
 }

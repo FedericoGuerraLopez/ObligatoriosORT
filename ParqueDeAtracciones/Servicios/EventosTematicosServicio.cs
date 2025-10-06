@@ -4,7 +4,8 @@ using Servicios.Interfaces;
 
 namespace Servicios;
 
-public class EventosTematicosServicio(IRepoEventoTematico repoEventoTematico, IAtraccionServicio atraccionServicio) : IEventosTematicosServicio
+public class EventosTematicosServicio(IRepoEventoTematico repoEventoTematico, IAtraccionServicio atraccionServicio)
+    : IEventosTematicosServicio
 {
     public Guid AgregarEventoTematico(EventoTematico evento, List<Guid>? atraccionesIds)
     {
@@ -26,25 +27,6 @@ public class EventosTematicosServicio(IRepoEventoTematico repoEventoTematico, IA
         }
 
         return repoEventoTematico.AgregarEventoTematico(evento);
-    }
-
-    private void ValidarYAgregarAtracciones(EventoTematico evento, List<Guid> atraccionesIds)
-    {
-        foreach(Guid atraccionId in atraccionesIds)
-        {
-            Atraccion atraccionReal;
-            try
-            {
-                atraccionReal = atraccionServicio.ObtenerAtraccion(atraccionId);
-            }
-            catch(KeyNotFoundException)
-            {
-                throw new InvalidOperationException(
-                    $"La atracción con ID {atraccionId} no existe en el sistema.");
-            }
-
-            evento.AgregarAtraccion(atraccionReal);
-        }
     }
 
     public void EliminarEventoTematico(Guid idEvento)
@@ -74,5 +56,24 @@ public class EventosTematicosServicio(IRepoEventoTematico repoEventoTematico, IA
 
         evento.ReducirAforo();
         repoEventoTematico.DecrementarAforoEvento(eventoId);
+    }
+
+    private void ValidarYAgregarAtracciones(EventoTematico evento, List<Guid> atraccionesIds)
+    {
+        foreach(Guid atraccionId in atraccionesIds)
+        {
+            Atraccion atraccionReal;
+            try
+            {
+                atraccionReal = atraccionServicio.ObtenerAtraccion(atraccionId);
+            }
+            catch(KeyNotFoundException)
+            {
+                throw new InvalidOperationException(
+                    $"La atracción con ID {atraccionId} no existe en el sistema.");
+            }
+
+            evento.AgregarAtraccion(atraccionReal);
+        }
     }
 }
