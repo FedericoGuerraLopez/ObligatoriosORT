@@ -1,6 +1,21 @@
+using Dominio;
+using Microsoft.AspNetCore.Mvc;
+using Modelos.Response;
+using Servicios.Interfaces;
+
 namespace ParqueDeAtracciones.WebApi.Controllers;
 
-public class EstrategiaPuntuacionController
+public class EstrategiaPuntuacionController(IPuntuacionServicio servicio) : Controller
 {
-    
+    [HttpGet("activa")]
+    public IActionResult ObtenerEstrategiaActiva()
+    {
+        EstrategiaPuntuacion estrategia = servicio.ObtenerEstrategiaActiva();
+        var resp = new EstrategiaPuntuacionResponse
+        {
+            Id = estrategia.Id,
+            Nombre = estrategia.Nombre
+        };
+        return Ok(resp);
+    }
 }
