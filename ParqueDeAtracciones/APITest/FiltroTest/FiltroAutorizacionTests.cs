@@ -193,4 +193,10 @@ public class FiltroAutorizacionTests
         Assert.IsNull(_context.Result);
         Assert.IsTrue(_context.HttpContext.Items.ContainsKey("usuario"));
     }
+
+    [TestMethod]
+    public void OnAuthorization_CuandoTokenVacioEnLugarDeNull_Retorna401()
+    {
+        throw new NotImplementedException();
+    }
 }
