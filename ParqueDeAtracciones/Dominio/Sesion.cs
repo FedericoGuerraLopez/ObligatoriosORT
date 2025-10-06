@@ -15,9 +15,9 @@ public class Sesion
 
     public Sesion()
     {
-        _token = Guid.NewGuid();
-        _usuarioId = Guid.NewGuid();
-        _rolPrincipal = new RolVisitante();
+        Token = Guid.NewGuid();
+        UsuarioId = Guid.NewGuid();
+        RolPrincipal = new RolVisitante();
     }
 
     public Guid UsuarioId
