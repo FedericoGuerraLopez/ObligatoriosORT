@@ -19,40 +19,15 @@ public class EstrategiaPuntuacionRequest
         {
             "PorAtraccion" => new PuntuacionPorAtraccion(),
 
-            "PorEvento" => PuntosBase.HasValue && Multiplicador.HasValue
+            "PorEvento" => (PuntosBase.HasValue && Multiplicador.HasValue)
                 ? new PuntuacionPorEvento(PuntosBase.Value, Multiplicador.Value)
-                : new PuntuacionPorEvento(),
+                : new PuntuacionPorEvento(),   // defaults de tu entidad
 
-            "PorCombo" => CrearPuntuacionPorCombo(),
+            "PorCombo" => throw new InvalidOperationException(
+                "La estrategia PorCombo se construye en el Controller porque requiere resolver AtraccionesIds."
+            ),
 
             _ => throw new ArgumentException($"Tipo de estrategia no válido: {TipoEstrategia}")
         };
-    }
-
-    private PuntuacionPorCombo CrearPuntuacionPorCombo()
-    {
-        if (AtraccionesIds == null || AtraccionesIds.Count == 0)
-        {
-            throw new ArgumentException("Se requieren atracciones para la estrategia PorCombo");
-        }
-
-        var atracciones = new List<Atraccion>();
-
-        if (PuntosBonificacion.HasValue && VentanaMinutos.HasValue)
-        {
-            return new PuntuacionPorCombo(PuntosBonificacion.Value, VentanaMinutos.Value, atracciones);
-        }
-
-        if (PuntosBonificacion.HasValue)
-        {
-            return new PuntuacionPorCombo(PuntosBonificacion.Value, 15, atracciones);
-        }
-
-        if (VentanaMinutos.HasValue)
-        {
-            return new PuntuacionPorCombo(120, VentanaMinutos.Value, atracciones);
-        }
-
-        return new PuntuacionPorCombo(120, 15, atracciones);
     }
 }

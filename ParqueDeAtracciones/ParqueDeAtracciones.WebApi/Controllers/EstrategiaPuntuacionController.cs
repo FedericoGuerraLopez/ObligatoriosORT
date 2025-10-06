@@ -6,24 +6,37 @@ using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
 
-public class EstrategiaPuntuacionController(IPuntuacionServicio servicio) : Controller
+public class EstrategiaPuntuacionController(IPuntuacionServicio puntuacionServicio, IAtraccionServicio atraccionServicio) : Controller
 {
     [HttpGet("activa")]
     public IActionResult ObtenerEstrategiaActiva()
     {
-        EstrategiaPuntuacion estrategia = servicio.ObtenerEstrategiaActiva();
-        var resp = new EstrategiaPuntuacionResponse
-        {
-            Id = estrategia.Id,
-            Nombre = estrategia.Nombre
-        };
+        EstrategiaPuntuacion estrategia = puntuacionServicio.ObtenerEstrategiaActiva();
+        var resp = new EstrategiaPuntuacionResponse { Id = estrategia.Id, Nombre = estrategia.Nombre };
         return Ok(resp);
     }
 
     [HttpPut("activa")]
     public IActionResult CambiarEstrategiaActiva([FromBody] EstrategiaPuntuacionRequest req)
     {
-        servicio.CambiarEstrategiaActiva(req.ToEntity());
+        if(req.TipoEstrategia == "PorCombo")
+        {
+            var atracciones = req.AtraccionesIds!
+                .Select(id => atraccionServicio.ObtenerAtraccion(id))
+                .Where(a => a != null)
+                .ToList()!;
+
+            var puntos = req.PuntosBonificacion ?? 120;
+            var ventana = req.VentanaMinutos ?? 15;
+
+            var estrategia = new PuntuacionPorCombo(puntos, ventana, atracciones);
+            puntuacionServicio.CambiarEstrategiaActiva(estrategia);
+        }
+        else
+        {
+            puntuacionServicio.CambiarEstrategiaActiva(req.ToEntity());
+        }
+
         return NoContent();
     }
 }
