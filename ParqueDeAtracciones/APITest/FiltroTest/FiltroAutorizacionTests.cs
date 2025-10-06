@@ -139,4 +139,10 @@ public class FiltroAutorizacionTests
         sesionMock.Verify(s => s.ObtenerRolPorSession(guid), Times.Once);
         sesionMock.Verify(s => s.ObtenerUsuarioIdPorToken(guid), Times.Once);
     }
+
+    [TestMethod]
+    public void Constructor_CuandoArrayVacio_LanzaArgumentException()
+    {
+        throw new NotImplementedException();
+    }
 }
