@@ -221,7 +221,7 @@ public class UsuarioServicioTest
         var usuarioId = Guid.NewGuid();
         var atraccionId = Guid.NewGuid();
         var ahora = new DateTime(2025, 10, 1, 12, 0, 0, DateTimeKind.Utc);
-        var evento = new EventoTematico("Noche Y", ahora.AddDays(1), 100, 0);
+        var evento = new EventoTematico("Noche Y", ahora.AddDays(1), 100, 1);
         _usuario.Tickets = [new Ticket("Evento Especial", evento.FechaHora.Date, evento)];
         _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
         _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(_usuario);
@@ -239,7 +239,7 @@ public class UsuarioServicioTest
         var usuarioId = Guid.NewGuid();
         var atraccionId = Guid.NewGuid();
         var ahora = new DateTime(2025, 10, 1, 12, 0, 0, DateTimeKind.Utc);
-        var evento = new EventoTematico("Noche Z", ahora, 100, 0);
+        var evento = new EventoTematico("Noche Z", ahora, 100, 1);
         _usuario.Tickets = [new Ticket("Evento Especial", evento.FechaHora.Date, evento)];
         _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
         _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(_usuario);
@@ -304,7 +304,7 @@ public class UsuarioServicioTest
         var usuarioId = Guid.NewGuid();
         var atraccionId = Guid.NewGuid();
         var ahora = new DateTime(2025, 10, 1, 12, 0, 0, DateTimeKind.Utc);
-        var evento = new EventoTematico("Noche X", ahora, 100, 0);
+        var evento = new EventoTematico("Noche X", ahora, 100, 1);
         var atrIncluida = new Atraccion { Id = atraccionId };
         evento.Atracciones.Add(atrIncluida);
         _usuario.Tickets = [new Ticket("Evento Especial", evento.FechaHora.Date, evento)];

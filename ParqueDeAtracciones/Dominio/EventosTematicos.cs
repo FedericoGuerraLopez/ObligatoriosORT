@@ -7,25 +7,25 @@ public class EventoTematico
     private int _costoAdicional;
 
     private DateTime _fechaHora;
-    private string _nombre;
+    private string? _nombre;
 
     public EventoTematico()
     {
         Id = Guid.NewGuid();
-        _nombre = "humo de ruglio";
-        _fechaHora = DateTime.Now;
-        _aforo = 1;
-        _costoAdicional = 200;
+        Nombre = "humo de ruglio";
+        FechaHora = DateTime.Now;
+        Aforo = 1;
+        CostoAdicional = 200;
         Atracciones = [];
     }
 
     public EventoTematico(string nombre, DateTime fechaHora, int aforo, int costoAdicional)
     {
         Id = Guid.NewGuid();
-        _nombre = nombre;
-        _fechaHora = fechaHora;
-        _aforo = aforo;
-        _costoAdicional = costoAdicional;
+        Nombre = nombre;
+        FechaHora = fechaHora;
+        Aforo = aforo;
+        CostoAdicional = costoAdicional;
         Atracciones = [];
     }
 
