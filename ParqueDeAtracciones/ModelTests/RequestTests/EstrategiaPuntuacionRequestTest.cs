@@ -91,7 +91,7 @@ public class EstrategiaPuntuacionRequestTest
     public void ToEntity_ConTipoPorCombo_LanzaInvalidOperationException()
     {
         _requestTest.TipoEstrategia = "PorCombo";
-        _requestTest.AtraccionesIds = new List<Guid> { Guid.NewGuid(), Guid.NewGuid() };
+        _requestTest.AtraccionesIds = [Guid.NewGuid(), Guid.NewGuid()];
         _requestTest.PuntosBonificacion = 150;
         _requestTest.VentanaMinutos = 20;
 

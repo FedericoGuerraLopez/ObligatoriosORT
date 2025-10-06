@@ -22,7 +22,7 @@ public class EstrategiaPuntuacionController(IPuntuacionServicio puntuacionServic
         if(req.TipoEstrategia == "PorCombo")
         {
             var atracciones = req.AtraccionesIds!
-                .Select(id => atraccionServicio.ObtenerAtraccion(id))
+                .Select(atraccionServicio.ObtenerAtraccion)
                 .Where(a => a != null)
                 .ToList()!;
 

@@ -1,5 +1,3 @@
-using Dominio;
-
 namespace Modelos.Response;
 
 public class EstrategiaPuntuacionResponse

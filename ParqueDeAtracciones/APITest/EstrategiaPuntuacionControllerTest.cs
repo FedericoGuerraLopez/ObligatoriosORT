@@ -111,7 +111,7 @@ public class EstrategiaPuntuacionControllerTest
             TipoEstrategia = "PorCombo",
             PuntosBonificacion = 150,
             VentanaMinutos = 20,
-            AtraccionesIds = new List<Guid> { atraccion1.Id, atraccion2.Id }
+            AtraccionesIds = [atraccion1.Id, atraccion2.Id]
         };
 
         _atraccionMock.Setup(s => s.ObtenerAtraccion(atraccion1.Id)).Returns(atraccion1);
