@@ -1,5 +1,6 @@
 using Dominio;
 using Microsoft.AspNetCore.Mvc;
+using Modelos.Request;
 using Moq;
 using ParqueDeAtracciones.WebApi.Controllers;
 using Servicios.Interfaces;
@@ -12,6 +13,7 @@ public class EstrategiaPuntuacionControllerTest
     private Mock<IPuntuacionServicio> _puntuacionMock = null!;
     private EstrategiaPuntuacionController _controller = null!;
     private EstrategiaPuntuacion _estrategia = null!;
+    private EstrategiaPuntuacionRequest _request = null!;
 
     [TestInitialize]
     public void OnInitialized()
@@ -19,6 +21,11 @@ public class EstrategiaPuntuacionControllerTest
         _puntuacionMock = new Mock<IPuntuacionServicio>(MockBehavior.Strict);
         _controller = new EstrategiaPuntuacionController(_puntuacionMock.Object);
         _estrategia = new PuntuacionPorAtraccion();
+        _request = new EstrategiaPuntuacionRequest
+        {
+            AtraccionId = Guid.NewGuid(),
+            UsuarioId = Guid.NewGuid()
+        };
     }
 
     [TestMethod]
@@ -47,5 +54,16 @@ public class EstrategiaPuntuacionControllerTest
         Assert.IsNotNull(response);
         Assert.AreEqual(id, response.Id);
         Assert.AreEqual("PorAtraccion", response.Nombre);
+    }
+
+    [TestMethod]
+    public void CambiarEstrategiaActiva_LlamaAlServicio_RetornaNoContent()
+    {
+        _puntuacionMock.Setup(s => s.CambiarEstrategiaActiva(_estrategia));
+
+        IActionResult? controllerResponde = _controller.CambiarEstrategiaActiva(_estrategia);
+
+        Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
+        _puntuacionMock.Verify(s => s.CambiarEstrategiaActiva(_estrategia), Times.Once);
     }
 }
