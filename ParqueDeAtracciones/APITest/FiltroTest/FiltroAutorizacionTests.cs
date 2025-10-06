@@ -172,4 +172,10 @@ public class FiltroAutorizacionTests
         Assert.IsNull(_context.Result);
         Assert.IsTrue(_context.HttpContext.Items.ContainsKey("usuario"));
     }
+
+    [TestMethod]
+    public void OnAuthorization_CuandoRolCoincideConTercerRolPermitido_Autoriza()
+    {
+        throw new NotImplementedException();
+    }
 }
