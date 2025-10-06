@@ -8,15 +8,15 @@ public class Visita
 
     public Visita()
     {
-        _id = Guid.NewGuid();
-        _usuarioId = Guid.NewGuid();
-        _atraccionId = Guid.NewGuid();
+        Id = Guid.NewGuid();
+        UsuarioId = Guid.NewGuid();
+        AtraccionId = Guid.NewGuid();
         FechaVisita = DateTime.UtcNow;
     }
 
     public Visita(Guid usuarioId, Guid atraccionId, DateTime fechaVisita)
     {
-        _id = Guid.NewGuid();
+        Id = Guid.NewGuid();
         UsuarioId = usuarioId;
         AtraccionId = atraccionId;
         FechaVisita = fechaVisita;
