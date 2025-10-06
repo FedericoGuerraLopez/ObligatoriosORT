@@ -18,6 +18,9 @@ public class EstrategiaPuntuacionRequest
         return TipoEstrategia switch
         {
             "PorAtraccion" => new PuntuacionPorAtraccion(),
+            "PorEvento" => (PuntosBase.HasValue && Multiplicador.HasValue)
+                ? new PuntuacionPorEvento(PuntosBase.Value, Multiplicador.Value)
+                : new PuntuacionPorEvento(),
         };
     }
 }
