@@ -12,7 +12,7 @@ public class UsuarioResponseTest
         var nombre = "Diego";
         var apellido = "Herazo";
         var email = "diegoherazo76@gmail.com";
-        var contrasena = "Contrasena123";
+        var contrasena = "Contrasena123.";
         var fechaNacimiento = new DateTime(2020, 12, 12);
         var membresia = "VIP";
         var rol1 = new RolVisitante(fechaNacimiento, membresia);
@@ -40,7 +40,7 @@ public class UsuarioResponseTest
         var nombre = "Diego";
         var apellido = "Herazo";
         var email = "diegoherazo76@gmail.com";
-        var contrasena = "Contrasena123";
+        var contrasena = "Contrasena123.";
         Rol? rol1 = null;
         var usuario = new Usuario(nombre, apellido, email, contrasena);
         usuario.AgregarRol(rol1);
@@ -52,7 +52,7 @@ public class UsuarioResponseTest
         var nombre = "Diego";
         var apellido = "Herazo";
         var email = "diegoherazo76@gmail.com";
-        var contrasena = "Contrasena123";
+        var contrasena = "Contrasena123.";
         var fechaNacimiento = new DateTime(2020, 12, 12);
         var membresia = "VIP";
         var rol1 = new RolVisitante(fechaNacimiento, membresia);
