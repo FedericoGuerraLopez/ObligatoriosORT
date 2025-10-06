@@ -20,7 +20,7 @@ public class EstrategiaPuntuacionRequest
             "PorAtraccion" => new PuntuacionPorAtraccion(),
             "PorEvento" => (PuntosBase.HasValue && Multiplicador.HasValue)
                 ? new PuntuacionPorEvento(PuntosBase.Value, Multiplicador.Value)
-                : new PuntuacionPorEvento(PuntosBase.Value, Multiplicador.Value),
+                : new PuntuacionPorEvento(),
         };
     }
 }
