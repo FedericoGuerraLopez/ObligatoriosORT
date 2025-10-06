@@ -28,6 +28,21 @@ public class AtraccionResponseTest
     [TestMethod]
     public void Setters_PermiteModificarPropiedades()
     {
-        throw new NotImplementedException();
+        var atraccion = new Atraccion();
+        var response = new AtraccionResponse(atraccion);
+        response.Nombre = "Nuevo Nombre";
+        response.Tipo = "Espectaculo";
+        response.Descripcion = "Nueva descripción";
+        response.CapacidadMaxima = 100;
+        response.EdadMinima = 18;
+        response.AforoActual = 50;
+        response.CantIncidencias = 3;
+        Assert.AreEqual("Nuevo Nombre", response.Nombre);
+        Assert.AreEqual("Espectaculo", response.Tipo);
+        Assert.AreEqual("Nueva descripción", response.Descripcion);
+        Assert.AreEqual(100, response.CapacidadMaxima);
+        Assert.AreEqual(18, response.EdadMinima);
+        Assert.AreEqual(50, response.AforoActual);
+        Assert.AreEqual(3, response.CantIncidencias);
     }
 }
