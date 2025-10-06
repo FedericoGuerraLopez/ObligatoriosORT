@@ -19,6 +19,10 @@ public class EstrategiaPuntuacionRequest
         {
             "PorAtraccion" => new PuntuacionPorAtraccion(),
 
+            "PorEvento" => PuntosBase.HasValue && Multiplicador.HasValue
+                ? new PuntuacionPorEvento(PuntosBase.Value, Multiplicador.Value)
+                : new PuntuacionPorEvento(),
+
             "PorCombo" => CrearPuntuacionPorCombo(),
 
             _ => throw new ArgumentException($"Tipo de estrategia no válido: {TipoEstrategia}")
