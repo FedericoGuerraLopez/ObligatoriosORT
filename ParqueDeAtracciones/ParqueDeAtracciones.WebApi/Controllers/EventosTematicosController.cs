@@ -11,9 +11,9 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 public class EventosTematicosController(IEventosTematicosServicio eventosTematicosServicio) : ControllerBase
 {
     [HttpPost]
-    public IActionResult AgregarEventoTematico(EventosTematicosRequest atraccion)
+    public IActionResult AgregarEventoTematico(EventosTematicosRequest evento)
     {
-        Guid id = eventosTematicosServicio.AgregarEventoTematico(atraccion.ToEntity());
+        Guid id = eventosTematicosServicio.AgregarEventoTematico(evento.ToEntity(), evento.AtraccionesIds);
         return Created(string.Empty, id);
     }
 

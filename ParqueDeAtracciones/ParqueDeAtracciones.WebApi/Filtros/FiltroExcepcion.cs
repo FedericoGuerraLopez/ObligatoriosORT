@@ -64,23 +64,19 @@ public class FiltroExcepcion : IExceptionFilter
     {
         if (_errors.TryGetValue(context.Exception.GetType(), out IActionResult? result))
         {
-            // Clonar el resultado pero reemplazando el mensaje con el de la excepciÃ³n real
             var statusCode = (result as ObjectResult)?.StatusCode ?? (int)HttpStatusCode.InternalServerError;
-            context.Result = new ObjectResult(new
-            {
-                Message = context.Exception.Message, // mensaje real
-                StatusCode = statusCode
-            })
-            {
-                StatusCode = statusCode
-            };
+            context.Result =
+                new ObjectResult(new { context.Exception.Message, StatusCode = statusCode })
+                {
+                    StatusCode = statusCode
+                };
             context.ExceptionHandled = true;
         }
         else
         {
             context.Result = new ObjectResult(new
             {
-                Message = context.Exception.Message, // usa el mensaje real incluso para las no registradas
+                context.Exception.Message,
                 StatusCode = (int)HttpStatusCode.InternalServerError
             })
             {

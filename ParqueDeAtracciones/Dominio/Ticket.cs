@@ -8,8 +8,8 @@ public class Ticket
     public Ticket()
     {
         Id = Guid.NewGuid();
-        _tipo = "General";
-        _fechaDeVisita = DateTime.Now;
+        Tipo = "General";
+        FechaDeVisita = DateTime.Now;
         EventoTematico = null;
     }
 

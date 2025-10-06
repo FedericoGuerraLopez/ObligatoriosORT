@@ -10,10 +10,10 @@ public class Usuario
     public Usuario(string nombre, string apellido, string? correo, string? contrasena)
     {
         Nfc = Guid.NewGuid();
-        _nombre = nombre;
-        _apellido = apellido;
-        _correo = correo;
-        _contrasena = contrasena;
+        Nombre = nombre;
+        Apellido = apellido;
+        Correo = correo;
+        Contrasena = contrasena;
         Roles = [];
         Tickets = [];
     }
@@ -21,10 +21,10 @@ public class Usuario
     public Usuario()
     {
         Nfc = Guid.NewGuid();
-        _nombre = "bot361";
-        _apellido = "Botazo";
-        _correo = "Botazo2005@gmail.com";
-        _contrasena = "Botazo!66";
+        Nombre = "bot361";
+        Apellido = "Botazo";
+        Correo = "Botazo2005@gmail.com";
+        Contrasena = "Botazo!66";
         Roles = [];
         Tickets = [];
     }

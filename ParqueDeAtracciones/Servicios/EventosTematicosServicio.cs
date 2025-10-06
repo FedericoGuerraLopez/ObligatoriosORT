@@ -4,23 +4,47 @@ using Servicios.Interfaces;
 
 namespace Servicios;
 
-public class EventosTematicosServicio(IRepoEventoTematico repoEventoTematico) : IEventosTematicosServicio
+public class EventosTematicosServicio(IRepoEventoTematico repoEventoTematico, IAtraccionServicio atraccionServicio) : IEventosTematicosServicio
 {
-    public Guid AgregarEventoTematico(EventoTematico eventosTematicosRequest)
+    public Guid AgregarEventoTematico(EventoTematico evento, List<Guid>? atraccionesIds)
     {
-        ArgumentNullException.ThrowIfNull(eventosTematicosRequest);
+        ArgumentNullException.ThrowIfNull(evento);
 
-        if(eventosTematicosRequest.Nombre == string.Empty)
+        if(evento.Nombre == string.Empty)
         {
-            throw new ArgumentNullException();
+            throw new ArgumentException("El nombre no puede ser vacío");
         }
 
-        if(repoEventoTematico.NombreEnUso(eventosTematicosRequest.Nombre))
+        if(repoEventoTematico.NombreEnUso(evento.Nombre))
         {
-            throw new ArgumentException();
+            throw new ArgumentException("El nombre ya está en uso");
         }
 
-        return repoEventoTematico.AgregarEventoTematico(eventosTematicosRequest);
+        if(atraccionesIds is { Count: > 0 })
+        {
+            ValidarYAgregarAtracciones(evento, atraccionesIds);
+        }
+
+        return repoEventoTematico.AgregarEventoTematico(evento);
+    }
+
+    private void ValidarYAgregarAtracciones(EventoTematico evento, List<Guid> atraccionesIds)
+    {
+        foreach(Guid atraccionId in atraccionesIds)
+        {
+            Atraccion atraccionReal;
+            try
+            {
+                atraccionReal = atraccionServicio.ObtenerAtraccion(atraccionId);
+            }
+            catch(KeyNotFoundException)
+            {
+                throw new InvalidOperationException(
+                    $"La atracción con ID {atraccionId} no existe en el sistema.");
+            }
+
+            evento.AgregarAtraccion(atraccionReal);
+        }
     }
 
     public void EliminarEventoTematico(Guid idEvento)

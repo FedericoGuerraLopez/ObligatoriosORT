@@ -7,27 +7,30 @@ namespace ModelTests.RequestTests;
 public class UsuarioRequestTest
 {
     [TestMethod]
-    public void NuevoUsuarioRequest_CuandoContructorNoEsEsVacio_EntoncesCreaUsuarioRequestCorrectamente()
+    public void NuevoUsuarioRequest_CuandoConstructorNoEsVacio_EntoncesCreaUsuarioRequestCorrectamente()
     {
         var nombre = "Diego";
         var apellido = "Herazo";
-        var email = "DiegoHerazo76@gmail.com";
-        var contrasena = "CafeCafe76";
+        var email = "Diego@gmail.com";
+        var contrasena = "CafeCafe76!";
         var rolRequests = new List<RolRequest>();
         var rolRequest = new RolRequest("RolAdministrador", null, null);
         rolRequests.Add(rolRequest);
-        var usuario = new UsuarioRequest(nombre, apellido, email, contrasena, rolRequests);
+        var ticketsIds = new List<Guid> { Guid.NewGuid() };
+        var usuario = new UsuarioRequest(nombre, apellido, email, contrasena, rolRequests, ticketsIds);
         Assert.IsNotNull(usuario);
-        Assert.IsInstanceOfType<UsuarioRequest>(usuario);
+        Assert.IsInstanceOfType(usuario, typeof(UsuarioRequest));
+        Assert.IsNotNull(usuario.TicketsIds);
+        Assert.AreEqual(1, usuario.TicketsIds.Count);
     }
 
     [TestMethod]
-    public void UsuarioRequest_CuandoLLamoAToEntity_EntoncesConvierteAUsuario()
+    public void UsuarioRequest_CuandoLlamoAToEntity_EntoncesConvierteAUsuarioSinTickets()
     {
         var nombre = "Diego";
         var apellido = "Herazo";
-        var email = "DiegoHerazo76@gmail.com";
-        var contrasena = "CafeCafe76";
+        var email = "Diego@gmail.com";
+        var contrasena = "CafeCafe76!";
         var fechaNacimiento = new DateTime(1976, 04, 14);
         var membresia = "Estándar";
         var rolRequests = new List<RolRequest>();
@@ -37,13 +40,15 @@ public class UsuarioRequestTest
         rolRequests.Add(rolRequest1);
         rolRequests.Add(rolRequest2);
         rolRequests.Add(rolRequest3);
-        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, rolRequests);
+        var ticketsIds = new List<Guid> { Guid.NewGuid() };
+        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, rolRequests, ticketsIds);
         Usuario usuario = usuarioRequest.ToEntity();
         Assert.IsNotNull(usuario);
         Assert.AreEqual(nombre, usuario.Nombre);
         Assert.AreEqual(apellido, usuario.Apellido);
         Assert.AreEqual(email, usuario.Correo);
         Assert.AreEqual(contrasena, usuario.Contrasena);
+        Assert.AreEqual(0, usuario.Tickets.Count);
         var rol1 = new RolAdministrador();
         var rol2 = new RolVisitante(fechaNacimiento, membresia);
         var rol3 = new RolOperadorDeAtracciones();
@@ -58,8 +63,8 @@ public class UsuarioRequestTest
     {
         var nombre = "Diego";
         var apellido = "Herazo";
-        var email = "DiegoHerazo76@gmail.com";
-        var contrasena = "CafeCafe76";
+        var email = "Diego@gmail.com";
+        var contrasena = "CafeCafe76!";
         var fechaNacimiento = new DateTime(1976, 04, 14);
         string? membresia = null;
         var rolRequests = new List<RolRequest>();
@@ -69,8 +74,18 @@ public class UsuarioRequestTest
         rolRequests.Add(rolRequest1);
         rolRequests.Add(rolRequest2);
         rolRequests.Add(rolRequest3);
-        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, rolRequests);
+        var ticketsIds = new List<Guid>();
+        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, rolRequests, ticketsIds);
         Usuario usuario = usuarioRequest.ToEntity();
         Assert.IsNotNull(usuario);
+    }
+
+    [TestMethod]
+    public void UsuarioRequest_ConListaTicketsVacia_CreaCorrectamente()
+    {
+        var rolRequests = new List<RolRequest> { new RolRequest("RolAdministrador", null, null) };
+        var usuario = new UsuarioRequest("Diego", "Herazo", "Diego@mail.com", "Pass123!", rolRequests, []);
+        Assert.IsNotNull(usuario.TicketsIds);
+        Assert.AreEqual(0, usuario.TicketsIds.Count);
     }
 }

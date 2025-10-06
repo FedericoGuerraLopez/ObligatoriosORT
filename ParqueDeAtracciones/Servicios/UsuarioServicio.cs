@@ -4,9 +4,12 @@ using Servicios.Interfaces;
 
 namespace Servicios;
 
-public class UsuarioServicio(IRepoUsuario usuarioRepositorio, IFechaHoraServicio fechaHora) : IUsuarioServicio
+public class UsuarioServicio(
+    IRepoUsuario usuarioRepositorio,
+    IFechaHoraServicio fechaHora,
+    ITicketServicio ticketServicio) : IUsuarioServicio
 {
-    public Guid CrearUsuario(Usuario usuario)
+    public Guid CrearUsuario(Usuario usuario, List<Guid>? ticketsIds)
     {
         ArgumentNullException.ThrowIfNull(usuario);
 
@@ -15,7 +18,31 @@ public class UsuarioServicio(IRepoUsuario usuarioRepositorio, IFechaHoraServicio
             throw new InvalidOperationException("El email ya existe");
         }
 
+        if(ticketsIds != null && ticketsIds.Count > 0)
+        {
+            ValidarYAgregarTickets(usuario, ticketsIds);
+        }
+
         return usuarioRepositorio.CrearUsuario(usuario);
+    }
+
+    private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)
+    {
+        foreach(Guid ticketId in ticketsIds)
+        {
+            Ticket ticketReal;
+            try
+            {
+                ticketReal = ticketServicio.ObtenerTicketPorQr(ticketId);
+            }
+            catch(InvalidOperationException)
+            {
+                throw new InvalidOperationException(
+                    $"El ticket con ID {ticketId} no existe en el sistema.");
+            }
+
+            usuario.AgregarTicket(ticketReal);
+        }
     }
 
     public void EliminarUsuario(Guid id)

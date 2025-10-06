@@ -34,7 +34,7 @@ public class PuntuacionPorComboTest
         _nombreAtraccion2 = "Montarse en un ghast";
         _nombreAtraccion3 = "Matar al ender dragon";
         _nombreAtraccion4 = "Picar ancient debris";
-        _tipoAtraccion1 = "Montaña Rusa";
+        _tipoAtraccion1 = "Montaña rusa";
         _tipoAtraccion2 = "Simulador";
         _tipoAtraccion3 = "Zona interactiva";
         _tipoAtraccion4 = "Simulador";
@@ -44,7 +44,7 @@ public class PuntuacionPorComboTest
         _descripcion = "cosa epica de minecraft";
         _cantidadIncidencias = 0;
 
-        _usuario = new Usuario("Juan", "Perez", "juan@test.com", "Password123!");
+        _usuario = new Usuario("Juan", "Perez", "juan@gmail.com", "Password123!");
         _rolVisitante = new RolVisitante(DateTime.Now.AddYears(-20), "Estándar");
         _usuario.AgregarRol(_rolVisitante);
 

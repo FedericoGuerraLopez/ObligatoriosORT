@@ -19,9 +19,11 @@ public class RolResponse
         Nombre = visitante.Nombre;
         FechaNacimiento = visitante.FechaNacimiento;
         Membresia = visitante.NivelMembresia;
+        Visita = visitante.Visita;
     }
 
     public string Nombre { get; set; }
     public DateTime? FechaNacimiento { get; set; }
     public string? Membresia { get; set; }
+    public List<Visita>? Visita { get; set; }
 }

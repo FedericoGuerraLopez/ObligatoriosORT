@@ -28,7 +28,7 @@ public class RepoAtraccionTest
         _repoAtraccion = new RepoAtraccion(_contexto);
 
         _nombreAtraccion = "Salton en el End";
-        _tipoAtraccion = "Parkour";
+        _tipoAtraccion = "Simulador";
         _edadMinima = 18;
         _capacidadMaxima = 15;
         _aforoActual = 5;
