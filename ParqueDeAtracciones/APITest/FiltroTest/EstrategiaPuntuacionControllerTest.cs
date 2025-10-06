@@ -71,4 +71,23 @@ public class EstrategiaPuntuacionControllerTest
         Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
         _puntuacionMock.Verify(s => s.CambiarEstrategiaActiva(It.IsAny<PuntuacionPorAtraccion>()), Times.Once);
     }
+
+    [TestMethod]
+    public void CambiarEstrategiaActiva_ConEstrategiaPorEvento_LlamaAlServicioCorrectamente()
+    {
+        var req = new EstrategiaPuntuacionRequest
+        {
+            TipoEstrategia = "PorEvento",
+            PuntosBase = 30,
+            Multiplicador = 4.0
+        };
+
+        _puntuacionMock.Setup(s => s.CambiarEstrategiaActiva(
+            It.Is<PuntuacionPorEvento>(e => e.PuntosBase == 30 && e.Multiplicador == 4.0)));
+
+        IActionResult? controllerResponde = _controller.CambiarEstrategiaActiva(req);
+
+        Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
+        _puntuacionMock.Verify(s => s.CambiarEstrategiaActiva(It.IsAny<PuntuacionPorEvento>()), Times.Once);
+    }
 }
