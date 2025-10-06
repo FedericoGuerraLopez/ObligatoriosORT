@@ -97,4 +97,13 @@ public class EstrategiaPuntuacionRequestTest
 
         _requestTest.ToEntity();
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ToEntity_ConTipoEstrategiaInvalido_LanzaArgumentException()
+    {
+        _requestTest.TipoEstrategia = "TipoInvalido >:(";
+
+        _requestTest.ToEntity();
+    }
 }
