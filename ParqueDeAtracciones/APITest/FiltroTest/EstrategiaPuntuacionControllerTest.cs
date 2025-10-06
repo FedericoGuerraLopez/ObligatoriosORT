@@ -25,7 +25,7 @@ public class EstrategiaPuntuacionControllerTest
         _puntuacionMock = new Mock<IPuntuacionServicio>(MockBehavior.Strict);
         _atraccionMock = new Mock<IAtraccionServicio>(MockBehavior.Strict);
         _usuarioMock = new Mock<IUsuarioServicio>(MockBehavior.Strict);
-        _controller = new EstrategiaPuntuacionController(_puntuacionMock.Object, _atraccionMock.Object);
+        _controller = new EstrategiaPuntuacionController(_puntuacionMock.Object, _atraccionMock.Object, _usuarioMock.Object);
         _estrategia = new PuntuacionPorAtraccion();
         _request = new EstrategiaPuntuacionRequest
         {
