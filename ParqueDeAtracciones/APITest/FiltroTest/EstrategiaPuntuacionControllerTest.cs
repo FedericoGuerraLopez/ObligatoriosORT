@@ -146,4 +146,23 @@ public class EstrategiaPuntuacionControllerTest
         _usuarioMock.Verify(s => s.ObtenerUsuarioPorID(_request.UsuarioId!.Value), Times.Once);
         _puntuacionMock.Verify(s => s.OtorgarPuntos(_atraccion, _usuario), Times.Once);
     }
+
+    [TestMethod]
+    public void OtorgarPuntos_RetornaLosDatosCorrectos()
+    {
+        _atraccionMock.Setup(s => s.ObtenerAtraccion(_request.AtraccionId!.Value))
+            .Returns(_atraccion);
+        _usuarioMock.Setup(s => s.ObtenerUsuarioPorID(_request.UsuarioId!.Value))
+            .Returns(_usuario);
+        _puntuacionMock.Setup(s => s.OtorgarPuntos(_atraccion, _usuario))
+            .Returns(150);
+
+        IActionResult? controllerResponde = _controller.OtorgarPuntos(_request);
+        var result = controllerResponde as OkObjectResult;
+
+        Assert.IsNotNull(result);
+        var response = result.Value as Modelos.Response.EstrategiaPuntuacionResponse;
+        Assert.IsNotNull(response);
+        Assert.AreEqual(150, response.Puntos);
+    }
 }

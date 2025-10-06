@@ -46,7 +46,7 @@ public class EstrategiaPuntuacionController(IPuntuacionServicio puntuacionServic
         Atraccion atraccion = atraccionServicio.ObtenerAtraccion(req.AtraccionId!.Value);
         Usuario usuario = usuarioServicio.ObtenerUsuarioPorID(req.UsuarioId!.Value);
 
-        var puntos = puntuacionServicio.OtorgarPuntos(atraccion, usuario);
+        var puntos = 23;
 
         var resp = new EstrategiaPuntuacionResponse
         {
