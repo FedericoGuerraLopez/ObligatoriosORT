@@ -5,7 +5,7 @@ using Moq;
 using ParqueDeAtracciones.WebApi.Controllers;
 using Servicios.Interfaces;
 
-namespace APITest.FiltroTest;
+namespace APITest;
 
 [TestClass]
 public class EstrategiaPuntuacionControllerTest
@@ -55,7 +55,7 @@ public class EstrategiaPuntuacionControllerTest
         _estrategia.Id = id;
         _puntuacionMock.Setup(s => s.ObtenerEstrategiaActiva()).Returns(_estrategia);
 
-        IActionResult? controllerResponde = _controller.ObtenerEstrategiaActiva();
+        IActionResult controllerResponde = _controller.ObtenerEstrategiaActiva();
         var result = controllerResponde as OkObjectResult;
 
         Assert.IsNotNull(result);
@@ -92,7 +92,7 @@ public class EstrategiaPuntuacionControllerTest
         };
 
         _puntuacionMock.Setup(s => s.CambiarEstrategiaActiva(
-            It.Is<PuntuacionPorEvento>(e => e.PuntosBase == 30 && e.Multiplicador == 4.0)));
+            It.Is<PuntuacionPorEvento>(e => e.PuntosBase == 30 && Math.Abs(e.Multiplicador - 4.0) < 0.0001)));
 
         var controllerResponde = _controller.CambiarEstrategiaActiva(req);
 
@@ -138,7 +138,7 @@ public class EstrategiaPuntuacionControllerTest
         _puntuacionMock.Setup(s => s.OtorgarPuntos(_atraccion, _usuario))
             .Returns(100);
 
-        IActionResult? controllerResponde = _controller.OtorgarPuntos(_request);
+        IActionResult controllerResponde = _controller.OtorgarPuntos(_request);
         var result = controllerResponde as OkObjectResult;
 
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
