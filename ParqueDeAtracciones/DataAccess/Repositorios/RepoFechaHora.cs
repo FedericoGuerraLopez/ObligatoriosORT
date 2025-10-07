@@ -1,5 +1,5 @@
-using System.Data.Entity;
 using DataAccess.Repositorios.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositorios;
 

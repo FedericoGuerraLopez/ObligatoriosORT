@@ -94,6 +94,7 @@ public class TicketServicio(
     {
         ValidarQueSeEspecificoEvento(eventoTematicoId);
         EventoTematico eventoReal = ObtenerEventoReal(eventoTematicoId!.Value);
+        ValidarFechaTicketConEvento(ticket, eventoReal);
         eventosTematicosServicio.DecrementarAforoEvento(eventoReal.Id);
         ticket.EventoTematico = eventoReal;
     }
@@ -131,6 +132,16 @@ public class TicketServicio(
         catch(KeyNotFoundException)
         {
             throw new InvalidOperationException("El evento temático no existe en el sistema.");
+        }
+    }
+
+    private void ValidarFechaTicketConEvento(Ticket ticket, EventoTematico evento)
+    {
+        if(ticket.FechaDeVisita.Date != evento.FechaHora.Date)
+        {
+            throw new ArgumentException(
+                $"La fecha del ticket ({ticket.FechaDeVisita:yyyy-MM-dd}) " +
+                $"debe coincidir con la fecha del evento ({evento.FechaHora:yyyy-MM-dd}).");
         }
     }
 
