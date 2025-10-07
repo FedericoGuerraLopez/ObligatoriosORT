@@ -81,11 +81,23 @@ namespace DataAccess.Migrations
                     Nombre = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     Discriminator = table.Column<string>(type: "nvarchar(34)", maxLength: 34, nullable: false),
                     FechaNacimiento = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    NivelMembresia = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    NivelMembresia = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Roles", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Sesiones",
+                columns: table => new
+                {
+                    Token = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    UsuarioId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Sesiones", x => x.Token);
                 });
 
             migrationBuilder.CreateTable(
@@ -108,11 +120,11 @@ namespace DataAccess.Migrations
                 columns: table => new
                 {
                     AtraccionId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    EventoTematicoNombre = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                    EventoTematicoId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_EventoTematicoAtraccion", x => new { x.AtraccionId, x.EventoTematicoNombre });
+                    table.PrimaryKey("PK_EventoTematicoAtraccion", x => new { x.AtraccionId, x.EventoTematicoId });
                     table.ForeignKey(
                         name: "FK_EventoTematicoAtraccion_Atracciones_AtraccionId",
                         column: x => x.AtraccionId,
@@ -120,30 +132,35 @@ namespace DataAccess.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_EventoTematicoAtraccion_EventosTematicos_EventoTematicoNombre",
-                        column: x => x.EventoTematicoNombre,
+                        name: "FK_EventoTematicoAtraccion_EventosTematicos_EventoTematicoId",
+                        column: x => x.EventoTematicoId,
                         principalTable: "EventosTematicos",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Sesiones",
+                name: "SesionRol",
                 columns: table => new
                 {
-                    Token = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    UsuarioId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    RolPrincipalId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                    RolId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    SesionToken = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Sesiones", x => x.Token);
+                    table.PrimaryKey("PK_SesionRol", x => new { x.RolId, x.SesionToken });
                     table.ForeignKey(
-                        name: "FK_Sesiones_Roles_RolPrincipalId",
-                        column: x => x.RolPrincipalId,
+                        name: "FK_SesionRol_Roles_RolId",
+                        column: x => x.RolId,
                         principalTable: "Roles",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_SesionRol_Sesiones_SesionToken",
+                        column: x => x.SesionToken,
+                        principalTable: "Sesiones",
+                        principalColumn: "Token",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -154,7 +171,7 @@ namespace DataAccess.Migrations
                     Tipo = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     FechaDeVisita = table.Column<DateTime>(type: "datetime2", nullable: false),
                     EventoTematicoId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    UsuarioNfc = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
+                    UsuarioId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -163,12 +180,14 @@ namespace DataAccess.Migrations
                         name: "FK_Tickets_EventosTematicos_EventoTematicoId",
                         column: x => x.EventoTematicoId,
                         principalTable: "EventosTematicos",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.SetNull);
                     table.ForeignKey(
-                        name: "FK_Tickets_Usuarios_UsuarioNfc",
-                        column: x => x.UsuarioNfc,
+                        name: "FK_Tickets_Usuarios_UsuarioId",
+                        column: x => x.UsuarioId,
                         principalTable: "Usuarios",
-                        principalColumn: "Nfc");
+                        principalColumn: "Nfc",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -218,7 +237,8 @@ namespace DataAccess.Migrations
                         name: "FK_Visitas_Roles_RolVisitanteId",
                         column: x => x.RolVisitanteId,
                         principalTable: "Roles",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Visitas_Usuarios_UsuarioId",
                         column: x => x.UsuarioId,
@@ -228,14 +248,14 @@ namespace DataAccess.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_EventoTematicoAtraccion_EventoTematicoNombre",
+                name: "IX_EventoTematicoAtraccion_EventoTematicoId",
                 table: "EventoTematicoAtraccion",
-                column: "EventoTematicoNombre");
+                column: "EventoTematicoId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Sesiones_RolPrincipalId",
-                table: "Sesiones",
-                column: "RolPrincipalId");
+                name: "IX_SesionRol_SesionToken",
+                table: "SesionRol",
+                column: "SesionToken");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Tickets_EventoTematicoId",
@@ -243,9 +263,9 @@ namespace DataAccess.Migrations
                 column: "EventoTematicoId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Tickets_UsuarioNfc",
+                name: "IX_Tickets_UsuarioId",
                 table: "Tickets",
-                column: "UsuarioNfc");
+                column: "UsuarioId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_UsuarioRol_UsuarioNfc",
@@ -287,7 +307,7 @@ namespace DataAccess.Migrations
                 name: "FechaHoraConfigurada");
 
             migrationBuilder.DropTable(
-                name: "Sesiones");
+                name: "SesionRol");
 
             migrationBuilder.DropTable(
                 name: "Tickets");
@@ -297,6 +317,9 @@ namespace DataAccess.Migrations
 
             migrationBuilder.DropTable(
                 name: "Visitas");
+
+            migrationBuilder.DropTable(
+                name: "Sesiones");
 
             migrationBuilder.DropTable(
                 name: "EventosTematicos");

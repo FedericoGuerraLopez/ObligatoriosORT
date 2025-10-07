@@ -164,15 +164,10 @@ namespace DataAccess.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("RolPrincipalId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<Guid>("UsuarioId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Token");
-
-                    b.HasIndex("RolPrincipalId");
 
                     b.ToTable("Sesiones");
                 });
@@ -193,14 +188,14 @@ namespace DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("UsuarioNfc")
+                    b.Property<Guid?>("UsuarioId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
                     b.HasIndex("EventoTematicoId");
 
-                    b.HasIndex("UsuarioNfc");
+                    b.HasIndex("UsuarioId");
 
                     b.ToTable("Tickets");
                 });
@@ -273,14 +268,29 @@ namespace DataAccess.Migrations
                     b.Property<Guid>("AtraccionId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("EventoTematicoNombre")
+                    b.Property<Guid>("EventoTematicoId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.HasKey("AtraccionId", "EventoTematicoNombre");
+                    b.HasKey("AtraccionId", "EventoTematicoId");
 
-                    b.HasIndex("EventoTematicoNombre");
+                    b.HasIndex("EventoTematicoId");
 
                     b.ToTable("EventoTematicoAtraccion");
+                });
+
+            modelBuilder.Entity("SesionRol", b =>
+                {
+                    b.Property<Guid>("RolId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("SesionToken")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("RolId", "SesionToken");
+
+                    b.HasIndex("SesionToken");
+
+                    b.ToTable("SesionRol");
                 });
 
             modelBuilder.Entity("UsuarioRol", b =>
@@ -334,31 +344,24 @@ namespace DataAccess.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("NivelMembresia")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.HasDiscriminator().HasValue("RolVisitante");
-                });
-
-            modelBuilder.Entity("Dominio.Sesion", b =>
-                {
-                    b.HasOne("Dominio.Rol", "RolPrincipal")
-                        .WithMany()
-                        .HasForeignKey("RolPrincipalId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("RolPrincipal");
                 });
 
             modelBuilder.Entity("Dominio.Ticket", b =>
                 {
                     b.HasOne("Dominio.EventoTematico", "EventoTematico")
                         .WithMany()
-                        .HasForeignKey("EventoTematicoId");
+                        .HasForeignKey("EventoTematicoId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Dominio.Usuario", null)
                         .WithMany("Tickets")
-                        .HasForeignKey("UsuarioNfc");
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("EventoTematico");
                 });
@@ -373,7 +376,8 @@ namespace DataAccess.Migrations
 
                     b.HasOne("Dominio.RolVisitante", null)
                         .WithMany("Visita")
-                        .HasForeignKey("RolVisitanteId");
+                        .HasForeignKey("RolVisitanteId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.HasOne("Dominio.Usuario", null)
                         .WithMany()
@@ -392,7 +396,22 @@ namespace DataAccess.Migrations
 
                     b.HasOne("Dominio.EventoTematico", null)
                         .WithMany()
-                        .HasForeignKey("EventoTematicoNombre")
+                        .HasForeignKey("EventoTematicoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("SesionRol", b =>
+                {
+                    b.HasOne("Dominio.Rol", null)
+                        .WithMany()
+                        .HasForeignKey("RolId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Dominio.Sesion", null)
+                        .WithMany()
+                        .HasForeignKey("SesionToken")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
