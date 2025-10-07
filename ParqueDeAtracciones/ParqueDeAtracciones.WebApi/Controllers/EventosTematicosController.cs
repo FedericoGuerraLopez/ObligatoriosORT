@@ -1,6 +1,8 @@
+using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
+using ParqueDeAtracciones.WebApi.Filtros;
 using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
@@ -10,6 +12,7 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 public class EventosTematicosController(IEventosTematicosServicio eventosTematicosServicio) : ControllerBase
 {
     [HttpPost]
+    [FiltroAutorizacion(typeof(RolAdministrador))]
     public IActionResult AgregarEventoTematico(EventosTematicosRequest evento)
     {
         Guid id = eventosTematicosServicio.AgregarEventoTematico(evento.ToEntity(), evento.AtraccionesIds);
@@ -17,6 +20,7 @@ public class EventosTematicosController(IEventosTematicosServicio eventosTematic
     }
 
     [HttpDelete("{idEvento}")]
+    [FiltroAutorizacion(typeof(RolAdministrador))]
     public IActionResult EliminarEventoTematico([FromRoute] Guid idEvento)
     {
         eventosTematicosServicio.EliminarEventoTematico(idEvento);

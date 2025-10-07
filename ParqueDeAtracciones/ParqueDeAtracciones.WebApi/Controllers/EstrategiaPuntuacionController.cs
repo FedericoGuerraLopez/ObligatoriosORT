@@ -2,6 +2,7 @@ using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
+using ParqueDeAtracciones.WebApi.Filtros;
 using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
@@ -20,6 +21,7 @@ public class EstrategiaPuntuacionController(
     }
 
     [HttpPut("activa")]
+    [FiltroAutorizacion(typeof(RolAdministrador))]
     public IActionResult CambiarEstrategiaActiva([FromBody] EstrategiaPuntuacionRequest req)
     {
         if(req.TipoEstrategia == "PorCombo")

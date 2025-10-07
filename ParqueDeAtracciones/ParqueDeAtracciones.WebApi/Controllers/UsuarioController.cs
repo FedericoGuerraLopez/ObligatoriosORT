@@ -1,6 +1,8 @@
+using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
+using ParqueDeAtracciones.WebApi.Filtros;
 using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
@@ -10,6 +12,7 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio visitaServicio) : ControllerBase
 {
     [HttpPost]
+    [FiltroAutorizacion(typeof(RolAdministrador), typeof(RolVisitante))]
     public IActionResult CrearUsuario([FromBody] UsuarioRequest usuario)
     {
         Guid id = usuarioServicio.CrearUsuario(usuario.ToEntity(), usuario.TicketsIds);
@@ -24,6 +27,7 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
     }
 
     [HttpPut("{idUsuario}")]
+    [FiltroAutorizacion(typeof(RolVisitante))]
     public IActionResult ModificarUsuario(Guid idUsuario, [FromBody] UsuarioRequest usuario)
     {
         usuarioServicio.ModificarUsuario(idUsuario, usuario.ToEntity());

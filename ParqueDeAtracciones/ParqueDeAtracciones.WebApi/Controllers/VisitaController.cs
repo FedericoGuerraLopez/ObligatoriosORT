@@ -1,6 +1,8 @@
+using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
+using ParqueDeAtracciones.WebApi.Filtros;
 using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
@@ -10,6 +12,7 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 public class VisitaController(IVisitaServicio servicio) : ControllerBase
 {
     [HttpPost]
+    [FiltroAutorizacion(typeof(RolOperadorDeAtracciones))]
     public IActionResult CrearVisita([FromBody] VisitaRequest req)
     {
         Guid id = servicio.CrearVisita(req.UsuarioId, req.AtraccionId);
