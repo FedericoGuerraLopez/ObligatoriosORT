@@ -35,16 +35,12 @@ public class RepoSesionTest
         // Sesiones con LISTA de roles
         _sesion1 = new Sesion
         {
-            Token = _token1,
-            UsuarioId = _usuarioId1,
-            Roles = new List<Rol> { new RolVisitante() }
+            Token = _token1, UsuarioId = _usuarioId1, Roles = new List<Rol> { new RolVisitante() }
         };
 
         _sesion2 = new Sesion
         {
-            Token = _token2,
-            UsuarioId = _usuarioId2,
-            Roles = new List<Rol> { new RolVisitante() }
+            Token = _token2, UsuarioId = _usuarioId2, Roles = new List<Rol> { new RolVisitante() }
         };
     }
 
@@ -81,9 +77,7 @@ public class RepoSesionTest
         // Mismo token con otro usuario → no permitido
         var otraMismoToken = new Sesion
         {
-            Token = _token1,
-            UsuarioId = _usuarioId2,
-            Roles = new List<Rol> { new RolVisitante() }
+            Token = _token1, UsuarioId = _usuarioId2, Roles = new List<Rol> { new RolVisitante() }
         };
 
         // Act
@@ -129,9 +123,7 @@ public class RepoSesionTest
         // Arrange
         var noPersistida = new Sesion
         {
-            Token = Guid.NewGuid(),
-            UsuarioId = _usuarioId1,
-            Roles = new List<Rol> { new RolVisitante() }
+            Token = Guid.NewGuid(), UsuarioId = _usuarioId1, Roles = new List<Rol> { new RolVisitante() }
         };
 
         // Act

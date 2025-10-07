@@ -76,10 +76,8 @@ public class FiltroExcepcion : IExceptionFilter
         {
             context.Result = new ObjectResult(new
             {
-                context.Exception.Message,
-                StatusCode = (int)HttpStatusCode.InternalServerError
-            })
-            { StatusCode = (int)HttpStatusCode.InternalServerError };
+                context.Exception.Message, StatusCode = (int)HttpStatusCode.InternalServerError
+            }) { StatusCode = (int)HttpStatusCode.InternalServerError };
             context.ExceptionHandled = true;
         }
     }

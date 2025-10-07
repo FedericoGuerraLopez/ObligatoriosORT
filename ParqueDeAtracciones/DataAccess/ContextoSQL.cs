@@ -25,210 +25,210 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
     }
 
     private void ConfigSchema(ModelBuilder modelBuilder)
-{
-    // ========================
-    // ATRACCION
-    // ========================
-    modelBuilder.Entity<Atraccion>(entity =>
     {
-        entity.HasKey(e => e.Id);
-        entity.Property(e => e.Nombre).HasMaxLength(25).IsRequired();
-        entity.Property(e => e.Tipo).HasMaxLength(25).IsRequired();
-        entity.Property(e => e.Descripcion).HasMaxLength(100).IsRequired();
-        entity.Property(e => e.EdadMinima).IsRequired();
-        entity.Property(e => e.CantidadIncidencias).IsRequired();
-        entity.Property(e => e.AforoActual).IsRequired();
-    });
+        // ========================
+        // ATRACCION
+        // ========================
+        modelBuilder.Entity<Atraccion>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Nombre).HasMaxLength(25).IsRequired();
+            entity.Property(e => e.Tipo).HasMaxLength(25).IsRequired();
+            entity.Property(e => e.Descripcion).HasMaxLength(100).IsRequired();
+            entity.Property(e => e.EdadMinima).IsRequired();
+            entity.Property(e => e.CantidadIncidencias).IsRequired();
+            entity.Property(e => e.AforoActual).IsRequired();
+        });
 
-    // ========================
-    // EVENTO TEMATICO
-    // ========================
-    modelBuilder.Entity<EventoTematico>(entity =>
-    {
-        entity.HasKey(e => e.Id);
-        entity.Property(e => e.Nombre).HasMaxLength(25).IsRequired();
-        entity.Property(e => e.FechaHora).IsRequired();
-        entity.Property(e => e.Aforo).IsRequired();
-        entity.Property(e => e.CostoAdicional).IsRequired();
+        // ========================
+        // EVENTO TEMATICO
+        // ========================
+        modelBuilder.Entity<EventoTematico>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Nombre).HasMaxLength(25).IsRequired();
+            entity.Property(e => e.FechaHora).IsRequired();
+            entity.Property(e => e.Aforo).IsRequired();
+            entity.Property(e => e.CostoAdicional).IsRequired();
 
-        // EventoTematico <-> Atraccion (muchos a muchos)
-        entity.HasMany(e => e.Atracciones)
-            .WithMany()
-            .UsingEntity<Dictionary<string, object>>(
-                "EventoTematicoAtraccion",
-                right => right
-                    .HasOne<Atraccion>()
-                    .WithMany()
-                    .HasForeignKey("AtraccionId")
-                    .OnDelete(DeleteBehavior.Cascade),
-                left => left
-                    .HasOne<EventoTematico>()
-                    .WithMany()
-                    .HasForeignKey("EventoTematicoId")
-                    .OnDelete(DeleteBehavior.Cascade));
-    });
+            // EventoTematico <-> Atraccion (muchos a muchos)
+            entity.HasMany(e => e.Atracciones)
+                .WithMany()
+                .UsingEntity<Dictionary<string, object>>(
+                    "EventoTematicoAtraccion",
+                    right => right
+                        .HasOne<Atraccion>()
+                        .WithMany()
+                        .HasForeignKey("AtraccionId")
+                        .OnDelete(DeleteBehavior.Cascade),
+                    left => left
+                        .HasOne<EventoTematico>()
+                        .WithMany()
+                        .HasForeignKey("EventoTematicoId")
+                        .OnDelete(DeleteBehavior.Cascade));
+        });
 
-    // ========================
-    // TICKET
-    // ========================
-    modelBuilder.Entity<Ticket>(entity =>
-    {
-        entity.HasKey(t => t.Id);
-        entity.Property(t => t.Tipo).IsRequired();
-        entity.Property(t => t.FechaDeVisita).IsRequired();
+        // ========================
+        // TICKET
+        // ========================
+        modelBuilder.Entity<Ticket>(entity =>
+        {
+            entity.HasKey(t => t.Id);
+            entity.Property(t => t.Tipo).IsRequired();
+            entity.Property(t => t.FechaDeVisita).IsRequired();
 
-        // Ticket -> EventoTematico (muchos a uno, nullable)
-        entity.HasOne(t => t.EventoTematico)
-            .WithMany()
-            .HasForeignKey("EventoTematicoId")
-            .OnDelete(DeleteBehavior.SetNull)
-            .IsRequired(false);
-    });
+            // Ticket -> EventoTematico (muchos a uno, nullable)
+            entity.HasOne(t => t.EventoTematico)
+                .WithMany()
+                .HasForeignKey("EventoTematicoId")
+                .OnDelete(DeleteBehavior.SetNull)
+                .IsRequired(false);
+        });
 
-    // ========================
-    // FECHA HORA CONFIGURADA
-    // ========================
-    modelBuilder.Entity<FechaHoraConfigurada>(entity =>
-    {
-        entity.ToTable("FechaHoraConfigurada");
-        entity.HasKey(x => x.Id);
-        entity.Property(x => x.Id).ValueGeneratedNever();
-        entity.Property(x => x.FechaHora).IsRequired();
-        entity.Property(x => x.ActualizadoEn).IsRequired();
-    });
+        // ========================
+        // FECHA HORA CONFIGURADA
+        // ========================
+        modelBuilder.Entity<FechaHoraConfigurada>(entity =>
+        {
+            entity.ToTable("FechaHoraConfigurada");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Id).ValueGeneratedNever();
+            entity.Property(x => x.FechaHora).IsRequired();
+            entity.Property(x => x.ActualizadoEn).IsRequired();
+        });
 
-    // ========================
-    // ESTRATEGIA PUNTUACION (TPH)
-    // ========================
-    modelBuilder.Entity<EstrategiaPuntuacion>(b =>
-    {
-        b.ToTable("EstrategiaActiva");
-        b.HasKey(e => e.Id);
-        b.HasDiscriminator<string>("Tipo")
-            .HasValue<PuntuacionPorAtraccion>("PorAtraccion")
-            .HasValue<PuntuacionPorEvento>("PorEvento");
-        b.Property<int?>("VentanaMinutos");
-        b.Property<int?>("Bonus");
-        b.Property<int?>("PuntosBase");
-        b.Property<double?>("Multiplicador");
-    });
+        // ========================
+        // ESTRATEGIA PUNTUACION (TPH)
+        // ========================
+        modelBuilder.Entity<EstrategiaPuntuacion>(b =>
+        {
+            b.ToTable("EstrategiaActiva");
+            b.HasKey(e => e.Id);
+            b.HasDiscriminator<string>("Tipo")
+                .HasValue<PuntuacionPorAtraccion>("PorAtraccion")
+                .HasValue<PuntuacionPorEvento>("PorEvento");
+            b.Property<int?>("VentanaMinutos");
+            b.Property<int?>("Bonus");
+            b.Property<int?>("PuntosBase");
+            b.Property<double?>("Multiplicador");
+        });
 
-    // ========================
-    // ROL (TPH)
-    // ========================
-    modelBuilder.Entity<Rol>(builder =>
-    {
-        builder.HasKey(r => r.Id);
-        builder.Property(r => r.Nombre).HasMaxLength(50).IsRequired();
-        builder.HasDiscriminator<string>("Discriminator")
-            .HasValue<RolVisitante>(nameof(RolVisitante))
-            .HasValue<RolAdministrador>(nameof(RolAdministrador))
-            .HasValue<RolOperadorDeAtracciones>(nameof(RolOperadorDeAtracciones));
-    });
+        // ========================
+        // ROL (TPH)
+        // ========================
+        modelBuilder.Entity<Rol>(builder =>
+        {
+            builder.HasKey(r => r.Id);
+            builder.Property(r => r.Nombre).HasMaxLength(50).IsRequired();
+            builder.HasDiscriminator<string>("Discriminator")
+                .HasValue<RolVisitante>(nameof(RolVisitante))
+                .HasValue<RolAdministrador>(nameof(RolAdministrador))
+                .HasValue<RolOperadorDeAtracciones>(nameof(RolOperadorDeAtracciones));
+        });
 
-    // ========================
-    // ROL VISITANTE (subclase)
-    // ========================
-    modelBuilder.Entity<RolVisitante>(entity =>
-    {
-        entity.Property(r => r.FechaNacimiento).IsRequired();
-        entity.Property(r => r.NivelMembresia).HasMaxLength(20).IsRequired();
+        // ========================
+        // ROL VISITANTE (subclase)
+        // ========================
+        modelBuilder.Entity<RolVisitante>(entity =>
+        {
+            entity.Property(r => r.FechaNacimiento).IsRequired();
+            entity.Property(r => r.NivelMembresia).HasMaxLength(20).IsRequired();
 
-        // RolVisitante -> Visita (uno a muchos)
-        entity.HasMany(r => r.Visita)
-            .WithOne()
-            .HasForeignKey("RolVisitanteId")
-            .OnDelete(DeleteBehavior.Cascade)
-            .IsRequired(false);
-    });
+            // RolVisitante -> Visita (uno a muchos)
+            entity.HasMany(r => r.Visita)
+                .WithOne()
+                .HasForeignKey("RolVisitanteId")
+                .OnDelete(DeleteBehavior.Cascade)
+                .IsRequired(false);
+        });
 
-    // ========================
-    // SESION
-    // ========================
-    modelBuilder.Entity<Sesion>(e =>
-    {
-        e.HasKey(s => s.Token);
-        e.Property(s => s.UsuarioId).IsRequired();
-        e.Property(s => s.Token).IsRequired();
+        // ========================
+        // SESION
+        // ========================
+        modelBuilder.Entity<Sesion>(e =>
+        {
+            e.HasKey(s => s.Token);
+            e.Property(s => s.UsuarioId).IsRequired();
+            e.Property(s => s.Token).IsRequired();
 
-        // Sesion <-> Roles (muchos a muchos)
-        e.HasMany(s => s.Roles)
-            .WithMany()
-            .UsingEntity<Dictionary<string, object>>(
-                "SesionRol",
-                right => right
-                    .HasOne<Rol>()
-                    .WithMany()
-                    .HasForeignKey("RolId")
-                    .OnDelete(DeleteBehavior.Cascade),
-                left => left
-                    .HasOne<Sesion>()
-                    .WithMany()
-                    .HasForeignKey("SesionToken")
-                    .OnDelete(DeleteBehavior.Cascade)
-            );
-    });
+            // Sesion <-> Roles (muchos a muchos)
+            e.HasMany(s => s.Roles)
+                .WithMany()
+                .UsingEntity<Dictionary<string, object>>(
+                    "SesionRol",
+                    right => right
+                        .HasOne<Rol>()
+                        .WithMany()
+                        .HasForeignKey("RolId")
+                        .OnDelete(DeleteBehavior.Cascade),
+                    left => left
+                        .HasOne<Sesion>()
+                        .WithMany()
+                        .HasForeignKey("SesionToken")
+                        .OnDelete(DeleteBehavior.Cascade)
+                );
+        });
 
-    // ========================
-    // USUARIO
-    // ========================
-    modelBuilder.Entity<Usuario>(entity =>
-    {
-        entity.HasKey(u => u.Nfc);
-        entity.Property(u => u.Nombre).HasMaxLength(10).IsRequired();
-        entity.Property(u => u.Apellido).HasMaxLength(15).IsRequired();
-        entity.Property(u => u.Correo).HasMaxLength(35).IsRequired();
-        entity.Property(u => u.Contrasena).HasMaxLength(18).IsRequired();
+        // ========================
+        // USUARIO
+        // ========================
+        modelBuilder.Entity<Usuario>(entity =>
+        {
+            entity.HasKey(u => u.Nfc);
+            entity.Property(u => u.Nombre).HasMaxLength(10).IsRequired();
+            entity.Property(u => u.Apellido).HasMaxLength(15).IsRequired();
+            entity.Property(u => u.Correo).HasMaxLength(35).IsRequired();
+            entity.Property(u => u.Contrasena).HasMaxLength(18).IsRequired();
 
-        entity.HasIndex(u => u.Correo).IsUnique();
+            entity.HasIndex(u => u.Correo).IsUnique();
 
-        // Usuario <-> Roles (muchos a muchos)
-        entity.HasMany(u => u.Roles)
-            .WithMany()
-            .UsingEntity<Dictionary<string, object>>(
-                "UsuarioRol",
-                right => right
-                    .HasOne<Rol>()
-                    .WithMany()
-                    .HasForeignKey("RolId")
-                    .OnDelete(DeleteBehavior.Cascade),
-                left => left
-                    .HasOne<Usuario>()
-                    .WithMany()
-                    .HasForeignKey("UsuarioNfc")
-                    .OnDelete(DeleteBehavior.Cascade));
+            // Usuario <-> Roles (muchos a muchos)
+            entity.HasMany(u => u.Roles)
+                .WithMany()
+                .UsingEntity<Dictionary<string, object>>(
+                    "UsuarioRol",
+                    right => right
+                        .HasOne<Rol>()
+                        .WithMany()
+                        .HasForeignKey("RolId")
+                        .OnDelete(DeleteBehavior.Cascade),
+                    left => left
+                        .HasOne<Usuario>()
+                        .WithMany()
+                        .HasForeignKey("UsuarioNfc")
+                        .OnDelete(DeleteBehavior.Cascade));
 
-        // Usuario -> Tickets (uno a muchos)
-        entity.HasMany(u => u.Tickets)
-            .WithOne()
-            .HasForeignKey("UsuarioId")
-            .OnDelete(DeleteBehavior.Cascade);
-    });
+            // Usuario -> Tickets (uno a muchos)
+            entity.HasMany(u => u.Tickets)
+                .WithOne()
+                .HasForeignKey("UsuarioId")
+                .OnDelete(DeleteBehavior.Cascade);
+        });
 
-    // ========================
-    // VISITA
-    // ========================
-    modelBuilder.Entity<Visita>(e =>
-    {
-        e.ToTable("Visitas");
-        e.HasKey(v => v.Id);
+        // ========================
+        // VISITA
+        // ========================
+        modelBuilder.Entity<Visita>(e =>
+        {
+            e.ToTable("Visitas");
+            e.HasKey(v => v.Id);
 
-        e.Property(v => v.UsuarioId).IsRequired();
-        e.Property(v => v.AtraccionId).IsRequired();
-        e.Property(v => v.FechaVisita).IsRequired();
+            e.Property(v => v.UsuarioId).IsRequired();
+            e.Property(v => v.AtraccionId).IsRequired();
+            e.Property(v => v.FechaVisita).IsRequired();
 
-        e.HasIndex(v => new { v.UsuarioId, v.FechaVisita });
-        e.HasIndex(v => v.AtraccionId);
+            e.HasIndex(v => new { v.UsuarioId, v.FechaVisita });
+            e.HasIndex(v => v.AtraccionId);
 
-        e.HasOne<Usuario>()
-            .WithMany()
-            .HasForeignKey(v => v.UsuarioId)
-            .OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<Usuario>()
+                .WithMany()
+                .HasForeignKey(v => v.UsuarioId)
+                .OnDelete(DeleteBehavior.Cascade);
 
-        e.HasOne<Atraccion>()
-            .WithMany()
-            .HasForeignKey(v => v.AtraccionId)
-            .OnDelete(DeleteBehavior.Restrict);
-    });
-}
+            e.HasOne<Atraccion>()
+                .WithMany()
+                .HasForeignKey(v => v.AtraccionId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+    }
 }

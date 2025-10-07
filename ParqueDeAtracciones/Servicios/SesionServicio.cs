@@ -12,23 +12,18 @@ public class SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion) : 
         Usuario? usuario = repoUsuario.ObtenerUsuarios()
             .FirstOrDefault(u => u.Correo == correo && u.Contrasena == contrasena);
 
-        if (usuario is null)
+        if(usuario is null)
         {
             throw new InvalidCredentialException("Credenciales inválidas");
         }
 
         var roles = usuario.Roles.ToList();
-        if (roles.Count == 0)
+        if(roles.Count == 0)
         {
             throw new InvalidOperationException("El usuario no tiene roles asignados.");
         }
 
-        var sesion = new Sesion
-        {
-            Token = Guid.NewGuid(),
-            UsuarioId = usuario.Nfc,
-            Roles = roles
-        };
+        var sesion = new Sesion { Token = Guid.NewGuid(), UsuarioId = usuario.Nfc, Roles = roles };
 
         repoSesion.Crear(sesion);
         return sesion;

@@ -66,7 +66,8 @@ public class SesionServicioTest
     {
         // Arrange
         var u = new Usuario("Ana", "Perez", "ana@x.com", "Correcta1!");
-        u.AgregarRol(new RolVisitante()); // Tiene rol, pero la password no coincide => usuario null en el FirstOrDefault
+        u.AgregarRol(
+            new RolVisitante()); // Tiene rol, pero la password no coincide => usuario null en el FirstOrDefault
 
         var repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
         repoUsuario.Setup(r => r.ObtenerUsuarios()).Returns([u]);
@@ -100,7 +101,10 @@ public class SesionServicioTest
     {
         // Arrange
         var token = Guid.NewGuid();
-        var sesion = new Sesion { Token = token, UsuarioId = Guid.NewGuid(), Roles = new() { new RolVisitante() } };
+        var sesion = new Sesion
+        {
+            Token = token, UsuarioId = Guid.NewGuid(), Roles = new List<Rol> { new RolVisitante() }
+        };
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
         repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesion);
@@ -135,7 +139,10 @@ public class SesionServicioTest
     {
         // Arrange
         var token = Guid.NewGuid();
-        var sesionEnRepo = new Sesion { Token = token, UsuarioId = Guid.NewGuid(), Roles = new() { new RolVisitante() } };
+        var sesionEnRepo = new Sesion
+        {
+            Token = token, UsuarioId = Guid.NewGuid(), Roles = new List<Rol> { new RolVisitante() }
+        };
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
         repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesionEnRepo);
@@ -177,7 +184,7 @@ public class SesionServicioTest
         {
             Token = token,
             UsuarioId = Guid.NewGuid(),
-            Roles = new() { new RolAdministrador(), new RolVisitante() }
+            Roles = new List<Rol> { new RolAdministrador(), new RolVisitante() }
         };
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
@@ -186,7 +193,7 @@ public class SesionServicioTest
         var servicio = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
 
         // Act
-        var roles = servicio.ObtenerRolesPorSession(token);
+        List<string> roles = servicio.ObtenerRolesPorSession(token);
 
         // Assert
         Assert.IsNotNull(roles);
@@ -217,7 +224,7 @@ public class SesionServicioTest
         // Arrange
         var token = Guid.NewGuid();
         var usuarioId = Guid.NewGuid();
-        var sesion = new Sesion { Token = token, UsuarioId = usuarioId, Roles = new() { new RolVisitante() } };
+        var sesion = new Sesion { Token = token, UsuarioId = usuarioId, Roles = new List<Rol> { new RolVisitante() } };
         var usuario = new Usuario("Ana", "Perez", "ana@x.com", "Passw0rd!") { Nfc = usuarioId };
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
@@ -260,7 +267,7 @@ public class SesionServicioTest
         // Arrange
         var token = Guid.NewGuid();
         var usuarioId = Guid.NewGuid();
-        var sesion = new Sesion { Token = token, UsuarioId = usuarioId, Roles = new() { new RolVisitante() } };
+        var sesion = new Sesion { Token = token, UsuarioId = usuarioId, Roles = new List<Rol> { new RolVisitante() } };
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
         repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesion);

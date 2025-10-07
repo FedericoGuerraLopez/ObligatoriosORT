@@ -11,7 +11,7 @@ public class Sesion
     {
         UsuarioId = usuarioId;
         Roles = roles?.ToList() ?? throw new ArgumentNullException(nameof(roles));
-        if (Roles.Count == 0)
+        if(Roles.Count == 0)
         {
             throw new ArgumentException("La sesión debe contener al menos un rol.", nameof(roles));
         }
@@ -26,7 +26,7 @@ public class Sesion
         get => _token;
         set
         {
-            if (value == Guid.Empty)
+            if(value == Guid.Empty)
             {
                 throw new ArgumentException("Token inválido", nameof(Token));
             }
@@ -40,7 +40,7 @@ public class Sesion
         get => _usuarioId;
         set
         {
-            if (value == Guid.Empty)
+            if(value == Guid.Empty)
             {
                 throw new ArgumentException("UsuarioId inválido", nameof(UsuarioId));
             }
