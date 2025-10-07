@@ -22,6 +22,21 @@ namespace DataAccess.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("AtraccionPuntuacionPorCombo", b =>
+                {
+                    b.Property<Guid>("AtraccionesId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("PuntuacionPorComboId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("AtraccionesId", "PuntuacionPorComboId");
+
+                    b.HasIndex("PuntuacionPorComboId");
+
+                    b.ToTable("PuntuacionPorComboAtracciones", (string)null);
+                });
+
             modelBuilder.Entity("DataAccess.FechaHoraConfigurada", b =>
                 {
                     b.Property<int>("Id")
@@ -82,22 +97,10 @@ namespace DataAccess.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int?>("Bonus")
-                        .HasColumnType("int");
-
-                    b.Property<double?>("Multiplicador")
-                        .HasColumnType("float");
-
-                    b.Property<int?>("PuntosBase")
-                        .HasColumnType("int");
-
                     b.Property<string>("Tipo")
                         .IsRequired()
                         .HasMaxLength(21)
                         .HasColumnType("nvarchar(21)");
-
-                    b.Property<int?>("VentanaMinutos")
-                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -315,9 +318,28 @@ namespace DataAccess.Migrations
                     b.HasDiscriminator().HasValue("PorAtraccion");
                 });
 
+            modelBuilder.Entity("Dominio.PuntuacionPorCombo", b =>
+                {
+                    b.HasBaseType("Dominio.EstrategiaPuntuacion");
+
+                    b.Property<int>("PuntosBonificacion")
+                        .HasColumnType("int");
+
+                    b.Property<int>("VentanaMinutos")
+                        .HasColumnType("int");
+
+                    b.HasDiscriminator().HasValue("PorCombo");
+                });
+
             modelBuilder.Entity("Dominio.PuntuacionPorEvento", b =>
                 {
                     b.HasBaseType("Dominio.EstrategiaPuntuacion");
+
+                    b.Property<double>("Multiplicador")
+                        .HasColumnType("float");
+
+                    b.Property<int>("PuntosBase")
+                        .HasColumnType("int");
 
                     b.HasDiscriminator().HasValue("PorEvento");
                 });
@@ -349,6 +371,21 @@ namespace DataAccess.Migrations
                         .HasColumnType("nvarchar(20)");
 
                     b.HasDiscriminator().HasValue("RolVisitante");
+                });
+
+            modelBuilder.Entity("AtraccionPuntuacionPorCombo", b =>
+                {
+                    b.HasOne("Dominio.Atraccion", null)
+                        .WithMany()
+                        .HasForeignKey("AtraccionesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Dominio.PuntuacionPorCombo", null)
+                        .WithMany()
+                        .HasForeignKey("PuntuacionPorComboId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Dominio.Ticket", b =>

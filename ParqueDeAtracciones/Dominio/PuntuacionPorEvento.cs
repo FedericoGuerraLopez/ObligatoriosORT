@@ -2,10 +2,12 @@ namespace Dominio;
 
 public class PuntuacionPorEvento : EstrategiaPuntuacion
 {
+    private int _puntosBase = 50;
+    private double _multiplicador = 2.0;
     public PuntuacionPorEvento(int puntosBase = 50, double multiplicador = 2.0)
     {
-        PuntosBase = puntosBase;
-        Multiplicador = multiplicador;
+        _puntosBase = puntosBase;
+        _multiplicador = multiplicador;
     }
 
     public PuntuacionPorEvento()
@@ -13,8 +15,8 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
     }
 
     public override string Nombre => "PorEvento";
-    public int PuntosBase { get; } = 50;
-    public double Multiplicador { get; } = 2.0;
+    public int PuntosBase => _puntosBase;
+    public double Multiplicador => _multiplicador;
 
     public override int CalcularPuntuacion(Atraccion atraccion, Usuario usuario)
     {

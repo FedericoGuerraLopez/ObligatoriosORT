@@ -34,11 +34,11 @@ namespace DataAccess.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Bonus = table.Column<int>(type: "int", nullable: true),
-                    Multiplicador = table.Column<double>(type: "float", nullable: true),
-                    PuntosBase = table.Column<int>(type: "int", nullable: true),
                     Tipo = table.Column<string>(type: "nvarchar(21)", maxLength: 21, nullable: false),
-                    VentanaMinutos = table.Column<int>(type: "int", nullable: true)
+                    PuntosBonificacion = table.Column<int>(type: "int", nullable: true),
+                    VentanaMinutos = table.Column<int>(type: "int", nullable: true),
+                    PuntosBase = table.Column<int>(type: "int", nullable: true),
+                    Multiplicador = table.Column<double>(type: "float", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -113,6 +113,30 @@ namespace DataAccess.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Usuarios", x => x.Nfc);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "PuntuacionPorComboAtracciones",
+                columns: table => new
+                {
+                    AtraccionesId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    PuntuacionPorComboId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PuntuacionPorComboAtracciones", x => new { x.AtraccionesId, x.PuntuacionPorComboId });
+                    table.ForeignKey(
+                        name: "FK_PuntuacionPorComboAtracciones_Atracciones_AtraccionesId",
+                        column: x => x.AtraccionesId,
+                        principalTable: "Atracciones",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_PuntuacionPorComboAtracciones_EstrategiaActiva_PuntuacionPorComboId",
+                        column: x => x.PuntuacionPorComboId,
+                        principalTable: "EstrategiaActiva",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -253,6 +277,11 @@ namespace DataAccess.Migrations
                 column: "EventoTematicoId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_PuntuacionPorComboAtracciones_PuntuacionPorComboId",
+                table: "PuntuacionPorComboAtracciones",
+                column: "PuntuacionPorComboId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_SesionRol_SesionToken",
                 table: "SesionRol",
                 column: "SesionToken");
@@ -298,13 +327,13 @@ namespace DataAccess.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "EstrategiaActiva");
-
-            migrationBuilder.DropTable(
                 name: "EventoTematicoAtraccion");
 
             migrationBuilder.DropTable(
                 name: "FechaHoraConfigurada");
+
+            migrationBuilder.DropTable(
+                name: "PuntuacionPorComboAtracciones");
 
             migrationBuilder.DropTable(
                 name: "SesionRol");
@@ -317,6 +346,9 @@ namespace DataAccess.Migrations
 
             migrationBuilder.DropTable(
                 name: "Visitas");
+
+            migrationBuilder.DropTable(
+                name: "EstrategiaActiva");
 
             migrationBuilder.DropTable(
                 name: "Sesiones");

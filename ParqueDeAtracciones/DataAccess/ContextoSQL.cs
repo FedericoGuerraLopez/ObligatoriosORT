@@ -106,11 +106,36 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             b.HasKey(e => e.Id);
             b.HasDiscriminator<string>("Tipo")
                 .HasValue<PuntuacionPorAtraccion>("PorAtraccion")
-                .HasValue<PuntuacionPorEvento>("PorEvento");
-            b.Property<int?>("VentanaMinutos");
-            b.Property<int?>("Bonus");
-            b.Property<int?>("PuntosBase");
-            b.Property<double?>("Multiplicador");
+                .HasValue<PuntuacionPorEvento>("PorEvento")
+                .HasValue<PuntuacionPorCombo>("PorCombo");
+        });
+
+        // Configuración específica para PuntuacionPorEvento
+        modelBuilder.Entity<PuntuacionPorEvento>(b =>
+        {
+            b.Property(e => e.PuntosBase)
+                .HasField("_puntosBase")
+                .IsRequired();
+
+            b.Property(e => e.Multiplicador)
+                .HasField("_multiplicador")
+                .IsRequired();
+        });
+
+        // Configuración específica para PuntuacionPorCombo (si la usas)
+        modelBuilder.Entity<PuntuacionPorCombo>(b =>
+        {
+            b.Property(e => e.PuntosBonificacion)
+                .HasField("_puntosBonificacion")
+                .IsRequired();
+
+            b.Property(e => e.VentanaMinutos)
+                .HasField("_ventanaMinutos")
+                .IsRequired();
+
+            b.HasMany(e => e.Atracciones)
+                .WithMany()
+                .UsingEntity(j => j.ToTable("PuntuacionPorComboAtracciones"));
         });
 
         // ========================
