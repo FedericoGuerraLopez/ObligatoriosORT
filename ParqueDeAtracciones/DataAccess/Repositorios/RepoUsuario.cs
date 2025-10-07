@@ -1,4 +1,3 @@
-using System.Data.Entity;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
 using Microsoft.EntityFrameworkCore;
@@ -54,7 +53,7 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
             .Include(u => u.Roles)
             .Include(u => u.Tickets)
             .ThenInclude(t => t.EventoTematico)
-            .ThenInclude(e => e.Atracciones)
+            .ThenInclude(e => e!.Atracciones)
             .FirstOrDefault(u => u.Nfc == id);
 
         if(u is null)
@@ -71,7 +70,7 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
             .Include(u => u.Roles)
             .Include(u => u.Tickets)
             .ThenInclude(t => t.EventoTematico)
-            .ThenInclude(e => e.Atracciones)
+            .ThenInclude(e => e!.Atracciones)
             .ToList();
     }
 
@@ -80,7 +79,7 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
         var existente = context.Set<Usuario>()
             .Include(u => u.Roles)
             .FirstOrDefault(u => u.Nfc == id);
-        if(!string.Equals(existente.Correo, usuario.Correo, StringComparison.OrdinalIgnoreCase)
+        if(!string.Equals(existente!.Correo, usuario.Correo, StringComparison.OrdinalIgnoreCase)
            && EmailEnUso(usuario.Correo!))
         {
             throw new ArgumentException("El correo ya está en uso.");

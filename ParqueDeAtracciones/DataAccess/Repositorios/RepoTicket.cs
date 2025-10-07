@@ -1,6 +1,6 @@
-using System.Data.Entity.Infrastructure;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositorios;
 
@@ -63,7 +63,10 @@ public class RepoTicket(ContextoSQL context) : IRepoTicket
 
     public Ticket ObtenerTicketPorQr(Guid qr)
     {
-        Ticket? ticket = context.Set<Ticket>().Find(qr);
+        Ticket? ticket = context.Set<Ticket>()
+            .Include(t => t.EventoTematico)
+            .ThenInclude(e => e.Atracciones)
+            .FirstOrDefault(t => t.Id == qr);
 
         if(ticket is null)
         {
@@ -75,6 +78,9 @@ public class RepoTicket(ContextoSQL context) : IRepoTicket
 
     public List<Ticket> ObtenerTickets()
     {
-        return context.Set<Ticket>().AsQueryable<Ticket>().ToList();
+        return context.Set<Ticket>()
+            .Include(t => t.EventoTematico)
+            .ThenInclude(e => e.Atracciones)
+            .ToList();
     }
 }
