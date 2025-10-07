@@ -1,4 +1,3 @@
-using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
@@ -7,7 +6,7 @@ using Servicios.Interfaces;
 namespace ParqueDeAtracciones.WebApi.Controllers;
 
 [ApiController]
-[Route("api/visitas")]
+[Route("visitas")]
 public class VisitaController(IVisitaServicio servicio) : ControllerBase
 {
     [HttpPost]
@@ -20,11 +19,7 @@ public class VisitaController(IVisitaServicio servicio) : ControllerBase
     [HttpGet("{id:guid}")]
     public IActionResult ObtenerVisita(Guid id)
     {
-        Visita v = servicio.ObtenerVisita(id);
-        var resp = new VisitaResponse
-        {
-            Id = v.Id, UsuarioId = v.UsuarioId, AtraccionId = v.AtraccionId, FechaVisita = v.FechaVisita
-        };
-        return Ok(resp);
+        VisitaResponse visita = new VisitaResponse(servicio.ObtenerVisita(id));
+        return Ok(visita);
     }
 }

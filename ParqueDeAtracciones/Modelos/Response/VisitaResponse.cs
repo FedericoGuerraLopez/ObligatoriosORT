@@ -1,9 +1,10 @@
+using Dominio;
+
 namespace Modelos.Response;
 
-public class VisitaResponse
+public class VisitaResponse(Visita visita)
 {
-    public Guid Id { get; set; }
-    public Guid UsuarioId { get; set; }
-    public Guid AtraccionId { get; set; }
-    public DateTime FechaVisita { get; set; }
+    public Guid UsuarioId { get; set; } = visita.UsuarioId;
+    public Guid AtraccionId { get; set; } = visita.AtraccionId;
+    public DateTime FechaVisita { get; set; } = visita.FechaVisita;
 }

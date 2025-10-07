@@ -5,7 +5,7 @@ using Servicios.Interfaces;
 namespace ParqueDeAtracciones.WebApi.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("Reportes")]
 public class ReporteController(IVisitaServicio visitaServicio) : ControllerBase
 {
     [HttpGet("uso-atracciones")]

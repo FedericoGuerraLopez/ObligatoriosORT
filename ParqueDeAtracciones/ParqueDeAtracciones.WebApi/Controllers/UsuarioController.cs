@@ -1,4 +1,3 @@
-using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
@@ -13,8 +12,7 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
     [HttpPost]
     public IActionResult CrearUsuario([FromBody] UsuarioRequest usuario)
     {
-        Usuario usuarioEntity = usuario.ToEntity();
-        Guid id = usuarioServicio.CrearUsuario(usuarioEntity, usuario.TicketsIds);
+        Guid id = usuarioServicio.CrearUsuario(usuario.ToEntity(), usuario.TicketsIds);
         return Created(string.Empty, id);
     }
 
@@ -52,13 +50,7 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
     [HttpGet("{idUsuario}/visitas")]
     public IActionResult ObtenerVisitasDeUsuario([FromRoute] Guid idUsuario)
     {
-        List<Visita> visitas = visitaServicio.ObtenerVisitasPorUsuario(idUsuario);
-
-        List<VisitaResponse> resp = visitas.ConvertAll(v => new VisitaResponse
-        {
-            Id = v.Id, UsuarioId = v.UsuarioId, AtraccionId = v.AtraccionId, FechaVisita = v.FechaVisita
-        });
-
-        return Ok(resp);
+        List<VisitaResponse> visitas = visitaServicio.ObtenerVisitasPorUsuario(idUsuario).ConvertAll(visitaResponse => new VisitaResponse(visitaResponse));
+        return Ok(visitas);
     }
 }
