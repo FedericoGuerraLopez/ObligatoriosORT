@@ -65,7 +65,7 @@ public class RepoTicket(ContextoSQL context) : IRepoTicket
     {
         Ticket? ticket = context.Set<Ticket>()
             .Include(t => t.EventoTematico)
-            .ThenInclude(e => e.Atracciones)
+            .ThenInclude(e => e!.Atracciones)
             .FirstOrDefault(t => t.Id == qr);
 
         if(ticket is null)
@@ -80,7 +80,7 @@ public class RepoTicket(ContextoSQL context) : IRepoTicket
     {
         return context.Set<Ticket>()
             .Include(t => t.EventoTematico)
-            .ThenInclude(e => e.Atracciones)
+            .ThenInclude(e => e!.Atracciones)
             .ToList();
     }
 }
