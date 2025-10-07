@@ -1,4 +1,3 @@
-using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
@@ -7,7 +6,7 @@ using Servicios.Interfaces;
 namespace ParqueDeAtracciones.WebApi.Controllers;
 
 [ApiController]
-[Route("[controller]")]
+[Route("EventosTematicos")]
 public class EventosTematicosController(IEventosTematicosServicio eventosTematicosServicio) : ControllerBase
 {
     [HttpPost]
@@ -34,7 +33,8 @@ public class EventosTematicosController(IEventosTematicosServicio eventosTematic
     [HttpGet]
     public IActionResult ObtenerTodosLosEventosTematicos()
     {
-        List<EventoTematico>? response = eventosTematicosServicio.ObtenerTodosLosEventosTematicos();
+        List<EventosTematicosResponse> response = eventosTematicosServicio.ObtenerTodosLosEventosTematicos()
+            .ConvertAll(eventoResponse => new EventosTematicosResponse(eventoResponse));
         return Ok(response);
     }
 }
