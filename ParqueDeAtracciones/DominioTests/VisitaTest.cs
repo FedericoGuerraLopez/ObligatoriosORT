@@ -119,4 +119,15 @@ public class VisitaTest
         var visita = new Visita();
         visita.AtraccionId = Guid.Empty;
     }
+
+    [TestMethod]
+    public void SetPuntuacion_CuandoLosDatosSonCorrectos_SeCambiaCorrectamente()
+    {
+        var visita = new Visita();
+        var puntuacion = 20;
+
+        visita.Puntuacion = puntuacion;
+
+        Assert.AreEqual(puntuacion, visita.Puntuacion);
+    }
 }
