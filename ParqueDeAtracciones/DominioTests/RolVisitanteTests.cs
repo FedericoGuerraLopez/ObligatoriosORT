@@ -103,6 +103,7 @@ public class RolVisitanteTests
         Assert.AreEqual(membresiaEstandar, visitante3.NivelMembresia);
     }
 
+    [TestMethod]
     public void SetPuntuacion_CuandoLosDatosSonCorrectos_SeCambiaCorrectamente()
     {
         var visitante = new RolVisitante();
