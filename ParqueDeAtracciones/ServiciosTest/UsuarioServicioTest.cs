@@ -133,7 +133,7 @@ public class UsuarioServicioTest
         var idUsuarioAObtener = Guid.NewGuid();
         _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(idUsuarioAObtener)).Returns(true);
         _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(idUsuarioAObtener)).Returns(_usuario);
-        Usuario? usuarioDevuelto = _usuarioServicio.ObtenerUsuarioPorID(idUsuarioAObtener);
+        Usuario usuarioDevuelto = _usuarioServicio.ObtenerUsuarioPorID(idUsuarioAObtener);
         _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(idUsuarioAObtener), Times.Once);
         _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(idUsuarioAObtener), Times.Once);
         Assert.AreEqual(_usuario, usuarioDevuelto);
@@ -316,5 +316,25 @@ public class UsuarioServicioTest
         _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
         _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(usuarioId), Times.Once);
         _fechaHoraMock.Verify(f => f.ObtenerAhora(), Times.Once);
+    }
+
+    [TestMethod]
+    public void ObtenerTop10VisitantesDelDia_CuandoVisitanteSinVisitasHoy_DevuelveListaVacia()
+    {
+        var hoy = new DateTime(2025, 10, 8, 10, 0, 0);
+        _fechaHoraMock.Setup(f => f.ObtenerAhora()).Returns(hoy);
+
+        var visitante = new RolVisitante(hoy.AddYears(-20), "VIP");
+        visitante.Visita = new List<Visita>();
+
+        var usuario = new Usuario("Juan", "Perez", "juan@test.com", "Pass123!");
+        usuario.AgregarRol(visitante);
+
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns(new List<Usuario> { usuario });
+
+        List<Usuario> resultado = _usuarioServicio.ObtenerTop10VisitantesDelDia();
+
+        Assert.IsNotNull(resultado);
+        Assert.AreEqual(0, resultado.Count);
     }
 }

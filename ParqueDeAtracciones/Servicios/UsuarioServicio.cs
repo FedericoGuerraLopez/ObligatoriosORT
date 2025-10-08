@@ -113,6 +113,11 @@ public class UsuarioServicio(
         throw new InvalidOperationException("El usuario no posee un ticket válido para esta atracción y fecha.");
     }
 
+    public List<Usuario> ObtenerTop10VisitantesDelDia()
+    {
+        throw new NotImplementedException();
+    }
+
     private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)
     {
         foreach(Guid ticketId in ticketsIds)
