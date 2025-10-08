@@ -11,4 +11,5 @@ public interface IRepoAtraccion
     public bool NombreEnUso(string nombreEnUso);
 
     public bool ExisteAtraccion(Guid idAtraccion);
+    public void ModificarAtraccion(Guid id, Atraccion atraccion);
 }

@@ -58,6 +58,7 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServici
         atraccion.CapacidadMaxima = atraccionCopiar.CapacidadMaxima;
         atraccion.Tipo = atraccionCopiar.Tipo;
         atraccion.EdadMinima = atraccionCopiar.EdadMinima;
+        atraccionRepo.ModificarAtraccion(idAtraccion, atraccion);
     }
 
     public int ObtenerCapacidadRestanteActual(Guid id)

@@ -151,4 +151,10 @@ public class RepoAtraccionTest
         var result = _repoAtraccion!.NombreEnUso(_nombreAtraccion!);
         Assert.IsTrue(result);
     }
+
+    [TestMethod]
+    public void ModificarAtraccion_CuandoExiste_ModificaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
