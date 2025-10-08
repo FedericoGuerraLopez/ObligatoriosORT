@@ -10,12 +10,12 @@ namespace ServiciosTest;
 public class VisitaServicioTest
 {
     private Mock<IFechaHoraServicio> _fechaMock = null!;
+    private Mock<IPuntuacionServicio> _puntuacionServicio = null!;
     private Mock<IRepoAtraccion> _repoAtraccion = null!;
     private Mock<IRepoVisita> _repoMock = null!;
     private Mock<IRepoUsuario> _repoUsuario = null!;
     private VisitaServicio _servicio = null!;
     private Mock<IUsuarioServicio> _usuarioServicio = null!;
-    private Mock<IPuntuacionServicio> _puntuacionServicio = null!;
 
     [TestInitialize]
     public void Setup()

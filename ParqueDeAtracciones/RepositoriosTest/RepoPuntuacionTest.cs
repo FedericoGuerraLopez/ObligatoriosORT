@@ -79,7 +79,7 @@ public class RepoPuntuacionTest
     {
         var estrategia = new PuntuacionPorAtraccion();
         _repoPuntuacion!.CambiarEstrategiaActiva(estrategia);
-        var result = _repoPuntuacion.ObtenerEstrategiaActiva();
+        EstrategiaPuntuacion? result = _repoPuntuacion.ObtenerEstrategiaActiva();
         Assert.IsNotNull(result);
         Assert.AreEqual(estrategia.Id, result.Id);
         Assert.IsInstanceOfType(result, typeof(PuntuacionPorAtraccion));

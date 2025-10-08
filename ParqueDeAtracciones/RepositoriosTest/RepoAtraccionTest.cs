@@ -166,7 +166,7 @@ public class RepoAtraccionTest
             CantidadIncidencias = 0
         };
 
-        var id = _repoAtraccion!.AgregarAtraccion(atraccion);
+        Guid id = _repoAtraccion!.AgregarAtraccion(atraccion);
 
         var modificada = new Atraccion
         {
@@ -180,7 +180,7 @@ public class RepoAtraccionTest
         };
 
         _repoAtraccion.ModificarAtraccion(id, modificada);
-        var resultado = _repoAtraccion.ObtenerAtraccion(id);
+        Atraccion resultado = _repoAtraccion.ObtenerAtraccion(id);
         Assert.AreEqual("Montaña Modificada", resultado.Nombre);
         Assert.AreEqual("Simulador", resultado.Tipo);
         Assert.AreEqual("Nueva descripción", resultado.Descripcion);

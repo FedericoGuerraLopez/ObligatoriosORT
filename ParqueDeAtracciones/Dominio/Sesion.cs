@@ -2,10 +2,9 @@ namespace Dominio;
 
 public class Sesion
 {
+    private List<Rol> _roles = [];
     private Guid _token;
     private Guid _usuarioId;
-
-    private List<Rol> _roles = [];
 
     public Sesion(Guid usuarioId, IEnumerable<Rol> roles)
     {
