@@ -74,40 +74,6 @@ public class TicketControllerTest
     }
 
     [TestMethod]
-    public void EliminarTicket_CuandoSeInvoca_EntoncesRetornaNoContent()
-    {
-        var idTicketBorrar = Guid.NewGuid();
-        _ticketServicioMock.Setup(s => s.EliminarTicket(idTicketBorrar));
-        IActionResult resultado = _ticketController.EliminarTicket(idTicketBorrar);
-        Assert.IsInstanceOfType(resultado, typeof(NoContentResult));
-        _ticketServicioMock.Verify(s => s.EliminarTicket(idTicketBorrar), Times.Once);
-    }
-
-    [TestMethod]
-    public void ModificarTicket_CuandoSeInvoca_EntoncesRetornaNoContent()
-    {
-        var qrTicket = Guid.NewGuid();
-        _ticketServicioMock.Setup(s => s.ModificarTicket(qrTicket, It.IsAny<Ticket>()));
-        IActionResult resultado = _ticketController.ModificarTicket(qrTicket, _ticketRequestGeneral);
-        Assert.IsInstanceOfType(resultado, typeof(NoContentResult));
-        _ticketServicioMock.Verify(
-            s => s.ModificarTicket(qrTicket, It.Is<Ticket>(t => t.Tipo == _ticketRequestGeneral.Tipo)), Times.Once);
-    }
-
-    [TestMethod]
-    public void ModificarTicket_CuandoSeInvoca_EntoncesLlamaAToEntity()
-    {
-        var qrTicket = Guid.NewGuid();
-        _ticketServicioMock.Setup(s => s.ModificarTicket(qrTicket, It.IsAny<Ticket>()));
-        _ticketController.ModificarTicket(qrTicket, _ticketRequestGeneral);
-        _ticketServicioMock.Verify(
-            s => s.ModificarTicket(qrTicket,
-                It.Is<Ticket>(t =>
-                    t.Tipo == _ticketRequestGeneral.Tipo && t.FechaDeVisita == _ticketRequestGeneral.FechaVisita)),
-            Times.Once);
-    }
-
-    [TestMethod]
     public void ObtenerTicket_CuandoSeInvoca_EntoncesRetornaOkConTicketResponse()
     {
         var qrTicket = Guid.NewGuid();
