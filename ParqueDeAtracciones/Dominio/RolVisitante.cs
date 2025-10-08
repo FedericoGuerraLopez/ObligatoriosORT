@@ -4,7 +4,7 @@ public class RolVisitante : Rol
 {
     private DateTime _fechaNacimiento;
     private string? _nivelMembresia;
-    private int _puntuacion;
+    private int _puntuacion = 1;
 
     public RolVisitante()
         : base(nameof(RolVisitante))
