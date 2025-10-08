@@ -190,8 +190,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
                         .HasOne<Sesion>()
                         .WithMany()
                         .HasForeignKey("SesionToken")
-                        .OnDelete(DeleteBehavior.Cascade)
-                );
+                        .OnDelete(DeleteBehavior.Cascade));
         });
 
         // ========================

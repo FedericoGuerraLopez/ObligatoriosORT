@@ -91,7 +91,7 @@ public class FiltroAutorizacionTests
         var sesionMock = new Mock<ISesionServicio>(MockBehavior.Strict);
 
         sesionMock.Setup(s => s.ObtenerRolesPorSession(It.IsAny<Guid>()))
-            .Returns(new List<string> { "Int32" });
+            .Returns(["Int32"]);
         sesionMock.Setup(s => s.ObtenerUsuarioIdPorToken(It.IsAny<Guid>())).Verifiable();
 
         var sp = new Mock<IServiceProvider>(MockBehavior.Strict);
@@ -126,7 +126,7 @@ public class FiltroAutorizacionTests
 
         var sesionMock = new Mock<ISesionServicio>(MockBehavior.Strict);
         sesionMock.Setup(s => s.ObtenerRolesPorSession(guid))
-            .Returns(new List<string> { "Double", "String" });
+            .Returns(["Double", "String"]);
         sesionMock.Setup(s => s.ObtenerUsuarioIdPorToken(guid)).Returns(expectedUser);
 
         var sp = new Mock<IServiceProvider>(MockBehavior.Strict);
@@ -171,7 +171,7 @@ public class FiltroAutorizacionTests
 
         var sesionMock = new Mock<ISesionServicio>(MockBehavior.Strict);
         sesionMock.Setup(s => s.ObtenerRolesPorSession(guid))
-            .Returns(new List<string> { "Int32" });
+            .Returns(["Int32"]);
         sesionMock.Setup(s => s.ObtenerUsuarioIdPorToken(guid)).Returns(expectedUser);
 
         var sp = new Mock<IServiceProvider>(MockBehavior.Strict);
@@ -200,7 +200,7 @@ public class FiltroAutorizacionTests
 
         var sesionMock = new Mock<ISesionServicio>(MockBehavior.Strict);
         sesionMock.Setup(s => s.ObtenerRolesPorSession(guid))
-            .Returns(new List<string> { "Double" });
+            .Returns(["Double"]);
         sesionMock.Setup(s => s.ObtenerUsuarioIdPorToken(guid)).Returns(expectedUser);
 
         var sp = new Mock<IServiceProvider>(MockBehavior.Strict);

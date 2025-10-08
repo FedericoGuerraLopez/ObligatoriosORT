@@ -26,8 +26,7 @@ public class SesionServicioTest
             s.Token != Guid.Empty &&
             s.Roles.Count == 2 &&
             s.Roles.Any(r => r.Nombre == "RolVisitante") &&
-            s.Roles.Any(r => r.Nombre == "RolAdministrador")
-        )));
+            s.Roles.Any(r => r.Nombre == "RolAdministrador"))));
 
         var svc = new SesionServicio(repoUsuario.Object, repoSesion.Object);
 
@@ -103,7 +102,9 @@ public class SesionServicioTest
         var token = Guid.NewGuid();
         var sesion = new Sesion
         {
-            Token = token, UsuarioId = Guid.NewGuid(), Roles = new List<Rol> { new RolVisitante() }
+            Token = token,
+            UsuarioId = Guid.NewGuid(),
+            Roles = [new RolVisitante()]
         };
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
@@ -141,7 +142,9 @@ public class SesionServicioTest
         var token = Guid.NewGuid();
         var sesionEnRepo = new Sesion
         {
-            Token = token, UsuarioId = Guid.NewGuid(), Roles = new List<Rol> { new RolVisitante() }
+            Token = token,
+            UsuarioId = Guid.NewGuid(),
+            Roles = [new RolVisitante()]
         };
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
@@ -184,7 +187,7 @@ public class SesionServicioTest
         {
             Token = token,
             UsuarioId = Guid.NewGuid(),
-            Roles = new List<Rol> { new RolAdministrador(), new RolVisitante() }
+            Roles = [new RolAdministrador(), new RolVisitante()]
         };
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
@@ -224,7 +227,7 @@ public class SesionServicioTest
         // Arrange
         var token = Guid.NewGuid();
         var usuarioId = Guid.NewGuid();
-        var sesion = new Sesion { Token = token, UsuarioId = usuarioId, Roles = new List<Rol> { new RolVisitante() } };
+        var sesion = new Sesion { Token = token, UsuarioId = usuarioId, Roles = [new RolVisitante()] };
         var usuario = new Usuario("Ana", "Perez", "ana@x.com", "Passw0rd!") { Nfc = usuarioId };
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
@@ -267,7 +270,7 @@ public class SesionServicioTest
         // Arrange
         var token = Guid.NewGuid();
         var usuarioId = Guid.NewGuid();
-        var sesion = new Sesion { Token = token, UsuarioId = usuarioId, Roles = new List<Rol> { new RolVisitante() } };
+        var sesion = new Sesion { Token = token, UsuarioId = usuarioId, Roles = [new RolVisitante()] };
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
         repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesion);

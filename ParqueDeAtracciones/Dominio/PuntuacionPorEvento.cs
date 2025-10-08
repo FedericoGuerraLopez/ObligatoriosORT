@@ -2,8 +2,8 @@ namespace Dominio;
 
 public class PuntuacionPorEvento : EstrategiaPuntuacion
 {
-    private int _puntosBase = 50;
-    private double _multiplicador = 2.0;
+    private readonly int _puntosBase = 50;
+    private readonly double _multiplicador = 2.0;
     public PuntuacionPorEvento(int puntosBase = 50, double multiplicador = 2.0)
     {
         _puntosBase = puntosBase;

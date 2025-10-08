@@ -19,7 +19,10 @@ public class Sesion
         Token = Guid.NewGuid();
     }
 
-    public Sesion() { Roles = []; }
+    public Sesion()
+    {
+        Roles = [];
+    }
 
     public Guid Token
     {

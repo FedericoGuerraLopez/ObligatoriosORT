@@ -81,7 +81,9 @@ public class EstrategiaPuntuacionControllerTest
     {
         var req = new EstrategiaPuntuacionRequest
         {
-            TipoEstrategia = "PorEvento", PuntosBase = 30, Multiplicador = 4.0
+            TipoEstrategia = "PorEvento",
+            PuntosBase = 30,
+            Multiplicador = 4.0
         };
 
         _puntuacionMock.Setup(s => s.CambiarEstrategiaActiva(

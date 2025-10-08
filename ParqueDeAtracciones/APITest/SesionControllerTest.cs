@@ -21,7 +21,7 @@ public class SesionControllerTest
         {
             UsuarioId = Guid.NewGuid(),
             Token = Guid.NewGuid(),
-            Roles = new List<Rol> { new RolAdministrador(), new RolVisitante() }
+            Roles = [new RolAdministrador(), new RolVisitante()]
         };
 
         var svc = new Mock<ISesionServicio>(MockBehavior.Strict);

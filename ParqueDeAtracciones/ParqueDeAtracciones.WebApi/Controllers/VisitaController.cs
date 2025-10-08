@@ -22,7 +22,7 @@ public class VisitaController(IVisitaServicio servicio) : ControllerBase
     [HttpGet("{id:guid}")]
     public IActionResult ObtenerVisita(Guid id)
     {
-        VisitaResponse visita = new VisitaResponse(servicio.ObtenerVisita(id));
+        var visita = new VisitaResponse(servicio.ObtenerVisita(id));
         return Ok(visita);
     }
 }

@@ -31,12 +31,16 @@ public class RepoSesionTest
         _token2 = Guid.NewGuid();
         _sesion1 = new Sesion
         {
-            Token = _token1, UsuarioId = _usuarioId1, Roles = new List<Rol> { new RolVisitante() }
+            Token = _token1,
+            UsuarioId = _usuarioId1,
+            Roles = [new RolVisitante()]
         };
 
         _sesion2 = new Sesion
         {
-            Token = _token2, UsuarioId = _usuarioId2, Roles = new List<Rol> { new RolVisitante() }
+            Token = _token2,
+            UsuarioId = _usuarioId2,
+            Roles = [new RolVisitante()]
         };
     }
 
@@ -60,7 +64,9 @@ public class RepoSesionTest
     {
         var noPersistida = new Sesion
         {
-            Token = Guid.NewGuid(), UsuarioId = _usuarioId1, Roles = new List<Rol> { new RolVisitante() }
+            Token = Guid.NewGuid(),
+            UsuarioId = _usuarioId1,
+            Roles = [new RolVisitante()]
         };
         _repoSesion!.Eliminar(noPersistida);
     }
@@ -72,14 +78,15 @@ public class RepoSesionTest
         {
             Token = _token1,
             UsuarioId = _usuarioId1,
-            Roles = new List<Rol>
-            {
+            Roles =
+            [
                 new RolVisitante
                 {
                     NivelMembresia = "VIP",
                     FechaNacimiento = new DateTime(2000, 1, 1)
                 }
-            }
+
+            ]
         };
         _repoSesion!.Crear(_sesion1!);
         Sesion obtenida = _repoSesion!.ObtenerPorToken(_token1);
@@ -97,10 +104,10 @@ public class RepoSesionTest
         {
             Token = _token1,
             UsuarioId = _usuarioId1,
-            Roles = new List<Rol>
-            {
+            Roles =
+            [
                 new RolVisitante { NivelMembresia = "VIP", FechaNacimiento = new DateTime(2000, 1, 1) }
-            }
+            ]
         };
         _repoSesion!.Crear(_sesion1!);
         Sesion resultado = _repoSesion!.ObtenerPorToken(_token1);
@@ -118,10 +125,10 @@ public class RepoSesionTest
         {
             Token = _token1,
             UsuarioId = _usuarioId1,
-            Roles = new List<Rol>
-            {
+            Roles =
+            [
                 new RolVisitante { NivelMembresia = "VIP", FechaNacimiento = new DateTime(2000, 1, 1) }
-            }
+            ]
         };
         _repoSesion!.Crear(_sesion1!);
         _repoSesion!.Eliminar(_sesion1!);
