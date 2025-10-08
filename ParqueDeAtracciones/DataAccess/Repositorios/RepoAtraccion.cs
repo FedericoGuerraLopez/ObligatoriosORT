@@ -14,16 +14,9 @@ public class RepoAtraccion(ContextoSQL context) : IRepoAtraccion
 
     public void EliminarAtraccion(Guid idAtraccion)
     {
-        try
-        {
-            Atraccion atraccion = ObtenerAtraccion(idAtraccion);
-            context.Set<Atraccion>().Remove(atraccion);
-            context.SaveChanges();
-        }
-        catch(DbUpdateException e)
-        {
-            throw new DbUpdateException(e.Message);
-        }
+        Atraccion atraccion = ObtenerAtraccion(idAtraccion);
+        context.Set<Atraccion>().Remove(atraccion);
+        context.SaveChanges();
     }
 
     public Atraccion ObtenerAtraccion(Guid idAtraccion)
