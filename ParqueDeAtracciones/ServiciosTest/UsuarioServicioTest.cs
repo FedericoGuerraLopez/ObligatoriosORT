@@ -365,4 +365,38 @@ public class UsuarioServicioTest
         Assert.IsNotNull(resultado);
         Assert.AreEqual(0, resultado.Count);
     }
+
+    [TestMethod]
+    public void ObtenerTop10VisitantesDelDia_DevuelveLos10ConMasPuntos()
+    {
+        var hoy = new DateTime(2025, 10, 8, 10, 0, 0);
+        _fechaHoraMock.Setup(f => f.ObtenerAhora()).Returns(hoy);
+
+        var usuarios = new List<Usuario>();
+
+        for (var i = 0; i < 15; i++)
+        {
+            var visitante = new RolVisitante(hoy.AddYears(-20), "VIP");
+            visitante.Visita = new List<Visita>
+            {
+                new() { FechaVisita = hoy.AddHours(1), Puntuacion = (i + 1) * 10 }
+            };
+
+            var usuario = new Usuario($"Usuario{i}", "Test", $"user{i}@test.com", "Pass123!");
+            usuario.AgregarRol(visitante);
+            usuarios.Add(usuario);
+        }
+
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns(usuarios);
+
+        List<Usuario> resultado = _usuarioServicio.ObtenerTop10VisitantesDelDia();
+
+        Assert.AreEqual(10, resultado.Count);
+
+        var primerVisitante = resultado[0].Roles.OfType<RolVisitante>().First();
+        Assert.AreEqual(150, primerVisitante.Visita!.Sum(v => v.Puntuacion));
+
+        var ultimoVisitante = resultado[9].Roles.OfType<RolVisitante>().First();
+        Assert.AreEqual(60, ultimoVisitante.Visita!.Sum(v => v.Puntuacion));
+    }
 }
