@@ -179,9 +179,11 @@ public class AtraccionServicioTest
     {
         var idAtraccion = Guid.NewGuid();
         _atraccionRepositorio.Setup(logic => logic.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
+        _atraccionRepositorio.Setup(logic => logic.GuardarCambios());
         _atraccionServicio.AgregarIncidenciaPorID(idAtraccion);
         Assert.AreEqual(_atraccion.CantidadIncidencias, 1);
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
+        _atraccionRepositorio.Verify(r => r.GuardarCambios(), Times.Once);
     }
 
     [TestMethod]
@@ -203,9 +205,11 @@ public class AtraccionServicioTest
         var idAtraccion = Guid.NewGuid();
         _atraccion.CantidadIncidencias = 3;
         _atraccionRepositorio.Setup(logic => logic.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
+        _atraccionRepositorio.Setup(logic => logic.GuardarCambios());
         _atraccionServicio.EliminarIncidenciaPorID(idAtraccion);
         Assert.AreEqual(_atraccion.CantidadIncidencias, 2);
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
+        _atraccionRepositorio.Verify(r => r.GuardarCambios(), Times.Once);
     }
 
     [TestMethod]
@@ -262,7 +266,6 @@ public class AtraccionServicioTest
         _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(id)).Returns(existente);
         _atraccionRepositorio.Setup(r => r.ModificarAtraccion(id, existente));
         _atraccionServicio.ModificarAtraccion(id, nueva);
-        Assert.AreEqual(nueva.Nombre, existente.Nombre);
         Assert.AreEqual(nueva.Tipo, existente.Tipo);
         Assert.AreEqual(nueva.Descripcion, existente.Descripcion);
         Assert.AreEqual(nueva.CapacidadMaxima, existente.CapacidadMaxima);

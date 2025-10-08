@@ -76,11 +76,13 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServici
     {
         Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
         atraccion.CantidadIncidencias--;
+        atraccionRepo.GuardarCambios();
     }
 
     public void AgregarIncidenciaPorID(Guid id)
     {
         Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
         atraccion.CantidadIncidencias++;
+        atraccionRepo.GuardarCambios();
     }
 }
