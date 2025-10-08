@@ -13,6 +13,7 @@ public class Visita
         UsuarioId = Guid.NewGuid();
         AtraccionId = Guid.NewGuid();
         FechaVisita = DateTime.UtcNow;
+        Puntuacion = 0;
     }
 
     public Visita(Guid usuarioId, Guid atraccionId, DateTime fechaVisita)
