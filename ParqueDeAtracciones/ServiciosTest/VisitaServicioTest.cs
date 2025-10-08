@@ -119,10 +119,13 @@ public class VisitaServicioTest
         atr.CantidadIncidencias = 1; // activa
         atr.AforoActual = 0;
 
+        var usuario = new Usuario();
+
         _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
         _repoAtraccion.Setup(r => r.ExisteAtraccion(atraccionId)).Returns(true);
-        _repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(new Usuario());
+        _repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
         _repoAtraccion.Setup(r => r.ObtenerAtraccion(atraccionId)).Returns(atr);
+        _puntuacionServicio.Setup(p => p.OtorgarPuntos(atr, usuario)).Returns(100);
 
         _servicio.CrearVisita(usuarioId, atraccionId);
     }
@@ -138,10 +141,13 @@ public class VisitaServicioTest
         atr.AforoActual = atr.CapacidadMaxima; // lleno
         atr.CantidadIncidencias = 0;
 
+        var usuario = new Usuario();
+
         _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
         _repoAtraccion.Setup(r => r.ExisteAtraccion(atraccionId)).Returns(true);
-        _repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(new Usuario());
+        _repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
         _repoAtraccion.Setup(r => r.ObtenerAtraccion(atraccionId)).Returns(atr);
+        _puntuacionServicio.Setup(p => p.OtorgarPuntos(atr, usuario)).Returns(100);
 
         _servicio.CrearVisita(usuarioId, atraccionId);
     }
@@ -168,6 +174,7 @@ public class VisitaServicioTest
         _repoAtraccion.Setup(r => r.ExisteAtraccion(atraccionId)).Returns(true);
         _repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
         _repoAtraccion.Setup(r => r.ObtenerAtraccion(atraccionId)).Returns(atr);
+        _puntuacionServicio.Setup(p => p.OtorgarPuntos(atr, usuario)).Returns(100);
 
         _servicio.CrearVisita(usuarioId, atraccionId);
     }
@@ -193,6 +200,7 @@ public class VisitaServicioTest
         _repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
         _repoAtraccion.Setup(r => r.ObtenerAtraccion(atraccionId)).Returns(atr);
         _usuarioServicio.Setup(u => u.TieneTicketValidoParaAtraccion(usuarioId, atraccionId)).Returns(true);
+        _puntuacionServicio.Setup(p => p.OtorgarPuntos(atr, usuario)).Returns(100);
 
         _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
             v.UsuarioId == usuarioId &&
@@ -227,7 +235,7 @@ public class VisitaServicioTest
 
         _fechaMock.Setup(f => f.ObtenerAhora()).Returns(ahora);
         _usuarioServicio.Setup(u => u.TieneTicketValidoParaAtraccion(usuarioId, atraccionId)).Returns(true);
-
+        _puntuacionServicio.Setup(p => p.OtorgarPuntos(atr, usuario)).Returns(100);
         _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
             v.UsuarioId == usuarioId &&
             v.AtraccionId == atraccionId &&
