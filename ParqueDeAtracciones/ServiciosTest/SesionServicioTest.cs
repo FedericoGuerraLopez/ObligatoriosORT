@@ -100,7 +100,12 @@ public class SesionServicioTest
     {
         // Arrange
         var token = Guid.NewGuid();
-        var sesion = new Sesion { Token = token, UsuarioId = Guid.NewGuid(), Roles = [new RolVisitante()] };
+        var sesion = new Sesion
+        {
+            Token = token,
+            UsuarioId = Guid.NewGuid(),
+            Roles = [new RolVisitante()]
+        };
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
         repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesion);
@@ -135,7 +140,12 @@ public class SesionServicioTest
     {
         // Arrange
         var token = Guid.NewGuid();
-        var sesionEnRepo = new Sesion { Token = token, UsuarioId = Guid.NewGuid(), Roles = [new RolVisitante()] };
+        var sesionEnRepo = new Sesion
+        {
+            Token = token,
+            UsuarioId = Guid.NewGuid(),
+            Roles = [new RolVisitante()]
+        };
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
         repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesionEnRepo);

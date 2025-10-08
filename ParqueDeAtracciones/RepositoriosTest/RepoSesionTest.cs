@@ -29,9 +29,19 @@ public class RepoSesionTest
         _usuarioId2 = Guid.NewGuid();
         _token1 = Guid.NewGuid();
         _token2 = Guid.NewGuid();
-        _sesion1 = new Sesion { Token = _token1, UsuarioId = _usuarioId1, Roles = [new RolVisitante()] };
+        _sesion1 = new Sesion
+        {
+            Token = _token1,
+            UsuarioId = _usuarioId1,
+            Roles = [new RolVisitante()]
+        };
 
-        _sesion2 = new Sesion { Token = _token2, UsuarioId = _usuarioId2, Roles = [new RolVisitante()] };
+        _sesion2 = new Sesion
+        {
+            Token = _token2,
+            UsuarioId = _usuarioId2,
+            Roles = [new RolVisitante()]
+        };
     }
 
     [TestCleanup]
@@ -52,7 +62,12 @@ public class RepoSesionTest
     [ExpectedException(typeof(KeyNotFoundException))]
     public void Eliminar_CuandoSesionNoExiste_TiraExcepcion()
     {
-        var noPersistida = new Sesion { Token = Guid.NewGuid(), UsuarioId = _usuarioId1, Roles = [new RolVisitante()] };
+        var noPersistida = new Sesion
+        {
+            Token = Guid.NewGuid(),
+            UsuarioId = _usuarioId1,
+            Roles = [new RolVisitante()]
+        };
         _repoSesion!.Eliminar(noPersistida);
     }
 
@@ -65,7 +80,12 @@ public class RepoSesionTest
             UsuarioId = _usuarioId1,
             Roles =
             [
-                new RolVisitante { NivelMembresia = "VIP", FechaNacimiento = new DateTime(2000, 1, 1) }
+                new RolVisitante
+                {
+                    NivelMembresia = "VIP",
+                    FechaNacimiento = new DateTime(2000, 1, 1)
+                }
+
             ]
         };
         _repoSesion!.Crear(_sesion1!);

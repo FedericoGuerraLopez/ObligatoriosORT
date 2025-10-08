@@ -118,7 +118,7 @@ public class UsuarioServicio(
         DateTime hoyInicio = fechaHora.ObtenerAhora().Date;
         DateTime hoyFin = hoyInicio.AddDays(1);
 
-        List<Usuario>? todosLosUsuarios = usuarioRepositorio.ObtenerUsuarios();
+        var todosLosUsuarios = usuarioRepositorio.ObtenerUsuarios();
 
         var visitantesConPuntosDelDia = todosLosUsuarios
             .Where(u => u.Roles.OfType<RolVisitante>().Any())
