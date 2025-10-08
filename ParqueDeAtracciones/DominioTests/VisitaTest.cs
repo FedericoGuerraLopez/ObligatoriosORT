@@ -38,6 +38,14 @@ public class VisitaTest
     }
 
     [TestMethod]
+    public void NuevaVisita_CuandoConstructorPorDefecto_PuntuacionSeInicializaEn0()
+    {
+        var visita = new Visita();
+
+        Assert.AreEqual(0, visita.Puntuacion);
+    }
+
+    [TestMethod]
     public void NuevaVisita_CuandoConstructorRecibeParametros_EntoncesAsignaCorrectamente()
     {
         var usuarioId = Guid.NewGuid();

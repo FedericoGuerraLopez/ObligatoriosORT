@@ -5,7 +5,7 @@ public class Visita
     private Guid? _atraccionId;
     private Guid? _id;
     private Guid? _usuarioId;
-    private int _puntuacion;
+    private int _puntuacion = 1;
 
     public Visita()
     {
