@@ -139,16 +139,4 @@ public class AtraccionControllerTest
 
         Assert.IsInstanceOfType(resp, typeof(NoContentResult));
     }
-
-    [TestMethod]
-    public void ModificarAforoActual_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
-    {
-        var id = Guid.NewGuid();
-        _atraccionMock.Setup(s => s.ModificarAforoActual(id, It.IsAny<Atraccion>())).Verifiable();
-
-        IActionResult? resp = _controllerAtraccion.ModificarAforoAtraccionPorID(id, _atraccionRequest);
-
-        Assert.IsInstanceOfType(resp, typeof(NoContentResult));
-        _atraccionMock.Verify(s => s.ModificarAforoActual(id, It.IsAny<Atraccion>()), Times.Once);
-    }
 }

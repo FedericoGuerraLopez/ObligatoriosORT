@@ -51,11 +51,10 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServici
     public void ModificarAtraccion(Guid idAtraccion, Atraccion atraccionCopiar)
     {
         Atraccion atraccion = atraccionRepo.ObtenerAtraccion(idAtraccion) ?? throw new KeyNotFoundException();
-        atraccion.Nombre = atraccionCopiar.Nombre;
         atraccion.Descripcion = atraccionCopiar.Descripcion;
+        atraccion.CapacidadMaxima = atraccionCopiar.CapacidadMaxima;
         atraccion.AforoActual = atraccionCopiar.AforoActual;
         atraccion.CantidadIncidencias = atraccionCopiar.CantidadIncidencias;
-        atraccion.CapacidadMaxima = atraccionCopiar.CapacidadMaxima;
         atraccion.Tipo = atraccionCopiar.Tipo;
         atraccion.EdadMinima = atraccionCopiar.EdadMinima;
         atraccionRepo.ModificarAtraccion(idAtraccion, atraccion);
@@ -77,17 +76,13 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServici
     {
         Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
         atraccion.CantidadIncidencias--;
+        atraccionRepo.GuardarCambios();
     }
 
     public void AgregarIncidenciaPorID(Guid id)
     {
         Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
         atraccion.CantidadIncidencias++;
-    }
-
-    public void ModificarAforoActual(Guid id, Atraccion atraccionCopiar)
-    {
-        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
-        atraccion.AforoActual = atraccionCopiar.AforoActual;
+        atraccionRepo.GuardarCambios();
     }
 }

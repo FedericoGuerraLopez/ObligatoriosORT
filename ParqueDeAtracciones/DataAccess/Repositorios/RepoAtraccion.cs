@@ -81,4 +81,9 @@ public class RepoAtraccion(ContextoSQL context) : IRepoAtraccion
         existe.CantidadIncidencias = atraccion.CantidadIncidencias;
         context.SaveChanges();
     }
+
+    public void GuardarCambios()
+    {
+        context.SaveChanges();
+    }
 }

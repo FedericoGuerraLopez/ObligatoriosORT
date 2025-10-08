@@ -113,6 +113,33 @@ public class UsuarioServicio(
         throw new InvalidOperationException("El usuario no posee un ticket válido para esta atracción y fecha.");
     }
 
+    public List<Usuario> ObtenerTop10VisitantesDelDia()
+    {
+        DateTime hoyInicio = fechaHora.ObtenerAhora().Date;
+        DateTime hoyFin = hoyInicio.AddDays(1);
+
+        var todosLosUsuarios = usuarioRepositorio.ObtenerUsuarios();
+
+        var visitantesConPuntosDelDia = todosLosUsuarios
+            .Where(u => u.Roles.OfType<RolVisitante>().Any())
+            .Select(u => new
+            {
+                Usuario = u,
+                PuntosDelDia = u.Roles.OfType<RolVisitante>()
+                    .FirstOrDefault()?
+                    .Visita?
+                    .Where(v => v.FechaVisita >= hoyInicio && v.FechaVisita < hoyFin)
+                    .Sum(v => v.Puntuacion) ?? 0
+            })
+            .Where(x => x.PuntosDelDia > 0)
+            .OrderByDescending(x => x.PuntosDelDia)
+            .Take(10)
+            .Select(x => x.Usuario)
+            .ToList();
+
+        return visitantesConPuntosDelDia;
+    }
+
     private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)
     {
         foreach(Guid ticketId in ticketsIds)

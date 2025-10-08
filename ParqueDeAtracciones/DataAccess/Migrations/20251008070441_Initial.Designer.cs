@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DataAccess.Migrations
 {
     [DbContext(typeof(ContextoSQL))]
-    [Migration("20251007223726_Initial")]
+    [Migration("20251008070441_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -252,6 +252,9 @@ namespace DataAccess.Migrations
                     b.Property<DateTime>("FechaVisita")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("Puntuacion")
+                        .HasColumnType("int");
+
                     b.Property<Guid?>("RolVisitanteId")
                         .HasColumnType("uniqueidentifier");
 
@@ -372,6 +375,9 @@ namespace DataAccess.Migrations
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("Puntuacion")
+                        .HasColumnType("int");
 
                     b.HasDiscriminator().HasValue("RolVisitante");
                 });

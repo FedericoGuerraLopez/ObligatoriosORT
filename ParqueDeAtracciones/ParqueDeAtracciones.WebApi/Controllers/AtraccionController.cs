@@ -89,12 +89,4 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
         atraccionServicio.EliminarIncidenciaPorID(idAtraccion);
         return NoContent();
     }
-
-    [HttpPut("{idAtraccion:guid}/modificar-incidencia")]
-    public IActionResult ModificarAforoAtraccionPorID([FromRoute] Guid idAtraccion,
-        [FromBody] AtraccionRequest atraccion)
-    {
-        atraccionServicio.ModificarAforoActual(idAtraccion, atraccion.ToEntity());
-        return NoContent();
-    }
 }

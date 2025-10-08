@@ -12,4 +12,5 @@ public interface IRepoAtraccion
 
     public bool ExisteAtraccion(Guid idAtraccion);
     public void ModificarAtraccion(Guid id, Atraccion atraccion);
+    public void GuardarCambios();
 }

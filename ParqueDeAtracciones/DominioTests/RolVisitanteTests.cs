@@ -52,6 +52,16 @@ public class RolVisitanteTests
     }
 
     [TestMethod]
+    public void ConstructorNoVacio_CreaVisitanteConPuntuacionEnCero()
+    {
+        DateTime fechaNacimiento = DateTime.Now - TimeSpan.FromDays(100);
+        var nivelDeMembresia = "VIP";
+        var visitante = new RolVisitante(fechaNacimiento, nivelDeMembresia);
+
+        Assert.AreEqual(0, visitante.Puntuacion);
+    }
+
+    [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SetFechaNacimiento_LaFechaEsMayorOIgualAHoy_TiraExcepcion()
     {
@@ -101,5 +111,16 @@ public class RolVisitanteTests
         Assert.AreEqual(membresiaVIP, visitante1.NivelMembresia);
         Assert.AreEqual(membresiaPremium, visitante2.NivelMembresia);
         Assert.AreEqual(membresiaEstandar, visitante3.NivelMembresia);
+    }
+
+    [TestMethod]
+    public void SetPuntuacion_CuandoLosDatosSonCorrectos_SeCambiaCorrectamente()
+    {
+        var visitante = new RolVisitante();
+        var puntuacion = 20;
+
+        visitante.Puntuacion = puntuacion;
+
+        Assert.AreEqual(puntuacion, visitante.Puntuacion);
     }
 }

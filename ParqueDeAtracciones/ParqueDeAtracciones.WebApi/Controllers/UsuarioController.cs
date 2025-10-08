@@ -54,7 +54,17 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
     [HttpGet("{idUsuario}/visitas")]
     public IActionResult ObtenerVisitasDeUsuario([FromRoute] Guid idUsuario)
     {
-        List<VisitaResponse> visitas = visitaServicio.ObtenerVisitasPorUsuario(idUsuario).ConvertAll(visitaResponse => new VisitaResponse(visitaResponse));
+        List<VisitaResponse> visitas = visitaServicio.ObtenerVisitasPorUsuario(idUsuario)
+            .ConvertAll(visitaResponse => new VisitaResponse(visitaResponse));
         return Ok(visitas);
+    }
+
+    [HttpGet("ranking-dia")]
+    [FiltroAutorizacion(typeof(RolAdministrador), typeof(RolVisitante))]
+    public IActionResult ObtenerTop10VisitantesDelDia()
+    {
+        List<UsuarioResponse> response = usuarioServicio.ObtenerTop10VisitantesDelDia()
+            .ConvertAll(u => new UsuarioResponse(u));
+        return Ok(response);
     }
 }

@@ -81,7 +81,8 @@ namespace DataAccess.Migrations
                     Nombre = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     Discriminator = table.Column<string>(type: "nvarchar(34)", maxLength: 34, nullable: false),
                     FechaNacimiento = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    NivelMembresia = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: true)
+                    NivelMembresia = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: true),
+                    Puntuacion = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -245,6 +246,7 @@ namespace DataAccess.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     UsuarioId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     AtraccionId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Puntuacion = table.Column<int>(type: "int", nullable: false),
                     FechaVisita = table.Column<DateTime>(type: "datetime2", nullable: false),
                     RolVisitanteId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
                 },

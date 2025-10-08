@@ -11,4 +11,5 @@ public interface IUsuarioServicio
     public List<Usuario> ObtenerUsuarios();
 
     public bool TieneTicketValidoParaAtraccion(Guid usuarioId, Guid atraccionId);
+    List<Usuario> ObtenerTop10VisitantesDelDia();
 }

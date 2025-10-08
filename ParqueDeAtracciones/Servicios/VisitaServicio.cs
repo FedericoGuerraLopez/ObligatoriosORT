@@ -9,7 +9,8 @@ public class VisitaServicio(
     IFechaHoraServicio fechaHora,
     IRepoUsuario repoUsuario,
     IRepoAtraccion repoAtraccion,
-    IUsuarioServicio usuarioServicio)
+    IUsuarioServicio usuarioServicio,
+    IPuntuacionServicio puntuacionServicio)
     : IVisitaServicio
 {
     public Guid CrearVisita(Guid usuarioId, Guid atraccionId)
@@ -59,6 +60,8 @@ public class VisitaServicio(
 
         usuarioServicio.TieneTicketValidoParaAtraccion(usuarioId, atraccionId);
 
+        var puntosGanados = puntuacionServicio.OtorgarPuntos(atraccion!, usuario);
+
         var visita = new Visita
         {
             Id = Guid.NewGuid(),
@@ -66,6 +69,7 @@ public class VisitaServicio(
             AtraccionId = atraccionId,
             FechaVisita = ahora
         };
+        visita.Puntuacion = puntosGanados;
 
         return repo.Crear(visita);
     }

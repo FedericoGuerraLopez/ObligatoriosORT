@@ -9,7 +9,6 @@ public class AtraccionResponse(Atraccion atraccion)
     public string? Descripcion { get; set; } = atraccion.Descripcion;
     public int CapacidadMaxima { get; set; } = atraccion.CapacidadMaxima;
     public int EdadMinima { get; set; } = atraccion.EdadMinima;
-    public DateTime FechaCreado { get; set; } = DateTime.Now;
     public int AforoActual { get; set; } = atraccion.AforoActual;
     public int CantIncidencias { get; set; } = atraccion.CantidadIncidencias;
 }

@@ -38,6 +38,14 @@ public class VisitaTest
     }
 
     [TestMethod]
+    public void NuevaVisita_CuandoConstructorPorDefecto_PuntuacionSeInicializaEn0()
+    {
+        var visita = new Visita();
+
+        Assert.AreEqual(0, visita.Puntuacion);
+    }
+
+    [TestMethod]
     public void NuevaVisita_CuandoConstructorRecibeParametros_EntoncesAsignaCorrectamente()
     {
         var usuarioId = Guid.NewGuid();
@@ -50,6 +58,7 @@ public class VisitaTest
         Assert.AreEqual(usuarioId, visita.UsuarioId);
         Assert.AreEqual(atraccionId, visita.AtraccionId);
         Assert.AreEqual(fecha, visita.FechaVisita);
+        Assert.AreEqual(0, visita.Puntuacion);
     }
 
     [TestMethod]
@@ -118,5 +127,16 @@ public class VisitaTest
     {
         var visita = new Visita();
         visita.AtraccionId = Guid.Empty;
+    }
+
+    [TestMethod]
+    public void SetPuntuacion_CuandoLosDatosSonCorrectos_SeCambiaCorrectamente()
+    {
+        var visita = new Visita();
+        var puntuacion = 20;
+
+        visita.Puntuacion = puntuacion;
+
+        Assert.AreEqual(puntuacion, visita.Puntuacion);
     }
 }

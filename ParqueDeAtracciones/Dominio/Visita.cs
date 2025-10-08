@@ -5,6 +5,7 @@ public class Visita
     private Guid? _atraccionId;
     private Guid? _id;
     private Guid? _usuarioId;
+    private int _puntuacion;
 
     public Visita()
     {
@@ -12,6 +13,7 @@ public class Visita
         UsuarioId = Guid.NewGuid();
         AtraccionId = Guid.NewGuid();
         FechaVisita = DateTime.UtcNow;
+        Puntuacion = 0;
     }
 
     public Visita(Guid usuarioId, Guid atraccionId, DateTime fechaVisita)
@@ -20,6 +22,7 @@ public class Visita
         UsuarioId = usuarioId;
         AtraccionId = atraccionId;
         FechaVisita = fechaVisita;
+        Puntuacion = 0;
     }
 
     public Guid Id
@@ -62,6 +65,12 @@ public class Visita
 
             _atraccionId = value;
         }
+    }
+
+    public int Puntuacion
+    {
+        get => _puntuacion;
+        set => _puntuacion = value;
     }
 
     public DateTime FechaVisita { get; set; }
