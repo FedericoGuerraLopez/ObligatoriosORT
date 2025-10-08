@@ -287,6 +287,7 @@ public class AtraccionServicioTest
         };
 
         _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(id)).Returns(existente);
+        _atraccionRepositorio.Setup(r => r.ModificarAtraccion(id, existente));
         _atraccionServicio.ModificarAtraccion(id, nueva);
         Assert.AreEqual(nueva.Nombre, existente.Nombre);
         Assert.AreEqual(nueva.Tipo, existente.Tipo);
@@ -296,6 +297,7 @@ public class AtraccionServicioTest
         Assert.AreEqual(nueva.AforoActual, existente.AforoActual);
 
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(id), Times.Once);
+        _atraccionRepositorio.Verify(r => r.ModificarAtraccion(id, existente), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
     }
 }
