@@ -57,4 +57,12 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
         List<VisitaResponse> visitas = visitaServicio.ObtenerVisitasPorUsuario(idUsuario).ConvertAll(visitaResponse => new VisitaResponse(visitaResponse));
         return Ok(visitas);
     }
+
+    [HttpGet("ranking-dia")]
+    public IActionResult ObtenerTop10VisitantesDelDia()
+    {
+        List<Usuario> visitantes = usuarioServicio.ObtenerTop10VisitantesDelDia();
+        List<UsuarioResponse> response = visitantes.ConvertAll(u => new UsuarioResponse(u));
+        return Ok(response);
+    }
 }
