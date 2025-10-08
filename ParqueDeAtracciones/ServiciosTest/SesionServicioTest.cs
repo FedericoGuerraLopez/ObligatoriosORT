@@ -175,7 +175,9 @@ public class SesionServicioTest
         var token = Guid.NewGuid();
         var sesionEnRepo = new Sesion
         {
-            Token = token, UsuarioId = Guid.NewGuid(), Roles = [new RolAdministrador(), new RolVisitante()]
+            Token = token,
+            UsuarioId = Guid.NewGuid(),
+            Roles = [new RolAdministrador(), new RolVisitante()]
         };
 
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
