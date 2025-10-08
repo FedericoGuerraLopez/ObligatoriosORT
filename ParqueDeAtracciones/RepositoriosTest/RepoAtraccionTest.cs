@@ -189,4 +189,10 @@ public class RepoAtraccionTest
         Assert.AreEqual(10, resultado.AforoActual);
         Assert.AreEqual(2, resultado.CantidadIncidencias);
     }
+
+    [TestMethod]
+    public void ModificarAtraccion_CuandoNoExiste_LanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
