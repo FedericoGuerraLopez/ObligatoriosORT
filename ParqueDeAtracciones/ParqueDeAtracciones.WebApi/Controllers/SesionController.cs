@@ -7,7 +7,7 @@ using Servicios.Interfaces;
 namespace ParqueDeAtracciones.WebApi.Controllers;
 
 [ApiController]
-[Route("api/sesiones")]
+[Route("sesiones")]
 public class SesionController(ISesionServicio sesionServicio) : ControllerBase
 {
     [HttpPost]
