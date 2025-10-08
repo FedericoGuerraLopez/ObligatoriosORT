@@ -163,7 +163,7 @@ public class UsuarioServicioTest
     public void ObtenerUsuarios_CuandoNoHayUsuarios_EntoncesDevuelveListaDeUsuariosVacia()
     {
         _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns([]);
-        List<Usuario>? listaRetorno = _usuarioServicio.ObtenerUsuarios();
+        List<Usuario> listaRetorno = _usuarioServicio.ObtenerUsuarios();
         _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarios(), Times.Once);
         Assert.AreEqual(0, listaRetorno.Count);
     }

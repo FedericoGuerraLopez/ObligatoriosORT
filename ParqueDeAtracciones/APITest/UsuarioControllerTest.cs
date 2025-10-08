@@ -101,4 +101,16 @@ public class UsuarioControllerTest
         Assert.IsInstanceOfType(response, typeof(OkObjectResult));
         _visitaServicioMock.Verify(s => s.ObtenerVisitasPorUsuario(idUsuario), Times.Once);
     }
+
+    [TestMethod]
+    public void ObtenerTop10VisitantesDelDia_LlamaCorrectamenteAlServicio_RetornaOk()
+    {
+        var listaUsuarios = new List<Usuario>();
+        _usuarioServicioMock.Setup(s => s.ObtenerTop10VisitantesDelDia()).Returns(listaUsuarios);
+
+        IActionResult response = _controllerUsuario.ObtenerTop10VisitantesDelDia();
+
+        Assert.IsInstanceOfType(response, typeof(OkObjectResult));
+        _usuarioServicioMock.Verify(s => s.ObtenerTop10VisitantesDelDia(), Times.Once);
+    }
 }
