@@ -337,4 +337,32 @@ public class UsuarioServicioTest
         Assert.IsNotNull(resultado);
         Assert.AreEqual(0, resultado.Count);
     }
+
+    [TestMethod]
+    public void ObtenerTop10VisitantesDelDia_CuandoVisitanteConVisitasDeOtroDia_DevuelveListaVacia()
+    {
+        var hoy = new DateTime(2025, 10, 8, 10, 0, 0);
+        _fechaHoraMock.Setup(f => f.ObtenerAhora()).Returns(hoy);
+
+        var visitante = new RolVisitante(hoy.AddYears(-20), "VIP");
+        var visitaAyer = new Visita
+        {
+            Id = Guid.NewGuid(),
+            UsuarioId = Guid.NewGuid(),
+            AtraccionId = Guid.NewGuid(),
+            FechaVisita = hoy.AddDays(-1),
+            Puntuacion = 100
+        };
+        visitante.Visita = new List<Visita> { visitaAyer };
+
+        var usuario = new Usuario("Juan", "Perez", "juan@test.com", "Pass123!");
+        usuario.AgregarRol(visitante);
+
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns(new List<Usuario> { usuario });
+
+        List<Usuario> resultado = _usuarioServicio.ObtenerTop10VisitantesDelDia();
+
+        Assert.IsNotNull(resultado);
+        Assert.AreEqual(0, resultado.Count);
+    }
 }

@@ -115,7 +115,28 @@ public class UsuarioServicio(
 
     public List<Usuario> ObtenerTop10VisitantesDelDia()
     {
-        return new List<Usuario>();
+        DateTime hoyInicio = fechaHora.ObtenerAhora().Date;
+        DateTime hoyFin = hoyInicio.AddDays(1);
+
+        var todosLosUsuarios = usuarioRepositorio.ObtenerUsuarios();
+
+        var visitantesConPuntosDelDia = todosLosUsuarios
+            .Where(u => u.Roles.OfType<RolVisitante>().Any())
+            .Select(u => new
+            {
+                Usuario = u,
+                PuntosDelDia = u.Roles.OfType<RolVisitante>()
+                    .FirstOrDefault()?
+                    .Visita?
+                    .Sum(v => v.Puntuacion) ?? 0
+            })
+            .Where(x => x.PuntosDelDia > 0)
+            .OrderByDescending(x => x.PuntosDelDia)
+            .Take(10)
+            .Select(x => x.Usuario)
+            .ToList();
+
+        return visitantesConPuntosDelDia;
     }
 
     private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)
