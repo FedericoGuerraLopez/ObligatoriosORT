@@ -28,7 +28,6 @@ public class VisitaServicioTest
         _puntuacionServicio = new Mock<IPuntuacionServicio>(MockBehavior.Strict);
         _servicio = new VisitaServicio(_repoMock.Object, _fechaMock.Object, _repoUsuario.Object, _repoAtraccion.Object,
             _usuarioServicio.Object, _puntuacionServicio.Object);
-
     }
 
     [TestMethod]
@@ -394,4 +393,5 @@ public class VisitaServicioTest
         Assert.AreEqual(esperado, resultado);
         _puntuacionServicio.Verify(p => p.OtorgarPuntos(atraccion, usuario), Times.Once);
         _repoMock.VerifyAll();
+    }
 }
