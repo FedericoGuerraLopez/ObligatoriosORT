@@ -52,9 +52,9 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServici
     {
         Atraccion atraccion = atraccionRepo.ObtenerAtraccion(idAtraccion) ?? throw new KeyNotFoundException();
         atraccion.Descripcion = atraccionCopiar.Descripcion;
+        atraccion.CapacidadMaxima = atraccionCopiar.CapacidadMaxima;
         atraccion.AforoActual = atraccionCopiar.AforoActual;
         atraccion.CantidadIncidencias = atraccionCopiar.CantidadIncidencias;
-        atraccion.CapacidadMaxima = atraccionCopiar.CapacidadMaxima;
         atraccion.Tipo = atraccionCopiar.Tipo;
         atraccion.EdadMinima = atraccionCopiar.EdadMinima;
         atraccionRepo.ModificarAtraccion(idAtraccion, atraccion);

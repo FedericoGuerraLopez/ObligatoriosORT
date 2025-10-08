@@ -1,6 +1,8 @@
+using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
+using ParqueDeAtracciones.WebApi.Filtros;
 using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
@@ -10,6 +12,7 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 public class TicketController(ITicketServicio ticketServicio) : ControllerBase
 {
     [HttpPost]
+    [FiltroAutorizacion(typeof(RolVisitante))]
     public IActionResult CrearTicket(
         [FromBody] TicketRequest ticket,
         [FromHeader(Name = "Authorization")] Guid token)
