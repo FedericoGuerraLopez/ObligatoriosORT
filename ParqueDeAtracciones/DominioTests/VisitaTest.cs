@@ -58,6 +58,7 @@ public class VisitaTest
         Assert.AreEqual(usuarioId, visita.UsuarioId);
         Assert.AreEqual(atraccionId, visita.AtraccionId);
         Assert.AreEqual(fecha, visita.FechaVisita);
+        Assert.AreEqual(0, visita.Puntuacion);
     }
 
     [TestMethod]
