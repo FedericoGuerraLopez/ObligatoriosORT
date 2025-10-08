@@ -133,7 +133,7 @@ public class UsuarioServicio(
             })
             .Where(x => x.PuntosDelDia > 0)
             .OrderByDescending(x => x.PuntosDelDia)
-            .Take(100)
+            .Take(10)
             .Select(x => x.Usuario)
             .ToList();
 
