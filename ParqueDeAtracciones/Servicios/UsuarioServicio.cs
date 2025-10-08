@@ -128,6 +128,7 @@ public class UsuarioServicio(
                 PuntosDelDia = u.Roles.OfType<RolVisitante>()
                     .FirstOrDefault()?
                     .Visita?
+                    .Where(v => v.FechaVisita >= hoyInicio && v.FechaVisita < hoyFin)
                     .Sum(v => v.Puntuacion) ?? 0
             })
             .Where(x => x.PuntosDelDia > 0)
