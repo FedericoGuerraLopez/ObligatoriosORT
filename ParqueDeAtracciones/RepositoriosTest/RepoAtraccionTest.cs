@@ -198,4 +198,10 @@ public class RepoAtraccionTest
         var atraccion = new Atraccion();
         _repoAtraccion!.ModificarAtraccion(idInexistente, atraccion);
     }
+
+    [TestMethod]
+    public void ExisteAtraccion_CuandoExiste_RetornaTrue()
+    {
+        throw new NotImplementedException();
+    }
 }
