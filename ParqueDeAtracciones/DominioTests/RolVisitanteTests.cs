@@ -102,4 +102,14 @@ public class RolVisitanteTests
         Assert.AreEqual(membresiaPremium, visitante2.NivelMembresia);
         Assert.AreEqual(membresiaEstandar, visitante3.NivelMembresia);
     }
+
+    public void SetPuntuacion_CuandoLosDatosSonCorrectos_SeCambiaCorrectamente()
+    {
+        var visitante = new RolVisitante();
+        var puntuacion = 20;
+
+        visitante.Puntuacion = puntuacion;
+
+        Assert.AreEqual(puntuacion,visitante.Puntuacion);
+    }
 }
