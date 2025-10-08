@@ -206,4 +206,10 @@ public class RepoAtraccionTest
         var resultado = _repoAtraccion.ExisteAtraccion(_atraccion!.Id);
         Assert.IsTrue(resultado);
     }
+
+    [TestMethod]
+    public void ExisteAtraccion_CuandoNoExiste_RetornaFalse()
+    {
+        throw new NotImplementedException();
+    }
 }
