@@ -155,6 +155,38 @@ public class RepoAtraccionTest
     [TestMethod]
     public void ModificarAtraccion_CuandoExiste_ModificaCorrectamente()
     {
-        throw new NotImplementedException();
+        var atraccion = new Atraccion
+        {
+            Nombre = "Montaña Original",
+            Tipo = "Montaña rusa",
+            Descripcion = "Descripción original",
+            EdadMinima = 10,
+            CapacidadMaxima = 20,
+            AforoActual = 5,
+            CantidadIncidencias = 0
+        };
+
+        var id = _repoAtraccion!.AgregarAtraccion(atraccion);
+
+        var modificada = new Atraccion
+        {
+            Nombre = "Montaña Modificada",
+            Tipo = "Simulador",
+            Descripcion = "Nueva descripción",
+            EdadMinima = 12,
+            CapacidadMaxima = 30,
+            AforoActual = 10,
+            CantidadIncidencias = 2
+        };
+
+        _repoAtraccion.ModificarAtraccion(id, modificada);
+        var resultado = _repoAtraccion.ObtenerAtraccion(id);
+        Assert.AreEqual("Montaña Modificada", resultado.Nombre);
+        Assert.AreEqual("Simulador", resultado.Tipo);
+        Assert.AreEqual("Nueva descripción", resultado.Descripcion);
+        Assert.AreEqual(12, resultado.EdadMinima);
+        Assert.AreEqual(30, resultado.CapacidadMaxima);
+        Assert.AreEqual(10, resultado.AforoActual);
+        Assert.AreEqual(2, resultado.CantidadIncidencias);
     }
 }
