@@ -191,8 +191,11 @@ public class RepoAtraccionTest
     }
 
     [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
     public void ModificarAtraccion_CuandoNoExiste_LanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var idInexistente = Guid.NewGuid();
+        var atraccion = new Atraccion();
+        _repoAtraccion!.ModificarAtraccion(idInexistente, atraccion);
     }
 }
