@@ -5,6 +5,7 @@ public class Visita
     private Guid? _atraccionId;
     private Guid? _id;
     private Guid? _usuarioId;
+    private int _puntuacion;
 
     public Visita()
     {
@@ -62,6 +63,12 @@ public class Visita
 
             _atraccionId = value;
         }
+    }
+
+    public int Puntuacion
+    {
+        get => _puntuacion;
+        set => _puntuacion = value;
     }
 
     public DateTime FechaVisita { get; set; }
