@@ -96,7 +96,7 @@ public class AtraccionServicioTest
     public void ObtenerAtracciones_LlamaAlRepositorioCorrectamente_RetornaAtracciones()
     {
         _atraccionRepositorio.Setup(logic => logic.ObtenerAtracciones()).Returns([_atraccion]);
-        List<Atraccion>? resultado = _atraccionServicio.ObtenerAtracciones();
+        List<Atraccion> resultado = _atraccionServicio.ObtenerAtracciones();
         Assert.IsNotNull(resultado);
         Assert.AreEqual(1, resultado.Count);
         Assert.AreEqual(_atraccion.Nombre, resultado.First().Nombre);
@@ -107,7 +107,7 @@ public class AtraccionServicioTest
     public void ObtenerAtracciones_CuandoNoHayAtracciones_RetornaListaVacia()
     {
         _atraccionRepositorio.Setup(logic => logic.ObtenerAtracciones()).Returns([]);
-        List<Atraccion>? resultado = _atraccionServicio.ObtenerAtracciones();
+        List<Atraccion> resultado = _atraccionServicio.ObtenerAtracciones();
         Assert.IsNotNull(resultado);
         Assert.AreEqual(0, resultado.Count);
         _atraccionRepositorio.Verify(r => r.ObtenerAtracciones(), Times.Once);
@@ -217,33 +217,6 @@ public class AtraccionServicioTest
 
         Assert.ThrowsException<KeyNotFoundException>(() => _atraccionServicio.EliminarIncidenciaPorID(idAtraccion));
 
-        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
-        _atraccionRepositorio.VerifyNoOtherCalls();
-    }
-
-    [TestMethod]
-    public void ModificarAforoActual_SiNoExisteAtraccion_TiraExcepcion()
-    {
-        var idAtraccion = Guid.NewGuid();
-        _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
-        Assert.ThrowsException<KeyNotFoundException>(() =>
-            _atraccionServicio.ModificarAforoActual(idAtraccion, _atraccion));
-
-        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
-        _atraccionRepositorio.VerifyNoOtherCalls();
-    }
-
-    [TestMethod]
-    public void ModificarAforoActual_LlamaAlRepositorioCorrectamente_ModificaCorrectamenteElAforo()
-    {
-        var idAtraccion = Guid.NewGuid();
-        var atraccionNuevoAforo = new Atraccion { AforoActual = 10 };
-        var aforoAntesDeModificar = _atraccion.AforoActual;
-        _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
-
-        _atraccionServicio.ModificarAforoActual(idAtraccion, atraccionNuevoAforo);
-        Assert.AreEqual(10, _atraccion.AforoActual);
-        Assert.AreNotEqual(_atraccion.AforoActual, aforoAntesDeModificar);
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
     }
