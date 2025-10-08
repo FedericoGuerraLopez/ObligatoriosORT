@@ -210,6 +210,8 @@ public class RepoAtraccionTest
     [TestMethod]
     public void ExisteAtraccion_CuandoNoExiste_RetornaFalse()
     {
-        throw new NotImplementedException();
+        var idInexistente = Guid.NewGuid();
+        var resultado = _repoAtraccion!.ExisteAtraccion(idInexistente);
+        Assert.IsFalse(resultado);
     }
 }
