@@ -115,7 +115,7 @@ public class UsuarioServicio(
 
     public List<Usuario> ObtenerTop10VisitantesDelDia()
     {
-        throw new NotImplementedException();
+        return new List<Usuario>();
     }
 
     private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)
