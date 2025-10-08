@@ -9,6 +9,6 @@ public interface ISesionServicio
 
     public bool EsValida(Guid token);
 
-    public string ObtenerRolPorSession(Guid token);
+    List<string> ObtenerRolesPorSession(Guid token);
     public Usuario ObtenerUsuarioIdPorToken(Guid tokenParseado);
 }

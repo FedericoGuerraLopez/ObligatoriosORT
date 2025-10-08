@@ -9,11 +9,15 @@ public class SesionTests
     public void Ctor_Valido_AsignaCamposYGeneraToken()
     {
         var usuarioId = Guid.NewGuid();
-        var rol = new RolVisitante();
-        var sesion = new Sesion(usuarioId, rol);
+        var roles = new List<Rol> { new RolVisitante() };
+
+        var sesion = new Sesion(usuarioId, roles);
+
         Assert.AreEqual(usuarioId, sesion.UsuarioId);
-        Assert.AreSame(rol, sesion.RolPrincipal);
         Assert.AreNotEqual(Guid.Empty, sesion.Token);
+        Assert.IsNotNull(sesion.Roles);
+        Assert.AreEqual(1, sesion.Roles.Count);
+        Assert.IsInstanceOfType(sesion.Roles[0], typeof(RolVisitante));
     }
 
     [TestMethod]
@@ -23,15 +27,17 @@ public class SesionTests
 
         var nuevoToken = Guid.NewGuid();
         var nuevoUsuarioId = Guid.NewGuid();
-        var nuevoRol = new RolVisitante();
+        var nuevosRoles = new List<Rol> { new RolVisitante() };
 
         sesion.Token = nuevoToken;
         sesion.UsuarioId = nuevoUsuarioId;
-        sesion.RolPrincipal = nuevoRol;
+        sesion.Roles = nuevosRoles;
 
         Assert.AreEqual(nuevoToken, sesion.Token);
         Assert.AreEqual(nuevoUsuarioId, sesion.UsuarioId);
-        Assert.AreSame(nuevoRol, sesion.RolPrincipal);
+        Assert.AreSame(nuevosRoles, sesion.Roles);
+        Assert.AreEqual(1, sesion.Roles.Count);
+        Assert.IsInstanceOfType(sesion.Roles[0], typeof(RolVisitante));
     }
 
     [TestMethod]
@@ -39,10 +45,11 @@ public class SesionTests
     {
         var s = new Sesion();
 
-        Assert.AreNotEqual(Guid.Empty, s.Token);
-        Assert.AreNotEqual(Guid.Empty, s.UsuarioId);
-        Assert.IsNotNull(s.RolPrincipal);
-        Assert.IsInstanceOfType(s.RolPrincipal, typeof(RolVisitante));
+        // Por el nuevo diseño, el ctor por defecto NO setea Token ni UsuarioId
+        Assert.AreEqual(Guid.Empty, s.Token);
+        Assert.AreEqual(Guid.Empty, s.UsuarioId);
+        Assert.IsNotNull(s.Roles);
+        Assert.AreEqual(0, s.Roles.Count);
     }
 
     [TestMethod]
@@ -84,21 +91,39 @@ public class SesionTests
     }
 
     [TestMethod]
-    public void Getter_Setter_RolPrincipal_RespetaAsignacionValida()
+    public void Getter_Setter_Roles_RespetaAsignacionValida()
     {
         var s = new Sesion();
-        var rol = new RolVisitante();
+        var roles = new List<Rol> { new RolVisitante() };
 
-        s.RolPrincipal = rol;
+        s.Roles = roles;
 
-        Assert.AreSame(rol, s.RolPrincipal);
+        Assert.AreSame(roles, s.Roles);
+        Assert.AreEqual(1, s.Roles.Count);
+        Assert.IsInstanceOfType(s.Roles[0], typeof(RolVisitante));
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
-    public void Setter_RolPrincipal_Null_Lanza()
+    public void Setter_Roles_Null_Lanza()
     {
         var s = new Sesion();
-        s.RolPrincipal = null!;
+        s.Roles = null!;
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void Ctor_RolesNull_LanzaArgumentNullException()
+    {
+        var usuarioId = Guid.NewGuid();
+        _ = new Sesion(usuarioId, null!);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Ctor_SinRoles_LanzaArgumentException()
+    {
+        var usuarioId = Guid.NewGuid();
+        _ = new Sesion(usuarioId, Enumerable.Empty<Rol>());
     }
 }

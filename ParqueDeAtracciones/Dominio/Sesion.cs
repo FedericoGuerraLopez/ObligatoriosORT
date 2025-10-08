@@ -2,36 +2,26 @@ namespace Dominio;
 
 public class Sesion
 {
-    private Rol _rolPrincipal = null!;
     private Guid _token;
     private Guid _usuarioId;
 
-    public Sesion(Guid usuarioId, Rol rolPrincipal)
+    private List<Rol> _roles = [];
+
+    public Sesion(Guid usuarioId, IEnumerable<Rol> roles)
     {
-        RolPrincipal = rolPrincipal;
         UsuarioId = usuarioId;
+        Roles = roles?.ToList() ?? throw new ArgumentNullException(nameof(roles));
+        if(Roles.Count == 0)
+        {
+            throw new ArgumentException("La sesión debe contener al menos un rol.", nameof(roles));
+        }
+
         Token = Guid.NewGuid();
     }
 
     public Sesion()
     {
-        Token = Guid.NewGuid();
-        UsuarioId = Guid.NewGuid();
-        RolPrincipal = new RolVisitante();
-    }
-
-    public Guid UsuarioId
-    {
-        get => _usuarioId;
-        set
-        {
-            if(value == Guid.Empty)
-            {
-                throw new ArgumentException("El UsuarioId no puede ser vacío.");
-            }
-
-            _usuarioId = value;
-        }
+        Roles = [];
     }
 
     public Guid Token
@@ -41,20 +31,34 @@ public class Sesion
         {
             if(value == Guid.Empty)
             {
-                throw new ArgumentException("El token de sesión no puede ser vacío.");
+                throw new ArgumentException("Token inválido", nameof(Token));
             }
 
             _token = value;
         }
     }
 
-    public Rol RolPrincipal
+    public Guid UsuarioId
     {
-        get => _rolPrincipal;
+        get => _usuarioId;
         set
         {
-            ArgumentNullException.ThrowIfNull(value, nameof(RolPrincipal));
-            _rolPrincipal = value;
+            if(value == Guid.Empty)
+            {
+                throw new ArgumentException("UsuarioId inválido", nameof(UsuarioId));
+            }
+
+            _usuarioId = value;
+        }
+    }
+
+    public List<Rol> Roles
+    {
+        get => _roles;
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value, nameof(Roles));
+            _roles = value;
         }
     }
 }

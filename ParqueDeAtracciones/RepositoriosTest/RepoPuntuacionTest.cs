@@ -41,7 +41,8 @@ public class RepoPuntuacionTest
         EstrategiaPuntuacion? result = _repoPuntuacion!.ObtenerEstrategiaActiva();
 
         Assert.IsNotNull(result);
-        Assert.AreEqual(result, estrategia);
+        Assert.AreEqual(estrategia.Id, result.Id);
+        Assert.IsInstanceOfType(result, typeof(PuntuacionPorAtraccion));
     }
 
     [TestMethod]
@@ -59,7 +60,11 @@ public class RepoPuntuacionTest
         EstrategiaPuntuacion? result = _repoPuntuacion!.ObtenerEstrategiaActiva();
 
         Assert.IsNotNull(result);
-        Assert.AreEqual(result, estrategia4);
+        Assert.AreEqual(estrategia4.Id, result.Id);
+        Assert.IsInstanceOfType(result, typeof(PuntuacionPorEvento));
+        var ev = (PuntuacionPorEvento)result;
+        Assert.AreEqual(30, ev.PuntosBase);
+        Assert.AreEqual(4.0, ev.Multiplicador);
     }
 
     [TestMethod]
@@ -74,7 +79,10 @@ public class RepoPuntuacionTest
     {
         var estrategia = new PuntuacionPorAtraccion();
         _repoPuntuacion!.CambiarEstrategiaActiva(estrategia);
-        Assert.AreEqual(estrategia, _repoPuntuacion.ObtenerEstrategiaActiva());
+        var result = _repoPuntuacion.ObtenerEstrategiaActiva();
+        Assert.IsNotNull(result);
+        Assert.AreEqual(estrategia.Id, result.Id);
+        Assert.IsInstanceOfType(result, typeof(PuntuacionPorAtraccion));
     }
 
     [TestMethod]

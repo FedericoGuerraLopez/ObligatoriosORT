@@ -151,4 +151,67 @@ public class RepoAtraccionTest
         var result = _repoAtraccion!.NombreEnUso(_nombreAtraccion!);
         Assert.IsTrue(result);
     }
+
+    [TestMethod]
+    public void ModificarAtraccion_CuandoExiste_ModificaCorrectamente()
+    {
+        var atraccion = new Atraccion
+        {
+            Nombre = "Montaña Original",
+            Tipo = "Montaña rusa",
+            Descripcion = "Descripción original",
+            EdadMinima = 10,
+            CapacidadMaxima = 20,
+            AforoActual = 5,
+            CantidadIncidencias = 0
+        };
+
+        var id = _repoAtraccion!.AgregarAtraccion(atraccion);
+
+        var modificada = new Atraccion
+        {
+            Nombre = "Montaña Modificada",
+            Tipo = "Simulador",
+            Descripcion = "Nueva descripción",
+            EdadMinima = 12,
+            CapacidadMaxima = 30,
+            AforoActual = 10,
+            CantidadIncidencias = 2
+        };
+
+        _repoAtraccion.ModificarAtraccion(id, modificada);
+        var resultado = _repoAtraccion.ObtenerAtraccion(id);
+        Assert.AreEqual("Montaña Modificada", resultado.Nombre);
+        Assert.AreEqual("Simulador", resultado.Tipo);
+        Assert.AreEqual("Nueva descripción", resultado.Descripcion);
+        Assert.AreEqual(12, resultado.EdadMinima);
+        Assert.AreEqual(30, resultado.CapacidadMaxima);
+        Assert.AreEqual(10, resultado.AforoActual);
+        Assert.AreEqual(2, resultado.CantidadIncidencias);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void ModificarAtraccion_CuandoNoExiste_LanzaExcepcion()
+    {
+        var idInexistente = Guid.NewGuid();
+        var atraccion = new Atraccion();
+        _repoAtraccion!.ModificarAtraccion(idInexistente, atraccion);
+    }
+
+    [TestMethod]
+    public void ExisteAtraccion_CuandoExiste_RetornaTrue()
+    {
+        _repoAtraccion!.AgregarAtraccion(_atraccion!);
+        var resultado = _repoAtraccion.ExisteAtraccion(_atraccion!.Id);
+        Assert.IsTrue(resultado);
+    }
+
+    [TestMethod]
+    public void ExisteAtraccion_CuandoNoExiste_RetornaFalse()
+    {
+        var idInexistente = Guid.NewGuid();
+        var resultado = _repoAtraccion!.ExisteAtraccion(idInexistente);
+        Assert.IsFalse(resultado);
+    }
 }

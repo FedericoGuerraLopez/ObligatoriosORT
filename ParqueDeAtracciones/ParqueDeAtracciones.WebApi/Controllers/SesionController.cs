@@ -19,7 +19,7 @@ public class SesionController(ISesionServicio sesionServicio) : ControllerBase
         {
             UsuarioId = sesion.UsuarioId,
             SessionString = sesion.Token,
-            RolPrincipal = sesion.RolPrincipal.Nombre
+            Roles = sesion.Roles.Select(r => r.Nombre).ToList()
         };
         return Ok(resp);
     }

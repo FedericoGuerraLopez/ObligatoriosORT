@@ -1,6 +1,6 @@
-using System.Data.Entity;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositorios;
 
@@ -49,7 +49,13 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
 
     public Usuario ObtenerUsuarioPorID(Guid id)
     {
-        Usuario? u = context.Set<Usuario>().Find(id);
+        Usuario? u = context.Set<Usuario>()
+            .Include(u => u.Roles)
+            .Include(u => u.Tickets)
+            .ThenInclude(t => t.EventoTematico)
+            .ThenInclude(e => e!.Atracciones)
+            .FirstOrDefault(u => u.Nfc == id);
+
         if(u is null)
         {
             throw new KeyNotFoundException($"No se encontró el usuario {id}.");
@@ -60,13 +66,20 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
 
     public List<Usuario> ObtenerUsuarios()
     {
-        return context.Set<Usuario>().AsQueryable().ToList();
+        return context.Set<Usuario>()
+            .Include(u => u.Roles)
+            .Include(u => u.Tickets)
+            .ThenInclude(t => t.EventoTematico)
+            .ThenInclude(e => e!.Atracciones)
+            .ToList();
     }
 
     public void ModificarUsuario(Guid id, Usuario usuario)
     {
-        Usuario? existente = context.Set<Usuario>().Find(id);
-        if(!string.Equals(existente.Correo, usuario.Correo, StringComparison.OrdinalIgnoreCase)
+        Usuario? existente = context.Set<Usuario>()
+            .Include(u => u.Roles)
+            .FirstOrDefault(u => u.Nfc == id);
+        if(!string.Equals(existente!.Correo, usuario.Correo, StringComparison.OrdinalIgnoreCase)
            && EmailEnUso(usuario.Correo!))
         {
             throw new ArgumentException("El correo ya está en uso.");

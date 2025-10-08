@@ -1,7 +1,6 @@
-using System.Data.Entity;
-using System.Data.Entity.Infrastructure;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositorios;
 
@@ -44,7 +43,9 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
 
     public EventoTematico ObtenerEventoTematico(Guid idEvento)
     {
-        EventoTematico? ev = contexto.Set<EventoTematico>().Find(idEvento);
+        EventoTematico? ev = contexto.Set<EventoTematico>()
+            .Include(e => e.Atracciones)
+            .FirstOrDefault(e => e.Id == idEvento);
         if(ev == null)
         {
             throw new KeyNotFoundException();
@@ -56,13 +57,12 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
     public List<EventoTematico> ObtenerTodosLosEventosTematicos()
     {
         return contexto.Set<EventoTematico>()
-            .AsQueryable()
+            .Include(e => e.Atracciones)
             .ToList();
     }
 
     public bool NombreEnUso(string? nombre)
     {
-        // Si pasa null/espacios, lo tomamos como "no en uso"
         if(string.IsNullOrWhiteSpace(nombre))
         {
             return false;

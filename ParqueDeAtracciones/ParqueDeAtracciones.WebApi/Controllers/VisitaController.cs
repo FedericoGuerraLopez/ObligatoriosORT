@@ -2,15 +2,17 @@ using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
+using ParqueDeAtracciones.WebApi.Filtros;
 using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
 
 [ApiController]
-[Route("api/visitas")]
+[Route("visitas")]
 public class VisitaController(IVisitaServicio servicio) : ControllerBase
 {
     [HttpPost]
+    [FiltroAutorizacion(typeof(RolOperadorDeAtracciones))]
     public IActionResult CrearVisita([FromBody] VisitaRequest req)
     {
         Guid id = servicio.CrearVisita(req.UsuarioId, req.AtraccionId);
@@ -20,14 +22,7 @@ public class VisitaController(IVisitaServicio servicio) : ControllerBase
     [HttpGet("{id:guid}")]
     public IActionResult ObtenerVisita(Guid id)
     {
-        Visita v = servicio.ObtenerVisita(id);
-        var resp = new VisitaResponse
-        {
-            Id = v.Id,
-            UsuarioId = v.UsuarioId,
-            AtraccionId = v.AtraccionId,
-            FechaVisita = v.FechaVisita
-        };
-        return Ok(resp);
+        var visita = new VisitaResponse(servicio.ObtenerVisita(id));
+        return Ok(visita);
     }
 }

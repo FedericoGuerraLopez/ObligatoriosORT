@@ -1,6 +1,6 @@
-using System.Data.Entity;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositorios;
 
@@ -20,7 +20,9 @@ public class RepoSesion(ContextoSQL context) : IRepoSesion
 
     public Sesion ObtenerPorToken(Guid token)
     {
-        return context.Set<Sesion>().FirstOrDefault(x => x.Token == token)!;
+        return context.Set<Sesion>()
+            .Include(s => s.Roles)
+            .FirstOrDefault(x => x.Token == token)!;
     }
 
     public void Eliminar(Sesion ses)

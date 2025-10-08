@@ -2,6 +2,7 @@ using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
+using ParqueDeAtracciones.WebApi.Filtros;
 using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
@@ -20,6 +21,7 @@ public class EstrategiaPuntuacionController(
     }
 
     [HttpPut("activa")]
+    [FiltroAutorizacion(typeof(RolAdministrador))]
     public IActionResult CambiarEstrategiaActiva([FromBody] EstrategiaPuntuacionRequest req)
     {
         if(req.TipoEstrategia == "PorCombo")
@@ -46,10 +48,8 @@ public class EstrategiaPuntuacionController(
     [HttpPost("otorgar-puntos")]
     public IActionResult OtorgarPuntos([FromBody] EstrategiaPuntuacionRequest req)
     {
-        Atraccion atraccion = atraccionServicio.ObtenerAtraccion(req.AtraccionId!.Value);
-        Usuario usuario = usuarioServicio.ObtenerUsuarioPorID(req.UsuarioId!.Value);
-
-        var puntos = puntuacionServicio.OtorgarPuntos(atraccion, usuario);
+        var puntos = puntuacionServicio.OtorgarPuntos(atraccionServicio.ObtenerAtraccion(req.AtraccionId!.Value),
+            usuarioServicio.ObtenerUsuarioPorID(req.UsuarioId!.Value));
 
         var resp = new EstrategiaPuntuacionResponse { Puntos = puntos };
 

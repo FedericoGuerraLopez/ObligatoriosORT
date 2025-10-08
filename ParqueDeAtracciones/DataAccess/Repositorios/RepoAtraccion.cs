@@ -14,16 +14,9 @@ public class RepoAtraccion(ContextoSQL context) : IRepoAtraccion
 
     public void EliminarAtraccion(Guid idAtraccion)
     {
-        try
-        {
-            Atraccion atraccion = ObtenerAtraccion(idAtraccion);
-            context.Set<Atraccion>().Remove(atraccion);
-            context.SaveChanges();
-        }
-        catch(DbUpdateException e)
-        {
-            throw new DbUpdateException(e.Message);
-        }
+        Atraccion atraccion = ObtenerAtraccion(idAtraccion);
+        context.Set<Atraccion>().Remove(atraccion);
+        context.SaveChanges();
     }
 
     public Atraccion ObtenerAtraccion(Guid idAtraccion)
@@ -69,5 +62,23 @@ public class RepoAtraccion(ContextoSQL context) : IRepoAtraccion
     public bool ExisteAtraccion(Guid idAtraccion)
     {
         return QueryableExtensions.AsNoTracking(context.Set<Atraccion>()).Any(a => a.Id == idAtraccion);
+    }
+
+    public void ModificarAtraccion(Guid id, Atraccion atraccion)
+    {
+        Atraccion? existe = context.Set<Atraccion>().FirstOrDefault(a => a.Id == id);
+        if(existe is null)
+        {
+            throw new KeyNotFoundException($"No se encontró la atracción {id}.");
+        }
+
+        existe.Nombre = atraccion.Nombre;
+        existe.Tipo = atraccion.Tipo;
+        existe.Descripcion = atraccion.Descripcion;
+        existe.EdadMinima = atraccion.EdadMinima;
+        existe.CapacidadMaxima = atraccion.CapacidadMaxima;
+        existe.AforoActual = atraccion.AforoActual;
+        existe.CantidadIncidencias = atraccion.CantidadIncidencias;
+        context.SaveChanges();
     }
 }

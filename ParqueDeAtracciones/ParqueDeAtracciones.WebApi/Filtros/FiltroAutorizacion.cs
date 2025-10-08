@@ -37,10 +37,9 @@ public class FiltroAutorizacion : Attribute, IAuthorizationFilter
         }
 
         ISesionServicio servicioSesion = ObtenerServicioSesion(context);
-        var rolUsuario = servicioSesion.ObtenerRolPorSession(tokenParseado);
+        List<string> rolesUsuario = servicioSesion.ObtenerRolesPorSession(tokenParseado);
 
-        var autorizado = _rolesPermitidos.Any(r => r.Name == rolUsuario);
-
+        var autorizado = rolesUsuario.Any(ru => _rolesPermitidos.Any(r => r.Name == ru));
         if(!autorizado)
         {
             context.Result = new StatusCodeResult(403);

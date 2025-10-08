@@ -1,6 +1,6 @@
-using System.Data.Entity;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositorios;
 

@@ -7,7 +7,7 @@ using Servicios.Interfaces;
 namespace ParqueDeAtracciones.WebApi.Controllers;
 
 [ApiController]
-[Route("api/fecha")]
+[Route("FechaHoras")]
 public class FechaHoraController(IFechaHoraServicio fechaHoraServicio) : ControllerBase
 {
     public IFechaHoraServicio FechaHoraServicio { get; } = fechaHoraServicio;

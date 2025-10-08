@@ -1,15 +1,18 @@
+using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;
+using ParqueDeAtracciones.WebApi.Filtros;
 using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
 
 [ApiController]
-[Route("[controller]")]
+[Route("atracciones")]
 public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : ControllerBase
 {
     [HttpPost]
+    [FiltroAutorizacion(typeof(RolAdministrador))]
     public IActionResult AgregarAtraccion(AtraccionRequest atraccion)
     {
         Guid id = atraccionServicio.AgregarAtraccion(atraccion.ToEntity());
@@ -17,6 +20,7 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
     }
 
     [HttpDelete("{idAtraccion}")]
+    [FiltroAutorizacion(typeof(RolAdministrador))]
     public IActionResult EliminarAtraccion([FromRoute] Guid idAtraccion)
     {
         atraccionServicio.EliminarAtraccion(idAtraccion);
@@ -39,6 +43,7 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
     }
 
     [HttpPut("{idAtraccion}")]
+    [FiltroAutorizacion(typeof(RolAdministrador))]
     public IActionResult ActualizarAtraccion(Guid idAtraccion, [FromBody] AtraccionRequest atraccion)
     {
         atraccionServicio.ModificarAtraccion(idAtraccion, atraccion.ToEntity());
@@ -46,6 +51,7 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
     }
 
     [HttpGet("{idAtraccion:guid}/aforo-actual")]
+    [FiltroAutorizacion(typeof(RolOperadorDeAtracciones))]
     public IActionResult ObtenerAforoActual([FromRoute] Guid idAtraccion)
     {
         var aforo = atraccionServicio.ObtenerAforoActual(idAtraccion);
@@ -53,6 +59,7 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
     }
 
     [HttpGet("{idAtraccion:guid}/capacidadRestante-actual")]
+    [FiltroAutorizacion(typeof(RolOperadorDeAtracciones))]
     public IActionResult ObtenerCapacidadRestanteActual([FromRoute] Guid idAtraccion)
     {
         var capacidadRestante = atraccionServicio.ObtenerCapacidadRestanteActual(idAtraccion);
@@ -60,6 +67,7 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
     }
 
     [HttpGet("{idAtraccion:guid}/cant-incidencias")]
+    [FiltroAutorizacion(typeof(RolOperadorDeAtracciones))]
     public IActionResult ObtenerCantIncidencias([FromRoute] Guid idAtraccion)
     {
         var cantIncidencias = atraccionServicio.ObtenerCantidadDeIncidencias(idAtraccion);
@@ -67,6 +75,7 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
     }
 
     [HttpPut("{idAtraccion:guid}/agregar-incidencias")]
+    [FiltroAutorizacion(typeof(RolOperadorDeAtracciones))]
     public IActionResult AgregarIncidenciaPorID([FromRoute] Guid idAtraccion)
     {
         atraccionServicio.AgregarIncidenciaPorID(idAtraccion);
@@ -74,6 +83,7 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
     }
 
     [HttpPut("{idAtraccion:guid}/eliminar-incidencias")]
+    [FiltroAutorizacion(typeof(RolOperadorDeAtracciones))]
     public IActionResult EliminarIncidenciaPorID([FromRoute] Guid idAtraccion)
     {
         atraccionServicio.EliminarIncidenciaPorID(idAtraccion);

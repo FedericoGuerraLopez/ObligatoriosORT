@@ -22,6 +22,21 @@ namespace DataAccess.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("AtraccionPuntuacionPorCombo", b =>
+                {
+                    b.Property<Guid>("AtraccionesId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("PuntuacionPorComboId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("AtraccionesId", "PuntuacionPorComboId");
+
+                    b.HasIndex("PuntuacionPorComboId");
+
+                    b.ToTable("PuntuacionPorComboAtracciones", (string)null);
+                });
+
             modelBuilder.Entity("DataAccess.FechaHoraConfigurada", b =>
                 {
                     b.Property<int>("Id")
@@ -82,22 +97,10 @@ namespace DataAccess.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int?>("Bonus")
-                        .HasColumnType("int");
-
-                    b.Property<double?>("Multiplicador")
-                        .HasColumnType("float");
-
-                    b.Property<int?>("PuntosBase")
-                        .HasColumnType("int");
-
                     b.Property<string>("Tipo")
                         .IsRequired()
                         .HasMaxLength(21)
                         .HasColumnType("nvarchar(21)");
-
-                    b.Property<int?>("VentanaMinutos")
-                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -164,15 +167,10 @@ namespace DataAccess.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("RolPrincipalId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<Guid>("UsuarioId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Token");
-
-                    b.HasIndex("RolPrincipalId");
 
                     b.ToTable("Sesiones");
                 });
@@ -193,14 +191,14 @@ namespace DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("UsuarioNfc")
+                    b.Property<Guid?>("UsuarioId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
                     b.HasIndex("EventoTematicoId");
 
-                    b.HasIndex("UsuarioNfc");
+                    b.HasIndex("UsuarioId");
 
                     b.ToTable("Tickets");
                 });
@@ -273,14 +271,29 @@ namespace DataAccess.Migrations
                     b.Property<Guid>("AtraccionId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("EventoTematicoNombre")
+                    b.Property<Guid>("EventoTematicoId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.HasKey("AtraccionId", "EventoTematicoNombre");
+                    b.HasKey("AtraccionId", "EventoTematicoId");
 
-                    b.HasIndex("EventoTematicoNombre");
+                    b.HasIndex("EventoTematicoId");
 
                     b.ToTable("EventoTematicoAtraccion");
+                });
+
+            modelBuilder.Entity("SesionRol", b =>
+                {
+                    b.Property<Guid>("RolId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("SesionToken")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("RolId", "SesionToken");
+
+                    b.HasIndex("SesionToken");
+
+                    b.ToTable("SesionRol");
                 });
 
             modelBuilder.Entity("UsuarioRol", b =>
@@ -305,9 +318,28 @@ namespace DataAccess.Migrations
                     b.HasDiscriminator().HasValue("PorAtraccion");
                 });
 
+            modelBuilder.Entity("Dominio.PuntuacionPorCombo", b =>
+                {
+                    b.HasBaseType("Dominio.EstrategiaPuntuacion");
+
+                    b.Property<int>("PuntosBonificacion")
+                        .HasColumnType("int");
+
+                    b.Property<int>("VentanaMinutos")
+                        .HasColumnType("int");
+
+                    b.HasDiscriminator().HasValue("PorCombo");
+                });
+
             modelBuilder.Entity("Dominio.PuntuacionPorEvento", b =>
                 {
                     b.HasBaseType("Dominio.EstrategiaPuntuacion");
+
+                    b.Property<double>("Multiplicador")
+                        .HasColumnType("float");
+
+                    b.Property<int>("PuntosBase")
+                        .HasColumnType("int");
 
                     b.HasDiscriminator().HasValue("PorEvento");
                 });
@@ -334,31 +366,39 @@ namespace DataAccess.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("NivelMembresia")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.HasDiscriminator().HasValue("RolVisitante");
                 });
 
-            modelBuilder.Entity("Dominio.Sesion", b =>
+            modelBuilder.Entity("AtraccionPuntuacionPorCombo", b =>
                 {
-                    b.HasOne("Dominio.Rol", "RolPrincipal")
+                    b.HasOne("Dominio.Atraccion", null)
                         .WithMany()
-                        .HasForeignKey("RolPrincipalId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasForeignKey("AtraccionesId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("RolPrincipal");
+                    b.HasOne("Dominio.PuntuacionPorCombo", null)
+                        .WithMany()
+                        .HasForeignKey("PuntuacionPorComboId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Dominio.Ticket", b =>
                 {
                     b.HasOne("Dominio.EventoTematico", "EventoTematico")
                         .WithMany()
-                        .HasForeignKey("EventoTematicoId");
+                        .HasForeignKey("EventoTematicoId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Dominio.Usuario", null)
                         .WithMany("Tickets")
-                        .HasForeignKey("UsuarioNfc");
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("EventoTematico");
                 });
@@ -373,7 +413,8 @@ namespace DataAccess.Migrations
 
                     b.HasOne("Dominio.RolVisitante", null)
                         .WithMany("Visita")
-                        .HasForeignKey("RolVisitanteId");
+                        .HasForeignKey("RolVisitanteId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.HasOne("Dominio.Usuario", null)
                         .WithMany()
@@ -392,7 +433,22 @@ namespace DataAccess.Migrations
 
                     b.HasOne("Dominio.EventoTematico", null)
                         .WithMany()
-                        .HasForeignKey("EventoTematicoNombre")
+                        .HasForeignKey("EventoTematicoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("SesionRol", b =>
+                {
+                    b.HasOne("Dominio.Rol", null)
+                        .WithMany()
+                        .HasForeignKey("RolId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Dominio.Sesion", null)
+                        .WithMany()
+                        .HasForeignKey("SesionToken")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

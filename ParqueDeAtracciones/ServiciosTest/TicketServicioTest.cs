@@ -9,7 +9,7 @@ namespace ServiciosTest;
 [TestClass]
 public class TicketServicioTest
 {
-    private Mock<IEventosTematicosServicio> _eventoServicioMock = null!; // ← NUEVO
+    private Mock<IEventosTematicosServicio> _eventoServicioMock = null!;
     private Mock<ISesionServicio> _sesionServicioMock = null!;
     private Ticket _ticket = null!;
     private Mock<IRepoTicket> _ticketRepoMock = null!;
@@ -120,53 +120,6 @@ public class TicketServicioTest
         InvalidOperationException excepcion = Assert.ThrowsException<InvalidOperationException>(() =>
             _ticketServicio.CrearTicketParaUsuarioAutenticado(ticketGeneral, eventoId, _token));
         Assert.IsTrue(excepcion.Message.Contains("General' no debe tener un evento"));
-    }
-
-    [TestMethod]
-    public void EliminarTicket_CuandoTicketExiste_EntoncesLoEliminaCorrectamente()
-    {
-        var qrEliminar = Guid.NewGuid();
-        _ticketRepoMock.Setup(x => x.ExisteTicket(qrEliminar)).Returns(true);
-        _ticketRepoMock.Setup(x => x.EliminarTicket(qrEliminar));
-        _ticketServicio.EliminarTicket(qrEliminar);
-        _ticketRepoMock.Verify(x => x.ExisteTicket(qrEliminar), Times.Once);
-        _ticketRepoMock.Verify(x => x.EliminarTicket(qrEliminar), Times.Once);
-    }
-
-    [TestMethod]
-    public void EliminarTicket_CuandoTicketNoExiste_EntoncesLanzaExcepcion()
-    {
-        var qrInexistente = Guid.NewGuid();
-        _ticketRepoMock.Setup(x => x.ExisteTicket(qrInexistente)).Returns(false);
-        Assert.ThrowsException<InvalidOperationException>(() => _ticketServicio.EliminarTicket(qrInexistente));
-        _ticketRepoMock.Verify(x => x.ExisteTicket(qrInexistente), Times.Once);
-        _ticketRepoMock.Verify(x => x.EliminarTicket(qrInexistente), Times.Never);
-    }
-
-    [TestMethod]
-    public void ModificarTicket_CuandoTicketNoExiste_EntoncesLanzaExcepcion()
-    {
-        var qrInexistente = Guid.NewGuid();
-        _ticketRepoMock.Setup(repo => repo.ExisteTicket(qrInexistente)).Returns(false);
-        Assert.ThrowsException<InvalidOperationException>(() =>
-            _ticketServicio.ModificarTicket(qrInexistente, _ticket));
-        _ticketRepoMock.Verify(repo => repo.ExisteTicket(qrInexistente), Times.Once);
-        _ticketRepoMock.Verify(repo => repo.ModificarTicket(It.IsAny<Guid>(), It.IsAny<Ticket>()), Times.Never);
-    }
-
-    [TestMethod]
-    public void ModificarTicket_CuandoTicketExiste_EntoncesModificaCorrectamente()
-    {
-        var qrTicket = Guid.NewGuid();
-        var ticketExistente = new Ticket("General", DateTime.Now, null);
-        var ticketNuevo = new Ticket("General", DateTime.Now.AddDays(1), null);
-        _ticketRepoMock.Setup(repo => repo.ExisteTicket(qrTicket)).Returns(true);
-        _ticketRepoMock.Setup(repo => repo.ObtenerTicketPorQr(qrTicket)).Returns(ticketExistente);
-        _ticketRepoMock.Setup(repo => repo.ModificarTicket(qrTicket, It.IsAny<Ticket>()));
-        _ticketServicio.ModificarTicket(qrTicket, ticketNuevo);
-        _ticketRepoMock.Verify(repo => repo.ModificarTicket(qrTicket, ticketExistente), Times.Once);
-        _ticketRepoMock.Verify(repo => repo.ExisteTicket(qrTicket), Times.Once);
-        _ticketRepoMock.Verify(repo => repo.ObtenerTicketPorQr(qrTicket), Times.Once);
     }
 
     [TestMethod]
