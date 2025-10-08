@@ -19,13 +19,6 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
         return Created(string.Empty, id);
     }
 
-    [HttpDelete("{idUsuario}")]
-    public IActionResult EliminarUsuario([FromRoute] Guid idUsuario)
-    {
-        usuarioServicio.EliminarUsuario(idUsuario);
-        return NoContent();
-    }
-
     [HttpPut("{idUsuario}")]
     [FiltroAutorizacion(typeof(RolVisitante))]
     public IActionResult ModificarUsuario(Guid idUsuario, [FromBody] UsuarioRequest usuario)
