@@ -51,16 +51,6 @@ public class UsuarioControllerTest
     }
 
     [TestMethod]
-    public void EliminarUsuario_LlamaCorrectamenteAlServicio_EntoncesLoEliminaCorrectamente()
-    {
-        var idUsuarioBorrar = Guid.NewGuid();
-        _usuarioServicioMock.Setup(metodoInterfaz => metodoInterfaz.EliminarUsuario(idUsuarioBorrar));
-        IActionResult respuestaController = _controllerUsuario.EliminarUsuario(idUsuarioBorrar);
-        Assert.IsInstanceOfType(respuestaController, typeof(NoContentResult));
-        _usuarioServicioMock.Verify(u => u.EliminarUsuario(idUsuarioBorrar), Times.Once);
-    }
-
-    [TestMethod]
     public void ModificarUsuario_LlamaCorrectamenteAlServicio_EntoncesLoModificaCorrectamente()
     {
         var idUsuarioModificar = Guid.NewGuid();

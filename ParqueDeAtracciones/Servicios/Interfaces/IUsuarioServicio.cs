@@ -5,7 +5,6 @@ namespace Servicios.Interfaces;
 public interface IUsuarioServicio
 {
     public Guid CrearUsuario(Usuario usuario, List<Guid>? ticketsIds);
-    public void EliminarUsuario(Guid id);
     public void ModificarUsuario(Guid id, Usuario usuario);
     public Usuario ObtenerUsuarioPorID(Guid id);
     public List<Usuario> ObtenerUsuarios();

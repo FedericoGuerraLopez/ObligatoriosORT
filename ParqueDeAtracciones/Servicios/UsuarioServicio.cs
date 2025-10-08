@@ -26,16 +26,6 @@ public class UsuarioServicio(
         return usuarioRepositorio.CrearUsuario(usuario);
     }
 
-    public void EliminarUsuario(Guid id)
-    {
-        if(!usuarioRepositorio.ExisteUsuario(id))
-        {
-            throw new InvalidOperationException($"El usuario con ID {id} no existe");
-        }
-
-        usuarioRepositorio.EliminarUsuario(id);
-    }
-
     public void ModificarUsuario(Guid id, Usuario usuario)
     {
         if(!usuarioRepositorio.ExisteUsuario(id))

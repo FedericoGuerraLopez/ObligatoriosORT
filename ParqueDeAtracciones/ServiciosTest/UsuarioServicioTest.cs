@@ -107,27 +107,6 @@ public class UsuarioServicioTest
     }
 
     [TestMethod]
-    public void EliminarUsuario_CuandoElUsuarioExiste_EntoncesLoEliminaCorrectamente()
-    {
-        var idEliminar = Guid.NewGuid();
-        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(idEliminar)).Returns(true);
-        _usuarioRepositorioMock.Setup(r => r.EliminarUsuario(idEliminar));
-        _usuarioServicio.EliminarUsuario(idEliminar);
-        _usuarioRepositorioMock.Verify(r => r.EliminarUsuario(idEliminar), Times.Once);
-        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(idEliminar), Times.Once);
-    }
-
-    [TestMethod]
-    public void EliminarUsuario_CuandoElUsuarioNoExiste_EntoncesLanzaExcepcion()
-    {
-        var idInexistente = Guid.NewGuid();
-        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(idInexistente)).Returns(false);
-        Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.EliminarUsuario(idInexistente));
-        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(idInexistente), Times.Once);
-        _usuarioRepositorioMock.Verify(r => r.EliminarUsuario(It.IsAny<Guid>()), Times.Never);
-    }
-
-    [TestMethod]
     public void ObtenerUsuario_CuandoElUsuarioExiste_EntoncesDevuelveUsuarioCorrectamente()
     {
         var idUsuarioAObtener = Guid.NewGuid();
