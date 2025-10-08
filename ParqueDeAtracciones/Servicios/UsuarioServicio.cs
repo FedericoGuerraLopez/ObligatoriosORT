@@ -131,7 +131,7 @@ public class UsuarioServicio(
                     .Where(v => v.FechaVisita >= hoyInicio && v.FechaVisita < hoyFin)
                     .Sum(v => v.Puntuacion) ?? 0
             })
-            .Where(x => x.PuntosDelDia < 0)
+            .Where(x => x.PuntosDelDia > 0)
             .OrderByDescending(x => x.PuntosDelDia)
             .Take(10)
             .Select(x => x.Usuario)
