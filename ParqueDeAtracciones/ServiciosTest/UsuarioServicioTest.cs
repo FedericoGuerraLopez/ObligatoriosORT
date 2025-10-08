@@ -325,12 +325,12 @@ public class UsuarioServicioTest
         _fechaHoraMock.Setup(f => f.ObtenerAhora()).Returns(hoy);
 
         var visitante = new RolVisitante(hoy.AddYears(-20), "VIP");
-        visitante.Visita = new List<Visita>();
+        visitante.Visita = [];
 
         var usuario = new Usuario("Juan", "Perez", "juan@test.com", "Pass123!");
         usuario.AgregarRol(visitante);
 
-        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns(new List<Usuario> { usuario });
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns([usuario]);
 
         List<Usuario> resultado = _usuarioServicio.ObtenerTop10VisitantesDelDia();
 
@@ -353,12 +353,12 @@ public class UsuarioServicioTest
             FechaVisita = hoy.AddDays(-1),
             Puntuacion = 100
         };
-        visitante.Visita = new List<Visita> { visitaAyer };
+        visitante.Visita = [visitaAyer];
 
         var usuario = new Usuario("Juan", "Perez", "juan@test.com", "Pass123!");
         usuario.AgregarRol(visitante);
 
-        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns(new List<Usuario> { usuario });
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns([usuario]);
 
         List<Usuario> resultado = _usuarioServicio.ObtenerTop10VisitantesDelDia();
 
@@ -374,13 +374,13 @@ public class UsuarioServicioTest
 
         var usuarios = new List<Usuario>();
 
-        for (var i = 0; i < 15; i++)
+        for(var i = 0; i < 15; i++)
         {
             var visitante = new RolVisitante(hoy.AddYears(-20), "VIP");
-            visitante.Visita = new List<Visita>
-            {
+            visitante.Visita =
+            [
                 new() { FechaVisita = hoy.AddHours(1), Puntuacion = (i + 1) * 10 }
-            };
+            ];
 
             var usuario = new Usuario($"Usuario{i}", "Test", $"user{i}@test.com", "Pass123!");
             usuario.AgregarRol(visitante);
@@ -407,17 +407,17 @@ public class UsuarioServicioTest
         _fechaHoraMock.Setup(f => f.ObtenerAhora()).Returns(hoy);
 
         var visitante = new RolVisitante(hoy.AddYears(-20), "VIP");
-        visitante.Visita = new List<Visita>
-        {
+        visitante.Visita =
+        [
             new() { FechaVisita = hoy.AddHours(1), Puntuacion = 50 },
             new() { FechaVisita = hoy.AddHours(2), Puntuacion = 75 },
             new() { FechaVisita = hoy.AddHours(3), Puntuacion = 25 }
-        };
+        ];
 
         var usuario = new Usuario("Juan", "Perez", "juan@test.com", "Pass123!");
         usuario.AgregarRol(visitante);
 
-        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns(new List<Usuario> { usuario });
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns([usuario]);
 
         List<Usuario> resultado = _usuarioServicio.ObtenerTop10VisitantesDelDia();
 
