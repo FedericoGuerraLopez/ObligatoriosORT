@@ -359,10 +359,7 @@ public class UsuarioServicioTest
 
             var usuario = new Usuario($"Usuario{i}", "Test", $"user{i}@test.com", "Pass123!");
             usuario.AgregarRol(visitante);
-            usuario.Visitas = new List<Visita>
-            {
-                new Visita { FechaVisita = hoy.AddHours(1), Puntuacion = (i + 1) * 10 }
-            };
+            usuario.Visitas = [new Visita { FechaVisita = hoy.AddHours(1), Puntuacion = (i + 1) * 10 }];
 
             usuarios.Add(usuario);
         }
@@ -374,13 +371,13 @@ public class UsuarioServicioTest
         Assert.AreEqual(10, resultado.Count);
 
         var primerUsuario = resultado[0];
-        var puntosPrimero = (primerUsuario.Visitas ?? new List<Visita>())
+        var puntosPrimero = primerUsuario.Visitas
             .Where(v => v.FechaVisita >= hoy.Date && v.FechaVisita < hoy.Date.AddDays(1))
             .Sum(v => v.Puntuacion);
         Assert.AreEqual(150, puntosPrimero);
 
         var ultimoUsuario = resultado[9];
-        var puntosUltimo = (ultimoUsuario.Visitas ?? new List<Visita>())
+        var puntosUltimo = (ultimoUsuario.Visitas)
             .Where(v => v.FechaVisita >= hoy.Date && v.FechaVisita < hoy.Date.AddDays(1))
             .Sum(v => v.Puntuacion);
         Assert.AreEqual(60, puntosUltimo);
@@ -397,20 +394,20 @@ public class UsuarioServicioTest
         var usuario = new Usuario("Juan", "Perez", "juan@test.com", "Pass123!");
         usuario.AgregarRol(visitante);
 
-        usuario.Visitas = new List<Visita>
-        {
+        usuario.Visitas =
+        [
             new Visita { FechaVisita = hoy.AddHours(1), Puntuacion = 50 },
             new Visita { FechaVisita = hoy.AddHours(2), Puntuacion = 75 },
             new Visita { FechaVisita = hoy.AddHours(3), Puntuacion = 25 }
-        };
+        ];
 
-        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns(new List<Usuario> { usuario });
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns([usuario]);
 
         List<Usuario> resultado = _usuarioServicio.ObtenerTop10VisitantesDelDia();
 
         Assert.AreEqual(1, resultado.Count);
 
-        var puntosDelDia = (resultado[0].Visitas ?? new List<Visita>())
+        var puntosDelDia = (resultado[0].Visitas)
             .Where(v => v.FechaVisita >= hoy.Date && v.FechaVisita < hoy.Date.AddDays(1))
             .Sum(v => v.Puntuacion);
 

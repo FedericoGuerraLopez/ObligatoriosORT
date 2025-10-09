@@ -80,7 +80,7 @@ public class Visita
 
     public void MarcarSalida()
     {
-        if (Salio)
+        if(Salio)
         {
             throw new InvalidOperationException("La visita ya fue marcada como salida.");
         }
