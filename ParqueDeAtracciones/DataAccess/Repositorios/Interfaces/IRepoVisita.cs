@@ -10,4 +10,7 @@ public interface IRepoVisita
     public List<Visita> ObtenerPorUsuario(Guid usuarioId);
 
     List<Visita> ObtenerEntre(DateTime desde, DateTime hasta);
+
+    void Actualizar(Visita visita);
+    bool ExisteVisitaActiva(Guid usuarioId, Guid atraccionId);
 }

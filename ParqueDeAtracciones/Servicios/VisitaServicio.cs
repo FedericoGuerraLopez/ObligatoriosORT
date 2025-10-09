@@ -58,6 +58,11 @@ public class VisitaServicio(
             }
         }
 
+        if (repo.ExisteVisitaActiva(usuarioId, atraccionId))
+        {
+            throw new InvalidOperationException("El visitante ya está dentro de la atracción.");
+        }
+
         usuarioServicio.TieneTicketValidoParaAtraccion(usuarioId, atraccionId);
 
         var puntosGanados = puntuacionServicio.OtorgarPuntos(atraccion!, usuario);
@@ -73,6 +78,7 @@ public class VisitaServicio(
 
         usuario.Visitas ??= [];
         usuario.Visitas.Add(visita);
+        atraccion.AforoActual = atraccion.AforoActual + 1;
 
         return repo.Crear(visita);
     }
@@ -129,5 +135,19 @@ public class VisitaServicio(
         }
 
         return reportes;
+    }
+
+    public void MarcarSalida(Guid visitaId)
+    {
+        var visita = repo.ObtenerPorId(visitaId);
+        if (visita is null)
+        {
+            throw new KeyNotFoundException("Visita no encontrada");
+        }
+
+        visita.MarcarSalida();
+        repo.Actualizar(visita);
+        var atr = repoAtraccion.ObtenerAtraccion(visita.AtraccionId);
+        atr.AforoActual = Math.Max(0, atr.AforoActual - 1);
     }
 }

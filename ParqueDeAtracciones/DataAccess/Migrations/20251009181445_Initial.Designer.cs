@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DataAccess.Migrations
 {
     [DbContext(typeof(ContextoSQL))]
-    [Migration("20251009020329_Initial")]
+    [Migration("20251009181445_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -257,6 +257,11 @@ namespace DataAccess.Migrations
 
                     b.Property<Guid?>("RolVisitanteId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Salio")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
 
                     b.Property<Guid>("UsuarioId")
                         .HasColumnType("uniqueidentifier");

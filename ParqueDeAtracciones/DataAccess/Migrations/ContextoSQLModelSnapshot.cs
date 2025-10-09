@@ -255,6 +255,11 @@ namespace DataAccess.Migrations
                     b.Property<Guid?>("RolVisitanteId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<bool>("Salio")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
                     b.Property<Guid>("UsuarioId")
                         .HasColumnType("uniqueidentifier");
 

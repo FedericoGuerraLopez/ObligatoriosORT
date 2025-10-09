@@ -47,4 +47,19 @@ public class VisitaControllerTest
 
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
     }
+
+    [TestMethod]
+    public void MarcarSalida_LlamaCorrectamenteAlServicio_EntoncesRetornaNoContent()
+    {
+        // Arrange
+        var visitaId = Guid.NewGuid();
+        _visitaMock.Setup(s => s.MarcarSalida(visitaId));
+
+        // Act
+        IActionResult? controllerResponde = _controllerVisita.MarcarSalida(visitaId);
+
+        // Assert
+        Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
+        _visitaMock.Verify(s => s.MarcarSalida(visitaId), Times.Once);
+    }
 }

@@ -240,6 +240,9 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
         e.Property(v => v.AtraccionId).IsRequired();
         e.Property(v => v.FechaVisita).IsRequired();
         e.Property(v => v.Puntuacion).IsRequired();
+        e.Property(v => v.Salio)
+            .IsRequired()
+            .HasDefaultValue(false);
 
         e.HasIndex(v => new { v.UsuarioId, v.FechaVisita });
         e.HasIndex(v => v.AtraccionId);

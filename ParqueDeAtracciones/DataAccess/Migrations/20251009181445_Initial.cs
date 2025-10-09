@@ -248,6 +248,7 @@ namespace DataAccess.Migrations
                     AtraccionId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Puntuacion = table.Column<int>(type: "int", nullable: false),
                     FechaVisita = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Salio = table.Column<bool>(type: "bit", nullable: false, defaultValue: false),
                     RolVisitanteId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
                 },
                 constraints: table =>

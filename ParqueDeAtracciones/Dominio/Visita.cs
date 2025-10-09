@@ -14,6 +14,7 @@ public class Visita
         AtraccionId = Guid.NewGuid();
         FechaVisita = DateTime.UtcNow;
         Puntuacion = 0;
+        Salio = false;
     }
 
     public Visita(Guid usuarioId, Guid atraccionId, DateTime fechaVisita)
@@ -74,4 +75,16 @@ public class Visita
     }
 
     public DateTime FechaVisita { get; set; }
+
+    public bool Salio { get; set; }
+
+    public void MarcarSalida()
+    {
+        if (Salio)
+        {
+            throw new InvalidOperationException("La visita ya fue marcada como salida.");
+        }
+
+        Salio = true;
+    }
 }
