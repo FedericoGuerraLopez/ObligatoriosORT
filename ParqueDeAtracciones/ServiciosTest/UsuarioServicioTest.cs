@@ -377,7 +377,7 @@ public class UsuarioServicioTest
         Assert.AreEqual(150, puntosPrimero);
 
         var ultimoUsuario = resultado[9];
-        var puntosUltimo = (ultimoUsuario.Visitas)
+        var puntosUltimo = ultimoUsuario.Visitas
             .Where(v => v.FechaVisita >= hoy.Date && v.FechaVisita < hoy.Date.AddDays(1))
             .Sum(v => v.Puntuacion);
         Assert.AreEqual(60, puntosUltimo);
@@ -407,7 +407,7 @@ public class UsuarioServicioTest
 
         Assert.AreEqual(1, resultado.Count);
 
-        var puntosDelDia = (resultado[0].Visitas)
+        var puntosDelDia = resultado[0].Visitas
             .Where(v => v.FechaVisita >= hoy.Date && v.FechaVisita < hoy.Date.AddDays(1))
             .Sum(v => v.Puntuacion);
 
