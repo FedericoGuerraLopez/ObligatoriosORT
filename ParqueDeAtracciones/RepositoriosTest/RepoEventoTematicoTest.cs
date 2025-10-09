@@ -189,8 +189,8 @@ public class RepoEventoTematicoTest
         {
             Atracciones = new List<Atraccion>
             {
-                new Atraccion("A1","Simulador",5,0,10,"Desc",0),
-                new Atraccion("A2","Simulador",8,0,12,"Desc",0)
+                new Atraccion("A1", "Simulador", 5, 0, 10, "Desc", 0),
+                new Atraccion("A2", "Simulador", 8, 0, 12, "Desc", 0)
             }
         };
         repo.AgregarEventoTematico(ev);

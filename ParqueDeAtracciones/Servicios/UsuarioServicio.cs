@@ -115,7 +115,7 @@ public class UsuarioServicio(
             .Select(u => new
             {
                 Usuario = u,
-                PuntosDelDia = (u.Visitas ?? new List<Visita>())
+                PuntosDelDia = u.Visitas
                     .Where(v => v.FechaVisita >= hoyInicio && v.FechaVisita < hoyFin)
                     .Sum(v => v.Puntuacion)
             })

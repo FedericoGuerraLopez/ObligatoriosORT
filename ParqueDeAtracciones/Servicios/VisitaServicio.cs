@@ -58,7 +58,7 @@ public class VisitaServicio(
             }
         }
 
-        if (repo.ExisteVisitaActiva(usuarioId, atraccionId))
+        if(repo.ExisteVisitaActiva(usuarioId, atraccionId))
         {
             throw new InvalidOperationException("El visitante ya está dentro de la atracción.");
         }
@@ -69,10 +69,7 @@ public class VisitaServicio(
 
         var visita = new Visita
         {
-            Id = Guid.NewGuid(),
-            UsuarioId = usuarioId,
-            AtraccionId = atraccionId,
-            FechaVisita = ahora
+            Id = Guid.NewGuid(), UsuarioId = usuarioId, AtraccionId = atraccionId, FechaVisita = ahora
         };
         visita.Puntuacion = puntosGanados;
 
@@ -128,9 +125,7 @@ public class VisitaServicio(
 
             reportes.Add(new Reporte
             {
-                AtraccionId = c.AtraccionId,
-                NombreAtraccion = nombre,
-                CantidadVisitas = c.Cantidad
+                AtraccionId = c.AtraccionId, NombreAtraccion = nombre, CantidadVisitas = c.Cantidad
             });
         }
 
@@ -140,7 +135,7 @@ public class VisitaServicio(
     public void MarcarSalida(Guid visitaId)
     {
         var visita = repo.ObtenerPorId(visitaId);
-        if (visita is null)
+        if(visita is null)
         {
             throw new KeyNotFoundException("Visita no encontrada");
         }
