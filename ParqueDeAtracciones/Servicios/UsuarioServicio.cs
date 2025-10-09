@@ -115,11 +115,9 @@ public class UsuarioServicio(
             .Select(u => new
             {
                 Usuario = u,
-                PuntosDelDia = u.Roles.OfType<RolVisitante>()
-                    .FirstOrDefault()?
-                    .Visita?
+                PuntosDelDia = (u.Visitas ?? new List<Visita>())
                     .Where(v => v.FechaVisita >= hoyInicio && v.FechaVisita < hoyFin)
-                    .Sum(v => v.Puntuacion) ?? 0
+                    .Sum(v => v.Puntuacion)
             })
             .Where(x => x.PuntosDelDia > 0)
             .OrderByDescending(x => x.PuntosDelDia)

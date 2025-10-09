@@ -51,9 +51,8 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
     {
         Usuario? u = context.Set<Usuario>()
             .Include(u => u.Roles)
-            .Include(u => u.Tickets)
-            .ThenInclude(t => t.EventoTematico)
-            .ThenInclude(e => e!.Atracciones)
+            .Include(u => u.Tickets).ThenInclude(t => t.EventoTematico).ThenInclude(e => e!.Atracciones)
+            .Include(u => u.Visitas)
             .FirstOrDefault(u => u.Nfc == id);
 
         if(u is null)
@@ -68,9 +67,8 @@ public class RepoUsuario(ContextoSQL context) : IRepoUsuario
     {
         return context.Set<Usuario>()
             .Include(u => u.Roles)
-            .Include(u => u.Tickets)
-            .ThenInclude(t => t.EventoTematico)
-            .ThenInclude(e => e!.Atracciones)
+            .Include(u => u.Tickets).ThenInclude(t => t.EventoTematico).ThenInclude(e => e!.Atracciones)
+            .Include(u => u.Visitas)
             .ToList();
     }
 

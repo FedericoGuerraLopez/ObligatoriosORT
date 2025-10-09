@@ -263,8 +263,7 @@ namespace DataAccess.Migrations
                         name: "FK_Visitas_Roles_RolVisitanteId",
                         column: x => x.RolVisitanteId,
                         principalTable: "Roles",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_Visitas_Usuarios_UsuarioId",
                         column: x => x.UsuarioId,

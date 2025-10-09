@@ -71,6 +71,9 @@ public class VisitaServicio(
         };
         visita.Puntuacion = puntosGanados;
 
+        usuario.Visitas ??= [];
+        usuario.Visitas.Add(visita);
+
         return repo.Crear(visita);
     }
 

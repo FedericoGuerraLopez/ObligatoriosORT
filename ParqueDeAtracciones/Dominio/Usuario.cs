@@ -6,6 +6,7 @@ public class Usuario
     private string? _contrasena;
     private string? _correo;
     private string? _nombre;
+    public List<Visita> Visitas { get; set; }
 
     public Usuario(string nombre, string apellido, string? correo, string? contrasena)
     {
@@ -16,6 +17,7 @@ public class Usuario
         Contrasena = contrasena;
         Roles = [];
         Tickets = [];
+        Visitas = [];
     }
 
     public Usuario()
@@ -27,6 +29,7 @@ public class Usuario
         Contrasena = "Botazo!66";
         Roles = [];
         Tickets = [];
+        Visitas = [];
     }
 
     public Guid Nfc { get; set; }

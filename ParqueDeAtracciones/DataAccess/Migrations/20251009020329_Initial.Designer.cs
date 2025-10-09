@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DataAccess.Migrations
 {
     [DbContext(typeof(ContextoSQL))]
-    [Migration("20251008070441_Initial")]
+    [Migration("20251009020329_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -422,11 +422,10 @@ namespace DataAccess.Migrations
 
                     b.HasOne("Dominio.RolVisitante", null)
                         .WithMany("Visita")
-                        .HasForeignKey("RolVisitanteId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .HasForeignKey("RolVisitanteId");
 
                     b.HasOne("Dominio.Usuario", null)
-                        .WithMany()
+                        .WithMany("Visitas")
                         .HasForeignKey("UsuarioId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -480,6 +479,8 @@ namespace DataAccess.Migrations
             modelBuilder.Entity("Dominio.Usuario", b =>
                 {
                     b.Navigation("Tickets");
+
+                    b.Navigation("Visitas");
                 });
 
             modelBuilder.Entity("Dominio.RolVisitante", b =>
