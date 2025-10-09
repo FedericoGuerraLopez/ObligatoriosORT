@@ -214,4 +214,18 @@ public class RepoAtraccionTest
         var resultado = _repoAtraccion!.ExisteAtraccion(idInexistente);
         Assert.IsFalse(resultado);
     }
+
+    [TestMethod]
+    public void GuardarCambios_CuandoHayCambiosTrackeados_EntoncesPersiste()
+    {
+        _repoAtraccion!.AgregarAtraccion(_atraccion!);
+        var id = _atraccion!.Id;
+        var tracked = _contexto!.Set<Atraccion>().First(a => a.Id == id);
+        tracked.Nombre = "Nombre Editado Sin Repo";
+        tracked.AforoActual = _aforoActual + 3;
+        _repoAtraccion.GuardarCambios();
+        var reloaded = _repoAtraccion.ObtenerAtraccion(id);
+        Assert.AreEqual("Nombre Editado Sin Repo", reloaded.Nombre);
+        Assert.AreEqual(_aforoActual + 3, reloaded.AforoActual);
+    }
 }

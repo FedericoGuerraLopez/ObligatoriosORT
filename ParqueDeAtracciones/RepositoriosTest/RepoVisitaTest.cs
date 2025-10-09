@@ -234,4 +234,33 @@ public class RepoVisitaTest
         // Assert
         Assert.IsFalse(existe, "Sin visitas creadas no debe existir visita activa.");
     }
+
+    [TestMethod]
+    public void Actualizar_CuandoSeModificaLaVisita_EntoncesPersisteLosCambios()
+    {
+        var id = _repoVisita!.Crear(_visita1!);
+
+        _visita1!.Puntuacion = 50;
+        _visita1.Salio = true;
+
+        _repoVisita.Actualizar(_visita1);
+
+        var actualizada = _repoVisita.ObtenerPorId(id);
+        Assert.AreEqual(50, actualizada.Puntuacion);
+        Assert.IsTrue(actualizada.Salio);
+    }
+
+    [TestMethod]
+    public void ExisteVisitaActiva_CuandoLaUnicaVisitaTieneSalida_EntoncesRetornaFalse()
+    {
+        _visita1!.Salio = false;
+        _repoVisita!.Crear(_visita1);
+
+        _visita1.Salio = true;
+        _repoVisita.Actualizar(_visita1);
+
+        var existe = _repoVisita.ExisteVisitaActiva(_visita1.UsuarioId, _visita1.AtraccionId);
+
+        Assert.IsFalse(existe);
+    }
 }
