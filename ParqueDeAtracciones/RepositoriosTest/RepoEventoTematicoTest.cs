@@ -159,4 +159,58 @@ public class RepoEventoTematicoTest
         var result = _repoEvento!.NombreEnUso(_nombreEvento1!);
         Assert.IsTrue(result);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void DecrementarAforoEvento_CuandoNoExiste_LanzaExcepcion()
+    {
+        _repoEvento!.DecrementarAforoEvento(Guid.NewGuid());
+    }
+
+    [TestMethod]
+    public void NombreEnUso_CuandoNombreEsNull_RetornaFalse()
+    {
+        var result = _repoEvento!.NombreEnUso(null);
+        Assert.IsFalse(result);
+    }
+
+    [TestMethod]
+    public void NombreEnUso_CuandoNombreEsBlanco_RetornaFalse()
+    {
+        var result = _repoEvento!.NombreEnUso("   ");
+        Assert.IsFalse(result);
+    }
+
+    [TestMethod]
+    public void ObtenerEventoTematico_CuandoExiste_IncluyeAtracciones()
+    {
+        var repo = _repoEvento!;
+        var ev = new EventoTematico("Con Atracciones", DateTime.UtcNow, 50, 1000)
+        {
+            Atracciones =
+            [
+                new Atraccion("A1", "Simulador", 5, 0, 10, "Desc", 0),
+                new Atraccion("A2", "Simulador", 8, 0, 12, "Desc", 0)
+            ]
+        };
+        repo.AgregarEventoTematico(ev);
+
+        var obtenido = repo.ObtenerEventoTematico(ev.Id);
+
+        Assert.IsNotNull(obtenido);
+        Assert.IsNotNull(obtenido.Atracciones);
+        Assert.AreEqual(2, obtenido.Atracciones.Count);
+    }
+
+    [TestMethod]
+    public void DecrementarAforoEvento_CuandoExiste_DecrementaAforo()
+    {
+        var ev = new EventoTematico("Evento Aforo", DateTime.UtcNow, 5, 10);
+        _repoEvento!.AgregarEventoTematico(ev);
+
+        _repoEvento.DecrementarAforoEvento(ev.Id);
+
+        var recargado = _repoEvento.ObtenerEventoTematico(ev.Id);
+        Assert.AreEqual(4, recargado.Aforo);
+    }
 }

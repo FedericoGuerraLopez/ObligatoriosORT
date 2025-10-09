@@ -81,6 +81,8 @@ public class RepoEventoTematico(ContextoSQL contexto) : IRepoEventoTematico
             throw new KeyNotFoundException($"No se encontró el evento con ID {eventoId}");
         }
 
+        evento.Aforo = evento.Aforo - 1;
+
         contexto.SaveChanges();
     }
 }

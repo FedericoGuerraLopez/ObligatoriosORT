@@ -83,4 +83,12 @@ public class RepoTicketTest
         var resultado = _repoTicket?.ExisteTicket(_ticket!.Id);
         Assert.IsFalse(resultado);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(Microsoft.EntityFrameworkCore.DbUpdateException))]
+    public void CrearTicket_CuandoYaExisteMismoId_EntoncesLanzaDbUpdateException()
+    {
+        _repoTicket!.CrearTicket(_ticket!);
+        _repoTicket!.CrearTicket(_ticket!);
+    }
 }

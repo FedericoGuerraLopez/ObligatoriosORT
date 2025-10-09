@@ -20,9 +20,18 @@ public class VisitaController(IVisitaServicio servicio) : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
+    [FiltroAutenticacion]
     public IActionResult ObtenerVisita(Guid id)
     {
         var visita = new VisitaResponse(servicio.ObtenerVisita(id));
         return Ok(visita);
+    }
+
+    [HttpPatch("{id:guid}/salida")]
+    [FiltroAutorizacion(typeof(RolOperadorDeAtracciones))]
+    public IActionResult MarcarSalida([FromRoute] Guid id)
+    {
+        servicio.MarcarSalida(id);
+        return NoContent();
     }
 }

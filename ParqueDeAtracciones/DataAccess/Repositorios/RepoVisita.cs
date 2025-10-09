@@ -38,4 +38,19 @@ public class RepoVisita(ContextoSQL ctx) : IRepoVisita
             .Where(v => v.FechaVisita >= desde && v.FechaVisita <= hasta)
             .ToList();
     }
+
+    public void Actualizar(Visita visita)
+    {
+        ArgumentNullException.ThrowIfNull(visita);
+        ctx.Visitas.Update(visita);
+        ctx.SaveChanges();
+    }
+
+    public bool ExisteVisitaActiva(Guid usuarioId, Guid atraccionId)
+    {
+        return ctx.Set<Visita>()
+            .Any(v => v.UsuarioId == usuarioId
+                      && v.AtraccionId == atraccionId
+                      && !v.Salio);
+    }
 }

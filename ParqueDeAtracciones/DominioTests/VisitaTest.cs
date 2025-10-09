@@ -139,4 +139,21 @@ public class VisitaTest
 
         Assert.AreEqual(puntuacion, visita.Puntuacion);
     }
+
+    [TestMethod]
+    public void MarcarSalida_CuandoNoFueMarcadaAntes_EntoncesCambiaSalioATrue()
+    {
+        var visita = new Visita();
+        visita.MarcarSalida();
+        Assert.IsTrue(visita.Salio, "La propiedad Salio debe quedar en true luego de marcar salida.");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void MarcarSalida_CuandoYaFueMarcadaAntes_EntoncesLanzaInvalidOperationException()
+    {
+        var visita = new Visita();
+        visita.MarcarSalida();
+        visita.MarcarSalida();
+    }
 }

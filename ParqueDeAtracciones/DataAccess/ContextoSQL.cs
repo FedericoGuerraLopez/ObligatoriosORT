@@ -26,9 +26,6 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 
     private void ConfigSchema(ModelBuilder modelBuilder)
     {
-        // ========================
-        // ATRACCION
-        // ========================
         modelBuilder.Entity<Atraccion>(entity =>
         {
             entity.HasKey(e => e.Id);
@@ -122,7 +119,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
                 .IsRequired();
         });
 
-        // Configuración específica para PuntuacionPorCombo (si la usas)
+        // Configuración específica para PuntuacionPorCombo
         modelBuilder.Entity<PuntuacionPorCombo>(b =>
         {
             b.Property(e => e.PuntosBonificacion)
@@ -159,12 +156,8 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             entity.Property(r => r.FechaNacimiento).IsRequired();
             entity.Property(r => r.NivelMembresia).HasMaxLength(20).IsRequired();
 
-            // RolVisitante -> Visita (uno a muchos)
-            entity.HasMany(r => r.Visita)
-                .WithOne()
-                .HasForeignKey("RolVisitanteId")
-                .OnDelete(DeleteBehavior.Cascade)
-                .IsRequired(false);
+            // **IMPORTANTE**: Ya NO mapeamos RolVisitante -> Visita.
+            // Se eliminó el HasMany(r => r.Visita) y cualquier FK "RolVisitanteId".
         });
 
         // ========================
@@ -227,6 +220,12 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
                 .WithOne()
                 .HasForeignKey("UsuarioId")
                 .OnDelete(DeleteBehavior.Cascade);
+
+            // Usuario -> Visitas (uno a muchos)  **NUEVO**
+            entity.HasMany(u => u.Visitas)
+                .WithOne()
+                .HasForeignKey(v => v.UsuarioId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
 
         // ========================
@@ -241,15 +240,20 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             e.Property(v => v.AtraccionId).IsRequired();
             e.Property(v => v.FechaVisita).IsRequired();
             e.Property(v => v.Puntuacion).IsRequired();
+            e.Property(v => v.Salio)
+                .IsRequired()
+                .HasDefaultValue(false);
 
             e.HasIndex(v => new { v.UsuarioId, v.FechaVisita });
             e.HasIndex(v => v.AtraccionId);
 
+            // Visita -> Usuario (muchos a uno) apuntando a la colección Usuario.Visitas
             e.HasOne<Usuario>()
-                .WithMany()
+                .WithMany(u => u.Visitas)
                 .HasForeignKey(v => v.UsuarioId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            // Visita -> Atraccion (muchos a uno)
             e.HasOne<Atraccion>()
                 .WithMany()
                 .HasForeignKey(v => v.AtraccionId)

@@ -198,4 +198,69 @@ public class RepoVisitaTest
         Assert.AreEqual(1, result.Count, "Debe incluir la visita que cae exactamente en los límites del rango.");
         Assert.AreEqual(fechaExacta, result.First().FechaVisita);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void Actualizar_CuandoVisitaEsNull_EntoncesLanzaArgumentNullException()
+    {
+        // Act
+        _repoVisita!.Actualizar(null!);
+    }
+
+    [TestMethod]
+    public void ExisteVisitaActiva_CuandoHayVisitaSinSalida_EntoncesRetornaTrue()
+    {
+        // Arrange: visita activa (Salio = false por defecto)
+        _visita1!.Salio = false;
+        _repoVisita!.Crear(_visita1);
+
+        // Act
+        var existe = _repoVisita.ExisteVisitaActiva(_visita1.UsuarioId, _visita1.AtraccionId);
+
+        // Assert
+        Assert.IsTrue(existe, "Debe indicar que existe una visita activa para ese usuario/atracción.");
+    }
+
+    [TestMethod]
+    public void ExisteVisitaActiva_CuandoNoHayVisitas_EntoncesRetornaFalse()
+    {
+        // Arrange: no inserto nada para ese par usuario/atracción
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+
+        // Act
+        var existe = _repoVisita!.ExisteVisitaActiva(usuarioId, atraccionId);
+
+        // Assert
+        Assert.IsFalse(existe, "Sin visitas creadas no debe existir visita activa.");
+    }
+
+    [TestMethod]
+    public void Actualizar_CuandoSeModificaLaVisita_EntoncesPersisteLosCambios()
+    {
+        var id = _repoVisita!.Crear(_visita1!);
+
+        _visita1!.Puntuacion = 50;
+        _visita1.Salio = true;
+
+        _repoVisita.Actualizar(_visita1);
+
+        var actualizada = _repoVisita.ObtenerPorId(id);
+        Assert.AreEqual(50, actualizada.Puntuacion);
+        Assert.IsTrue(actualizada.Salio);
+    }
+
+    [TestMethod]
+    public void ExisteVisitaActiva_CuandoLaUnicaVisitaTieneSalida_EntoncesRetornaFalse()
+    {
+        _visita1!.Salio = false;
+        _repoVisita!.Crear(_visita1);
+
+        _visita1.Salio = true;
+        _repoVisita.Actualizar(_visita1);
+
+        var existe = _repoVisita.ExisteVisitaActiva(_visita1.UsuarioId, _visita1.AtraccionId);
+
+        Assert.IsFalse(existe);
+    }
 }

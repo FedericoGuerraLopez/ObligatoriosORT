@@ -356,13 +356,11 @@ public class UsuarioServicioTest
         for(var i = 0; i < 15; i++)
         {
             var visitante = new RolVisitante(hoy.AddYears(-20), "VIP");
-            visitante.Visita =
-            [
-                new() { FechaVisita = hoy.AddHours(1), Puntuacion = (i + 1) * 10 }
-            ];
 
             var usuario = new Usuario($"Usuario{i}", "Test", $"user{i}@test.com", "Pass123!");
             usuario.AgregarRol(visitante);
+            usuario.Visitas = [new Visita { FechaVisita = hoy.AddHours(1), Puntuacion = (i + 1) * 10 }];
+
             usuarios.Add(usuario);
         }
 
@@ -372,11 +370,17 @@ public class UsuarioServicioTest
 
         Assert.AreEqual(10, resultado.Count);
 
-        var primerVisitante = resultado[0].Roles.OfType<RolVisitante>().First();
-        Assert.AreEqual(150, primerVisitante.Visita!.Sum(v => v.Puntuacion));
+        var primerUsuario = resultado[0];
+        var puntosPrimero = primerUsuario.Visitas
+            .Where(v => v.FechaVisita >= hoy.Date && v.FechaVisita < hoy.Date.AddDays(1))
+            .Sum(v => v.Puntuacion);
+        Assert.AreEqual(150, puntosPrimero);
 
-        var ultimoVisitante = resultado[9].Roles.OfType<RolVisitante>().First();
-        Assert.AreEqual(60, ultimoVisitante.Visita!.Sum(v => v.Puntuacion));
+        var ultimoUsuario = resultado[9];
+        var puntosUltimo = ultimoUsuario.Visitas
+            .Where(v => v.FechaVisita >= hoy.Date && v.FechaVisita < hoy.Date.AddDays(1))
+            .Sum(v => v.Puntuacion);
+        Assert.AreEqual(60, puntosUltimo);
     }
 
     [TestMethod]
@@ -386,15 +390,16 @@ public class UsuarioServicioTest
         _fechaHoraMock.Setup(f => f.ObtenerAhora()).Returns(hoy);
 
         var visitante = new RolVisitante(hoy.AddYears(-20), "VIP");
-        visitante.Visita =
-        [
-            new() { FechaVisita = hoy.AddHours(1), Puntuacion = 50 },
-            new() { FechaVisita = hoy.AddHours(2), Puntuacion = 75 },
-            new() { FechaVisita = hoy.AddHours(3), Puntuacion = 25 }
-        ];
 
         var usuario = new Usuario("Juan", "Perez", "juan@test.com", "Pass123!");
         usuario.AgregarRol(visitante);
+
+        usuario.Visitas =
+        [
+            new Visita { FechaVisita = hoy.AddHours(1), Puntuacion = 50 },
+            new Visita { FechaVisita = hoy.AddHours(2), Puntuacion = 75 },
+            new Visita { FechaVisita = hoy.AddHours(3), Puntuacion = 25 }
+        ];
 
         _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns([usuario]);
 
@@ -402,10 +407,10 @@ public class UsuarioServicioTest
 
         Assert.AreEqual(1, resultado.Count);
 
-        var visitanteResultado = resultado[0].Roles.OfType<RolVisitante>().First();
-        var puntosDelDia = visitanteResultado.Visita!
+        var puntosDelDia = resultado[0].Visitas
             .Where(v => v.FechaVisita >= hoy.Date && v.FechaVisita < hoy.Date.AddDays(1))
             .Sum(v => v.Puntuacion);
+
         Assert.AreEqual(150, puntosDelDia);
     }
 }

@@ -28,6 +28,7 @@ public class EventosTematicosController(IEventosTematicosServicio eventosTematic
     }
 
     [HttpGet("{idEvento}")]
+    [FiltroAutenticacion]
     public IActionResult ObtenerEventoTematico(Guid idEvento)
     {
         var response = new EventosTematicosResponse(eventosTematicosServicio.ObtenerEventoTematico(idEvento));
@@ -35,6 +36,7 @@ public class EventosTematicosController(IEventosTematicosServicio eventosTematic
     }
 
     [HttpGet]
+    [FiltroAutenticacion]
     public IActionResult ObtenerTodosLosEventosTematicos()
     {
         List<EventosTematicosResponse> response = eventosTematicosServicio.ObtenerTodosLosEventosTematicos()
