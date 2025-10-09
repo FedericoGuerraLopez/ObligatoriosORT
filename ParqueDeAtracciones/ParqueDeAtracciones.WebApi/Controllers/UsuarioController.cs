@@ -12,6 +12,7 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio visitaServicio) : ControllerBase
 {
     [HttpPost]
+    [FiltroAutorizacion(typeof(RolAdministrador), typeof(RolVisitante))]
     public IActionResult CrearUsuario([FromBody] UsuarioRequest usuario)
     {
         Guid id = usuarioServicio.CrearUsuario(usuario.ToEntity(), usuario.TicketsIds);
