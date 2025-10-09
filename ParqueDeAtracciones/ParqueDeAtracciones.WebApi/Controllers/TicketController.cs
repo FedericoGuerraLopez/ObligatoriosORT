@@ -22,6 +22,7 @@ public class TicketController(ITicketServicio ticketServicio) : ControllerBase
     }
 
     [HttpGet("{qrTicket}")]
+    [FiltroAutenticacion]
     public IActionResult ObtenerTicket([FromRoute] Guid qrTicket)
     {
         var ticketResponse = new TicketResponse(ticketServicio.ObtenerTicketPorQr(qrTicket));

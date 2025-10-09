@@ -13,6 +13,7 @@ public class EstrategiaPuntuacionController(
     IUsuarioServicio usuarioServicio) : Controller
 {
     [HttpGet("activa")]
+    [FiltroAutenticacion]
     public IActionResult ObtenerEstrategiaActiva()
     {
         EstrategiaPuntuacion estrategia = puntuacionServicio.ObtenerEstrategiaActiva();

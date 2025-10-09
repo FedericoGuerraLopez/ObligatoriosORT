@@ -20,6 +20,7 @@ public class VisitaController(IVisitaServicio servicio) : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
+    [FiltroAutenticacion]
     public IActionResult ObtenerVisita(Guid id)
     {
         var visita = new VisitaResponse(servicio.ObtenerVisita(id));

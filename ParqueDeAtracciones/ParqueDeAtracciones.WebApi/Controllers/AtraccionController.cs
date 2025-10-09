@@ -28,6 +28,7 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
     }
 
     [HttpGet("{idAtraccion}")]
+    [FiltroAutenticacion]
     public IActionResult ObtenerAtraccion(Guid idAtraccion)
     {
         var response = new AtraccionResponse(atraccionServicio.ObtenerAtraccion(idAtraccion));
@@ -35,6 +36,7 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
     }
 
     [HttpGet]
+    [FiltroAutenticacion]
     public IActionResult ObtenerAtracciones()
     {
         List<AtraccionResponse> response = atraccionServicio.ObtenerAtracciones()

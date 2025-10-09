@@ -28,6 +28,7 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
     }
 
     [HttpGet("{idUsuario}")]
+    [FiltroAutenticacion]
     public IActionResult ObtenerUsuario([FromRoute] Guid idUsuario)
     {
         var usuarioResponse = new UsuarioResponse(usuarioServicio.ObtenerUsuarioPorID(idUsuario));
@@ -36,6 +37,7 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
     }
 
     [HttpGet]
+    [FiltroAutenticacion]
     public IActionResult ObtenerUsuarios()
     {
         List<UsuarioResponse> usuarios = usuarioServicio.ObtenerUsuarios()
@@ -45,6 +47,7 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
     }
 
     [HttpGet("{idUsuario}/visitas")]
+    [FiltroAutenticacion]
     public IActionResult ObtenerVisitasDeUsuario([FromRoute] Guid idUsuario)
     {
         List<VisitaResponse> visitas = visitaServicio.ObtenerVisitasPorUsuario(idUsuario)
