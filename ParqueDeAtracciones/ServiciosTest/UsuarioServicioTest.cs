@@ -445,8 +445,8 @@ public class UsuarioServicioTest
             "García",
             "ana@example.com",
             "ClaveFuerte1!",
-            new List<Modelos.Request.RolRequest> { new("RolVisitante", new DateTime(2000, 5, 10), "VIP") },
-            new List<Guid> { Guid.NewGuid() });
+            [new RolRequest("RolVisitante", new DateTime(2000, 5, 10), "VIP")],
+            [Guid.NewGuid()]);
 
         var idEsperado = Guid.NewGuid();
 
