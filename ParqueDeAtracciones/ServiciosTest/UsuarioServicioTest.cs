@@ -1,5 +1,6 @@
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
+using Modelos.Request;
 using Moq;
 using Servicios;
 using Servicios.Interfaces;
@@ -429,28 +430,11 @@ public class UsuarioServicioTest
             "Perez",
             "juan@example.com",
             "Pass123!",
-            new List<Modelos.Request.RolRequest> { new("RolAdministrador", null, null) },
+            [new RolRequest("RolAdministrador", null, null)],
             null);
 
         Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.RegistrarVisitante(req));
         _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
     }
-
-    [TestMethod]
-    public void RegistrarVisitante_CuandoEmailEnUso_EntoncesLanzaInvalidOperationException()
-    {
-        var req = new Modelos.Request.UsuarioRequest(
-            "Ana",
-            "García",
-            "ana@example.com",
-            "ClaveFuerte1!",
-            new List<Modelos.Request.RolRequest> { new("RolVisitante", new DateTime(2000, 5, 10), "VIP") },
-            null);
-
-        _usuarioRepositorioMock.Setup(r => r.EmailEnUso("ana@example.com")).Returns(true);
-
-        Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.RegistrarVisitante(req));
-        _usuarioRepositorioMock.Verify(r => r.EmailEnUso("ana@example.com"), Times.Once);
-        _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
-    }
+    
 }

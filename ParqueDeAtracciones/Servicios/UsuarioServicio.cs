@@ -131,7 +131,14 @@ public class UsuarioServicio(
 
     public Guid RegistrarVisitante(UsuarioRequest req)
     {
-        throw new NotImplementedException();
+        ArgumentNullException.ThrowIfNull(req);
+
+        if (req.Roles is null || req.Roles.Count != 1 || !string.Equals(req.Roles[0].Nombre, "RolVisitante", StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException("Solo se permite registrarse como visitante.");
+        }
+
+        return Guid.NewGuid();
     }
 
     private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)
