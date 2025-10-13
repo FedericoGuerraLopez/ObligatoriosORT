@@ -63,7 +63,7 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
         return Ok(response);
     }
 
-    [HttpPost("public/visitantes")]
+    [HttpPost("autoregistro")]
     public IActionResult RegistrarVisitante([FromBody] UsuarioRequest req)
     {
         var id = usuarioServicio.RegistrarVisitante(req);
