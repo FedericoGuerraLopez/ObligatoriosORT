@@ -436,5 +436,28 @@ public class UsuarioServicioTest
         Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.RegistrarVisitante(req));
         _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
     }
-    
+
+    [TestMethod]
+    public void RegistrarVisitante_ConRolVisitante_EntoncesCreaUsuarioYDevuelveId()
+    {
+        var req = new Modelos.Request.UsuarioRequest(
+            "Ana",
+            "García",
+            "ana@example.com",
+            "ClaveFuerte1!",
+            new List<Modelos.Request.RolRequest> { new("RolVisitante", new DateTime(2000, 5, 10), "VIP") },
+            new List<Guid> { Guid.NewGuid() });
+
+        var idEsperado = Guid.NewGuid();
+
+        _usuarioRepositorioMock.Setup(r => r.EmailEnUso("ana@example.com")).Returns(false);
+        _usuarioRepositorioMock.Setup(r => r.CrearUsuario(It.IsAny<Usuario>())).Returns(idEsperado);
+
+        var id = _usuarioServicio.RegistrarVisitante(req);
+
+        Assert.AreEqual(idEsperado, id);
+        _usuarioRepositorioMock.Verify(r => r.EmailEnUso("ana@example.com"), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Once);
+        _ticketServicioMock.Verify(s => s.ObtenerTicketPorQr(It.IsAny<Guid>()), Times.Never);
+    }
 }
