@@ -1,4 +1,5 @@
 using Dominio;
+using Modelos.Request;
 
 namespace Servicios.Interfaces;
 
@@ -11,4 +12,5 @@ public interface IUsuarioServicio
 
     public bool TieneTicketValidoParaAtraccion(Guid usuarioId, Guid atraccionId);
     List<Usuario> ObtenerTop10VisitantesDelDia();
+    public Guid RegistrarVisitante(UsuarioRequest req);
 }

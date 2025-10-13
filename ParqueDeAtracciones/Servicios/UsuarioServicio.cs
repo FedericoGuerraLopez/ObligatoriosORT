@@ -1,5 +1,6 @@
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
+using Modelos.Request;
 using Servicios.Interfaces;
 
 namespace Servicios;
@@ -126,6 +127,11 @@ public class UsuarioServicio(
             .ToList();
 
         return visitantesConPuntosDelDia;
+    }
+
+    public Guid RegistrarVisitante(UsuarioRequest req)
+    {
+        throw new NotImplementedException();
     }
 
     private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)

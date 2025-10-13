@@ -105,34 +105,18 @@ public class UsuarioControllerTest
     }
 
     [TestMethod]
-    public void RegistrarVisitante_ConUsuarioRequestVisitante_LlamaCrearUsuarioYRetornaCreated()
+    public void RegistrarVisitante_ConUsuarioRequestVisitante_LlamaRegistrarVisitanteYRetornaCreatedSinBody()
     {
-        var rolVisitante = new RolRequest("RolVisitante", new DateTime(2000, 5, 10), "VIP");
-        var req = new UsuarioRequest(
-            "Ana",
-            "García",
-            "ana@example.com",
-            "ClaveFuerte1!",
-            new List<RolRequest> { rolVisitante },
-            null
-        );
-
-        var idEsperado = Guid.NewGuid();
+        var idUsuarioRetorno = Guid.NewGuid();
 
         _usuarioServicioMock
-            .Setup(s => s.CrearUsuario(
-                It.Is<Usuario>(u => u.Nombre == "Ana"
-                                    && u.Apellido == "García"
-                                    && u.Correo == "ana@example.com"
-                                    && u.Roles.Count == 1
-                                    && u.Roles.First() is RolVisitante),
-                It.IsAny<List<Guid>?>()))
-            .Returns(idEsperado);
+            .Setup(metodoInterfaz => metodoInterfaz.RegistrarVisitante(It.IsAny<UsuarioRequest>()))
+            .Returns(idUsuarioRetorno);
 
-        IActionResult respuesta = _controllerUsuario.RegistrarVisitante(req);
+        IActionResult respuestaController = _controllerUsuario.RegistrarVisitante(_usuarioRequest);
 
-        _usuarioServicioMock.Verify(s => s.CrearUsuario(It.IsAny<Usuario>(), It.IsAny<List<Guid>?>()), Times.Once);
-        Assert.IsInstanceOfType(respuesta, typeof(CreatedResult));
-        Assert.AreEqual(idEsperado, ((CreatedResult)respuesta).Value);
+        _usuarioServicioMock.Verify(u => u.RegistrarVisitante(It.IsAny<UsuarioRequest>()), Times.Once);
+        Assert.IsInstanceOfType(respuestaController, typeof(CreatedResult));
+        Assert.AreEqual(idUsuarioRetorno, ((CreatedResult)respuestaController).Value);
     }
 }
