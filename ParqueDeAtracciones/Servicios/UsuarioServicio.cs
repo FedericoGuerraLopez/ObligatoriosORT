@@ -138,7 +138,8 @@ public class UsuarioServicio(
             throw new InvalidOperationException("Solo se permite registrarse como visitante.");
         }
 
-        return Guid.NewGuid();
+        var usuario = req.ToEntity();
+        return CrearUsuario(usuario, null);
     }
 
     private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)
