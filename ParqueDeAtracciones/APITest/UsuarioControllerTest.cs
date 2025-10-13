@@ -103,4 +103,36 @@ public class UsuarioControllerTest
         Assert.IsInstanceOfType(response, typeof(OkObjectResult));
         _usuarioServicioMock.Verify(s => s.ObtenerTop10VisitantesDelDia(), Times.Once);
     }
+
+    [TestMethod]
+    public void RegistrarVisitante_ConUsuarioRequestVisitante_LlamaCrearUsuarioYRetornaCreated()
+    {
+        var rolVisitante = new RolRequest("RolVisitante", new DateTime(2000, 5, 10), "VIP");
+        var req = new UsuarioRequest(
+            "Ana",
+            "García",
+            "ana@example.com",
+            "ClaveFuerte1!",
+            new List<RolRequest> { rolVisitante },
+            null
+        );
+
+        var idEsperado = Guid.NewGuid();
+
+        _usuarioServicioMock
+            .Setup(s => s.CrearUsuario(
+                It.Is<Usuario>(u => u.Nombre == "Ana"
+                                    && u.Apellido == "García"
+                                    && u.Correo == "ana@example.com"
+                                    && u.Roles.Count == 1
+                                    && u.Roles.First() is RolVisitante),
+                It.IsAny<List<Guid>?>()))
+            .Returns(idEsperado);
+
+        IActionResult respuesta = _controllerUsuario.RegistrarVisitante(req);
+
+        _usuarioServicioMock.Verify(s => s.CrearUsuario(It.IsAny<Usuario>(), It.IsAny<List<Guid>?>()), Times.Once);
+        Assert.IsInstanceOfType(respuesta, typeof(CreatedResult));
+        Assert.AreEqual(idEsperado, ((CreatedResult)respuesta).Value);
+    }
 }
