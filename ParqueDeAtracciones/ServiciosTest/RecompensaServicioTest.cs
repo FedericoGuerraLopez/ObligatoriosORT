@@ -45,7 +45,7 @@ public class RecompensaServicioTest
         };
 
         _usuario = new Usuario("Ana", "Pérez", "ana@parque.com", "Ana1234!");
-        _usuario.AgregarRol(new RolVisitante(new DateTime(2000,1,1), "VIP"));
+        _usuario.AgregarRol(new RolVisitante(new DateTime(2000, 1, 1), "VIP"));
     }
 
     [TestMethod]
@@ -61,5 +61,13 @@ public class RecompensaServicioTest
     {
         var r = new Recompensa { Nombre = string.Empty, CostoPuntos = 10, CantidadDisponible = 1, Descripcion = "x" };
         _svc.CrearRecompensa(r);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void CrearRecompensa_CuandoNombreEnUso_TiraArgumentException()
+    {
+        _recompensaRepo.Setup(r => r.NombreEnUso(_recompensa.Nombre)).Returns(true);
+        _svc.CrearRecompensa(_recompensa);
     }
 }
