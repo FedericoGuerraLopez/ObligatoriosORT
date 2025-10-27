@@ -17,7 +17,7 @@ public class PuntosControllerTest
     {
         _puntuacionMock = new Mock<IPuntuacionServicio>(MockBehavior.Strict);
         _controller = new PuntosController(_puntuacionMock.Object);
-        _historial = new List<PuntuacionHistorial> { new PuntuacionHistorial() };
+        _historial = [new PuntuacionHistorial()];
     }
 
     [TestMethod]
