@@ -29,6 +29,11 @@ public class RecompensaServicio : IRecompensaServicio
     public Guid CrearRecompensa(Recompensa r)
     {
         ArgumentNullException.ThrowIfNull(r);
+        if (string.IsNullOrEmpty(r.Nombre))
+        {
+            throw new ArgumentException("El nombre no puede ser vacío");
+        }
+
         return Guid.Empty;
     }
 
