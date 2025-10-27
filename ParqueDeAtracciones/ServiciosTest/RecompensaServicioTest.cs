@@ -1,0 +1,58 @@
+using DataAccess.Repositorios.Interfaces;
+using Dominio;
+using Moq;
+using Servicios;
+using Servicios.Interfaces;
+
+namespace ServiciosTest;
+
+public class RecompensaServicioTest
+{
+    private static Mock<IRepoRecompensa> _recompensaRepo = null!;
+    private static Mock<IRepoCanje> _canjeRepo = null!;
+    private static Mock<IRepoUsuario> _usuarioRepo = null!;
+    private static Mock<IPuntuacionServicio> _puntosSrv = null!;
+    private static Mock<IFechaHoraServicio> _reloj = null!;
+
+    private RecompensaServicio _svc = null!;
+    private Recompensa _recompensa = null!;
+    private Usuario _usuario = null!;
+
+    [TestInitialize]
+    public void OnInitialized()
+    {
+        _recompensaRepo = new Mock<IRepoRecompensa>(MockBehavior.Strict);
+        _canjeRepo = new Mock<IRepoCanje>(MockBehavior.Strict);
+        _usuarioRepo = new Mock<IRepoUsuario>(MockBehavior.Strict);
+        _puntosSrv = new Mock<IPuntuacionServicio>(MockBehavior.Strict);
+        _reloj = new Mock<IFechaHoraServicio>(MockBehavior.Strict);
+
+        _svc = new RecompensaServicio(
+            _recompensaRepo.Object,
+            _canjeRepo.Object,
+            _usuarioRepo.Object,
+            _puntosSrv.Object,
+            _reloj.Object
+        );
+
+        _recompensa = new Recompensa
+        {
+            Id = Guid.NewGuid(),
+            Nombre = "FastPass",
+            Descripcion = "Fila rápida",
+            CostoPuntos = 100,
+            CantidadDisponible = 3,
+            NivelMembresiaRequerido = "Estandar"
+        };
+
+        _usuario = new Usuario("Ana", "Pérez", "ana@parque.com", "Ana1234!");
+        _usuario.AgregarRol(new RolVisitante(new DateTime(2000,1,1), "Estandar"));
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void CrearRecompensa_CuandoEsNull_TiraArgumentNullException()
+    {
+        _svc.CrearRecompensa(null!);
+    }
+}
