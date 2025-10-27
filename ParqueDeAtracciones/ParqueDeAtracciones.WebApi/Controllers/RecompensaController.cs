@@ -19,4 +19,12 @@ public class RecompensaController(IRecompensaServicio recompensaServicio) : Cont
         Guid id = _recompensaServicio.CrearRecompensa(req.ToEntity());
         return Created(string.Empty, value: null);
     }
+
+    [HttpPost("{idRecompensa:guid}/canjes")]
+    [FiltroAutenticacion]
+    public IActionResult CanjearRecompensa(Guid idRecompensa, [FromBody] CanjeRequest req)
+    {
+        Guid canjeId = _recompensaServicio.CanjearRecompensa(req.UsuarioId, idRecompensa);
+        return Created(string.Empty, value: null);
+    }
 }
