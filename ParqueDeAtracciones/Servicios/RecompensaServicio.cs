@@ -45,6 +45,12 @@ public class RecompensaServicio : IRecompensaServicio
     public Guid CanjearRecompensa(Guid usuarioId, Guid recompensaId)
     {
         Usuario usuario = _usuarioServicio.ObtenerUsuarioPorID(usuarioId);
+        Recompensa? recompensa = _recompensaRepo.ObtenerRecompensa(recompensaId);
+        if (recompensa is null)
+        {
+            throw new KeyNotFoundException();
+        }
+
         return Guid.Empty;
     }
 }
