@@ -54,4 +54,12 @@ public class RecompensaServicioTest
     {
         _svc.CrearRecompensa(null!);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void CrearRecompensa_CuandoNombreVacio_TiraArgumentException()
+    {
+        var r = new Recompensa { Nombre = string.Empty, CostoPuntos = 10, CantidadDisponible = 1, Descripcion = "x" };
+        _svc.CrearRecompensa(r);
+    }
 }
