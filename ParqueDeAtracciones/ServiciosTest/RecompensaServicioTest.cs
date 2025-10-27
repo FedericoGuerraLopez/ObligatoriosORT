@@ -107,4 +107,17 @@ public class RecompensaServicioTest
 
         _svc.CanjearRecompensa(usuarioId, _recompensa.Id);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void CanjearRecompensa_SinStock_TiraInvalidOperation()
+    {
+        var usuarioId = Guid.NewGuid();
+        _recompensa.CantidadDisponible = 0;
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(usuarioId)).Returns(_usuario);
+        _recompensaRepo.Setup(r => r.ObtenerRecompensa(_recompensa.Id)).Returns(_recompensa);
+
+        _svc.CanjearRecompensa(usuarioId, _recompensa.Id);
+    }
 }
