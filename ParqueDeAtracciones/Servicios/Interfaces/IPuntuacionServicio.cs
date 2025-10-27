@@ -9,4 +9,6 @@ public interface IPuntuacionServicio
     public int OtorgarPuntos(Atraccion atraccion, Usuario usuario);
 
     public int ObtenerSaldo(Guid idUsuario);
+
+    public List<PuntuacionHistorial> ObtenerHistorial(Guid usuarioId, DateTime? desde, DateTime? hasta);
 }

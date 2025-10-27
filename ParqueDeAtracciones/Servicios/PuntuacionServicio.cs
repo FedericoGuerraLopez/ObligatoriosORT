@@ -38,4 +38,9 @@ public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion) : IPuntuacionSer
     {
         throw new NotImplementedException();
     }
+
+    public List<PuntuacionHistorial> ObtenerHistorial(Guid usuarioId, DateTime? desde, DateTime? hasta)
+    {
+        throw new NotImplementedException();
+    }
 }
