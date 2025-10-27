@@ -87,12 +87,23 @@ public class RecompensaServicioTest
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))] // tu servicio de usuario lanza InvalidOperation
+    [ExpectedException(typeof(InvalidOperationException))]
     public void CanjearRecompensa_UsuarioInexistente_TiraInvalidOperation()
     {
         var usuarioId = Guid.NewGuid();
         _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(usuarioId))
             .Throws(new InvalidOperationException("El usuario con ID no existe"));
+
+        _svc.CanjearRecompensa(usuarioId, _recompensa.Id);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void CanjearRecompensa_RecompensaInexistente_TiraKeyNotFound()
+    {
+        var usuarioId = Guid.NewGuid();
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(usuarioId)).Returns(_usuario);
+        _recompensaRepo.Setup(r => r.ObtenerRecompensa(_recompensa.Id)).Returns((Recompensa?)null);
 
         _svc.CanjearRecompensa(usuarioId, _recompensa.Id);
     }
