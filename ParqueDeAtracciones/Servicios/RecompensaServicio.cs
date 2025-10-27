@@ -44,6 +44,7 @@ public class RecompensaServicio : IRecompensaServicio
 
     public Guid CanjearRecompensa(Guid usuarioId, Guid recompensaId)
     {
-        throw new NotImplementedException();
+        Usuario usuario = _usuarioServicio.ObtenerUsuarioPorID(usuarioId);
+        return Guid.Empty;
     }
 }
