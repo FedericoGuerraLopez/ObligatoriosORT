@@ -39,7 +39,7 @@ public class RecompensaServicio : IRecompensaServicio
             throw new ArgumentException("El nombre ya está en uso");
         }
 
-        return Guid.Empty;
+        return _recompensaRepo.AgregarRecompensa(r);
     }
 
     public Guid CanjearRecompensa(Guid usuarioId, Guid recompensaId)
