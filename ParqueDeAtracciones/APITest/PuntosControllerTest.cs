@@ -36,4 +36,19 @@ public class PuntosControllerTest
         _puntuacionMock.Verify(s => s.ObtenerHistorial(usuarioId, desde, hasta), Times.Once);
         _puntuacionMock.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    public void ObtenerSaldo_LlamaCorrectamenteAlServicio_EntoncesRetornaOkConTotal()
+    {
+        var usuarioId = Guid.NewGuid();
+        _puntuacionMock.Setup(s => s.ObtenerSaldo(usuarioId)).Returns(120);
+
+        IActionResult? response = _controller.ObtenerSaldo(usuarioId);
+
+        var ok = response as OkObjectResult;
+        Assert.IsNotNull(ok);
+        Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
+        _puntuacionMock.Verify(s => s.ObtenerSaldo(usuarioId), Times.Once);
+        _puntuacionMock.VerifyNoOtherCalls();
+    }
 }
