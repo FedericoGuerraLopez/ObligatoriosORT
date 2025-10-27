@@ -48,3 +48,4 @@ public class RecompensaControllerTest
         Assert.IsInstanceOfType(response, typeof(CreatedResult));
         _recompensaMock.Verify(s => s.CrearRecompensa(It.IsAny<Recompensa>()), Times.Once);
     }
+}

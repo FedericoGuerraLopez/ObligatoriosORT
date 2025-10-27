@@ -2,5 +2,81 @@ namespace Dominio;
 
 public class Recompensa
 {
-    
+    private Guid? _id;
+    private string? _nombre;
+    private string? _descripcion;
+    private int _costoPuntos;
+    private int _cantidadDisponible;
+    private string? _nivelMembresiaRequerido;
+
+    public Recompensa()
+    {
+        Id = Guid.NewGuid();
+        Nombre = "Recompensa1";
+        Descripcion = "Descripcion1";
+        CostoPuntos = 10;
+        CantidadDisponible = 0;
+        NivelMembresiaRequerido = null; // sin requisito por defecto
+    }
+
+    public Recompensa(string? nombre, int costoPuntos, int cantidadDisponible, string? descripcion, string? nivelMembresiaRequerido)
+    {
+        Id = Guid.NewGuid();
+        Nombre = nombre;
+        Descripcion = descripcion;
+        CostoPuntos = costoPuntos;
+        CantidadDisponible = cantidadDisponible;
+        NivelMembresiaRequerido = nivelMembresiaRequerido;
+    }
+
+    public Guid Id
+    {
+        get => (Guid)_id!;
+        set => _id = value;
+    }
+
+    public string Nombre
+    {
+        get => _nombre!;
+        set
+        {
+            _nombre = value;
+        }
+    }
+
+    public string Descripcion
+    {
+        get => _descripcion!;
+        set
+        {
+            _descripcion = value;
+        }
+    }
+
+    public int CostoPuntos
+    {
+        get => _costoPuntos;
+        set
+        {
+            _costoPuntos = value;
+        }
+    }
+
+    public int CantidadDisponible
+    {
+        get => _cantidadDisponible;
+        set
+        {
+            _cantidadDisponible = value;
+        }
+    }
+
+    public string? NivelMembresiaRequerido
+    {
+        get => _nivelMembresiaRequerido!;
+        set
+        {
+            _nivelMembresiaRequerido = value;
+        }
+    }
 }
