@@ -48,4 +48,22 @@ public class RecompensaControllerTest
         Assert.IsInstanceOfType(response, typeof(CreatedResult));
         _recompensaMock.Verify(s => s.CrearRecompensa(It.IsAny<Recompensa>()), Times.Once);
     }
+
+    [TestMethod]
+    public void CanjearRecompensa_LlamaCorrectamenteAlServicio_EntoncesRetornaCreadoCorrectamente()
+    {
+        var recompensaId = Guid.NewGuid();
+        var usuarioId = Guid.NewGuid();
+        var req = new CanjeRequest { UsuarioId = usuarioId };
+        var canjeId = Guid.NewGuid();
+
+        _recompensaMock
+            .Setup(s => s.CanjearRecompensa(usuarioId, recompensaId))
+            .Returns(canjeId);
+
+        IActionResult? response = _controllerRecompensa.CanjearRecompensa(recompensaId, req);
+
+        Assert.IsInstanceOfType(response, typeof(CreatedResult));
+        _recompensaMock.Verify(s => s.CanjearRecompensa(usuarioId, recompensaId), Times.Once);
+    }
 }
