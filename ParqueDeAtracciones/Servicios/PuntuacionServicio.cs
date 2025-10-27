@@ -33,4 +33,9 @@ public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion) : IPuntuacionSer
 
         return estrategia.CalcularPuntuacion(atraccion, usuario);
     }
+
+    public int ObtenerSaldo(Guid idUsuario)
+    {
+        throw new NotImplementedException();
+    }
 }
