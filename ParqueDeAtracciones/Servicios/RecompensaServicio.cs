@@ -1,6 +1,39 @@
+using DataAccess.Repositorios.Interfaces;
+using Dominio;
+using Servicios.Interfaces;
+
 namespace Servicios;
 
-public class RecompensaServicio
+public class RecompensaServicio : IRecompensaServicio
 {
-    
+    private readonly IRepoRecompensa _recompensaRepo;
+    private readonly IRepoCanje _canjeRepo;
+    private readonly IRepoUsuario _usuarioRepo;
+    private readonly IPuntuacionServicio _puntuacionServicio;
+    private readonly IFechaHoraServicio _reloj;
+
+    public RecompensaServicio(
+        IRepoRecompensa recompensaRepo,
+        IRepoCanje canjeRepo,
+        IRepoUsuario usuarioRepo,
+        IPuntuacionServicio puntuacionServicio,
+        IFechaHoraServicio reloj)
+    {
+        _recompensaRepo = recompensaRepo;
+        _canjeRepo = canjeRepo;
+        _usuarioRepo = usuarioRepo;
+        _puntuacionServicio = puntuacionServicio;
+        _reloj = reloj;
+    }
+
+    public Guid CrearRecompensa(Recompensa r)
+    {
+        ArgumentNullException.ThrowIfNull(r);
+        return Guid.Empty;
+    }
+
+    public Guid CanjearRecompensa(Guid usuarioId, Guid recompensaId)
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -5,7 +5,7 @@ using Servicios;
 using Servicios.Interfaces;
 
 namespace ServiciosTest;
-
+[TestClass]
 public class RecompensaServicioTest
 {
     private static Mock<IRepoRecompensa> _recompensaRepo = null!;
@@ -32,8 +32,7 @@ public class RecompensaServicioTest
             _canjeRepo.Object,
             _usuarioRepo.Object,
             _puntosSrv.Object,
-            _reloj.Object
-        );
+            _reloj.Object);
 
         _recompensa = new Recompensa
         {
@@ -42,11 +41,11 @@ public class RecompensaServicioTest
             Descripcion = "Fila rápida",
             CostoPuntos = 100,
             CantidadDisponible = 3,
-            NivelMembresiaRequerido = "Estandar"
+            NivelMembresiaRequerido = "VIP"
         };
 
         _usuario = new Usuario("Ana", "Pérez", "ana@parque.com", "Ana1234!");
-        _usuario.AgregarRol(new RolVisitante(new DateTime(2000,1,1), "Estandar"));
+        _usuario.AgregarRol(new RolVisitante(new DateTime(2000,1,1), "VIP"));
     }
 
     [TestMethod]
