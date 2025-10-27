@@ -1,5 +1,6 @@
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
+using Modelos.Request;
 using Servicios.Interfaces;
 
 namespace Servicios;
@@ -126,6 +127,20 @@ public class UsuarioServicio(
             .ToList();
 
         return visitantesConPuntosDelDia;
+    }
+
+    public Guid RegistrarVisitante(UsuarioRequest req)
+    {
+        ArgumentNullException.ThrowIfNull(req);
+
+        if(req.Roles is null || req.Roles.Count != 1 ||
+           !string.Equals(req.Roles[0].Nombre, "RolVisitante", StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException("Solo se permite registrarse como visitante.");
+        }
+
+        var usuario = req.ToEntity();
+        return CrearUsuario(usuario, null);
     }
 
     private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)

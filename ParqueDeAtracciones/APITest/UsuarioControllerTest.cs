@@ -103,4 +103,20 @@ public class UsuarioControllerTest
         Assert.IsInstanceOfType(response, typeof(OkObjectResult));
         _usuarioServicioMock.Verify(s => s.ObtenerTop10VisitantesDelDia(), Times.Once);
     }
+
+    [TestMethod]
+    public void RegistrarVisitante_ConUsuarioRequestVisitante_LlamaRegistrarVisitanteYRetornaCreatedSinBody()
+    {
+        var idUsuarioRetorno = Guid.NewGuid();
+
+        _usuarioServicioMock
+            .Setup(metodoInterfaz => metodoInterfaz.RegistrarVisitante(It.IsAny<UsuarioRequest>()))
+            .Returns(idUsuarioRetorno);
+
+        IActionResult respuestaController = _controllerUsuario.RegistrarVisitante(_usuarioRequest);
+
+        _usuarioServicioMock.Verify(u => u.RegistrarVisitante(It.IsAny<UsuarioRequest>()), Times.Once);
+        Assert.IsInstanceOfType(respuestaController, typeof(CreatedResult));
+        Assert.AreEqual(idUsuarioRetorno, ((CreatedResult)respuestaController).Value);
+    }
 }

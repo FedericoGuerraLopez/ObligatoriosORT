@@ -1,5 +1,6 @@
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
+using Modelos.Request;
 using Moq;
 using Servicios;
 using Servicios.Interfaces;
@@ -412,5 +413,51 @@ public class UsuarioServicioTest
             .Sum(v => v.Puntuacion);
 
         Assert.AreEqual(150, puntosDelDia);
+    }
+
+    [TestMethod]
+    public void RegistrarVisitante_CuandoRequestEsNull_EntoncesLanzaArgumentNullException()
+    {
+        Assert.ThrowsException<ArgumentNullException>(() => _usuarioServicio.RegistrarVisitante(null!));
+        _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
+    }
+
+    [TestMethod]
+    public void RegistrarVisitante_CuandoRolNoEsVisitante_EntoncesLanzaInvalidOperationException()
+    {
+        var req = new Modelos.Request.UsuarioRequest(
+            "Juan",
+            "Perez",
+            "juan@example.com",
+            "Pass123!",
+            [new RolRequest("RolAdministrador", null, null)],
+            null);
+
+        Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.RegistrarVisitante(req));
+        _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
+    }
+
+    [TestMethod]
+    public void RegistrarVisitante_ConRolVisitante_EntoncesCreaUsuarioYDevuelveId()
+    {
+        var req = new Modelos.Request.UsuarioRequest(
+            "Ana",
+            "García",
+            "ana@example.com",
+            "ClaveFuerte1!",
+            [new RolRequest("RolVisitante", new DateTime(2000, 5, 10), "VIP")],
+            [Guid.NewGuid()]);
+
+        var idEsperado = Guid.NewGuid();
+
+        _usuarioRepositorioMock.Setup(r => r.EmailEnUso("ana@example.com")).Returns(false);
+        _usuarioRepositorioMock.Setup(r => r.CrearUsuario(It.IsAny<Usuario>())).Returns(idEsperado);
+
+        var id = _usuarioServicio.RegistrarVisitante(req);
+
+        Assert.AreEqual(idEsperado, id);
+        _usuarioRepositorioMock.Verify(r => r.EmailEnUso("ana@example.com"), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Once);
+        _ticketServicioMock.Verify(s => s.ObtenerTicketPorQr(It.IsAny<Guid>()), Times.Never);
     }
 }
