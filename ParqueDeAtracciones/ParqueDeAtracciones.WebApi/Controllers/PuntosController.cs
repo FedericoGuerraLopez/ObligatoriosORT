@@ -32,4 +32,12 @@ public class PuntosController : ControllerBase
 
         return Ok(response);
     }
+
+    [HttpGet("saldo")]
+    [FiltroAutenticacion]
+    public IActionResult ObtenerSaldo(Guid usuarioId)
+    {
+        var total = _puntuacionServicio.ObtenerSaldo(usuarioId);
+        return Ok(new SaldoResponse { UsuarioId = usuarioId, Total = total });
+    }
 }
