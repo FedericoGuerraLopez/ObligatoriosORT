@@ -34,6 +34,11 @@ public class RecompensaServicio : IRecompensaServicio
             throw new ArgumentException("El nombre no puede ser vacío");
         }
 
+        if (_recompensaRepo.NombreEnUso(r.Nombre))
+        {
+            throw new ArgumentException("El nombre ya está en uso");
+        }
+
         return Guid.Empty;
     }
 
