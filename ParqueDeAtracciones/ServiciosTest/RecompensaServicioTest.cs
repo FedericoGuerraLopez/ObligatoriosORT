@@ -10,7 +10,7 @@ public class RecompensaServicioTest
 {
     private static Mock<IRepoRecompensa> _recompensaRepo = null!;
     private static Mock<IRepoCanje> _canjeRepo = null!;
-    private static Mock<IRepoUsuario> _usuarioRepo = null!;
+    private static Mock<IUsuarioServicio> _usuarioServicio = null!;
     private static Mock<IPuntuacionServicio> _puntosSrv = null!;
     private static Mock<IFechaHoraServicio> _reloj = null!;
 
@@ -23,14 +23,14 @@ public class RecompensaServicioTest
     {
         _recompensaRepo = new Mock<IRepoRecompensa>(MockBehavior.Strict);
         _canjeRepo = new Mock<IRepoCanje>(MockBehavior.Strict);
-        _usuarioRepo = new Mock<IRepoUsuario>(MockBehavior.Strict);
+        _usuarioServicio = new Mock<IUsuarioServicio>(MockBehavior.Strict);
         _puntosSrv = new Mock<IPuntuacionServicio>(MockBehavior.Strict);
         _reloj = new Mock<IFechaHoraServicio>(MockBehavior.Strict);
 
         _svc = new RecompensaServicio(
             _recompensaRepo.Object,
             _canjeRepo.Object,
-            _usuarioRepo.Object,
+            _usuarioServicio.Object,
             _puntosSrv.Object,
             _reloj.Object);
 
@@ -84,5 +84,15 @@ public class RecompensaServicioTest
         _recompensaRepo.Verify(r => r.AgregarRecompensa(It.IsAny<Recompensa>()), Times.Once);
         _recompensaRepo.Verify(r => r.NombreEnUso(_recompensa.Nombre), Times.Once);
         _recompensaRepo.VerifyNoOtherCalls();
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void CanjearRecompensa_UsuarioInexistente_TiraKeyNotFound()
+    {
+        var usuarioId = Guid.NewGuid();
+        _usuarioRepo.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns((Usuario?)null);
+
+        _svc.CanjearRecompensa(usuarioId, _recompensa.Id);
     }
 }

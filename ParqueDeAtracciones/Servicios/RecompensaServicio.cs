@@ -8,20 +8,20 @@ public class RecompensaServicio : IRecompensaServicio
 {
     private readonly IRepoRecompensa _recompensaRepo;
     private readonly IRepoCanje _canjeRepo;
-    private readonly IRepoUsuario _usuarioRepo;
+    private readonly IUsuarioServicio _usuarioServicio;
     private readonly IPuntuacionServicio _puntuacionServicio;
     private readonly IFechaHoraServicio _reloj;
 
     public RecompensaServicio(
         IRepoRecompensa recompensaRepo,
         IRepoCanje canjeRepo,
-        IRepoUsuario usuarioRepo,
+        IUsuarioServicio usuarioServicio,
         IPuntuacionServicio puntuacionServicio,
         IFechaHoraServicio reloj)
     {
         _recompensaRepo = recompensaRepo;
         _canjeRepo = canjeRepo;
-        _usuarioRepo = usuarioRepo;
+        _usuarioServicio = usuarioServicio;
         _puntuacionServicio = puntuacionServicio;
         _reloj = reloj;
     }
