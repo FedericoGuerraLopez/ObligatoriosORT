@@ -96,4 +96,12 @@ public class RecompensaTest
         var r = new Recompensa();
         r.Nombre = null!;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void Recompensa_DescripcionNula_LanzaExcepcion()
+    {
+        var r = new Recompensa();
+        r.Descripcion = null!;
+    }
 }
