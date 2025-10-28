@@ -40,6 +40,11 @@ public class Recompensa
         get => _nombre!;
         set
         {
+            if (string.IsNullOrEmpty(value))
+            {
+                throw new ArgumentNullException("El nombre no puede ser nulo ni vacío.");
+            }
+
             _nombre = value;
         }
     }
