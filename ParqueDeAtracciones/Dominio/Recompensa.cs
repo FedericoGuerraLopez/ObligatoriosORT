@@ -68,6 +68,11 @@ public class Recompensa
         get => _costoPuntos;
         set
         {
+            if (value <= 0)
+            {
+                throw new ArgumentException("El costo en puntos debe ser mayor a 0.");
+            }
+
             _costoPuntos = value;
         }
     }

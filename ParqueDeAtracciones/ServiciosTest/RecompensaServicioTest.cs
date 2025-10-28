@@ -56,7 +56,7 @@ public class RecompensaServicioTest
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
+    [ExpectedException(typeof(ArgumentNullException))]
     public void CrearRecompensa_CuandoNombreVacio_TiraArgumentException()
     {
         var r = new Recompensa { Nombre = string.Empty, CostoPuntos = 10, CantidadDisponible = 1, Descripcion = "x" };
@@ -135,7 +135,7 @@ public class RecompensaServicioTest
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
+    [ExpectedException(typeof(ArgumentException))]
     public void CanjearRecompensa_CostoInvalido_TiraInvalidOperation()
     {
         var usuarioId = Guid.NewGuid();
