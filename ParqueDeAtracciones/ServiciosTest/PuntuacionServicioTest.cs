@@ -11,6 +11,7 @@ public class PuntuacionServicioTest
 {
     private static Mock<IRepoPuntuacion> _puntuacionRepositorio = null!;
     private static Mock<IUsuarioServicio> _usuarioServicio = null!;
+    private static Mock<IFechaHoraServicio> _reloj = null!;
     private int _aforoActual;
     private Atraccion? _atraccion;
     private int _cantidadIncidencias;
@@ -27,7 +28,8 @@ public class PuntuacionServicioTest
     {
         _puntuacionRepositorio = new Mock<IRepoPuntuacion>(MockBehavior.Strict);
         _usuarioServicio = new Mock<IUsuarioServicio>(MockBehavior.Strict);
-        _puntuacionServicio = new PuntuacionServicio(_puntuacionRepositorio.Object,_usuarioServicio.Object);
+        _reloj = new Mock<IFechaHoraServicio>(MockBehavior.Strict);
+        _puntuacionServicio = new PuntuacionServicio(_puntuacionRepositorio.Object,_usuarioServicio.Object,_reloj.Object);
 
         _nombreAtraccion = "Salton en el End";
         _tipoMontana = "Montaña rusa";
@@ -247,5 +249,36 @@ public class PuntuacionServicioTest
             detalle: "FastPass",
             puntos: -20,
             estrategiaNombre: "N/A");
+    }
+    
+    [TestMethod]
+    public void RegistrarEvento_SumaPuntos_ActualizaSaldoYGuardaHistorial()
+    {
+        var userId = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(userId))
+            .Returns(new Usuario("Awwwwww", "Bwwwww", "a@b.com", "Aa123456!"));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerSaldo(userId)).Returns(50);
+        _puntuacionRepositorio.Setup(r => r.AgregarMovimiento(It.IsAny<PuntuacionHistorial>()));
+        _puntuacionRepositorio.Setup(r => r.ActualizarSaldo(userId, 80)); // 50 + 30
+        _puntuacionRepositorio.Setup(r => r.GuardarCambios());
+        _reloj.Setup(r => r.Ahora()).Returns(new DateTime(2025,10,28,10,0,0));
+
+        // act
+        _puntuacionServicio.RegistrarEvento(
+            userId,
+            origen: "Visita",
+            detalle: "Montaña Rusa",
+            puntos: +30,
+            estrategiaNombre: "PorAtraccion");
+
+        _usuarioServicio.Verify(s => s.ObtenerUsuarioPorID(userId), Times.Once);
+        _puntuacionRepositorio.Verify(r => r.ObtenerSaldo(userId), Times.Once);
+        _puntuacionRepositorio.Verify(r => r.AgregarMovimiento(It.IsAny<PuntuacionHistorial>()), Times.Once);
+        _puntuacionRepositorio.Verify(r => r.ActualizarSaldo(userId, 80), Times.Once);
+        _puntuacionRepositorio.Verify(r => r.GuardarCambios(), Times.Once);
+        _usuarioServicio.VerifyNoOtherCalls();
+        _puntuacionRepositorio.VerifyNoOtherCalls();
     }
 }

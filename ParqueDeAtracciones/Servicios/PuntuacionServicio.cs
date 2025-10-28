@@ -4,7 +4,10 @@ using Servicios.Interfaces;
 
 namespace Servicios;
 
-public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion, IUsuarioServicio usuarioServicio) : IPuntuacionServicio
+public class PuntuacionServicio(
+    IRepoPuntuacion repoPuntuacion,
+    IUsuarioServicio usuarioServicio,
+    IFechaHoraServicio relojObject) : IPuntuacionServicio
 {
     public void CambiarEstrategiaActiva(EstrategiaPuntuacion estrategiaNueva)
     {
