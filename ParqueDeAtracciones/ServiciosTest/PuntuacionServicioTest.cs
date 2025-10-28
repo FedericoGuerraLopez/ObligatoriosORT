@@ -193,4 +193,21 @@ public class PuntuacionServicioTest
         _usuarioServicio.VerifyNoOtherCalls();
         _puntuacionRepositorio.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void RegistrarEvento_SiUsuarioNoExiste_TiraInvalidOperation()
+    {
+        var userId = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(userId))
+            .Throws(new InvalidOperationException("El usuario con ID no existe"));
+
+        _puntuacionServicio.RegistrarEvento(
+            userId,
+            origen: "X",
+            detalle: "Y",
+            puntos: 10,
+            estrategiaNombre: "Z");
+    }
 }
