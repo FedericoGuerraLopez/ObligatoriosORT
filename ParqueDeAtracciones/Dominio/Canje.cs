@@ -33,6 +33,11 @@ public class Canje
         get => _usuarioId;
         set
         {
+            if (value == Guid.Empty)
+            {
+                throw new ArgumentException("El usuarioId no puede ser vacío.");
+            }
+
             _usuarioId = value;
         }
     }
@@ -42,6 +47,11 @@ public class Canje
         get => _recompensaId;
         set
         {
+            if (value == Guid.Empty)
+            {
+                throw new ArgumentException("El recompensaId no puede ser vacío.");
+            }
+
             _recompensaId = value;
         }
     }
@@ -49,7 +59,7 @@ public class Canje
     public DateTime Fecha
     {
         get => _fecha;
-        set => _fecha = value; // si querés, podés exigir value > DateTime.MinValue
+        set => _fecha = value;
     }
 
     public int PuntosDebitados
@@ -57,6 +67,11 @@ public class Canje
         get => _puntosDebitados;
         set
         {
+            if (value <= 0)
+            {
+                throw new ArgumentException("Los puntos debitados deben ser mayores a 0.");
+            }
+
             _puntosDebitados = value;
         }
     }
