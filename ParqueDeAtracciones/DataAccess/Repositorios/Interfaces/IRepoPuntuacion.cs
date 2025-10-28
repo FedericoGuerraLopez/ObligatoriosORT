@@ -8,4 +8,6 @@ public interface IRepoPuntuacion
     void CambiarEstrategiaActiva(EstrategiaPuntuacion estrategia);
 
     int ObtenerSaldo(Guid idUsuario);
+
+    List<PuntuacionHistorial> ObtenerHistorial(Guid usuarioId, DateTime? desde, DateTime? hasta);
 }
