@@ -42,6 +42,7 @@ public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion, IUsuarioServicio
 
     public List<PuntuacionHistorial> ObtenerHistorial(Guid usuarioId, DateTime? desde, DateTime? hasta)
     {
-        throw new NotImplementedException();
+        usuarioServicio.ObtenerUsuarioPorID(usuarioId);
+        return null;
     }
 }
