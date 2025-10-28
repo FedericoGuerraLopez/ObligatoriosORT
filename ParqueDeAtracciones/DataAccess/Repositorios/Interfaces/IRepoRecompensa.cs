@@ -8,4 +8,6 @@ public interface IRepoRecompensa
     public Guid AgregarRecompensa(Recompensa rec);
 
     Recompensa? ObtenerRecompensa(Guid id);
+    void ModificarRecompensa(Guid recompensaId, Recompensa recompensa);
+    void GuardarCambios();
 }

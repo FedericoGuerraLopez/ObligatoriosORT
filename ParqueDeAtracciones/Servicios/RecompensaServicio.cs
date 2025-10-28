@@ -68,6 +68,28 @@ public class RecompensaServicio : IRecompensaServicio
             throw new InvalidOperationException("No tiene puntos suficientes");
         }
 
-        return Guid.Empty;
+        var canje = new Canje
+        {
+            Id = Guid.NewGuid(),
+            UsuarioId = usuarioId,
+            RecompensaId = recompensaId,
+            Fecha = _reloj.ObtenerAhora(),
+            PuntosDebitados = recompensa.CostoPuntos
+        };
+        _canjeRepo.AgregarCanje(canje);
+
+        recompensa.CantidadDisponible -= 1;
+        _recompensaRepo.ModificarRecompensa(recompensaId, recompensa);
+        _recompensaRepo.GuardarCambios();
+
+        _puntuacionServicio.RegistrarEvento(
+            usuarioId,
+            origen: "Canje",
+            detalle: recompensa.Nombre,
+            puntos: -recompensa.CostoPuntos,
+            estrategiaNombre: "N/A"
+        );
+
+        return canje.Id;
     }
 }
