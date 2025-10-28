@@ -61,6 +61,16 @@ public class RecompensaServicio : IRecompensaServicio
             throw new InvalidOperationException("No hay stock disponible");
         }
 
+        if (!string.IsNullOrEmpty(recompensa.NivelMembresiaRequerido))
+        {
+            var rolVisitante = usuario.Roles?.OfType<RolVisitante>().FirstOrDefault();
+            var nivelUsr = rolVisitante?.NivelMembresia;
+            if (!string.Equals(nivelUsr, recompensa.NivelMembresiaRequerido, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidOperationException("Nivel de membresía insuficiente");
+            }
+        }
+
         var saldo = _puntuacionServicio.ObtenerSaldo(usuarioId);
         if (saldo < recompensa.CostoPuntos)
         {
