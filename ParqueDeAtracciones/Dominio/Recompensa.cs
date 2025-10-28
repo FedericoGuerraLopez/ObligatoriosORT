@@ -54,6 +54,11 @@ public class Recompensa
         get => _descripcion!;
         set
         {
+            if (string.IsNullOrEmpty(value))
+            {
+                throw new ArgumentNullException("La descripción no puede ser nula ni vacía.");
+            }
+
             _descripcion = value;
         }
     }
