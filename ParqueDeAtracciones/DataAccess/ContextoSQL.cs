@@ -20,6 +20,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
     public DbSet<Visita> Visitas { get; set; } = default!;
     public DbSet<PuntuacionHistorial> PuntuacionHistorial { get; set; } = null!;
     public DbSet<SaldoPuntos> SaldosPuntos { get; set; } = null!;
+    public DbSet<Recompensa> Recompensas { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
