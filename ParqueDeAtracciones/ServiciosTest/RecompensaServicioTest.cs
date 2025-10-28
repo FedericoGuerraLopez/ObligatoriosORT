@@ -146,4 +146,17 @@ public class RecompensaServicioTest
 
         _svc.CanjearRecompensa(usuarioId, _recompensa.Id);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void CanjearRecompensa_NivelInsuficiente_TiraInvalidOperation()
+    {
+        var usuarioId = Guid.NewGuid();
+        _recompensa.NivelMembresiaRequerido = "Premium"; // usuario es Estandar
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(usuarioId)).Returns(_usuario);
+        _recompensaRepo.Setup(r => r.ObtenerRecompensa(_recompensa.Id)).Returns(_recompensa);
+
+        _svc.CanjearRecompensa(usuarioId, _recompensa.Id);
+    }
 }
