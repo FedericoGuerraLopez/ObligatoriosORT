@@ -56,6 +56,12 @@ public class RecompensaServicio : IRecompensaServicio
             throw new InvalidOperationException("No hay stock disponible");
         }
 
+        var saldo = _puntuacionServicio.ObtenerSaldo(usuarioId);
+        if (saldo < recompensa.CostoPuntos)
+        {
+            throw new InvalidOperationException("No tiene puntos suficientes");
+        }
+
         return Guid.Empty;
     }
 }
