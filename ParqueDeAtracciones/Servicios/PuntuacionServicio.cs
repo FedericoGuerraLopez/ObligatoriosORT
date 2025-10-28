@@ -4,7 +4,7 @@ using Servicios.Interfaces;
 
 namespace Servicios;
 
-public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion) : IPuntuacionServicio
+public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion, IUsuarioServicio usuarioServicio) : IPuntuacionServicio
 {
     public void CambiarEstrategiaActiva(EstrategiaPuntuacion estrategiaNueva)
     {
@@ -36,7 +36,7 @@ public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion) : IPuntuacionSer
 
     public int ObtenerSaldo(Guid idUsuario)
     {
-        throw new NotImplementedException();
+        return 0;
     }
 
     public List<PuntuacionHistorial> ObtenerHistorial(Guid usuarioId, DateTime? desde, DateTime? hasta)

@@ -2,6 +2,7 @@
 using Dominio;
 using Moq;
 using Servicios;
+using Servicios.Interfaces;
 
 namespace ServiciosTest;
 
@@ -9,6 +10,7 @@ namespace ServiciosTest;
 public class PuntuacionServicioTest
 {
     private static Mock<IRepoPuntuacion> _puntuacionRepositorio = null!;
+    private static Mock<IUsuarioServicio> _usuarioServicio = null!;
     private int _aforoActual;
     private Atraccion? _atraccion;
     private int _cantidadIncidencias;
@@ -24,7 +26,8 @@ public class PuntuacionServicioTest
     public void OnInitialized()
     {
         _puntuacionRepositorio = new Mock<IRepoPuntuacion>(MockBehavior.Strict);
-        _puntuacionServicio = new PuntuacionServicio(_puntuacionRepositorio.Object);
+        _usuarioServicio = new Mock<IUsuarioServicio>(MockBehavior.Strict);
+        _puntuacionServicio = new PuntuacionServicio(_puntuacionRepositorio.Object,_usuarioServicio.Object);
 
         _nombreAtraccion = "Salton en el End";
         _tipoMontana = "Montaña rusa";
@@ -124,5 +127,17 @@ public class PuntuacionServicioTest
 
         _puntuacionRepositorio.Setup(r => r.ObtenerEstrategiaActiva()).Returns(estr2.Object);
         Assert.AreEqual(200, _puntuacionServicio.OtorgarPuntos(_atraccion!, _usuario));
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ObtenerSaldo_SiUsuarioNoExiste_TiraExcepcion()
+    {
+        var idUsuario = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(idUsuario))
+            .Throws(new InvalidOperationException("El usuario con ID no existe"));
+
+        _puntuacionServicio.ObtenerSaldo(idUsuario);
     }
 }
