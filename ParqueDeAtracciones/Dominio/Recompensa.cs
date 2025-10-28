@@ -82,6 +82,11 @@ public class Recompensa
         get => _cantidadDisponible;
         set
         {
+            if (value < 0)
+            {
+                throw new ArgumentException("La cantidad disponible no puede ser menor a 0.");
+            }
+
             _cantidadDisponible = value;
         }
     }
