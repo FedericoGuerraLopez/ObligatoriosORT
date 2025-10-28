@@ -228,4 +228,24 @@ public class PuntuacionServicioTest
             puntos: 0,
             estrategiaNombre: "Z");
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void RegistrarEvento_NoPermiteSaldoNegativo()
+    {
+        var userId = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(userId))
+            .Returns(new Usuario("A", "B", "a@b.com", "Aa123456!"));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerSaldo(userId)).Returns(10);
+
+        // act -> debe lanzar porque 10 + (-20) < 0
+        _puntuacionServicio.RegistrarEvento(
+            userId,
+            origen: "Canje",
+            detalle: "FastPass",
+            puntos: -20,
+            estrategiaNombre: "N/A");
+    }
 }
