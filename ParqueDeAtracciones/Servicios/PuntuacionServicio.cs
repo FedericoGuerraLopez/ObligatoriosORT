@@ -49,5 +49,9 @@ public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion, IUsuarioServicio
     public void RegistrarEvento(Guid usuarioId, string origen, string detalle, int puntos, string estrategiaNombre)
     {
         usuarioServicio.ObtenerUsuarioPorID(usuarioId);
+        if (puntos == 0)
+        {
+            throw new ArgumentException("Los puntos del evento no pueden ser 0");
+        }
     }
 }
