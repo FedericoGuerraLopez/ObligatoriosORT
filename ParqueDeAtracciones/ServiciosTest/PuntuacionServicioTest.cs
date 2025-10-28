@@ -151,7 +151,7 @@ public class PuntuacionServicioTest
 
         _puntuacionRepositorio.Setup(r => r.ObtenerSaldo(idUsuario)).Returns(100);
 
-        int total = _puntuacionServicio.ObtenerSaldo(idUsuario);
+        var total = _puntuacionServicio.ObtenerSaldo(idUsuario);
 
         Assert.AreEqual(100, total);
 
@@ -160,5 +160,4 @@ public class PuntuacionServicioTest
         _usuarioServicio.VerifyNoOtherCalls();
         _puntuacionRepositorio.VerifyNoOtherCalls();
     }
-
 }

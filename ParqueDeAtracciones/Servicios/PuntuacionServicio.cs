@@ -37,7 +37,7 @@ public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion, IUsuarioServicio
     public int ObtenerSaldo(Guid idUsuario)
     {
         usuarioServicio.ObtenerUsuarioPorID(idUsuario);
-        return 0;
+        return repoPuntuacion.ObtenerSaldo(idUsuario);
     }
 
     public List<PuntuacionHistorial> ObtenerHistorial(Guid usuarioId, DateTime? desde, DateTime? hasta)

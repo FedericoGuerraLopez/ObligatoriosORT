@@ -25,4 +25,9 @@ public class RepoPuntuacion(ContextoSQL context) : IRepoPuntuacion
 
         context.SaveChanges();
     }
+
+    public int ObtenerSaldo(Guid idUsuario)
+    {
+        throw new NotImplementedException();
+    }
 }
