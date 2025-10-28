@@ -160,4 +160,16 @@ public class PuntuacionServicioTest
         _usuarioServicio.VerifyNoOtherCalls();
         _puntuacionRepositorio.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ObtenerHistorial_SiUsuarioNoExiste_TiraExcepcion()
+    {
+        var idUsuario = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(idUsuario))
+            .Throws(new InvalidOperationException("El usuario con ID no existe"));
+
+        _puntuacionServicio.ObtenerHistorial(idUsuario, null, null);
+    }
 }
