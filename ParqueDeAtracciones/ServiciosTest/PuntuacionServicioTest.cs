@@ -172,4 +172,25 @@ public class PuntuacionServicioTest
 
         _puntuacionServicio.ObtenerHistorial(idUsuario, null, null);
     }
+
+    [TestMethod]
+    public void ObtenerHistorial_LlamaCorrectamenteAlUsuarioYRepo_RetornaLista()
+    {
+        var idUsuario = Guid.NewGuid();
+        var historial = new List<PuntuacionHistorial> { new PuntuacionHistorial() };
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(idUsuario))
+            .Returns(new Usuario("Juan", "Perez", "jp@correo.com", "Clave123!"));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerHistorial(idUsuario, null, null))
+            .Returns(historial);
+
+        var resultado = _puntuacionServicio.ObtenerHistorial(idUsuario, null, null);
+
+        Assert.AreEqual(1, resultado.Count);
+        _usuarioServicio.Verify(s => s.ObtenerUsuarioPorID(idUsuario), Times.Once);
+        _puntuacionRepositorio.Verify(r => r.ObtenerHistorial(idUsuario, null, null), Times.Once);
+        _usuarioServicio.VerifyNoOtherCalls();
+        _puntuacionRepositorio.VerifyNoOtherCalls();
+    }
 }
