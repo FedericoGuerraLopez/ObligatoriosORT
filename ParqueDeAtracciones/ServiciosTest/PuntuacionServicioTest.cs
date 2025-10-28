@@ -236,7 +236,7 @@ public class PuntuacionServicioTest
         var userId = Guid.NewGuid();
 
         _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(userId))
-            .Returns(new Usuario("A", "B", "a@b.com", "Aa123456!"));
+            .Returns(new Usuario("Awwwww", "Bwwwwwww", "a@b.com", "Aa123456!"));
 
         _puntuacionRepositorio.Setup(r => r.ObtenerSaldo(userId)).Returns(10);
 

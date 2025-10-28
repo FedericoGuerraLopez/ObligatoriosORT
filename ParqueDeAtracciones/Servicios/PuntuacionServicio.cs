@@ -53,5 +53,12 @@ public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion, IUsuarioServicio
         {
             throw new ArgumentException("Los puntos del evento no pueden ser 0");
         }
+
+        var saldoActual = repoPuntuacion.ObtenerSaldo(usuarioId);
+        var saldoNuevo = saldoActual + puntos;
+        if (saldoNuevo < 0)
+        {
+            throw new InvalidOperationException("Saldo insuficiente");
+        }
     }
 }
