@@ -104,4 +104,12 @@ public class RecompensaTest
         var r = new Recompensa();
         r.Descripcion = null!;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Recompensa_CostoPuntosMenorOIgualACero_LanzaExcepcion()
+    {
+        var r = new Recompensa();
+        r.CostoPuntos = 0;
+    }
 }
