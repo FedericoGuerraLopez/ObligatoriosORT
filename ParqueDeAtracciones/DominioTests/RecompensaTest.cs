@@ -88,4 +88,12 @@ public class RecompensaTest
         var r = new Recompensa("X", 10, 1, "Y", null);
         Assert.AreNotEqual(Guid.Empty, r.Id);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void Recompensa_NombreNulo_LanzaExcepcion()
+    {
+        var r = new Recompensa();
+        r.Nombre = null!;
+    }
 }
