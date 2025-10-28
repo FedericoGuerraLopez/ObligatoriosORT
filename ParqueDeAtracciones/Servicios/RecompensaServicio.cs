@@ -29,10 +29,6 @@ public class RecompensaServicio : IRecompensaServicio
     public Guid CrearRecompensa(Recompensa r)
     {
         ArgumentNullException.ThrowIfNull(r);
-        if (string.IsNullOrEmpty(r.Nombre))
-        {
-            throw new ArgumentException("El nombre no puede ser vacío");
-        }
 
         if (_recompensaRepo.NombreEnUso(r.Nombre))
         {
@@ -49,11 +45,6 @@ public class RecompensaServicio : IRecompensaServicio
         if (recompensa is null)
         {
             throw new KeyNotFoundException();
-        }
-
-        if (recompensa.CostoPuntos <= 0)
-        {
-            throw new InvalidOperationException("La recompensa tiene costo inválido");
         }
 
         if (recompensa.CantidadDisponible <= 0)
