@@ -210,4 +210,22 @@ public class PuntuacionServicioTest
             puntos: 10,
             estrategiaNombre: "Z");
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void RegistrarEvento_PuntosCero_TiraArgumentException()
+    {
+        var userId = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(userId))
+            .Returns(new Usuario("A", "B", "a@b.com", "Aa123456!"));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerSaldo(userId)).Returns(100);
+        _puntuacionServicio.RegistrarEvento(
+            userId,
+            origen: "X",
+            detalle: "Y",
+            puntos: 0,
+            estrategiaNombre: "Z");
+    }
 }
