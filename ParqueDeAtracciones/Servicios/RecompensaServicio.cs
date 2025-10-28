@@ -51,6 +51,11 @@ public class RecompensaServicio : IRecompensaServicio
             throw new KeyNotFoundException();
         }
 
+        if (recompensa.CostoPuntos <= 0)
+        {
+            throw new InvalidOperationException("La recompensa tiene costo inválido");
+        }
+
         if (recompensa.CantidadDisponible <= 0)
         {
             throw new InvalidOperationException("No hay stock disponible");
