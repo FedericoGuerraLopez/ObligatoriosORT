@@ -45,4 +45,9 @@ public class PuntuacionServicio(IRepoPuntuacion repoPuntuacion, IUsuarioServicio
         usuarioServicio.ObtenerUsuarioPorID(usuarioId);
         return repoPuntuacion.ObtenerHistorial(usuarioId, desde, hasta);
     }
+
+    public void RegistrarEvento(Guid usuarioId, string origen, string detalle, int puntos, string estrategiaNombre)
+    {
+        usuarioServicio.ObtenerUsuarioPorID(usuarioId);
+    }
 }
