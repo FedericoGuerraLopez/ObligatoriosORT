@@ -109,4 +109,106 @@ public class RepoPuntuacionTest
         Assert.AreEqual(30, ev.PuntosBase);
         Assert.AreEqual(4.0, ev.Multiplicador);
     }
+
+    [TestMethod]
+    public void ObtenerSaldo_CuandoNoHayRegistro_RetornaCero()
+    {
+        var usuarioId = Guid.NewGuid();
+
+        var total = _repoPuntuacion!.ObtenerSaldo(usuarioId);
+
+        Assert.AreEqual(0, total);
+    }
+
+    [TestMethod]
+    public void ActualizarSaldo_CuandoNoExiste_CreaRegistro()
+    {
+        var usuarioId = Guid.NewGuid();
+
+        _repoPuntuacion!.ActualizarSaldo(usuarioId, 120);
+        _repoPuntuacion.GuardarCambios();
+
+        var enDb = _contexto!.SaldosPuntos.FirstOrDefault(s => s.UsuarioId == usuarioId);
+        Assert.IsNotNull(enDb);
+        Assert.AreEqual(120, enDb!.Total);
+    }
+
+    [TestMethod]
+    public void ActualizarSaldo_CuandoExiste_ActualizaTotal()
+    {
+        var usuarioId = Guid.NewGuid();
+
+        _contexto!.SaldosPuntos.Add(new SaldoPuntos { UsuarioId = usuarioId, Total = 50 });
+        _contexto.SaveChanges();
+
+        _repoPuntuacion!.ActualizarSaldo(usuarioId, 80);
+        _repoPuntuacion.GuardarCambios();
+
+        var enDb = _contexto.SaldosPuntos.First(s => s.UsuarioId == usuarioId);
+        Assert.AreEqual(80, enDb.Total);
+    }
+
+    [TestMethod]
+    public void AgregarMovimiento_GuardaY_ObtenerHistorial_RetornaOrdenadoYFiltrado()
+    {
+        var usuarioId = Guid.NewGuid();
+        var otroUsuario = Guid.NewGuid();
+
+        var h1 = new PuntuacionHistorial
+        {
+            Id = Guid.NewGuid(),
+            UsuarioId = usuarioId,
+            FechaHora = new DateTime(2025, 10, 20, 10, 0, 0),
+            Origen = "Visita",
+            Detalle = "Montaña Rusa",
+            Puntos = 50,
+            EstrategiaNombre = "PorAtraccion"
+        };
+        var h2 = new PuntuacionHistorial
+        {
+            Id = Guid.NewGuid(),
+            UsuarioId = usuarioId,
+            FechaHora = new DateTime(2025, 10, 25, 12, 0, 0),
+            Origen = "Canje",
+            Detalle = "FastPass",
+            Puntos = -100,
+            EstrategiaNombre = "N/A"
+        };
+        var h3Otro = new PuntuacionHistorial
+        {
+            Id = Guid.NewGuid(),
+            UsuarioId = otroUsuario,
+            FechaHora = new DateTime(2025, 10, 26, 12, 0, 0),
+            Origen = "Visita",
+            Detalle = "Simulador",
+            Puntos = 30,
+            EstrategiaNombre = "PorAtraccion"
+        };
+
+        _repoPuntuacion!.AgregarMovimiento(h1);
+        _repoPuntuacion.AgregarMovimiento(h2);
+        _contexto!.PuntuacionHistorial.Add(h3Otro);
+        _repoPuntuacion.GuardarCambios();
+        var todos = _repoPuntuacion.ObtenerHistorial(usuarioId, null, null);
+        Assert.AreEqual(2, todos.Count);
+        Assert.AreEqual(h2.Id, todos[0].Id);
+        Assert.AreEqual(h1.Id, todos[1].Id);
+        var desde = new DateTime(2025, 10, 21, 0, 0, 0);
+        var hasta = new DateTime(2025, 10, 26, 0, 0, 0);
+        var filtrado = _repoPuntuacion.ObtenerHistorial(usuarioId, desde, hasta);
+
+        Assert.AreEqual(1, filtrado.Count);
+        Assert.AreEqual(h2.Id, filtrado[0].Id);
+    }
+
+    [TestMethod]
+    public void GuardarCambios_PersisteCambios()
+    {
+        var usuarioId = Guid.NewGuid();
+
+        _repoPuntuacion!.ActualizarSaldo(usuarioId, 10);
+        _repoPuntuacion.GuardarCambios();
+
+        Assert.AreEqual(10, _contexto!.SaldosPuntos.First(s => s.UsuarioId == usuarioId).Total);
+    }
 }
