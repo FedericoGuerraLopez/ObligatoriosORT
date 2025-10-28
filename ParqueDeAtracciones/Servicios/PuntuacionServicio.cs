@@ -7,7 +7,7 @@ namespace Servicios;
 public class PuntuacionServicio(
     IRepoPuntuacion repoPuntuacion,
     IUsuarioServicio usuarioServicio,
-    IFechaHoraServicio relojObject) : IPuntuacionServicio
+    IFechaHoraServicio reloj) : IPuntuacionServicio
 {
     public void CambiarEstrategiaActiva(EstrategiaPuntuacion estrategiaNueva)
     {
@@ -63,5 +63,19 @@ public class PuntuacionServicio(
         {
             throw new InvalidOperationException("Saldo insuficiente");
         }
+
+        var item = new PuntuacionHistorial
+        {
+            Id = Guid.NewGuid(),
+            UsuarioId = usuarioId,
+            FechaHora = reloj.ObtenerAhora(),
+            Origen = origen ?? string.Empty,
+            Detalle = detalle ?? string.Empty,
+            Puntos = puntos,
+            EstrategiaNombre = estrategiaNombre ?? string.Empty
+        };
+        repoPuntuacion.AgregarMovimiento(item);
+        repoPuntuacion.ActualizarSaldo(usuarioId, saldoNuevo);
+        repoPuntuacion.GuardarCambios();
     }
 }

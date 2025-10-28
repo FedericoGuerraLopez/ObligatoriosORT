@@ -35,4 +35,19 @@ public class RepoPuntuacion(ContextoSQL context) : IRepoPuntuacion
     {
         throw new NotImplementedException();
     }
+
+    public void AgregarMovimiento(PuntuacionHistorial item)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ActualizarSaldo(Guid usuarioId, int nuevoTotal)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void GuardarCambios()
+    {
+        throw new NotImplementedException();
+    }
 }

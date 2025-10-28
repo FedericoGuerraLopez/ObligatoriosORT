@@ -250,7 +250,7 @@ public class PuntuacionServicioTest
             puntos: -20,
             estrategiaNombre: "N/A");
     }
-    
+
     [TestMethod]
     public void RegistrarEvento_SumaPuntos_ActualizaSaldoYGuardaHistorial()
     {
@@ -263,9 +263,7 @@ public class PuntuacionServicioTest
         _puntuacionRepositorio.Setup(r => r.AgregarMovimiento(It.IsAny<PuntuacionHistorial>()));
         _puntuacionRepositorio.Setup(r => r.ActualizarSaldo(userId, 80)); // 50 + 30
         _puntuacionRepositorio.Setup(r => r.GuardarCambios());
-        _reloj.Setup(r => r.Ahora()).Returns(new DateTime(2025,10,28,10,0,0));
-
-        // act
+        _reloj.Setup(r => r.ObtenerAhora()).Returns(new DateTime(2025, 10, 28, 10, 0, 0));
         _puntuacionServicio.RegistrarEvento(
             userId,
             origen: "Visita",
