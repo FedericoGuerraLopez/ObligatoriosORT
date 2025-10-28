@@ -5,6 +5,7 @@ using Servicios;
 using Servicios.Interfaces;
 
 namespace ServiciosTest;
+
 [TestClass]
 public class RecompensaServicioTest
 {
@@ -158,5 +159,56 @@ public class RecompensaServicioTest
         _recompensaRepo.Setup(r => r.ObtenerRecompensa(_recompensa.Id)).Returns(_recompensa);
 
         _svc.CanjearRecompensa(usuarioId, _recompensa.Id);
+    }
+
+    [TestMethod]
+    public void CanjearRecompensa_PersisteCanje_ActualizaStock_YRegistraEvento()
+    {
+        var usuarioId = Guid.NewGuid();
+        var recompensaId = _recompensa.Id;
+        var ahora = new DateTime(2025, 10, 28, 12, 0, 0);
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(usuarioId)).Returns(_usuario);
+        _recompensaRepo.Setup(r => r.ObtenerRecompensa(recompensaId)).Returns(_recompensa);
+        _puntosSrv.Setup(p => p.ObtenerSaldo(usuarioId)).Returns(150);
+        _reloj.Setup(r => r.ObtenerAhora()).Returns(ahora);
+
+        _canjeRepo.Setup(c => c.AgregarCanje(It.Is<Canje>(x =>
+            x.UsuarioId == usuarioId &&
+            x.RecompensaId == recompensaId &&
+            x.PuntosDebitados == _recompensa.CostoPuntos &&
+            x.Fecha == ahora)));
+
+        _recompensaRepo.Setup(r =>
+            r.ModificarRecompensa(recompensaId, It.Is<Recompensa>(x => x.CantidadDisponible == 2)));
+        _recompensaRepo.Setup(r => r.GuardarCambios());
+
+        _puntosSrv.Setup(p => p.RegistrarEvento(
+            usuarioId,
+            "Canje",
+            _recompensa.Nombre,
+            -_recompensa.CostoPuntos,
+            "N/A"));
+
+        Guid canjeId = _svc.CanjearRecompensa(usuarioId, recompensaId);
+
+        Assert.AreNotEqual(Guid.Empty, canjeId);
+
+        _usuarioServicio.Verify(s => s.ObtenerUsuarioPorID(usuarioId), Times.Once);
+        _recompensaRepo.Verify(r => r.ObtenerRecompensa(recompensaId), Times.Once);
+        _puntosSrv.Verify(p => p.ObtenerSaldo(usuarioId), Times.Once);
+        _reloj.Verify(r => r.ObtenerAhora(), Times.Once);
+        _canjeRepo.Verify(c => c.AgregarCanje(It.IsAny<Canje>()), Times.Once);
+        _recompensaRepo.Verify(r => r.ModificarRecompensa(recompensaId, It.IsAny<Recompensa>()), Times.Once);
+        _recompensaRepo.Verify(r => r.GuardarCambios(), Times.Once);
+        _puntosSrv.Verify(
+            p => p.RegistrarEvento(usuarioId, "Canje", _recompensa.Nombre, -_recompensa.CostoPuntos, "N/A"),
+            Times.Once);
+
+        _usuarioServicio.VerifyNoOtherCalls();
+        _recompensaRepo.VerifyNoOtherCalls();
+        _canjeRepo.VerifyNoOtherCalls();
+        _puntosSrv.VerifyNoOtherCalls();
+        _reloj.VerifyNoOtherCalls();
     }
 }
