@@ -140,4 +140,25 @@ public class PuntuacionServicioTest
 
         _puntuacionServicio.ObtenerSaldo(idUsuario);
     }
+
+    [TestMethod]
+    public void ObtenerSaldo_LlamaCorrectamenteAlUsuarioYRepo_RetornaSaldoEsperado()
+    {
+        var idUsuario = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(idUsuario))
+            .Returns(new Usuario("Juan", "Perez", "jp@correo.com", "Clave123!"));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerSaldo(idUsuario)).Returns(100);
+
+        int total = _puntuacionServicio.ObtenerSaldo(idUsuario);
+
+        Assert.AreEqual(100, total);
+
+        _usuarioServicio.Verify(s => s.ObtenerUsuarioPorID(idUsuario), Times.Once);
+        _puntuacionRepositorio.Verify(r => r.ObtenerSaldo(idUsuario), Times.Once);
+        _usuarioServicio.VerifyNoOtherCalls();
+        _puntuacionRepositorio.VerifyNoOtherCalls();
+    }
+
 }
