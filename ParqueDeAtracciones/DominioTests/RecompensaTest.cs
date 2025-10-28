@@ -112,4 +112,12 @@ public class RecompensaTest
         var r = new Recompensa();
         r.CostoPuntos = 0;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Recompensa_CantidadDisponibleNegativa_LanzaExcepcion()
+    {
+        var r = new Recompensa();
+        r.CantidadDisponible = -1;
+    }
 }
