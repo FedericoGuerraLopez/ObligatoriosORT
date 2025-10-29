@@ -60,10 +60,10 @@ public class RepoFechaHoraTest
         _repo!.EstablecerConfigurada(nueva);
 
         var filas = _contexto!.FechasHoraConfiguradas.ToList();
-        Assert.AreEqual(1, filas.Count); // no duplica
-        Assert.AreEqual(1, filas[0].Id); // misma fila
-        Assert.AreEqual(nueva, filas[0].FechaHora); // fecha actualizada
-        Assert.IsTrue(filas[0].ActualizadoEn > actualizadoEnAntes); // timestamp refrescado
+        Assert.AreEqual(1, filas.Count);
+        Assert.AreEqual(1, filas[0].Id);
+        Assert.AreEqual(nueva, filas[0].FechaHora);
+        Assert.IsTrue(filas[0].ActualizadoEn > actualizadoEnAntes);
     }
 
     [TestMethod]
