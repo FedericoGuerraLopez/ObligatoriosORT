@@ -74,7 +74,7 @@ public class UsuarioServicio(
 
         foreach(Ticket ticket in usuario.Tickets)
         {
-            if(ticket.Tipo == "General")
+            if(ticket.TipoEntrada == "General")
             {
                 if(ticket.FechaDeVisita == default || ticket.FechaDeVisita.Date == ahora.Date)
                 {
@@ -82,7 +82,7 @@ public class UsuarioServicio(
                 }
             }
 
-            if(ticket.Tipo == "Evento Especial")
+            if(ticket.TipoEntrada == "Evento Especial")
             {
                 if(ticket.EventoTematico != null)
                 {

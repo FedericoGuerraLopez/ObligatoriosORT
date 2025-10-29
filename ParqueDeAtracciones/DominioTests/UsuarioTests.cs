@@ -349,6 +349,6 @@ public class UsuarioTests
         var ticket = new Ticket("General", DateTime.Now, null);
         usuario.AgregarTicket(ticket);
         Assert.IsTrue(usuario.Tickets.Contains(ticket));
-        Assert.AreEqual(ticket.Id, usuario.Tickets[0].Id);
+        Assert.AreEqual(ticket.CodigoQR, usuario.Tickets[0].CodigoQR);
     }
 }

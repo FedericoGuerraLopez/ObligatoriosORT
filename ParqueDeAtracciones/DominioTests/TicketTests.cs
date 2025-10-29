@@ -17,7 +17,7 @@ public class TicketTests
     public void NuevoTicket_CuandoTipoEsNull_EntonceslanzaExcepcion()
     {
         var ticket = new Ticket();
-        ticket.Tipo = null!;
+        ticket.TipoEntrada = null!;
     }
 
     [TestMethod]
@@ -25,8 +25,8 @@ public class TicketTests
     {
         var ticket = new Ticket();
         var tipoEsperado = "General";
-        ticket.Tipo = "General";
-        Assert.AreEqual(tipoEsperado, ticket.Tipo);
+        ticket.TipoEntrada = "General";
+        Assert.AreEqual(tipoEsperado, ticket.TipoEntrada);
     }
 
     [TestMethod]
@@ -36,7 +36,7 @@ public class TicketTests
         DateTime fecha = DateTime.Now;
         var eventoTematico = new EventoTematico();
         var ticket = new Ticket(tipo, fecha, eventoTematico);
-        Assert.AreEqual(tipo, ticket.Tipo);
+        Assert.AreEqual(tipo, ticket.TipoEntrada);
     }
 
     [TestMethod]
@@ -44,7 +44,7 @@ public class TicketTests
     public void NuevoTicket_CuandoTipoNoEsValido_EntonceslanzaExcepcion()
     {
         var ticket = new Ticket();
-        ticket.Tipo = "Libertadores";
+        ticket.TipoEntrada = "Libertadores";
     }
 
     [TestMethod]
@@ -67,14 +67,14 @@ public class TicketTests
     public void NuevoTicket_CuandoSeAsignaId_EntoncesSeAsignaCorrectamente()
     {
         var ticket = new Ticket();
-        Assert.AreNotEqual(Guid.Empty, ticket.Id);
+        Assert.AreNotEqual(Guid.Empty, ticket.CodigoQR);
     }
 
     [TestMethod]
     public void NuevoTicket_CuandoTipoEsGeneral_EntoncesEventoTematicoDebeSerNull()
     {
         var ticket = new Ticket();
-        ticket.Tipo = "General";
+        ticket.TipoEntrada = "General";
         Assert.IsNull(ticket.EventoTematico);
     }
 
@@ -96,7 +96,7 @@ public class TicketTests
         DateTime fecha = DateTime.Now;
         var eventoTematico = new EventoTematico();
         var ticket = new Ticket(tipo, fecha, eventoTematico);
-        Assert.AreEqual(tipo, ticket.Tipo);
+        Assert.AreEqual(tipo, ticket.TipoEntrada);
         Assert.AreEqual(fecha, ticket.FechaDeVisita);
         Assert.AreEqual(eventoTematico, ticket.EventoTematico);
     }

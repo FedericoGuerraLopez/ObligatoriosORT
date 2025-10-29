@@ -7,23 +7,23 @@ public class Ticket
 
     public Ticket()
     {
-        Id = Guid.NewGuid();
-        Tipo = "General";
+        CodigoQR = Guid.NewGuid();
+        TipoEntrada = "General";
         FechaDeVisita = DateTime.Now;
         EventoTematico = null;
     }
 
-    public Ticket(string? tipo, DateTime fechaDeVisita, EventoTematico? eventoTematico)
+    public Ticket(string? tipoEntrada, DateTime fechaDeVisita, EventoTematico? eventoTematico)
     {
-        Id = Guid.NewGuid();
+        CodigoQR = Guid.NewGuid();
         EventoTematico = eventoTematico;
-        Tipo = tipo!;
+        TipoEntrada = tipoEntrada!;
         FechaDeVisita = fechaDeVisita;
     }
 
-    public Guid Id { get; set; }
+    public Guid CodigoQR { get; set; }
 
-    public string Tipo
+    public string TipoEntrada
     {
         get => _tipoEntrada!;
         set

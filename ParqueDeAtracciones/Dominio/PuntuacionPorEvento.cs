@@ -46,7 +46,7 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
 
         foreach(Ticket? ticket in usuario.Tickets)
         {
-            if(ticket.Tipo != "Evento Especial")
+            if(ticket.TipoEntrada != "Evento Especial")
             {
                 continue;
             }

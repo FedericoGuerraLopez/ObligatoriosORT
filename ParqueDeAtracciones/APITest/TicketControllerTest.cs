@@ -63,13 +63,13 @@ public class TicketControllerTest
         var qrEsperado = Guid.NewGuid();
         _ticketServicioMock
             .Setup(s => s.CrearTicketParaUsuarioAutenticado(
-                It.Is<Ticket>(t => t.Tipo == _ticketRequestGeneral.Tipo && t.EventoTematico == null), null, _token))
+                It.Is<Ticket>(t => t.TipoEntrada == _ticketRequestGeneral.Tipo && t.EventoTematico == null), null, _token))
             .Returns(qrEsperado);
         _ticketController.CrearTicket(_ticketRequestGeneral, _token);
         _ticketServicioMock.Verify(
             s => s.CrearTicketParaUsuarioAutenticado(
                 It.Is<Ticket>(t =>
-                    t.Tipo == _ticketRequestGeneral.Tipo && t.FechaDeVisita == _ticketRequestGeneral.FechaVisita &&
+                    t.TipoEntrada == _ticketRequestGeneral.Tipo && t.FechaDeVisita == _ticketRequestGeneral.FechaVisita &&
                     t.EventoTematico == null), null, _token), Times.Once);
     }
 

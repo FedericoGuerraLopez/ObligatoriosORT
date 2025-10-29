@@ -70,8 +70,8 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
         // ========================
         modelBuilder.Entity<Ticket>(entity =>
         {
-            entity.HasKey(t => t.Id);
-            entity.Property(t => t.Tipo).IsRequired();
+            entity.HasKey(t => t.CodigoQR);
+            entity.Property(t => t.TipoEntrada).IsRequired();
             entity.Property(t => t.FechaDeVisita).IsRequired();
 
             // Ticket -> EventoTematico (muchos a uno, nullable)

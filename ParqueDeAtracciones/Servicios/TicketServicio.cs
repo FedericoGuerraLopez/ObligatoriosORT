@@ -49,11 +49,11 @@ public class TicketServicio(
 
     private void ValidarYCompletarTicket(Ticket ticket, Guid? eventoTematicoId)
     {
-        if(ticket.Tipo == "Evento Especial")
+        if(ticket.TipoEntrada == "Evento Especial")
         {
             ValidarYAsignarEventoEspecial(ticket, eventoTematicoId);
         }
-        else if(ticket.Tipo == "General")
+        else if(ticket.TipoEntrada == "General")
         {
             ValidarTicketGeneral(ticket, eventoTematicoId);
         }
