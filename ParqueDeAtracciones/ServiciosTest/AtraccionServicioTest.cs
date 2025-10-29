@@ -287,7 +287,7 @@ public class AtraccionServicioTest
 
         Assert.IsTrue(resultado);
 
-        // _atraccionRepositorio.Verify(r => r.ExisteAtraccion(atraccionID), Times.Once);
+        _atraccionRepositorio.Verify(r => r.ExisteAtraccion(atraccionID), Times.Once);
     }
 
     [TestMethod]

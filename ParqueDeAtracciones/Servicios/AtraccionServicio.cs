@@ -88,6 +88,6 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServici
 
     public bool ExisteAtraccion(Guid idAtraccion)
     {
-        return true;
+        return atraccionRepo.ExisteAtraccion(idAtraccion);
     }
 }
