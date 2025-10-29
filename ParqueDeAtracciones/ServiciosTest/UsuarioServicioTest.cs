@@ -460,4 +460,11 @@ public class UsuarioServicioTest
         _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Once);
         _ticketServicioMock.Verify(s => s.ObtenerTicketPorQr(It.IsAny<Guid>()), Times.Never);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void ExisteUsuario_CuandoUsuarioEsNull_TiraExcepcion()
+    {
+        _usuarioServicio.ExisteUsuario(null);
+    }
 }
