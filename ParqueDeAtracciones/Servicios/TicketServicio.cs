@@ -13,7 +13,7 @@ public class TicketServicio(
     public Guid CrearTicketParaUsuarioAutenticado(Ticket ticket, Guid? eventoTematicoId, Guid token)
     {
         ArgumentNullException.ThrowIfNull(ticket);
-        Usuario usuario = ObtenerYValidarUsuarioAutenticado(token);
+        Usuario usuario = ObtenerUsuarioAutenticado(token);
         ValidarYCompletarTicket(ticket, eventoTematicoId);
         Guid ticketId = PersistirTicket(ticket);
         AsociarTicketAUsuario(ticket, usuario);
@@ -35,7 +35,7 @@ public class TicketServicio(
         return repoTicket.ObtenerTickets();
     }
 
-    private Usuario ObtenerYValidarUsuarioAutenticado(Guid token)
+    private Usuario ObtenerUsuarioAutenticado(Guid token)
     {
         Usuario usuario = sesionServicio.ObtenerUsuarioPorToken(token);
 
