@@ -11,15 +11,14 @@ using Servicios.Interfaces;
 namespace APITest.FiltroTest;
 
 [TestClass]
-public class FiltroAutorizacionTests
+public class FiltroAutorizacionTest
 {
     private FiltroAutorizacion _attribute = null!;
     private AuthorizationFilterContext _context = null!;
     private Mock<HttpContext> _httpContextMock = null!;
 
-    public FiltroAutorizacionTests()
+    public FiltroAutorizacionTest()
     {
-        // Por defecto, solo se permite el rol cuyo Name sea "String"
         _attribute = new FiltroAutorizacion(typeof(string));
     }
 

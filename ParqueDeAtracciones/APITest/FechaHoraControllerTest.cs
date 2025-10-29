@@ -27,15 +27,12 @@ public class FechaHoraControllerTest
     [TestMethod]
     public void ObtenerFechaHoraActual_LlamaCorrectamenteAlServicio_EntoncesRetornaOkConResponse()
     {
-        // Arrange
         var now = new DateTime(2025, 9, 2, 14, 45, 0);
         _fechaMock.Setup(s => s.ObtenerAhora()).Returns(now);
         _fechaMock.Setup(s => s.LaHoraEsConfigurada()).Returns(true);
 
-        // Act
         IActionResult resp = _controllerFecha.ObtenerFechaHoraActual();
 
-        // Assert
         var ok = resp as OkObjectResult;
         Assert.IsNotNull(ok);
         Assert.IsInstanceOfType(ok, typeof(OkObjectResult));

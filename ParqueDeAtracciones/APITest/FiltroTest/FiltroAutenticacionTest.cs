@@ -10,7 +10,7 @@ using Servicios.Interfaces;
 namespace APITest.FiltroTest;
 
 [TestClass]
-public class FiltroAutenticacionTests
+public class FiltroAutenticacionTest
 {
     private AuthorizationFilterContext _context = null!;
     private FiltroAutenticacion _filtro = null!;

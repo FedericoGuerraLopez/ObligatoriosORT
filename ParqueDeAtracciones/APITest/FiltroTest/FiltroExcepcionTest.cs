@@ -23,7 +23,6 @@ public class FiltroExcepcionTest
     [TestInitialize]
     public void Initialize()
     {
-        // Usamos DefaultHttpContext para evitar problemas con MockBehavior.Strict
         var httpContext = new DefaultHttpContext();
         var actionContext = new ActionContext(httpContext, new RouteData(), new ActionDescriptor());
 
