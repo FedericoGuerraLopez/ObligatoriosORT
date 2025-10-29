@@ -188,11 +188,7 @@ public class VisitaServicioTest
         var esperado = Guid.NewGuid();
 
         var usuario = new Usuario();
-        var atraccion = new Atraccion
-        {
-            CapacidadMaxima = 10,
-            AforoActual = 0
-        };
+        var atraccion = new Atraccion { CapacidadMaxima = 10, AforoActual = 0 };
         var puntosEsperados = 100;
 
         _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
@@ -201,12 +197,18 @@ public class VisitaServicioTest
         _repoAtraccion.Setup(r => r.ObtenerAtraccion(atraccionId)).Returns(atraccion);
         _fechaMock.Setup(f => f.ObtenerAhora()).Returns(ahora);
         _usuarioServicio.Setup(u => u.TieneTicketValidoParaAtraccion(usuarioId, atraccionId)).Returns(true);
-
-        // NUEVO: no hay visita activa previa
         _repoMock.Setup(r => r.ExisteVisitaActiva(usuarioId, atraccionId)).Returns(false);
-
         _puntuacionServicio.Setup(p => p.OtorgarPuntos(atraccion, usuario)).Returns(puntosEsperados);
-
+        var estrategia = new Mock<EstrategiaPuntuacion>();
+        estrategia.SetupGet(e => e.Nombre).Returns("PorAtraccion");
+        _puntuacionServicio.Setup(p => p.ObtenerEstrategiaActiva()).Returns(estrategia.Object);
+        _puntuacionServicio.Setup(p => p.RegistrarEvento(
+            usuarioId,
+            "Visita",
+            It.IsAny<string>(),
+            puntosEsperados,
+            "PorAtraccion"
+        ));
         _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
             v.UsuarioId == usuarioId &&
             v.AtraccionId == atraccionId &&
@@ -217,6 +219,9 @@ public class VisitaServicioTest
 
         Assert.AreEqual(esperado, resultado);
         _puntuacionServicio.Verify(p => p.OtorgarPuntos(atraccion, usuario), Times.Once);
+        _puntuacionServicio.Verify(p => p.ObtenerEstrategiaActiva(), Times.Once);
+        _puntuacionServicio.Verify(p => p.RegistrarEvento(
+            usuarioId, "Visita", It.IsAny<string>(), puntosEsperados, "PorAtraccion"), Times.Once);
         _repoMock.VerifyAll();
     }
 
@@ -229,25 +234,27 @@ public class VisitaServicioTest
         var esperado = Guid.NewGuid();
 
         var usuario = new Usuario { Roles = [new RolVisitante { FechaNacimiento = default }] };
-        var atr = new Atraccion
-        {
-            CapacidadMaxima = 10,
-            AforoActual = 0
-        };
+        var atr = new Atraccion { CapacidadMaxima = 10, AforoActual = 0 };
+        var puntos = 100;
 
         _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
         _repoAtraccion.Setup(r => r.ExisteAtraccion(atraccionId)).Returns(true);
         _repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
         _repoAtraccion.Setup(r => r.ObtenerAtraccion(atraccionId)).Returns(atr);
-
         _fechaMock.Setup(f => f.ObtenerAhora()).Returns(ahora);
         _usuarioServicio.Setup(u => u.TieneTicketValidoParaAtraccion(usuarioId, atraccionId)).Returns(true);
-
-        // NUEVO: no hay visita activa previa
         _repoMock.Setup(r => r.ExisteVisitaActiva(usuarioId, atraccionId)).Returns(false);
-
-        _puntuacionServicio.Setup(p => p.OtorgarPuntos(atr, usuario)).Returns(100);
-
+        _puntuacionServicio.Setup(p => p.OtorgarPuntos(atr, usuario)).Returns(puntos);
+        var estrategia = new Mock<EstrategiaPuntuacion>();
+        estrategia.SetupGet(e => e.Nombre).Returns("PorAtraccion");
+        _puntuacionServicio.Setup(p => p.ObtenerEstrategiaActiva()).Returns(estrategia.Object);
+        _puntuacionServicio.Setup(p => p.RegistrarEvento(
+            usuarioId,
+            "Visita",
+            It.IsAny<string>(),
+            puntos,
+            "PorAtraccion"
+        ));
         _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
             v.UsuarioId == usuarioId &&
             v.AtraccionId == atraccionId &&
@@ -256,6 +263,9 @@ public class VisitaServicioTest
         Guid ret = _servicio.CrearVisita(usuarioId, atraccionId);
 
         Assert.AreEqual(esperado, ret);
+        _puntuacionServicio.Verify(p => p.ObtenerEstrategiaActiva(), Times.Once);
+        _puntuacionServicio.Verify(p => p.RegistrarEvento(
+            usuarioId, "Visita", It.IsAny<string>(), puntos, "PorAtraccion"), Times.Once);
         _repoUsuario.VerifyAll();
         _repoAtraccion.VerifyAll();
         _fechaMock.VerifyAll();
@@ -274,34 +284,40 @@ public class VisitaServicioTest
 
         var usuario = new Usuario { Roles = [new RolVisitante { FechaNacimiento = ahora.AddYears(-12).Date }] };
 
-        var atr = new Atraccion
-        {
-            EdadMinima = 12,
-            CapacidadMaxima = 10,
-            AforoActual = 0
-        };
+        var atr = new Atraccion { EdadMinima = 12, CapacidadMaxima = 10, AforoActual = 0 };
 
         var esperado = Guid.NewGuid();
+        var puntos = 120;
 
         _repoUsuario.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
         _repoAtraccion.Setup(r => r.ExisteAtraccion(atraccionId)).Returns(true);
         _repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
         _repoAtraccion.Setup(r => r.ObtenerAtraccion(atraccionId)).Returns(atr);
         _usuarioServicio.Setup(u => u.TieneTicketValidoParaAtraccion(usuarioId, atraccionId)).Returns(true);
-
-        // NUEVO: no hay visita activa previa
         _repoMock.Setup(r => r.ExisteVisitaActiva(usuarioId, atraccionId)).Returns(false);
-
-        _puntuacionServicio.Setup(p => p.OtorgarPuntos(atr, usuario)).Returns(100);
-
+        _puntuacionServicio.Setup(p => p.OtorgarPuntos(atr, usuario)).Returns(puntos);
+        var estrategia = new Mock<EstrategiaPuntuacion>();
+        estrategia.SetupGet(e => e.Nombre).Returns("PorAtraccion");
+        _puntuacionServicio.Setup(p => p.ObtenerEstrategiaActiva()).Returns(estrategia.Object);
+        _puntuacionServicio.Setup(p => p.RegistrarEvento(
+            usuarioId,
+            "Visita",
+            It.IsAny<string>(),
+            puntos,
+            "PorAtraccion"
+        ));
         _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
             v.UsuarioId == usuarioId &&
             v.AtraccionId == atraccionId &&
-            v.FechaVisita == ahora))).Returns(esperado);
+            v.FechaVisita == ahora &&
+            v.Puntuacion == puntos))).Returns(esperado);
 
-        Guid ret = _servicio.CrearVisita(usuarioId, atraccionId);
+        var ret = _servicio.CrearVisita(usuarioId, atraccionId);
 
         Assert.AreEqual(esperado, ret);
+        _puntuacionServicio.Verify(p => p.ObtenerEstrategiaActiva(), Times.Once);
+        _puntuacionServicio.Verify(p => p.RegistrarEvento(
+            usuarioId, "Visita", It.IsAny<string>(), puntos, "PorAtraccion"), Times.Once);
         _repoUsuario.VerifyAll();
         _repoAtraccion.VerifyAll();
         _fechaMock.VerifyAll();

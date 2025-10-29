@@ -12,5 +12,5 @@ public interface IPuntuacionServicio
 
     public List<PuntuacionHistorial> ObtenerHistorial(Guid usuarioId, DateTime? desde, DateTime? hasta);
 
-    public void RegistrarEvento(Guid usuarioId, string origen, string detalle, int puntos, string estrategiaNombre);
+    public void RegistrarEvento(Guid usuarioId, string origen, string? detalle, int puntos, string estrategiaNombre);
 }
