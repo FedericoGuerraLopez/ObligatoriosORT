@@ -261,20 +261,6 @@ namespace DataAccess.Migrations
                     b.UseTphMappingStrategy();
                 });
 
-            modelBuilder.Entity("Dominio.SaldoPuntos", b =>
-                {
-                    b.Property<Guid>("UsuarioId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("Total")
-                        .HasColumnType("int");
-
-                    b.HasKey("UsuarioId");
-
-                    b.ToTable("SaldosPuntos", (string)null);
-                });
-
             modelBuilder.Entity("Dominio.Sesion", b =>
                 {
                     b.Property<Guid>("Token")

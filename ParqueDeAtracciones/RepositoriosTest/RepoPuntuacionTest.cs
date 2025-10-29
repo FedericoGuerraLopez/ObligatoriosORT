@@ -174,7 +174,6 @@ public class RepoPuntuacionTest
         Assert.AreEqual(h2.Id, filtrado[0].Id);
     }
 
-    // ================== ObtenerSaldo ==================
     [TestMethod]
     public void ObtenerSaldo_CuandoUsuarioEsVisitante_RetornaSuPuntuacion()
     {

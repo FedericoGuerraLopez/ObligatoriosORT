@@ -123,18 +123,6 @@ namespace DataAccess.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "SaldosPuntos",
-                columns: table => new
-                {
-                    UsuarioId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Total = table.Column<int>(type: "int", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_SaldosPuntos", x => x.UsuarioId);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Sesiones",
                 columns: table => new
                 {
@@ -440,9 +428,6 @@ namespace DataAccess.Migrations
 
             migrationBuilder.DropTable(
                 name: "PuntuacionPorComboAtracciones");
-
-            migrationBuilder.DropTable(
-                name: "SaldosPuntos");
 
             migrationBuilder.DropTable(
                 name: "SesionRol");
