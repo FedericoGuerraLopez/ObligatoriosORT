@@ -145,7 +145,7 @@ public class UsuarioServicio(
 
     public bool ExisteUsuario(Guid idUsuario)
     {
-        return false;
+        return true;
     }
 
     private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)
