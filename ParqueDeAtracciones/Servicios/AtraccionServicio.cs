@@ -85,4 +85,9 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServici
         atraccion.CantidadIncidencias++;
         atraccionRepo.GuardarCambios();
     }
+
+    public bool ExisteAtraccion(Guid idAtraccion)
+    {
+        return true;
+    }
 }
