@@ -89,12 +89,6 @@ public class PuntuacionHistorial
         get => _puntos;
         set
         {
-            // Pueden ser negativos (por canje), pero no 0.
-            if(value == 0)
-            {
-                throw new ArgumentException("Los puntos no pueden ser 0.");
-            }
-
             _puntos = value;
         }
     }

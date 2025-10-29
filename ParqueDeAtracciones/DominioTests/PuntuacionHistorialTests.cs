@@ -89,14 +89,6 @@ public class PuntuacionHistorialTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void PuntuacionHistorial_CuandoPuntosSonCero_LanzaExcepcion()
-    {
-        var p = new PuntuacionHistorial();
-        p.Puntos = 0;
-    }
-
-    [TestMethod]
     public void PuntuacionHistorial_CuandoPuntosSonPositivos_AsignaCorrectamente()
     {
         var p = new PuntuacionHistorial();
