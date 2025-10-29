@@ -91,6 +91,33 @@ namespace DataAccess.Migrations
                     b.ToTable("Atracciones");
                 });
 
+            modelBuilder.Entity("Dominio.Canje", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PuntosDebitados")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("RecompensaId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("UsuarioId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecompensaId");
+
+                    b.HasIndex("UsuarioId", "Fecha");
+
+                    b.ToTable("Canjes", (string)null);
+                });
+
             modelBuilder.Entity("Dominio.EstrategiaPuntuacion", b =>
                 {
                     b.Property<Guid>("Id")
@@ -136,6 +163,79 @@ namespace DataAccess.Migrations
                     b.ToTable("EventosTematicos");
                 });
 
+            modelBuilder.Entity("Dominio.PuntuacionHistorial", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Detalle")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("EstrategiaNombre")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<DateTime>("FechaHora")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Origen")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<int>("Puntos")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("UsuarioId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.HasIndex("UsuarioId", "FechaHora");
+
+                    b.ToTable("PuntuacionHistorial", (string)null);
+                });
+
+            modelBuilder.Entity("Dominio.Recompensa", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("CantidadDisponible")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CostoPuntos")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("NivelMembresiaRequerido")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nombre")
+                        .IsUnique();
+
+                    b.ToTable("Recompensas", (string)null);
+                });
+
             modelBuilder.Entity("Dominio.Rol", b =>
                 {
                     b.Property<Guid>("Id")
@@ -159,6 +259,20 @@ namespace DataAccess.Migrations
                     b.HasDiscriminator().HasValue("Rol");
 
                     b.UseTphMappingStrategy();
+                });
+
+            modelBuilder.Entity("Dominio.SaldoPuntos", b =>
+                {
+                    b.Property<Guid>("UsuarioId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Total")
+                        .HasColumnType("int");
+
+                    b.HasKey("UsuarioId");
+
+                    b.ToTable("SaldosPuntos", (string)null);
                 });
 
             modelBuilder.Entity("Dominio.Sesion", b =>
@@ -395,6 +509,21 @@ namespace DataAccess.Migrations
                     b.HasOne("Dominio.PuntuacionPorCombo", null)
                         .WithMany()
                         .HasForeignKey("PuntuacionPorComboId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Dominio.Canje", b =>
+                {
+                    b.HasOne("Dominio.Recompensa", null)
+                        .WithMany()
+                        .HasForeignKey("RecompensaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Dominio.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

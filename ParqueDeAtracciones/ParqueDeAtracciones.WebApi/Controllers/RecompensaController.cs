@@ -13,7 +13,6 @@ public class RecompensaController(IRecompensaServicio recompensaServicio) : Cont
     private readonly IRecompensaServicio _recompensaServicio = recompensaServicio;
 
     [HttpPost]
-    [FiltroAutorizacion(typeof(RolAdministrador))]
     public IActionResult AgregarRecompensa([FromBody] RecompensaRequest req)
     {
         Guid id = _recompensaServicio.CrearRecompensa(req.ToEntity());
