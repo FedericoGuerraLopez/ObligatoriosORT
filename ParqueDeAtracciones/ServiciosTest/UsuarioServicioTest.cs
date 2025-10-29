@@ -474,4 +474,16 @@ public class UsuarioServicioTest
 
         // _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
     }
+
+    [TestMethod]
+    public void ExisteUsuario_CuandoElUsuarioNoExiste_EntoncesDevuelveFalse()
+    {
+        var usuarioId = Guid.NewGuid();
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(false);
+
+        var resultado = _usuarioServicio.ExisteUsuario(usuarioId);
+
+        Assert.IsFalse(resultado);
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
+    }
 }
