@@ -160,7 +160,7 @@ public class RepoVisitaTest
         var desde = new DateTime(2025, 01, 01);
         var hasta = new DateTime(2025, 01, 31);
 
-        List<Visita> result = _repoVisita.ObtenerEntre(desde, hasta);
+        List<Visita> result = _repoVisita!.ObtenerEntre(desde, hasta);
 
         Assert.IsNotNull(result);
         Assert.AreEqual(0, result.Count, "Debe devolver lista vacía si no hay visitas en el rango.");
