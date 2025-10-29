@@ -7,15 +7,14 @@ namespace Servicios;
 public class VisitaServicio(
     IRepoVisita repo,
     IFechaHoraServicio fechaHora,
-    IRepoUsuario repoUsuario,
-    IAtraccionServicio atraccionServicio,
     IUsuarioServicio usuarioServicio,
+    IAtraccionServicio atraccionServicio,
     IPuntuacionServicio puntuacionServicio)
     : IVisitaServicio
 {
     public Guid CrearVisita(Guid usuarioId, Guid atraccionId)
     {
-        if(!repoUsuario.ExisteUsuario(usuarioId))
+        if(!usuarioServicio.ExisteUsuario(usuarioId))
         {
             throw new KeyNotFoundException("Usuario no encontrado");
         }
@@ -26,7 +25,7 @@ public class VisitaServicio(
         }
 
         Atraccion? atraccion = atraccionServicio.ObtenerAtraccion(atraccionId);
-        Usuario usuario = repoUsuario.ObtenerUsuarioPorID(usuarioId);
+        Usuario usuario = usuarioServicio.ObtenerUsuarioPorID(usuarioId);
 
         if(atraccion!.CantidadIncidencias > 0)
         {
@@ -95,7 +94,7 @@ public class VisitaServicio(
 
     public List<Visita> ObtenerVisitasPorUsuario(Guid usuarioId)
     {
-        if(!repoUsuario.ExisteUsuario(usuarioId))
+        if(!usuarioServicio.ExisteUsuario(usuarioId))
         {
             throw new KeyNotFoundException("Usuario no encontrado");
         }
