@@ -10,7 +10,7 @@ namespace ServiciosTest;
 public class VisitaServicioTest
 {
     private Mock<IFechaHoraServicio> _fechaMock = null!;
-    private Mock<IRepoAtraccion> _servicioAtraccion = null!;
+    private Mock<IAtraccionServicio> _servicioAtraccion = null!;
     private Mock<IRepoVisita> _repoMock = null!;
     private Mock<IRepoUsuario> _repoUsuario = null!;
     private VisitaServicio _servicio = null!;
@@ -23,7 +23,7 @@ public class VisitaServicioTest
         _repoMock = new Mock<IRepoVisita>(MockBehavior.Strict);
         _fechaMock = new Mock<IFechaHoraServicio>(MockBehavior.Strict);
         _repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
-        _servicioAtraccion = new Mock<IRepoAtraccion>(MockBehavior.Strict);
+        _servicioAtraccion = new Mock<IAtraccionServicio>(MockBehavior.Strict);
         _usuarioServicio = new Mock<IUsuarioServicio>(MockBehavior.Strict);
         _puntuacionServicio = new Mock<IPuntuacionServicio>(MockBehavior.Strict);
         _servicio = new VisitaServicio(_repoMock.Object, _fechaMock.Object, _repoUsuario.Object, _servicioAtraccion.Object,

@@ -8,7 +8,7 @@ public class VisitaServicio(
     IRepoVisita repo,
     IFechaHoraServicio fechaHora,
     IRepoUsuario repoUsuario,
-    IRepoAtraccion repoAtraccion,
+    IAtraccionServicio atraccionServicio,
     IUsuarioServicio usuarioServicio,
     IPuntuacionServicio puntuacionServicio)
     : IVisitaServicio
@@ -20,12 +20,12 @@ public class VisitaServicio(
             throw new KeyNotFoundException("Usuario no encontrado");
         }
 
-        if(!repoAtraccion.ExisteAtraccion(atraccionId))
+        if(!atraccionServicio.ExisteAtraccion(atraccionId))
         {
             throw new KeyNotFoundException("Atracción no encontrada");
         }
 
-        Atraccion? atraccion = repoAtraccion.ObtenerAtraccion(atraccionId);
+        Atraccion? atraccion = atraccionServicio.ObtenerAtraccion(atraccionId);
         Usuario usuario = repoUsuario.ObtenerUsuarioPorID(usuarioId);
 
         if(atraccion!.CantidadIncidencias > 0)
@@ -122,7 +122,7 @@ public class VisitaServicio(
 
         foreach(var c in conteos)
         {
-            Atraccion? atr = repoAtraccion.ObtenerAtraccion(c.AtraccionId);
+            Atraccion? atr = atraccionServicio.ObtenerAtraccion(c.AtraccionId);
             var nombre = atr?.Nombre ?? "(Atracción no disponible)";
 
             reportes.Add(new Reporte
@@ -146,7 +146,7 @@ public class VisitaServicio(
 
         visita.MarcarSalida();
         repo.Actualizar(visita);
-        var atraccion = repoAtraccion.ObtenerAtraccion(visita.AtraccionId);
+        var atraccion = atraccionServicio.ObtenerAtraccion(visita.AtraccionId);
         atraccion!.AforoActual = Math.Max(0, atraccion.AforoActual - 1);
     }
 }
