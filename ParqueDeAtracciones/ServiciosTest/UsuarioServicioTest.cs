@@ -463,9 +463,14 @@ public class UsuarioServicioTest
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void ExisteUsuario_CuandoUsuarioEsNull_TiraExcepcion()
+    public void ExisteUsuario_CuandoElUsuarioExiste_EntoncesDevuelveTrue()
     {
-        _usuarioServicio.ExisteUsuario(null!);
+        var usuarioId = Guid.NewGuid();
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
+
+        var resultado = _usuarioServicio.ExisteUsuario(usuarioId);
+
+        Assert.IsTrue(resultado);
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
     }
 }

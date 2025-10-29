@@ -143,10 +143,8 @@ public class UsuarioServicio(
         return CrearUsuario(usuario, null);
     }
 
-    public bool ExisteUsuario(Usuario usuario)
+    public bool ExisteUsuario(Guid idUsuario)
     {
-        ArgumentNullException.ThrowIfNull(usuario);
-
         return false;
     }
 
