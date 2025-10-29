@@ -65,7 +65,7 @@ public class VisitaServicio(
 
         usuarioServicio.TieneTicketValidoParaAtraccion(usuarioId, atraccionId);
 
-        var puntosGanados = puntuacionServicio.OtorgarPuntos(atraccion!, usuario);
+        var puntosGanados = puntuacionServicio.OtorgarPuntos(atraccion, usuario);
 
         var visita = new Visita
         {
@@ -76,7 +76,6 @@ public class VisitaServicio(
         };
         visita.Puntuacion = puntosGanados;
 
-        usuario.Visitas ??= [];
         usuario.Visitas.Add(visita);
         atraccion.AforoActual = atraccion.AforoActual + 1;
 
@@ -147,7 +146,7 @@ public class VisitaServicio(
 
         visita.MarcarSalida();
         repo.Actualizar(visita);
-        var atr = repoAtraccion.ObtenerAtraccion(visita.AtraccionId);
-        atr.AforoActual = Math.Max(0, atr.AforoActual - 1);
+        var atraccion = repoAtraccion.ObtenerAtraccion(visita.AtraccionId);
+        atraccion!.AforoActual = Math.Max(0, atraccion.AforoActual - 1);
     }
 }

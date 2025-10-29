@@ -7,6 +7,7 @@ public interface IAtraccionServicio
     public Guid AgregarAtraccion(Atraccion atraccion);
     public void EliminarAtraccion(Guid idAtraccion);
     public Atraccion ObtenerAtraccion(Guid idAtraccion);
+    public bool ExisteAtraccion(Guid idAtraccion);
     public int ObtenerAforoActual(Guid idAtraccion);
     public List<Atraccion> ObtenerAtracciones();
     public void ModificarAtraccion(Guid id, Atraccion atraccion);

@@ -276,4 +276,17 @@ public class AtraccionServicioTest
         _atraccionRepositorio.Verify(r => r.ModificarAtraccion(id, existente), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    public void ExisteAtraccion_CuandoLaAtraccionExiste_EntoncesDevuelveTrue()
+    {
+        var usuarioId = Guid.NewGuid();
+        _atraccionRepositorio.Setup(r => r.ExisteAtraccion(usuarioId)).Returns(true);
+
+        var resultado = _atraccionRepositorio.ExisteAtraccion(usuarioId);
+
+        Assert.IsTrue(resultado);
+
+        _atraccionRepositorio.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
+    }
 }
