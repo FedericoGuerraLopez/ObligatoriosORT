@@ -28,11 +28,14 @@ public class RepoPuntuacion(ContextoSQL context) : IRepoPuntuacion
 
     public int ObtenerSaldo(Guid idUsuario)
     {
-        var saldo = context.SaldosPuntos
+        var visitante = context.Usuarios
+            .Include(u => u.Roles)
             .AsNoTracking()
-            .FirstOrDefault(s => s.UsuarioId == idUsuario);
+            .Where(u => u.Nfc == idUsuario)
+            .Select(u => u.Roles.OfType<RolVisitante>().FirstOrDefault())
+            .FirstOrDefault();
 
-        return saldo?.Total ?? 0;
+        return visitante?.Puntuacion ?? 0;
     }
 
     public List<PuntuacionHistorial> ObtenerHistorial(Guid usuarioId, DateTime? desde, DateTime? hasta)
@@ -61,16 +64,15 @@ public class RepoPuntuacion(ContextoSQL context) : IRepoPuntuacion
 
     public void ActualizarSaldo(Guid usuarioId, int nuevoTotal)
     {
-        var saldo = context.SaldosPuntos.FirstOrDefault(s => s.UsuarioId == usuarioId);
-        if (saldo is null)
-        {
-            saldo = new SaldoPuntos { UsuarioId = usuarioId, Total = nuevoTotal };
-            context.SaldosPuntos.Add(saldo);
-        }
-        else
-        {
-            saldo.Total = nuevoTotal;
-        }
+        var usuario = context.Usuarios
+                          .Include(u => u.Roles)
+                          .FirstOrDefault(u => u.Nfc == usuarioId)
+                      ?? throw new InvalidOperationException("El usuario no existe.");
+
+        var visitante = usuario.Roles.OfType<RolVisitante>().FirstOrDefault()
+                        ?? throw new InvalidOperationException("El usuario no es visitante.");
+
+        visitante.Puntuacion = nuevoTotal;
     }
 
     public void GuardarCambios()

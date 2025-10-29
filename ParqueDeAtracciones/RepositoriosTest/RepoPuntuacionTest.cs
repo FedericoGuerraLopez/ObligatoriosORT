@@ -1,3 +1,4 @@
+using System.Data.Entity;
 using DataAccess;
 using DataAccess.Repositorios;
 using Dominio;
@@ -121,34 +122,6 @@ public class RepoPuntuacionTest
     }
 
     [TestMethod]
-    public void ActualizarSaldo_CuandoNoExiste_CreaRegistro()
-    {
-        var usuarioId = Guid.NewGuid();
-
-        _repoPuntuacion!.ActualizarSaldo(usuarioId, 120);
-        _repoPuntuacion.GuardarCambios();
-
-        var enDb = _contexto!.SaldosPuntos.FirstOrDefault(s => s.UsuarioId == usuarioId);
-        Assert.IsNotNull(enDb);
-        Assert.AreEqual(120, enDb!.Total);
-    }
-
-    [TestMethod]
-    public void ActualizarSaldo_CuandoExiste_ActualizaTotal()
-    {
-        var usuarioId = Guid.NewGuid();
-
-        _contexto!.SaldosPuntos.Add(new SaldoPuntos { UsuarioId = usuarioId, Total = 50 });
-        _contexto.SaveChanges();
-
-        _repoPuntuacion!.ActualizarSaldo(usuarioId, 80);
-        _repoPuntuacion.GuardarCambios();
-
-        var enDb = _contexto.SaldosPuntos.First(s => s.UsuarioId == usuarioId);
-        Assert.AreEqual(80, enDb.Total);
-    }
-
-    [TestMethod]
     public void AgregarMovimiento_GuardaY_ObtenerHistorial_RetornaOrdenadoYFiltrado()
     {
         var usuarioId = Guid.NewGuid();
@@ -201,14 +174,101 @@ public class RepoPuntuacionTest
         Assert.AreEqual(h2.Id, filtrado[0].Id);
     }
 
+    // ================== ObtenerSaldo ==================
     [TestMethod]
-    public void GuardarCambios_PersisteCambios()
+    public void ObtenerSaldo_CuandoUsuarioEsVisitante_RetornaSuPuntuacion()
     {
-        var usuarioId = Guid.NewGuid();
+        var u = new Usuario("Juan", "Pérez", "jp@example.com", "Pass123!");
+        var v = new RolVisitante(DateTime.UtcNow.AddYears(-20), "VIP") { Puntuacion = 120 };
+        u.Roles.Add(v);
+        _contexto!.Usuarios.Add(u);
+        _contexto.SaveChanges();
 
-        _repoPuntuacion!.ActualizarSaldo(usuarioId, 10);
+        var total = _repoPuntuacion!.ObtenerSaldo(u.Nfc);
+
+        Assert.AreEqual(120, total);
+    }
+
+    [TestMethod]
+    public void ObtenerSaldo_CuandoUsuarioNoEsVisitante_RetornaCero()
+    {
+        var u = new Usuario("Ana", "García", "ana@example.com", "Pass123!");
+        u.Roles.Add(new RolAdministrador());
+        _contexto!.Usuarios.Add(u);
+        _contexto.SaveChanges();
+
+        var total = _repoPuntuacion!.ObtenerSaldo(u.Nfc);
+
+        Assert.AreEqual(0, total);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ActualizarSaldo_CuandoUsuarioNoExiste_LanzaExcepcion()
+    {
+        _repoPuntuacion!.ActualizarSaldo(Guid.NewGuid(), 10);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ActualizarSaldo_CuandoUsuarioNoEsVisitante_LanzaExcepcion()
+    {
+        var u = new Usuario("Sofi", "López", "sofi@example.com", "Pass123!");
+        u.Roles.Add(new RolAdministrador());
+        _contexto!.Usuarios.Add(u);
+        _contexto.SaveChanges();
+
+        _repoPuntuacion!.ActualizarSaldo(u.Nfc, 99);
+    }
+
+    [TestMethod]
+    public void ActualizarSaldo_CuandoUsuarioEsVisitante_ActualizaPuntuacion_Y_Persiste()
+    {
+        var u = new Usuario("Leo", "Martínez", "leo@example.com", "Pass123!");
+        var v = new RolVisitante(DateTime.UtcNow.AddYears(-22), "VIP") { Puntuacion = 5 };
+        u.Roles.Add(v);
+        _contexto!.Usuarios.Add(u);
+        _contexto.SaveChanges();
+
+        _repoPuntuacion!.ActualizarSaldo(u.Nfc, 50);
         _repoPuntuacion.GuardarCambios();
 
-        Assert.AreEqual(10, _contexto!.SaldosPuntos.First(s => s.UsuarioId == usuarioId).Total);
+        var recargado = _contexto!.Usuarios
+            .Include(x => x.Roles)
+            .First(x => x.Nfc == u.Nfc);
+
+        var visit = recargado.Roles.OfType<RolVisitante>().First();
+        Assert.AreEqual(50, visit.Puntuacion);
+    }
+
+    [TestMethod]
+    public void ActualizarSaldo_Y_AgregarMovimiento_QuedanConsistentes()
+    {
+        var u = new Usuario("Mar", "Suárez", "mar@example.com", "Pass123!");
+        var v = new RolVisitante(DateTime.UtcNow.AddYears(-21), "VIP") { Puntuacion = 40 };
+        u.Roles.Add(v);
+        _contexto!.Usuarios.Add(u);
+        _contexto.SaveChanges();
+
+        _repoPuntuacion!.ActualizarSaldo(u.Nfc, 25);
+        _repoPuntuacion.AgregarMovimiento(new PuntuacionHistorial
+        {
+            Id = Guid.NewGuid(),
+            UsuarioId = u.Nfc,
+            FechaHora = new DateTime(2025, 10, 27, 12, 0, 0),
+            Origen = "Canje",
+            Detalle = "Recompensa X",
+            Puntos = -15,
+            EstrategiaNombre = "N/A"
+        });
+        _repoPuntuacion.GuardarCambios();
+
+        var saldo = _repoPuntuacion.ObtenerSaldo(u.Nfc);
+        Assert.AreEqual(25, saldo);
+
+        var hist = _repoPuntuacion.ObtenerHistorial(u.Nfc, null, null);
+        Assert.AreEqual(1, hist.Count);
+        Assert.AreEqual(-15, hist[0].Puntos);
+        Assert.AreEqual("Canje", hist[0].Origen);
     }
 }

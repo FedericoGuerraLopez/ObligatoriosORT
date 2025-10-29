@@ -19,7 +19,6 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
     public DbSet<Usuario> Usuarios { get; set; } = default!;
     public DbSet<Visita> Visitas { get; set; } = default!;
     public DbSet<PuntuacionHistorial> PuntuacionHistorial { get; set; } = null!;
-    public DbSet<SaldoPuntos> SaldosPuntos { get; set; } = null!;
     public DbSet<Recompensa> Recompensas { get; set; } = null!;
 
     public DbSet<Canje> Canjes { get; set; } = null!;
@@ -303,16 +302,6 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 
             e.HasIndex(p => p.UsuarioId);
             e.HasIndex(p => new { p.UsuarioId, p.FechaHora });
-        });
-
-        // ========================
-        // SALDO PUNTOS
-        // ========================
-        modelBuilder.Entity<SaldoPuntos>(e =>
-        {
-            e.ToTable("SaldosPuntos");
-            e.HasKey(s => s.UsuarioId); // un registro por usuario
-            e.Property(s => s.Total).IsRequired();
         });
     }
 }
