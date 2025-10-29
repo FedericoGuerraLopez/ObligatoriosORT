@@ -6,7 +6,7 @@ namespace Servicios;
 
 public class TicketServicio(
     IRepoTicket repoTicket,
-    IRepoUsuario repoUsuario,
+    IUsuarioServicio usuarioServicio,
     ISesionServicio sesionServicio,
     IEventosTematicosServicio eventosTematicosServicio) : ITicketServicio
 {
@@ -39,7 +39,7 @@ public class TicketServicio(
     {
         Usuario usuario = sesionServicio.ObtenerUsuarioIdPorToken(token);
 
-        if(!repoUsuario.ExisteUsuario(usuario.Nfc))
+        if(!usuarioServicio.ExisteUsuario(usuario.Nfc))
         {
             throw new KeyNotFoundException("No se encontró el usuario");
         }
@@ -121,8 +121,8 @@ public class TicketServicio(
 
     private void AsociarTicketAUsuario(Ticket ticket, Usuario usuario)
     {
-        Usuario usuarioActualizado = repoUsuario.ObtenerUsuarioPorID(usuario.Nfc);
+        Usuario usuarioActualizado = usuarioServicio.ObtenerUsuarioPorID(usuario.Nfc);
         usuarioActualizado.AgregarTicket(ticket);
-        repoUsuario.ModificarUsuario(usuario.Nfc, usuarioActualizado);
+        usuarioServicio.ModificarUsuario(usuario.Nfc, usuarioActualizado);
     }
 }
