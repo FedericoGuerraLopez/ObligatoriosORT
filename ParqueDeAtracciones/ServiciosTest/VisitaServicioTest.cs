@@ -115,7 +115,7 @@ public class VisitaServicioTest
         var atraccionId = Guid.NewGuid();
 
         var atr = new Atraccion();
-        atr.CantidadIncidencias = 1; // activa
+        atr.CantidadIncidencias = 1;
         atr.AforoActual = 0;
 
         var usuario = new Usuario();
@@ -137,7 +137,7 @@ public class VisitaServicioTest
         var atraccionId = Guid.NewGuid();
 
         var atr = new Atraccion();
-        atr.AforoActual = atr.CapacidadMaxima; // lleno
+        atr.AforoActual = atr.CapacidadMaxima;
         atr.CantidadIncidencias = 0;
 
         var usuario = new Usuario();
@@ -163,7 +163,7 @@ public class VisitaServicioTest
 
         var usuario = new Usuario
         {
-            Roles = [new RolVisitante { FechaNacimiento = hoy.AddYears(-10).Date }] // 10 años
+            Roles = [new RolVisitante { FechaNacimiento = hoy.AddYears(-10).Date }]
         };
 
         var atr = new Atraccion();
@@ -240,7 +240,6 @@ public class VisitaServicioTest
         _fechaMock.Setup(f => f.ObtenerAhora()).Returns(ahora);
         _usuarioServicio.Setup(u => u.TieneTicketValidoParaAtraccion(usuarioId, atraccionId)).Returns(true);
 
-        // NUEVO: no hay visita activa previa
         _repoMock.Setup(r => r.ExisteVisitaActiva(usuarioId, atraccionId)).Returns(false);
 
         _puntuacionServicio.Setup(p => p.OtorgarPuntos(atr, usuario)).Returns(100);
