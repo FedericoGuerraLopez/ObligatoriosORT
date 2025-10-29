@@ -57,6 +57,11 @@ public class UsuarioServicio(
         return usuarioRepositorio.ObtenerUsuarios();
     }
 
+    public bool ExisteUsuario(Guid idUsuario)
+    {
+        return usuarioRepositorio.ExisteUsuario(idUsuario);
+    }
+
     public bool TieneTicketValidoParaAtraccion(Guid usuarioId, Guid atraccionId)
     {
         if(!usuarioRepositorio.ExisteUsuario(usuarioId))
@@ -141,11 +146,6 @@ public class UsuarioServicio(
 
         var usuario = req.ToEntity();
         return CrearUsuario(usuario, null);
-    }
-
-    public bool ExisteUsuario(Guid idUsuario)
-    {
-        return true;
     }
 
     private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)

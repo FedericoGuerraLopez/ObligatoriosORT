@@ -472,7 +472,7 @@ public class UsuarioServicioTest
 
         Assert.IsTrue(resultado);
 
-        // _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
     }
 
     [TestMethod]
