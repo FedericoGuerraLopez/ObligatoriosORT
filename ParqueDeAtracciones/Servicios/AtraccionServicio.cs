@@ -9,7 +9,7 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServici
     public Guid AgregarAtraccion(Atraccion atraccion)
     {
         ArgumentNullException.ThrowIfNull(atraccion);
-        if(atraccion.Nombre.Equals(string.Empty))
+        if(atraccion.Nombre!.Equals(string.Empty))
         {
             throw new ArgumentException("El nombre no puede ser vacio");
         }
