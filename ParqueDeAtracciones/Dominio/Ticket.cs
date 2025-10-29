@@ -3,7 +3,7 @@ namespace Dominio;
 public class Ticket
 {
     private DateTime _fechaDeVisita;
-    private string? _tipo;
+    private string? _tipoEntrada;
 
     public Ticket()
     {
@@ -25,7 +25,7 @@ public class Ticket
 
     public string Tipo
     {
-        get => _tipo!;
+        get => _tipoEntrada!;
         set
         {
             if(string.IsNullOrEmpty(value))
@@ -39,7 +39,7 @@ public class Ticket
                 throw new ArgumentException("El tipo no puede ser uno distinto a: General o Evento Especial");
             }
 
-            _tipo = value;
+            _tipoEntrada = value;
         }
     }
 
