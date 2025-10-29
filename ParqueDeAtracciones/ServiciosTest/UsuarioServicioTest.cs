@@ -37,6 +37,7 @@ public class UsuarioServicioTest
         _usuarioRepositorioMock.Setup(r => r.EmailEnUso(_usuario.Correo)).Returns(false);
         _usuarioRepositorioMock.Setup(r => r.CrearUsuario(_usuario)).Returns(idUsuarioEsperado);
         Guid idRecibido = _usuarioServicio.CrearUsuario(_usuario, null);
+
         Assert.AreEqual(idUsuarioEsperado, idRecibido);
         _usuarioRepositorioMock.Verify(r => r.CrearUsuario(_usuario), Times.Once);
         _usuarioRepositorioMock.Verify(r => r.EmailEnUso(_usuario.Correo), Times.Once);
@@ -465,6 +466,6 @@ public class UsuarioServicioTest
     [ExpectedException(typeof(ArgumentNullException))]
     public void ExisteUsuario_CuandoUsuarioEsNull_TiraExcepcion()
     {
-        _usuarioServicio.ExisteUsuario(null);
+        _usuarioServicio.ExisteUsuario(null!);
     }
 }

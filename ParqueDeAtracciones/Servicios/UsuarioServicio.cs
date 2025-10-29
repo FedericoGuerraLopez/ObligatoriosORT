@@ -143,6 +143,13 @@ public class UsuarioServicio(
         return CrearUsuario(usuario, null);
     }
 
+    public bool ExisteUsuario(Usuario usuario)
+    {
+        ArgumentNullException.ThrowIfNull(usuario);
+
+        return false;
+    }
+
     private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)
     {
         foreach(Guid ticketId in ticketsIds)
