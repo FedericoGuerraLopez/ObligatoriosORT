@@ -36,18 +36,18 @@ public class SesionServicio(IRepoSesion repoSesion, IUsuarioServicio usuarioServ
         return sesion.Roles.Select(r => r.Nombre).ToList();
     }
 
-    public void Logout(Guid guid)
+    public void Logout(Guid token)
     {
-        Sesion sesion = repoSesion.ObtenerPorToken(guid) ?? throw new KeyNotFoundException("Sesión no encontrada");
+        Sesion sesion = repoSesion.ObtenerPorToken(token) ?? throw new KeyNotFoundException("Sesión no encontrada");
         repoSesion.Eliminar(sesion);
     }
 
     public bool EsValida(Guid token)
     {
-        return repoSesion.ObtenerPorToken(token) is not null;
+        return repoSesion?.ObtenerPorToken(token) is not null;
     }
 
-    public Usuario ObtenerUsuarioIdPorToken(Guid tokenParseado)
+    public Usuario ObtenerUsuarioPorToken(Guid tokenParseado)
     {
         Sesion sesion = repoSesion.ObtenerPorToken(tokenParseado) ??
                         throw new UnauthorizedAccessException("Sesión no encontrada para el token");

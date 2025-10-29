@@ -44,14 +44,14 @@ public class TicketServicioTest
     public void CrearTicketParaUsuarioAutenticado_CuandoTicketGeneralEsValido_EntoncesRetornaQrCorrectamente()
     {
         var qrEsperado = Guid.NewGuid();
-        _sesionServicioMock.Setup(s => s.ObtenerUsuarioIdPorToken(_token)).Returns(_usuario);
+        _sesionServicioMock.Setup(s => s.ObtenerUsuarioPorToken(_token)).Returns(_usuario);
         _usuarioServicio.Setup(r => r.ExisteUsuario(_usuarioId)).Returns(true);
         _ticketRepoMock.Setup(r => r.CrearTicket(_ticket)).Returns(qrEsperado);
         _usuarioServicio.Setup(r => r.ObtenerUsuarioPorID(_usuarioId)).Returns(_usuario);
         _usuarioServicio.Setup(r => r.ModificarUsuario(_usuarioId, It.IsAny<Usuario>()));
         Guid qrRetorno = _ticketServicio.CrearTicketParaUsuarioAutenticado(_ticket, null, _token);
         Assert.AreEqual(qrEsperado, qrRetorno);
-        _sesionServicioMock.Verify(s => s.ObtenerUsuarioIdPorToken(_token), Times.Once);
+        _sesionServicioMock.Verify(s => s.ObtenerUsuarioPorToken(_token), Times.Once);
         _usuarioServicio.Verify(r => r.ExisteUsuario(_usuarioId), Times.Once);
         _ticketRepoMock.Verify(r => r.CrearTicket(_ticket), Times.Once);
         _usuarioServicio.Verify(r => r.ObtenerUsuarioPorID(_usuarioId), Times.Once);
@@ -68,12 +68,12 @@ public class TicketServicioTest
     [TestMethod]
     public void CrearTicketParaUsuarioAutenticado_CuandoUsuarioNoExiste_EntoncesLanzaExcepcion()
     {
-        _sesionServicioMock.Setup(s => s.ObtenerUsuarioIdPorToken(_token)).Returns(_usuario);
+        _sesionServicioMock.Setup(s => s.ObtenerUsuarioPorToken(_token)).Returns(_usuario);
         _usuarioServicio.Setup(r => r.ExisteUsuario(_usuarioId)).Returns(false);
 
         Assert.ThrowsException<KeyNotFoundException>(() =>
             _ticketServicio.CrearTicketParaUsuarioAutenticado(_ticket, null, _token));
-        _sesionServicioMock.Verify(s => s.ObtenerUsuarioIdPorToken(_token), Times.Once);
+        _sesionServicioMock.Verify(s => s.ObtenerUsuarioPorToken(_token), Times.Once);
         _usuarioServicio.Verify(r => r.ExisteUsuario(_usuarioId), Times.Once);
     }
 
@@ -82,7 +82,7 @@ public class TicketServicioTest
     {
         var ticketEventoEspecial = new Ticket("Evento Especial", DateTime.Now.AddDays(1), null);
 
-        _sesionServicioMock.Setup(s => s.ObtenerUsuarioIdPorToken(_token)).Returns(_usuario);
+        _sesionServicioMock.Setup(s => s.ObtenerUsuarioPorToken(_token)).Returns(_usuario);
         _usuarioServicio.Setup(r => r.ExisteUsuario(_usuarioId)).Returns(true);
 
         InvalidOperationException excepcion = Assert.ThrowsException<InvalidOperationException>(() =>
@@ -98,7 +98,7 @@ public class TicketServicioTest
         typeof(EventoTematico).GetProperty("Id")!.SetValue(evento, eventoId);
         var ticketEventoEspecial = new Ticket("Evento Especial", evento.FechaHora, null);
         var qrEsperado = Guid.NewGuid();
-        _sesionServicioMock.Setup(s => s.ObtenerUsuarioIdPorToken(_token)).Returns(_usuario);
+        _sesionServicioMock.Setup(s => s.ObtenerUsuarioPorToken(_token)).Returns(_usuario);
         _usuarioServicio.Setup(r => r.ExisteUsuario(_usuarioId)).Returns(true);
         _eventoServicioMock.Setup(e => e.ObtenerEventoTematico(eventoId)).Returns(evento);
         _eventoServicioMock.Setup(e => e.DecrementarAforoEvento(eventoId));
@@ -120,7 +120,7 @@ public class TicketServicioTest
     {
         var ticketGeneral = new Ticket("General", DateTime.Now.AddDays(1), null);
         var eventoId = Guid.NewGuid();
-        _sesionServicioMock.Setup(s => s.ObtenerUsuarioIdPorToken(_token)).Returns(_usuario);
+        _sesionServicioMock.Setup(s => s.ObtenerUsuarioPorToken(_token)).Returns(_usuario);
         _usuarioServicio.Setup(r => r.ExisteUsuario(_usuarioId)).Returns(true);
 
         InvalidOperationException excepcion = Assert.ThrowsException<InvalidOperationException>(() =>

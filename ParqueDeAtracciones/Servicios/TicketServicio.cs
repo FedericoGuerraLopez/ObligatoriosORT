@@ -37,7 +37,7 @@ public class TicketServicio(
 
     private Usuario ObtenerYValidarUsuarioAutenticado(Guid token)
     {
-        Usuario usuario = sesionServicio.ObtenerUsuarioIdPorToken(token);
+        Usuario usuario = sesionServicio.ObtenerUsuarioPorToken(token);
 
         if(!usuarioServicio.ExisteUsuario(usuario.Nfc))
         {

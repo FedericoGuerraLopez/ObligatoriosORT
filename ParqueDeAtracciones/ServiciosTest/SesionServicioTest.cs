@@ -193,7 +193,7 @@ public class SesionServicioTest
         mockRepoSesion.Setup(r => r.ObtenerPorToken(tokenBase)).Returns(sesion);
         mockUsuarioServicio.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
         var servicio = new SesionServicio(mockRepoSesion.Object, mockUsuarioServicio.Object );
-        Usuario result = servicio.ObtenerUsuarioIdPorToken(tokenBase);
+        Usuario result = servicio.ObtenerUsuarioPorToken(tokenBase);
 
         Assert.IsNotNull(result);
         Assert.AreEqual(usuario, result);
@@ -209,7 +209,7 @@ public class SesionServicioTest
 
         var servicio = new SesionServicio(mockRepoSesion.Object, Mock.Of<IUsuarioServicio>());
 
-        servicio.ObtenerUsuarioIdPorToken(tokenBase);
+        servicio.ObtenerUsuarioPorToken(tokenBase);
     }
 
     [TestMethod]
@@ -223,6 +223,6 @@ public class SesionServicioTest
         mockUsuarioServicio.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns((Usuario?)null);
         var servicio = new SesionServicio(mockRepoSesion.Object, Mock.Of<IUsuarioServicio>());
 
-        servicio.ObtenerUsuarioIdPorToken(tokenBase);
+        servicio.ObtenerUsuarioPorToken(tokenBase);
     }
 }
