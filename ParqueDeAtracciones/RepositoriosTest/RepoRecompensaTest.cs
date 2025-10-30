@@ -156,7 +156,7 @@ public class RepoRecompensaTest
     [ExpectedException(typeof(ArgumentException))]
     public void ModificarRecompensa_CuandoNuevoNombreYaExiste_TiraExcepcion()
     {
-        var id1 = _repo!.AgregarRecompensa(_r1);
+        _repo!.AgregarRecompensa(_r1);
         var id2 = _repo!.AgregarRecompensa(_r2);
         var mod = new Recompensa
         {

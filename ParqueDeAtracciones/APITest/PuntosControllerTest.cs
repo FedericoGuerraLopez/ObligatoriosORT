@@ -4,7 +4,7 @@ using Moq;
 using ParqueDeAtracciones.WebApi.Controllers;
 using Servicios.Interfaces;
 
-namespace APITest.FiltroTest;
+namespace APITest;
 [TestClass]
 public class PuntosControllerTest
 {

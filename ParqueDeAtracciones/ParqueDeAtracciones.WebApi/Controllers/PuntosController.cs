@@ -7,21 +7,14 @@ using Servicios.Interfaces;
 namespace ParqueDeAtracciones.WebApi.Controllers;
 [ApiController]
 [Route("usuarios/{usuarioId:guid}/puntos")]
-public class PuntosController : ControllerBase
+public class PuntosController(IPuntuacionServicio puntuacionServicio) : ControllerBase
 {
-    private readonly IPuntuacionServicio _puntuacionServicio;
-
-    public PuntosController(IPuntuacionServicio puntuacionServicio)
-    {
-        _puntuacionServicio = puntuacionServicio;
-    }
-
     [HttpGet("historial")]
     [FiltroAutenticacion]
     public IActionResult ObtenerHistorial(Guid usuarioId, [FromQuery] DateTime? desde, [FromQuery] DateTime? hasta)
     {
-        List<PuntuacionHistorial> historial = _puntuacionServicio.ObtenerHistorial(usuarioId, desde, hasta);
-        List<PuntuacionHistorialResponse> response = historial.Select(x => new PuntuacionHistorialResponse
+        var historial = puntuacionServicio.ObtenerHistorial(usuarioId, desde, hasta);
+        var response = historial.Select(x => new PuntuacionHistorialResponse
         {
             FechaHora = x.FechaHora,
             Origen = x.Origen,
@@ -37,7 +30,7 @@ public class PuntosController : ControllerBase
     [FiltroAutenticacion]
     public IActionResult ObtenerSaldo(Guid usuarioId)
     {
-        var total = _puntuacionServicio.ObtenerSaldo(usuarioId);
+        var total = puntuacionServicio.ObtenerSaldo(usuarioId);
         return Ok(new SaldoResponse { UsuarioId = usuarioId, Total = total });
     }
 }
