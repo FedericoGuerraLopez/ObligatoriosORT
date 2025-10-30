@@ -461,16 +461,8 @@ public class VisitaServicioTest
         var visitaId = Guid.NewGuid();
         var atraccionId = Guid.NewGuid();
 
-        var visita = new Visita
-        {
-            Id = visitaId,
-            AtraccionId = atraccionId
-        };
-        var atr = new Atraccion
-        {
-            Id = atraccionId,
-            AforoActual = 5
-        };
+        var visita = new Visita { Id = visitaId, AtraccionId = atraccionId };
+        var atr = new Atraccion { Id = atraccionId, AforoActual = 5 };
 
         _repoMock.Setup(r => r.ObtenerPorId(visitaId)).Returns(visita);
         _repoMock.Setup(r => r.Actualizar(visita));
@@ -496,16 +488,8 @@ public class VisitaServicioTest
         var visitaId = Guid.NewGuid();
         var atraccionId = Guid.NewGuid();
 
-        var visita = new Visita
-        {
-            Id = visitaId,
-            AtraccionId = atraccionId
-        };
-        var atr = new Atraccion
-        {
-            Id = atraccionId,
-            AforoActual = 0
-        };
+        var visita = new Visita { Id = visitaId, AtraccionId = atraccionId };
+        var atr = new Atraccion { Id = atraccionId, AforoActual = 0 };
 
         _repoMock.Setup(r => r.ObtenerPorId(visitaId)).Returns(visita);
         _repoMock.Setup(r => r.Actualizar(visita));
@@ -531,16 +515,8 @@ public class VisitaServicioTest
         var visitaId = Guid.NewGuid();
         var atraccionId = Guid.NewGuid();
 
-        var visita = new Visita
-        {
-            Id = visitaId,
-            AtraccionId = atraccionId
-        };
-        var atr = new Atraccion
-        {
-            Id = atraccionId,
-            AforoActual = 2
-        };
+        var visita = new Visita { Id = visitaId, AtraccionId = atraccionId };
+        var atr = new Atraccion { Id = atraccionId, AforoActual = 2 };
 
         _repoMock.Setup(r => r.ObtenerPorId(visitaId)).Returns(visita);
         _repoMock.Setup(r => r.Actualizar(visita));
