@@ -73,8 +73,7 @@ public class RecompensaServicio(
             origen: "Canje",
             detalle: recompensa.Nombre,
             puntos: -recompensa.CostoPuntos,
-            estrategiaNombre: "N/A"
-        );
+            estrategiaNombre: "N/A");
 
         return canje.Id;
     }

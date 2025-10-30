@@ -87,8 +87,7 @@ public class VisitaServicio(
                 origen: "Visita",
                 detalle: atraccion.Nombre,
                 puntos: puntosGanados,
-                estrategiaNombre: puntuacionServicio.ObtenerEstrategiaActiva().Nombre
-            );
+                estrategiaNombre: puntuacionServicio.ObtenerEstrategiaActiva().Nombre);
         }
         catch
         {
