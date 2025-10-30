@@ -207,8 +207,7 @@ public class VisitaServicioTest
             "Visita",
             It.IsAny<string>(),
             puntosEsperados,
-            "PorAtraccion"
-        ));
+            "PorAtraccion"));
         _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
             v.UsuarioId == usuarioId &&
             v.AtraccionId == atraccionId &&
@@ -253,8 +252,7 @@ public class VisitaServicioTest
             "Visita",
             It.IsAny<string>(),
             puntos,
-            "PorAtraccion"
-        ));
+            "PorAtraccion"));
         _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
             v.UsuarioId == usuarioId &&
             v.AtraccionId == atraccionId &&
@@ -304,8 +302,7 @@ public class VisitaServicioTest
             "Visita",
             It.IsAny<string>(),
             puntos,
-            "PorAtraccion"
-        ));
+            "PorAtraccion"));
         _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
             v.UsuarioId == usuarioId &&
             v.AtraccionId == atraccionId &&
@@ -446,11 +443,8 @@ public class VisitaServicioTest
     [ExpectedException(typeof(KeyNotFoundException))]
     public void MarcarSalida_VisitaNoExiste_TiraKeyNotFound()
     {
-        // Arrange
         var visitaId = Guid.NewGuid();
         _repoMock.Setup(r => r.ObtenerPorId(visitaId)).Returns((Visita?)null);
-
-        // Act
         _servicio.MarcarSalida(visitaId);
     }
 
@@ -467,11 +461,7 @@ public class VisitaServicioTest
         _repoMock.Setup(r => r.ObtenerPorId(visitaId)).Returns(visita);
         _repoMock.Setup(r => r.Actualizar(visita));
         _repoAtraccion.Setup(a => a.ObtenerAtraccion(atraccionId)).Returns(atr);
-
-        // Act
         _servicio.MarcarSalida(visitaId);
-
-        // Assert
         Assert.AreEqual(4, atr.AforoActual, "Debe disminuir en 1 cuando AforoActual > 0");
 
         _repoMock.Verify(r => r.ObtenerPorId(visitaId), Times.Once);
