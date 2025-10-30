@@ -340,7 +340,6 @@ public class VisitaServicioTest
     [TestMethod]
     public void ReporteUsoAtracciones_SinVisitas_DevuelveVacio()
     {
-        // Arrange
         var desde = new DateTime(2025, 01, 01);
         var hasta = new DateTime(2025, 01, 31);
 
