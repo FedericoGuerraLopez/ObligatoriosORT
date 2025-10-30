@@ -19,7 +19,8 @@ public class Recompensa
         NivelMembresiaRequerido = null; // sin requisito por defecto
     }
 
-    public Recompensa(string? nombre, int costoPuntos, int cantidadDisponible, string? descripcion, string? nivelMembresiaRequerido)
+    public Recompensa(string? nombre, int costoPuntos, int cantidadDisponible, string? descripcion,
+        string? nivelMembresiaRequerido)
     {
         Id = Guid.NewGuid();
         Nombre = nombre;
@@ -40,7 +41,7 @@ public class Recompensa
         get => _nombre!;
         set
         {
-            if (string.IsNullOrEmpty(value))
+            if(string.IsNullOrEmpty(value))
             {
                 throw new ArgumentNullException("El nombre no puede ser nulo ni vacío.");
             }
@@ -54,7 +55,7 @@ public class Recompensa
         get => _descripcion!;
         set
         {
-            if (string.IsNullOrEmpty(value))
+            if(string.IsNullOrEmpty(value))
             {
                 throw new ArgumentNullException("La descripción no puede ser nula ni vacía.");
             }
@@ -68,7 +69,7 @@ public class Recompensa
         get => _costoPuntos;
         set
         {
-            if (value <= 0)
+            if(value <= 0)
             {
                 throw new ArgumentException("El costo en puntos debe ser mayor a 0.");
             }
@@ -82,7 +83,7 @@ public class Recompensa
         get => _cantidadDisponible;
         set
         {
-            if (value < 0)
+            if(value < 0)
             {
                 throw new ArgumentException("La cantidad disponible no puede ser menor a 0.");
             }

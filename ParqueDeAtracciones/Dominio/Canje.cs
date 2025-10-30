@@ -33,7 +33,7 @@ public class Canje
         get => _usuarioId;
         set
         {
-            if (value == Guid.Empty)
+            if(value == Guid.Empty)
             {
                 throw new ArgumentException("El usuarioId no puede ser vacío.");
             }
@@ -47,7 +47,7 @@ public class Canje
         get => _recompensaId;
         set
         {
-            if (value == Guid.Empty)
+            if(value == Guid.Empty)
             {
                 throw new ArgumentException("El recompensaId no puede ser vacío.");
             }
@@ -67,7 +67,7 @@ public class Canje
         get => _puntosDebitados;
         set
         {
-            if (value <= 0)
+            if(value <= 0)
             {
                 throw new ArgumentException("Los puntos debitados deben ser mayores a 0.");
             }

@@ -1,6 +1,7 @@
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
 using Microsoft.EntityFrameworkCore;
+
 namespace DataAccess.Repositorios;
 
 public class RepoCanje(ContextoSQL context) : IRepoCanje
@@ -12,7 +13,7 @@ public class RepoCanje(ContextoSQL context) : IRepoCanje
             .AsNoTracking()
             .Any(c => c.Id == canje.Id);
 
-        if (existe)
+        if(existe)
         {
             throw new ArgumentException($"Ya existe un canje con el Id {canje.Id}.");
         }
@@ -22,7 +23,7 @@ public class RepoCanje(ContextoSQL context) : IRepoCanje
             context.Set<Canje>().Add(canje);
             context.SaveChanges();
         }
-        catch (DbUpdateException ex)
+        catch(DbUpdateException ex)
         {
             throw new DbUpdateException($"Error al agregar el canje: {ex.Message}", ex);
         }

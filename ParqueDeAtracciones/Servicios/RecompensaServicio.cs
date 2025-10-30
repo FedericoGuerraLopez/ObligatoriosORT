@@ -30,7 +30,7 @@ public class RecompensaServicio : IRecompensaServicio
     {
         ArgumentNullException.ThrowIfNull(r);
 
-        if (_recompensaRepo.NombreEnUso(r.Nombre))
+        if(_recompensaRepo.NombreEnUso(r.Nombre))
         {
             throw new ArgumentException("El nombre ya está en uso");
         }
@@ -42,28 +42,28 @@ public class RecompensaServicio : IRecompensaServicio
     {
         Usuario usuario = _usuarioServicio.ObtenerUsuarioPorID(usuarioId);
         Recompensa? recompensa = _recompensaRepo.ObtenerRecompensa(recompensaId);
-        if (recompensa is null)
+        if(recompensa is null)
         {
             throw new KeyNotFoundException();
         }
 
-        if (recompensa.CantidadDisponible <= 0)
+        if(recompensa.CantidadDisponible <= 0)
         {
             throw new InvalidOperationException("No hay stock disponible");
         }
 
-        if (!string.IsNullOrEmpty(recompensa.NivelMembresiaRequerido))
+        if(!string.IsNullOrEmpty(recompensa.NivelMembresiaRequerido))
         {
             var rolVisitante = usuario.Roles?.OfType<RolVisitante>().FirstOrDefault();
             var nivelUsr = rolVisitante?.NivelMembresia;
-            if (!string.Equals(nivelUsr, recompensa.NivelMembresiaRequerido, StringComparison.OrdinalIgnoreCase))
+            if(!string.Equals(nivelUsr, recompensa.NivelMembresiaRequerido, StringComparison.OrdinalIgnoreCase))
             {
                 throw new InvalidOperationException("Nivel de membresía insuficiente");
             }
         }
 
         var saldo = _puntuacionServicio.ObtenerSaldo(usuarioId);
-        if (saldo < recompensa.CostoPuntos)
+        if(saldo < recompensa.CostoPuntos)
         {
             throw new InvalidOperationException("No tiene puntos suficientes");
         }

@@ -29,7 +29,8 @@ public class PuntuacionServicioTest
         _puntuacionRepositorio = new Mock<IRepoPuntuacion>(MockBehavior.Strict);
         _usuarioServicio = new Mock<IUsuarioServicio>(MockBehavior.Strict);
         _reloj = new Mock<IFechaHoraServicio>(MockBehavior.Strict);
-        _puntuacionServicio = new PuntuacionServicio(_puntuacionRepositorio.Object,_usuarioServicio.Object,_reloj.Object);
+        _puntuacionServicio =
+            new PuntuacionServicio(_puntuacionRepositorio.Object, _usuarioServicio.Object, _reloj.Object);
 
         _nombreAtraccion = "Salton en el End";
         _tipoMontana = "Montaña rusa";

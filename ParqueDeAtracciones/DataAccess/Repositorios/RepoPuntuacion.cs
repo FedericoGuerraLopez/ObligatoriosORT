@@ -43,12 +43,12 @@ public class RepoPuntuacion(ContextoSQL context) : IRepoPuntuacion
         IQueryable<PuntuacionHistorial> q = context.PuntuacionHistorial.AsNoTracking()
             .Where(h => h.UsuarioId == usuarioId);
 
-        if (desde.HasValue)
+        if(desde.HasValue)
         {
             q = q.Where(h => h.FechaHora >= desde.Value);
         }
 
-        if (hasta.HasValue)
+        if(hasta.HasValue)
         {
             q = q.Where(h => h.FechaHora <= hasta.Value);
         }
