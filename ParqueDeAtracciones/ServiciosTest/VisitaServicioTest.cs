@@ -441,4 +441,93 @@ public class VisitaServicioTest
         _repoMock.VerifyNoOtherCalls();
         _repoAtraccion.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
+    public void MarcarSalida_VisitaNoExiste_TiraKeyNotFound()
+    {
+        // Arrange
+        var visitaId = Guid.NewGuid();
+        _repoMock.Setup(r => r.ObtenerPorId(visitaId)).Returns((Visita?)null);
+
+        // Act
+        _servicio.MarcarSalida(visitaId);
+    }
+
+    [TestMethod]
+    public void MarcarSalida_VisitaExiste_DisminuyeAforoEnUno_NoBajaDeCero()
+    {
+        // Arrange
+        var visitaId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+
+        var visita = new Visita { Id = visitaId, AtraccionId = atraccionId };
+        var atr = new Atraccion { Id = atraccionId, AforoActual = 5 };
+
+        _repoMock.Setup(r => r.ObtenerPorId(visitaId)).Returns(visita);
+        _repoMock.Setup(r => r.Actualizar(visita));
+        _repoAtraccion.Setup(a => a.ObtenerAtraccion(atraccionId)).Returns(atr);
+
+        // Act
+        _servicio.MarcarSalida(visitaId);
+
+        // Assert
+        Assert.AreEqual(4, atr.AforoActual, "Debe disminuir en 1 cuando AforoActual > 0");
+
+        _repoMock.Verify(r => r.ObtenerPorId(visitaId), Times.Once);
+        _repoMock.Verify(r => r.Actualizar(visita), Times.Once);
+        _repoAtraccion.Verify(a => a.ObtenerAtraccion(atraccionId), Times.Once);
+        _repoMock.VerifyNoOtherCalls();
+        _repoAtraccion.VerifyNoOtherCalls();
+    }
+
+    [TestMethod]
+    public void MarcarSalida_AforoYaEsCero_PermaneceEnCero()
+    {
+        // Arrange
+        var visitaId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+
+        var visita = new Visita { Id = visitaId, AtraccionId = atraccionId };
+        var atr = new Atraccion { Id = atraccionId, AforoActual = 0 };
+
+        _repoMock.Setup(r => r.ObtenerPorId(visitaId)).Returns(visita);
+        _repoMock.Setup(r => r.Actualizar(visita));
+        _repoAtraccion.Setup(a => a.ObtenerAtraccion(atraccionId)).Returns(atr);
+
+        // Act
+        _servicio.MarcarSalida(visitaId);
+
+        // Assert
+        Assert.AreEqual(0, atr.AforoActual, "No debe bajar de 0");
+
+        _repoMock.Verify(r => r.ObtenerPorId(visitaId), Times.Once);
+        _repoMock.Verify(r => r.Actualizar(visita), Times.Once);
+        _repoAtraccion.Verify(a => a.ObtenerAtraccion(atraccionId), Times.Once);
+        _repoMock.VerifyNoOtherCalls();
+        _repoAtraccion.VerifyNoOtherCalls();
+    }
+
+    [TestMethod]
+    public void MarcarSalida_LlamaActualizarYResuelveAtraccionPorId()
+    {
+        // Arrange
+        var visitaId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+
+        var visita = new Visita { Id = visitaId, AtraccionId = atraccionId };
+        var atr = new Atraccion { Id = atraccionId, AforoActual = 2 };
+
+        _repoMock.Setup(r => r.ObtenerPorId(visitaId)).Returns(visita);
+        _repoMock.Setup(r => r.Actualizar(visita));
+        _repoAtraccion.Setup(a => a.ObtenerAtraccion(atraccionId)).Returns(atr);
+
+        // Act
+        _servicio.MarcarSalida(visitaId);
+
+        // Assert
+        _repoMock.Verify(r => r.ObtenerPorId(visitaId), Times.Once);
+        _repoMock.Verify(r => r.Actualizar(visita), Times.Once);
+        _repoAtraccion.Verify(a => a.ObtenerAtraccion(atraccionId), Times.Once);
+    }
 }
