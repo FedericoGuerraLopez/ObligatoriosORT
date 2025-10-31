@@ -1,0 +1,190 @@
+<div class="register-page d-flex align-items-center justify-content-center">
+  <div class="card register-card shadow">
+    <div class="card-body p-4 p-md-5">
+      <div class="text-center mb-4">
+        <div class="logo-wrapper mb-3">
+          <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="35" fill="none" stroke="#0077B6" stroke-width="3" opacity="0.2"/>
+            <circle cx="50" cy="50" r="30" fill="none" stroke="url(#logoGradient)" stroke-width="4"/>
+            
+            <path d="M 50 20 L 50 50" stroke="#90E0EF" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 50 50 L 75 35" stroke="#F6CCA0" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 50 50 L 75 65" stroke="#0077B6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 50 50 L 50 80" stroke="#90E0EF" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 50 50 L 25 65" stroke="#F6CCA0" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 50 50 L 25 35" stroke="#0077B6" stroke-width="3" stroke-linecap="round"/>
+            
+            <circle cx="50" cy="50" r="6" fill="#0077B6"/>
+            <circle cx="50" cy="50" r="3" fill="#fff"/>
+            
+            <defs>
+              <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#0077B6"/>
+                <stop offset="50%" style="stop-color:#90E0EF"/>
+                <stop offset="100%" style="stop-color:#0077B6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        
+        <div class="brand-name-container">
+          <h1 class="brand-name">
+            <span class="brand-name-part primary">Parque</span>
+            <span class="brand-name-part accent">Virtual</span>
+          </h1>
+          <div class="brand-underline"></div>
+        </div>
+        
+        <p class="brand-tagline">Creá tu cuenta y empezá la aventura</p>
+      </div>
+
+      <div class="register-section">
+        <h2 class="register-title">Crear cuenta</h2>
+        <p class="register-subtitle">Completá los datos para registrarte.</p>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <div class="mb-3">
+            <label for="fullName" class="form-label">Nombre completo</label>
+            <input
+              id="fullName"
+              type="text"
+              class="form-control"
+              [class.is-invalid]="isInvalid('fullName')"
+              placeholder="Juan Pérez"
+              formControlName="fullName"
+              autocomplete="name"
+              required
+            />
+            <div class="invalid-feedback" *ngIf="isInvalid('fullName')">
+              El nombre debe tener al menos 3 caracteres.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Correo electrónico</label>
+            <input
+              id="email"
+              type="email"
+              class="form-control"
+              [class.is-invalid]="isInvalid('email')"
+              placeholder="usuario@correo.com"
+              formControlName="email"
+              autocomplete="email"
+              required
+            />
+            <div class="invalid-feedback" *ngIf="isInvalid('email')">
+              Ingresá un correo válido.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="birthDate" class="form-label">
+              Fecha de nacimiento 
+              <span class="text-muted small">(opcional)</span>
+            </label>
+            <input
+              id="birthDate"
+              type="date"
+              class="form-control"
+              formControlName="birthDate"
+              autocomplete="bday"
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Contraseña</label>
+            <div class="input-group">
+              <input
+                id="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                class="form-control"
+                [class.is-invalid]="isInvalid('password')"
+                placeholder="Mínimo 6 caracteres"
+                formControlName="password"
+                autocomplete="new-password"
+                required
+                minlength="6"
+              />
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                (click)="togglePassword()"
+                [attr.aria-pressed]="showPassword()"
+                aria-label="Mostrar u ocultar contraseña">
+                <span *ngIf="!showPassword()">Mostrar</span>
+                <span *ngIf="showPassword()">Ocultar</span>
+              </button>
+            </div>
+            <div class="invalid-feedback d-block" *ngIf="isInvalid('password')">
+              La contraseña debe tener al menos 6 caracteres.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="confirmPassword" class="form-label">Confirmar contraseña</label>
+            <div class="input-group">
+              <input
+                id="confirmPassword"
+                [type]="showConfirmPassword() ? 'text' : 'password'"
+                class="form-control"
+                [class.is-invalid]="isInvalid('confirmPassword') || passwordsDoNotMatch"
+                placeholder="Repetí tu contraseña"
+                formControlName="confirmPassword"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                (click)="toggleConfirmPassword()"
+                [attr.aria-pressed]="showConfirmPassword()"
+                aria-label="Mostrar u ocultar contraseña">
+                <span *ngIf="!showConfirmPassword()">Mostrar</span>
+                <span *ngIf="showConfirmPassword()">Ocultar</span>
+              </button>
+            </div>
+            <div class="invalid-feedback d-block" *ngIf="passwordsDoNotMatch">
+              Las contraseñas no coinciden.
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="form-check">
+              <input 
+                class="form-check-input" 
+                type="checkbox" 
+                id="acceptTerms" 
+                formControlName="acceptTerms"
+                [class.is-invalid]="f.acceptTerms.invalid && (f.acceptTerms.dirty || f.acceptTerms.touched)"
+              >
+              <label class="form-check-label" for="acceptTerms">
+                Acepto los 
+                <a href="/terminos" class="link-secondary" target="_blank">términos y condiciones</a>
+              </label>
+            </div>
+            <div class="invalid-feedback d-block" *ngIf="f.acceptTerms.invalid && (f.acceptTerms.dirty || f.acceptTerms.touched)">
+              Debés aceptar los términos y condiciones.
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary w-100 d-flex align-items-center justify-content-center"
+            [disabled]="form.invalid || loading()">
+            <span class="spinner-border spinner-border-sm me-2" *ngIf="loading()" role="status" aria-hidden="true"></span>
+            Crear cuenta
+          </button>
+        </form>
+
+        <div class="divider my-4"><span>o</span></div>
+
+        <div class="text-center">
+          <p class="mb-0 text-muted">
+            ¿Ya tenés cuenta? 
+            <a routerLink="/login" class="link-secondary fw-semibold">Iniciá sesión</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
