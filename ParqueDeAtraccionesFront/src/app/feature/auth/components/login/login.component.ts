@@ -2,6 +2,8 @@ import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import {AuthService} from '../../services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -11,26 +13,34 @@ import { RouterLink } from '@angular/router';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
- loading = signal(false);
+  loading = signal(false);
   showPassword = signal(false);
   form;
 
-  constructor(private fb: FormBuilder) {
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private router: Router
+  ) {
     this.form = this.fb.nonNullable.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
-      remember: [true]
     });
   }
-  async onSubmit(): Promise<void> {
-    
+
+ async onSubmit(): Promise<void> {
     if (this.form.invalid || this.loading()) return;
     this.loading.set(true);
 
     try {
-      const { email, password, remember } = this.form.getRawValue();
-      await new Promise(r => setTimeout(r, 800));
-      console.log({ email, password: '•••', remember });
+      const { email, password } = this.form.getRawValue();
+      const ok = await this.authService.login(email, password);
+
+      if (ok) {
+        await this.router.navigate(['/home']);
+      } else {
+        console.warn('Credenciales inválidas');
+      }
     } catch (err) {
       console.error(err);
     } finally {
@@ -42,7 +52,6 @@ export class LoginComponent {
     this.showPassword.set(!this.showPassword());
   }
 
-  get f() { return this.form.controls; }
   isInvalid(ctrlName: 'email' | 'password'): boolean {
     const c = this.form.controls[ctrlName];
     return c.invalid && (c.dirty || c.touched);
