@@ -95,7 +95,6 @@
   margin-right: auto;
 }
 
-/* ---- Responsive ---- */
 @media (max-width: 768px) {
   .main-content {
     padding: 2rem 0;

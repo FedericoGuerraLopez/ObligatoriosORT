@@ -1,0 +1,25 @@
+:root{
+  --color-primary:#0077B6;
+  --color-accent:#90E0EF;
+  --color-surface:#fff;
+  --color-text:#222;
+}
+
+.compra-card{
+  border: none;
+  border-radius: 16px;
+}
+
+.title{
+  color: var(--color-primary);
+  font-weight: 800;
+}
+
+.btn-primary{
+  background-color:#0077B6;
+  border-color:#0077B6;
+}
+.btn-primary:hover{
+  background-color:#00659a;
+  border-color:#006196;
+}
