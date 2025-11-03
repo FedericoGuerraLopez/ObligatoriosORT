@@ -1,0 +1,62 @@
+<div class="card evento-card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex align-items-start justify-content-between mb-2">
+      <div class="title-wrap">
+        <h5 class="card-title mb-1 fw-bold">{{ evento.titulo }}</h5>
+        <div class="meta text-muted">
+          <span class="me-3">
+            <i class="bi bi-calendar-event me-1"></i>
+            {{ evento.fecha | date:'dd/MM/yyyy' }}
+          </span>
+          <span>
+            <i class="bi bi-clock me-1"></i>
+            {{ evento.hora }}
+          </span>
+        </div>
+      </div>
+      <span class="badge bg-accent text-dark fw-semibold">Evento especial</span>
+    </div>
+
+    <div class="datos row g-3 mb-3">
+      <div class="col-6 col-md-4">
+        <div class="dato">
+          <i class="bi bi-people-fill"></i>
+          <div>
+            <div class="label">Aforo</div>
+            <div class="value">{{ evento.aforo }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="dato">
+          <i class="bi bi-cash-coin"></i>
+          <div>
+            <div class="label">Costo adicional</div>
+            <div class="value">{{ evento.costoAdicional | currency:'UYU':'symbol':'1.0-0' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="atracciones">
+      <div class="section-title d-flex align-items-center mb-2">
+        <i class="bi bi-stars me-2"></i>
+        <span class="fw-semibold">Atracciones incluidas</span>
+        <span class="count text-muted ms-2">({{ evento.atraccionesIncluidas.length }})</span>
+      </div>
+
+      <ul class="list-unstyled atracciones-list mb-2" [class.collapsed]="!expanded">
+        <li *ngFor="let a of atraccionesVisibles">
+          <i class="bi bi-check2-circle me-2"></i>{{ a }}
+        </li>
+      </ul>
+
+      <button *ngIf="hayMas"
+              type="button"
+              class="btn btn-link p-0 small"
+              (click)="toggle()">
+        {{ expanded ? 'Ver menos' : 'Ver todas' }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -35,6 +35,8 @@ public static class ParqueDeAtraccionesFactory
         serviceCollection.AddScoped<IRepoTicket, RepoTicket>();
         serviceCollection.AddScoped<IRepoSesion, RepoSesion>();
         serviceCollection.AddScoped<IRepoPuntuacion, RepoPuntuacion>();
+        serviceCollection.AddScoped<IRepoRecompensa, RepoRecompensa>();
+        serviceCollection.AddScoped<IRepoCanje, RepoCanje>();
 
         // Infra
         serviceCollection.AddSingleton<Func<DateTime>>(() => DateTime.UtcNow);
@@ -48,6 +50,7 @@ public static class ParqueDeAtraccionesFactory
         serviceCollection.AddScoped<IVisitaServicio, VisitaServicio>();
         serviceCollection.AddScoped<ITicketServicio, TicketServicio>();
         serviceCollection.AddScoped<IPuntuacionServicio, PuntuacionServicio>();
+        serviceCollection.AddScoped<IRecompensaServicio, RecompensaServicio>();
 
         serviceCollection.AddDbContext<ContextoSQL>(options =>
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
