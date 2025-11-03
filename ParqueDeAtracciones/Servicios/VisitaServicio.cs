@@ -79,8 +79,22 @@ public class VisitaServicio(
         usuario.Visitas ??= [];
         usuario.Visitas.Add(visita);
         atraccion.AforoActual = atraccion.AforoActual + 1;
+        var visitaId = repo.Crear(visita);
+        try
+        {
+            puntuacionServicio.RegistrarEvento(
+                usuarioId,
+                origen: "Visita",
+                detalle: atraccion.Nombre,
+                puntos: puntosGanados,
+                estrategiaNombre: puntuacionServicio.ObtenerEstrategiaActiva().Nombre);
+        }
+        catch
+        {
+            // ignored
+        }
 
-        return repo.Crear(visita);
+        return visitaId;
     }
 
     public Visita ObtenerVisita(Guid id)

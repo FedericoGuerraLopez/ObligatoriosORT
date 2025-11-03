@@ -2,6 +2,7 @@
 using Dominio;
 using Moq;
 using Servicios;
+using Servicios.Interfaces;
 
 namespace ServiciosTest;
 
@@ -9,6 +10,8 @@ namespace ServiciosTest;
 public class PuntuacionServicioTest
 {
     private static Mock<IRepoPuntuacion> _puntuacionRepositorio = null!;
+    private static Mock<IUsuarioServicio> _usuarioServicio = null!;
+    private static Mock<IFechaHoraServicio> _reloj = null!;
     private int _aforoActual;
     private Atraccion? _atraccion;
     private int _cantidadIncidencias;
@@ -24,7 +27,10 @@ public class PuntuacionServicioTest
     public void OnInitialized()
     {
         _puntuacionRepositorio = new Mock<IRepoPuntuacion>(MockBehavior.Strict);
-        _puntuacionServicio = new PuntuacionServicio(_puntuacionRepositorio.Object);
+        _usuarioServicio = new Mock<IUsuarioServicio>(MockBehavior.Strict);
+        _reloj = new Mock<IFechaHoraServicio>(MockBehavior.Strict);
+        _puntuacionServicio =
+            new PuntuacionServicio(_puntuacionRepositorio.Object, _usuarioServicio.Object, _reloj.Object);
 
         _nombreAtraccion = "Salton en el End";
         _tipoMontana = "Montaña rusa";
@@ -124,5 +130,154 @@ public class PuntuacionServicioTest
 
         _puntuacionRepositorio.Setup(r => r.ObtenerEstrategiaActiva()).Returns(estr2.Object);
         Assert.AreEqual(200, _puntuacionServicio.OtorgarPuntos(_atraccion!, _usuario));
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ObtenerSaldo_SiUsuarioNoExiste_TiraExcepcion()
+    {
+        var idUsuario = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(idUsuario))
+            .Throws(new InvalidOperationException("El usuario con ID no existe"));
+
+        _puntuacionServicio.ObtenerSaldo(idUsuario);
+    }
+
+    [TestMethod]
+    public void ObtenerSaldo_LlamaCorrectamenteAlUsuarioYRepo_RetornaSaldoEsperado()
+    {
+        var idUsuario = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(idUsuario))
+            .Returns(new Usuario("Juan", "Perez", "jp@correo.com", "Clave123!"));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerSaldo(idUsuario)).Returns(100);
+
+        var total = _puntuacionServicio.ObtenerSaldo(idUsuario);
+
+        Assert.AreEqual(100, total);
+
+        _usuarioServicio.Verify(s => s.ObtenerUsuarioPorID(idUsuario), Times.Once);
+        _puntuacionRepositorio.Verify(r => r.ObtenerSaldo(idUsuario), Times.Once);
+        _usuarioServicio.VerifyNoOtherCalls();
+        _puntuacionRepositorio.VerifyNoOtherCalls();
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ObtenerHistorial_SiUsuarioNoExiste_TiraExcepcion()
+    {
+        var idUsuario = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(idUsuario))
+            .Throws(new InvalidOperationException("El usuario con ID no existe"));
+
+        _puntuacionServicio.ObtenerHistorial(idUsuario, null, null);
+    }
+
+    [TestMethod]
+    public void ObtenerHistorial_LlamaCorrectamenteAlUsuarioYRepo_RetornaLista()
+    {
+        var idUsuario = Guid.NewGuid();
+        var historial = new List<PuntuacionHistorial> { new PuntuacionHistorial() };
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(idUsuario))
+            .Returns(new Usuario("Juan", "Perez", "jp@correo.com", "Clave123!"));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerHistorial(idUsuario, null, null))
+            .Returns(historial);
+
+        var resultado = _puntuacionServicio.ObtenerHistorial(idUsuario, null, null);
+
+        Assert.AreEqual(1, resultado.Count);
+        _usuarioServicio.Verify(s => s.ObtenerUsuarioPorID(idUsuario), Times.Once);
+        _puntuacionRepositorio.Verify(r => r.ObtenerHistorial(idUsuario, null, null), Times.Once);
+        _usuarioServicio.VerifyNoOtherCalls();
+        _puntuacionRepositorio.VerifyNoOtherCalls();
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void RegistrarEvento_SiUsuarioNoExiste_TiraInvalidOperation()
+    {
+        var userId = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(userId))
+            .Throws(new InvalidOperationException("El usuario con ID no existe"));
+
+        _puntuacionServicio.RegistrarEvento(
+            userId,
+            origen: "X",
+            detalle: "Y",
+            puntos: 10,
+            estrategiaNombre: "Z");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void RegistrarEvento_PuntosCero_TiraArgumentException()
+    {
+        var userId = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(userId))
+            .Returns(new Usuario("A", "B", "a@b.com", "Aa123456!"));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerSaldo(userId)).Returns(100);
+        _puntuacionServicio.RegistrarEvento(
+            userId,
+            origen: "X",
+            detalle: "Y",
+            puntos: 0,
+            estrategiaNombre: "Z");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void RegistrarEvento_NoPermiteSaldoNegativo()
+    {
+        var userId = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(userId))
+            .Returns(new Usuario("Awwwww", "Bwwwwwww", "a@b.com", "Aa123456!"));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerSaldo(userId)).Returns(10);
+
+        // act -> debe lanzar porque 10 + (-20) < 0
+        _puntuacionServicio.RegistrarEvento(
+            userId,
+            origen: "Canje",
+            detalle: "FastPass",
+            puntos: -20,
+            estrategiaNombre: "N/A");
+    }
+
+    [TestMethod]
+    public void RegistrarEvento_SumaPuntos_ActualizaSaldoYGuardaHistorial()
+    {
+        var userId = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(userId))
+            .Returns(new Usuario("Awwwwww", "Bwwwww", "a@b.com", "Aa123456!"));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerSaldo(userId)).Returns(50);
+        _puntuacionRepositorio.Setup(r => r.AgregarMovimiento(It.IsAny<PuntuacionHistorial>()));
+        _puntuacionRepositorio.Setup(r => r.ActualizarSaldo(userId, 80)); // 50 + 30
+        _puntuacionRepositorio.Setup(r => r.GuardarCambios());
+        _reloj.Setup(r => r.ObtenerAhora()).Returns(new DateTime(2025, 10, 28, 10, 0, 0));
+        _puntuacionServicio.RegistrarEvento(
+            userId,
+            origen: "Visita",
+            detalle: "Montaña Rusa",
+            puntos: +30,
+            estrategiaNombre: "PorAtraccion");
+
+        _usuarioServicio.Verify(s => s.ObtenerUsuarioPorID(userId), Times.Once);
+        _puntuacionRepositorio.Verify(r => r.ObtenerSaldo(userId), Times.Once);
+        _puntuacionRepositorio.Verify(r => r.AgregarMovimiento(It.IsAny<PuntuacionHistorial>()), Times.Once);
+        _puntuacionRepositorio.Verify(r => r.ActualizarSaldo(userId, 80), Times.Once);
+        _puntuacionRepositorio.Verify(r => r.GuardarCambios(), Times.Once);
+        _usuarioServicio.VerifyNoOtherCalls();
+        _puntuacionRepositorio.VerifyNoOtherCalls();
     }
 }

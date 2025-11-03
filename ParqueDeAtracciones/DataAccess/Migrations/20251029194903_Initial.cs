@@ -74,6 +74,39 @@ namespace DataAccess.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "PuntuacionHistorial",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    UsuarioId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    FechaHora = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Origen = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
+                    Detalle = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Puntos = table.Column<int>(type: "int", nullable: false),
+                    EstrategiaNombre = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PuntuacionHistorial", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Recompensas",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Nombre = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    Descripcion = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    CostoPuntos = table.Column<int>(type: "int", nullable: false),
+                    CantidadDisponible = table.Column<int>(type: "int", nullable: false),
+                    NivelMembresiaRequerido = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Recompensas", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Roles",
                 columns: table => new
                 {
@@ -189,6 +222,33 @@ namespace DataAccess.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Canjes",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    UsuarioId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    RecompensaId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Fecha = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    PuntosDebitados = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Canjes", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Canjes_Recompensas_RecompensaId",
+                        column: x => x.RecompensaId,
+                        principalTable: "Recompensas",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Canjes_Usuarios_UsuarioId",
+                        column: x => x.UsuarioId,
+                        principalTable: "Usuarios",
+                        principalColumn: "Nfc",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Tickets",
                 columns: table => new
                 {
@@ -274,14 +334,40 @@ namespace DataAccess.Migrations
                 });
 
             migrationBuilder.CreateIndex(
+                name: "IX_Canjes_RecompensaId",
+                table: "Canjes",
+                column: "RecompensaId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Canjes_UsuarioId_Fecha",
+                table: "Canjes",
+                columns: new[] { "UsuarioId", "Fecha" });
+
+            migrationBuilder.CreateIndex(
                 name: "IX_EventoTematicoAtraccion_EventoTematicoId",
                 table: "EventoTematicoAtraccion",
                 column: "EventoTematicoId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_PuntuacionHistorial_UsuarioId",
+                table: "PuntuacionHistorial",
+                column: "UsuarioId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_PuntuacionHistorial_UsuarioId_FechaHora",
+                table: "PuntuacionHistorial",
+                columns: new[] { "UsuarioId", "FechaHora" });
+
+            migrationBuilder.CreateIndex(
                 name: "IX_PuntuacionPorComboAtracciones_PuntuacionPorComboId",
                 table: "PuntuacionPorComboAtracciones",
                 column: "PuntuacionPorComboId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Recompensas_Nombre",
+                table: "Recompensas",
+                column: "Nombre",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_SesionRol_SesionToken",
@@ -329,10 +415,16 @@ namespace DataAccess.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+                name: "Canjes");
+
+            migrationBuilder.DropTable(
                 name: "EventoTematicoAtraccion");
 
             migrationBuilder.DropTable(
                 name: "FechaHoraConfigurada");
+
+            migrationBuilder.DropTable(
+                name: "PuntuacionHistorial");
 
             migrationBuilder.DropTable(
                 name: "PuntuacionPorComboAtracciones");
@@ -348,6 +440,9 @@ namespace DataAccess.Migrations
 
             migrationBuilder.DropTable(
                 name: "Visitas");
+
+            migrationBuilder.DropTable(
+                name: "Recompensas");
 
             migrationBuilder.DropTable(
                 name: "EstrategiaActiva");
