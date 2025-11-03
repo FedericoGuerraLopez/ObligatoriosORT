@@ -192,7 +192,7 @@ public class SesionServicioTest
 
         mockRepoSesion.Setup(r => r.ObtenerPorToken(tokenBase)).Returns(sesion);
         mockUsuarioServicio.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
-        var servicio = new SesionServicio(mockRepoSesion.Object, mockUsuarioServicio.Object );
+        var servicio = new SesionServicio(mockRepoSesion.Object, mockUsuarioServicio.Object);
         Usuario result = servicio.ObtenerUsuarioPorToken(tokenBase);
 
         Assert.IsNotNull(result);
