@@ -7,26 +7,25 @@ namespace Servicios;
 public class VisitaServicio(
     IRepoVisita repo,
     IFechaHoraServicio fechaHora,
-    IRepoUsuario repoUsuario,
-    IRepoAtraccion repoAtraccion,
     IUsuarioServicio usuarioServicio,
+    IAtraccionServicio atraccionServicio,
     IPuntuacionServicio puntuacionServicio)
     : IVisitaServicio
 {
     public Guid CrearVisita(Guid usuarioId, Guid atraccionId)
     {
-        if(!repoUsuario.ExisteUsuario(usuarioId))
+        if(!usuarioServicio.ExisteUsuario(usuarioId))
         {
             throw new KeyNotFoundException("Usuario no encontrado");
         }
 
-        if(!repoAtraccion.ExisteAtraccion(atraccionId))
+        if(!atraccionServicio.ExisteAtraccion(atraccionId))
         {
             throw new KeyNotFoundException("Atracción no encontrada");
         }
 
-        Atraccion? atraccion = repoAtraccion.ObtenerAtraccion(atraccionId);
-        Usuario usuario = repoUsuario.ObtenerUsuarioPorID(usuarioId);
+        Atraccion? atraccion = atraccionServicio.ObtenerAtraccion(atraccionId);
+        Usuario usuario = usuarioServicio.ObtenerUsuarioPorID(usuarioId);
 
         if(atraccion!.CantidadIncidencias > 0)
         {
@@ -65,7 +64,7 @@ public class VisitaServicio(
 
         usuarioServicio.TieneTicketValidoParaAtraccion(usuarioId, atraccionId);
 
-        var puntosGanados = puntuacionServicio.OtorgarPuntos(atraccion!, usuario);
+        var puntosGanados = puntuacionServicio.OtorgarPuntos(atraccion, usuario);
 
         var visita = new Visita
         {
@@ -76,7 +75,6 @@ public class VisitaServicio(
         };
         visita.Puntuacion = puntosGanados;
 
-        usuario.Visitas ??= [];
         usuario.Visitas.Add(visita);
         atraccion.AforoActual = atraccion.AforoActual + 1;
         var visitaId = repo.Crear(visita);
@@ -110,7 +108,7 @@ public class VisitaServicio(
 
     public List<Visita> ObtenerVisitasPorUsuario(Guid usuarioId)
     {
-        if(!repoUsuario.ExisteUsuario(usuarioId))
+        if(!usuarioServicio.ExisteUsuario(usuarioId))
         {
             throw new KeyNotFoundException("Usuario no encontrado");
         }
@@ -137,7 +135,7 @@ public class VisitaServicio(
 
         foreach(var c in conteos)
         {
-            Atraccion? atr = repoAtraccion.ObtenerAtraccion(c.AtraccionId);
+            Atraccion? atr = atraccionServicio.ObtenerAtraccion(c.AtraccionId);
             var nombre = atr?.Nombre ?? "(Atracción no disponible)";
 
             reportes.Add(new Reporte
@@ -161,7 +159,7 @@ public class VisitaServicio(
 
         visita.MarcarSalida();
         repo.Actualizar(visita);
-        var atr = repoAtraccion.ObtenerAtraccion(visita.AtraccionId);
-        atr.AforoActual = Math.Max(0, atr.AforoActual - 1);
+        var atraccion = atraccionServicio.ObtenerAtraccion(visita.AtraccionId);
+        atraccion!.AforoActual = Math.Max(0, atraccion.AforoActual - 1);
     }
 }

@@ -18,12 +18,12 @@ public class RepoTicket(ContextoSQL context) : IRepoTicket
             throw new DbUpdateException(ex.Message);
         }
 
-        return ticket.Id;
+        return ticket.CodigoQR;
     }
 
     public bool ExisteTicket(Guid qr)
     {
-        return context.Set<Ticket>().Any(t => t.Id == qr);
+        return context.Set<Ticket>().Any(t => t.CodigoQR == qr);
     }
 
     public Ticket ObtenerTicketPorQr(Guid qr)
@@ -31,7 +31,7 @@ public class RepoTicket(ContextoSQL context) : IRepoTicket
         Ticket? ticket = context.Set<Ticket>()
             .Include(t => t.EventoTematico)
             .ThenInclude(e => e!.Atracciones)
-            .FirstOrDefault(t => t.Id == qr);
+            .FirstOrDefault(t => t.CodigoQR == qr);
 
         if(ticket is null)
         {

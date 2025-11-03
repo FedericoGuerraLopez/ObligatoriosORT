@@ -21,7 +21,7 @@ public class RepoFechaHora(ContextoSQL db) : IRepoFechaHora
         {
             db.FechasHoraConfiguradas.Add(new FechaHoraConfigurada
             {
-                Id = 1, // fila única
+                Id = 1,
                 FechaHora = esperado,
                 ActualizadoEn = DateTime.UtcNow
             });

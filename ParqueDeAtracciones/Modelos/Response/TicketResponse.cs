@@ -6,7 +6,7 @@ public class TicketResponse
 {
     public TicketResponse(Ticket ticket)
     {
-        Tipo = ticket.Tipo;
+        Tipo = ticket.TipoEntrada;
         Fecha = ticket.FechaDeVisita;
         Evento = ConvertirAResponse(ticket.EventoTematico);
     }

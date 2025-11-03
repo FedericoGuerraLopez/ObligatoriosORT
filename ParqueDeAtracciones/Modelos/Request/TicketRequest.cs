@@ -10,7 +10,6 @@ public class TicketRequest(string tipo, DateTime fechaVisita, Guid? eventoTemati
 
     public Ticket ToEntity()
     {
-        // si el dominio lo permite, pasá el id de evento
         return new Ticket(Tipo, FechaVisita, null);
     }
 }

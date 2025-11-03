@@ -37,6 +37,7 @@ public class UsuarioServicioTest
         _usuarioRepositorioMock.Setup(r => r.EmailEnUso(_usuario.Correo)).Returns(false);
         _usuarioRepositorioMock.Setup(r => r.CrearUsuario(_usuario)).Returns(idUsuarioEsperado);
         Guid idRecibido = _usuarioServicio.CrearUsuario(_usuario, null);
+
         Assert.AreEqual(idUsuarioEsperado, idRecibido);
         _usuarioRepositorioMock.Verify(r => r.CrearUsuario(_usuario), Times.Once);
         _usuarioRepositorioMock.Verify(r => r.EmailEnUso(_usuario.Correo), Times.Once);
@@ -459,5 +460,30 @@ public class UsuarioServicioTest
         _usuarioRepositorioMock.Verify(r => r.EmailEnUso("ana@example.com"), Times.Once);
         _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Once);
         _ticketServicioMock.Verify(s => s.ObtenerTicketPorQr(It.IsAny<Guid>()), Times.Never);
+    }
+
+    [TestMethod]
+    public void ExisteUsuario_CuandoElUsuarioExiste_EntoncesDevuelveTrue()
+    {
+        var usuarioId = Guid.NewGuid();
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
+
+        var resultado = _usuarioServicio.ExisteUsuario(usuarioId);
+
+        Assert.IsTrue(resultado);
+
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
+    }
+
+    [TestMethod]
+    public void ExisteUsuario_CuandoElUsuarioNoExiste_EntoncesDevuelveFalse()
+    {
+        var usuarioId = Guid.NewGuid();
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(false);
+
+        var resultado = _usuarioServicio.ExisteUsuario(usuarioId);
+
+        Assert.IsFalse(resultado);
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
     }
 }

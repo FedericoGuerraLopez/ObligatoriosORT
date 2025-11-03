@@ -22,7 +22,6 @@ public class ReporteControllerTest
     [TestMethod]
     public void GetUsoAtracciones_ValidRange_ReturnsOkWithData()
     {
-        // Arrange
         var desde = new DateTime(2025, 01, 01);
         var hasta = new DateTime(2025, 01, 31);
 
@@ -39,10 +38,8 @@ public class ReporteControllerTest
             .Setup(s => s.ReporteUsoAtracciones(desde, hasta))
             .Returns(esperado);
 
-        // Act
         IActionResult actionResult = _controller.GetUsoAtracciones(desde, hasta);
 
-        // Assert
         Assert.IsNotNull(actionResult, "El ActionResult no debería ser null.");
 
         var ok = actionResult as OkObjectResult;

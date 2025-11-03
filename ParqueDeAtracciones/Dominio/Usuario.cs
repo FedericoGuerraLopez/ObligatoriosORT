@@ -202,7 +202,7 @@ public class Usuario
     {
         ArgumentNullException.ThrowIfNull(ticket);
 
-        if(Tickets.Any(t => t.Id == ticket.Id))
+        if(Tickets.Any(t => t.CodigoQR == ticket.CodigoQR))
         {
             throw new ArgumentException("El usuario ya tiene ese ticket");
         }

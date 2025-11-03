@@ -3,29 +3,29 @@ namespace Dominio;
 public class Ticket
 {
     private DateTime _fechaDeVisita;
-    private string? _tipo;
+    private string? _tipoEntrada;
 
     public Ticket()
     {
-        Id = Guid.NewGuid();
-        Tipo = "General";
+        CodigoQR = Guid.NewGuid();
+        TipoEntrada = "General";
         FechaDeVisita = DateTime.Now;
         EventoTematico = null;
     }
 
-    public Ticket(string? tipo, DateTime fechaDeVisita, EventoTematico? eventoTematico)
+    public Ticket(string? tipoEntrada, DateTime fechaDeVisita, EventoTematico? eventoTematico)
     {
-        Id = Guid.NewGuid();
+        CodigoQR = Guid.NewGuid();
         EventoTematico = eventoTematico;
-        Tipo = tipo!;
+        TipoEntrada = tipoEntrada!;
         FechaDeVisita = fechaDeVisita;
     }
 
-    public Guid Id { get; set; }
+    public Guid CodigoQR { get; set; }
 
-    public string Tipo
+    public string TipoEntrada
     {
-        get => _tipo!;
+        get => _tipoEntrada!;
         set
         {
             if(string.IsNullOrEmpty(value))
@@ -39,7 +39,7 @@ public class Ticket
                 throw new ArgumentException("El tipo no puede ser uno distinto a: General o Evento Especial");
             }
 
-            _tipo = value;
+            _tipoEntrada = value;
         }
     }
 

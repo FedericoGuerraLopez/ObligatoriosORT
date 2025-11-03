@@ -9,7 +9,7 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServici
     public Guid AgregarAtraccion(Atraccion atraccion)
     {
         ArgumentNullException.ThrowIfNull(atraccion);
-        if(atraccion.Nombre.Equals(string.Empty))
+        if(atraccion.Nombre!.Equals(string.Empty))
         {
             throw new ArgumentException("El nombre no puede ser vacio");
         }
@@ -84,5 +84,10 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServici
         Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
         atraccion.CantidadIncidencias++;
         atraccionRepo.GuardarCambios();
+    }
+
+    public bool ExisteAtraccion(Guid idAtraccion)
+    {
+        return atraccionRepo.ExisteAtraccion(idAtraccion);
     }
 }

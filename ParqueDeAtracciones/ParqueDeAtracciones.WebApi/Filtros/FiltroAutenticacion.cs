@@ -8,7 +8,6 @@ public class FiltroAutenticacion : Attribute, IAuthorizationFilter
 {
     public void OnAuthorization(AuthorizationFilterContext context)
     {
-        // 1. Obtener token del header
         var token = context.HttpContext.Request.Headers["Authorization"].FirstOrDefault();
 
         if(string.IsNullOrEmpty(token))
@@ -17,14 +16,12 @@ public class FiltroAutenticacion : Attribute, IAuthorizationFilter
             return;
         }
 
-        // 2. Validar formato GUID
         if(!Guid.TryParse(token, out Guid tokenParseado))
         {
             context.Result = new BadRequestObjectResult("Formato de token inválido");
             return;
         }
 
-        // 3. Usar el servicio de sesión para validar
         ISesionServicio servicioSesion = ObtenerServicioSesion(context);
         var esCorrecto = servicioSesion.EsValida(tokenParseado);
 

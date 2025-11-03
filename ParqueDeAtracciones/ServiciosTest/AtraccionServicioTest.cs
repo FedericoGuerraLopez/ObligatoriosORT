@@ -276,4 +276,30 @@ public class AtraccionServicioTest
         _atraccionRepositorio.Verify(r => r.ModificarAtraccion(id, existente), Times.Once);
         _atraccionRepositorio.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    public void ExisteAtraccion_CuandoLaAtraccionExiste_EntoncesDevuelveTrue()
+    {
+        var atraccionID = Guid.NewGuid();
+        _atraccionRepositorio.Setup(r => r.ExisteAtraccion(atraccionID)).Returns(true);
+
+        var resultado = _atraccionServicio.ExisteAtraccion(atraccionID);
+
+        Assert.IsTrue(resultado);
+
+        _atraccionRepositorio.Verify(r => r.ExisteAtraccion(atraccionID), Times.Once);
+    }
+
+    [TestMethod]
+    public void ExisteAtraccion_CuandoLaAtraccionNoExiste_EntoncesDevuelveFalse()
+    {
+        var atraccionID = Guid.NewGuid();
+        _atraccionRepositorio.Setup(r => r.ExisteAtraccion(atraccionID)).Returns(false);
+
+        var resultado = _atraccionServicio.ExisteAtraccion(atraccionID);
+
+        Assert.IsFalse(resultado);
+
+        _atraccionRepositorio.Verify(r => r.ExisteAtraccion(atraccionID), Times.Once);
+    }
 }

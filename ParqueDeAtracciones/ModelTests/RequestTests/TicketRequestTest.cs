@@ -68,7 +68,7 @@ public class TicketRequestTest
         Ticket ticketDominio = ticketRequest.ToEntity();
         Assert.IsNotNull(ticketDominio);
         Assert.IsInstanceOfType(ticketDominio, typeof(Ticket));
-        Assert.AreEqual(tipo, ticketDominio.Tipo);
+        Assert.AreEqual(tipo, ticketDominio.TipoEntrada);
         Assert.AreEqual(fecha, ticketDominio.FechaDeVisita);
         Assert.IsNull(ticketDominio.EventoTematico);
     }
@@ -83,7 +83,7 @@ public class TicketRequestTest
         Ticket ticketDominio = ticketRequest.ToEntity();
         Assert.IsNotNull(ticketDominio);
         Assert.IsInstanceOfType(ticketDominio, typeof(Ticket));
-        Assert.AreEqual(tipo, ticketDominio.Tipo);
+        Assert.AreEqual(tipo, ticketDominio.TipoEntrada);
         Assert.AreEqual(fecha, ticketDominio.FechaDeVisita);
         Assert.IsNull(ticketDominio.EventoTematico);
     }
@@ -95,9 +95,9 @@ public class TicketRequestTest
         var ticketRequest2 = new TicketRequest("General", DateTime.Now, null);
         Ticket ticket1 = ticketRequest1.ToEntity();
         Ticket ticket2 = ticketRequest2.ToEntity();
-        Assert.AreNotEqual(ticket1.Id, ticket2.Id);
-        Assert.AreNotEqual(Guid.Empty, ticket1.Id);
-        Assert.AreNotEqual(Guid.Empty, ticket2.Id);
+        Assert.AreNotEqual(ticket1.CodigoQR, ticket2.CodigoQR);
+        Assert.AreNotEqual(Guid.Empty, ticket1.CodigoQR);
+        Assert.AreNotEqual(Guid.Empty, ticket2.CodigoQR);
     }
 
     [TestMethod]
@@ -106,7 +106,7 @@ public class TicketRequestTest
         var ticketRequest = new TicketRequest("General", DateTime.Now, null);
         Ticket ticket1 = ticketRequest.ToEntity();
         Ticket ticket2 = ticketRequest.ToEntity();
-        Assert.AreNotEqual(ticket1.Id, ticket2.Id);
+        Assert.AreNotEqual(ticket1.CodigoQR, ticket2.CodigoQR);
         Assert.AreNotSame(ticket1, ticket2);
     }
 
