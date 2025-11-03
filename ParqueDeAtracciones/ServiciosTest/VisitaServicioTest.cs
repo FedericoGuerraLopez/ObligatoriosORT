@@ -434,15 +434,15 @@ public class VisitaServicioTest
 
         _repoMock.Setup(r => r.ObtenerPorId(visitaId)).Returns(visita);
         _repoMock.Setup(r => r.Actualizar(visita));
-        _repoAtraccion.Setup(a => a.ObtenerAtraccion(atraccionId)).Returns(atr);
+        _servicioAtraccion.Setup(a => a.ObtenerAtraccion(atraccionId)).Returns(atr);
         _servicio.MarcarSalida(visitaId);
         Assert.AreEqual(4, atr.AforoActual, "Debe disminuir en 1 cuando AforoActual > 0");
 
         _repoMock.Verify(r => r.ObtenerPorId(visitaId), Times.Once);
         _repoMock.Verify(r => r.Actualizar(visita), Times.Once);
-        _repoAtraccion.Verify(a => a.ObtenerAtraccion(atraccionId), Times.Once);
+        _servicioAtraccion.Verify(a => a.ObtenerAtraccion(atraccionId), Times.Once);
         _repoMock.VerifyNoOtherCalls();
-        _repoAtraccion.VerifyNoOtherCalls();
+        _servicioAtraccion.VerifyNoOtherCalls();
     }
 
     [TestMethod]
@@ -457,7 +457,7 @@ public class VisitaServicioTest
 
         _repoMock.Setup(r => r.ObtenerPorId(visitaId)).Returns(visita);
         _repoMock.Setup(r => r.Actualizar(visita));
-        _repoAtraccion.Setup(a => a.ObtenerAtraccion(atraccionId)).Returns(atr);
+        _servicioAtraccion.Setup(a => a.ObtenerAtraccion(atraccionId)).Returns(atr);
 
         // Act
         _servicio.MarcarSalida(visitaId);
@@ -467,9 +467,9 @@ public class VisitaServicioTest
 
         _repoMock.Verify(r => r.ObtenerPorId(visitaId), Times.Once);
         _repoMock.Verify(r => r.Actualizar(visita), Times.Once);
-        _repoAtraccion.Verify(a => a.ObtenerAtraccion(atraccionId), Times.Once);
+        _servicioAtraccion.Verify(a => a.ObtenerAtraccion(atraccionId), Times.Once);
         _repoMock.VerifyNoOtherCalls();
-        _repoAtraccion.VerifyNoOtherCalls();
+        _servicioAtraccion.VerifyNoOtherCalls();
     }
 
     [TestMethod]
@@ -484,7 +484,7 @@ public class VisitaServicioTest
 
         _repoMock.Setup(r => r.ObtenerPorId(visitaId)).Returns(visita);
         _repoMock.Setup(r => r.Actualizar(visita));
-        _repoAtraccion.Setup(a => a.ObtenerAtraccion(atraccionId)).Returns(atr);
+        _servicioAtraccion.Setup(a => a.ObtenerAtraccion(atraccionId)).Returns(atr);
 
         // Act
         _servicio.MarcarSalida(visitaId);
@@ -492,6 +492,6 @@ public class VisitaServicioTest
         // Assert
         _repoMock.Verify(r => r.ObtenerPorId(visitaId), Times.Once);
         _repoMock.Verify(r => r.Actualizar(visita), Times.Once);
-        _repoAtraccion.Verify(a => a.ObtenerAtraccion(atraccionId), Times.Once);
+        _servicioAtraccion.Verify(a => a.ObtenerAtraccion(atraccionId), Times.Once);
     }
 }
