@@ -1,0 +1,41 @@
+:root{
+  --color-primary:#0077B6;
+  --color-accent:#90E0EF;
+  --color-surface:#fff;
+  --color-text:#222;
+}
+
+.atracciones-wrapper{
+  padding: 1rem 0;
+}
+
+.header h2{
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+.count{
+  font-size: .95rem;
+}
+
+.atracciones-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.empty-state{
+  padding: 2.5rem 1rem;
+  color: #6c757d;
+  border: 2px dashed rgba(0,0,0,.08);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(144,224,239,.08), transparent);
+}
+
+@media (min-width: 1200px){
+  .atracciones-grid{
+    gap: 1.25rem;
+  }
+}

@@ -1,0 +1,22 @@
+<div class="eventos-wrapper">
+  <div class="header d-flex align-items-center justify-content-between">
+    <h2 class="m-0">Eventos especiales</h2>
+    <span class="count text-muted">{{ items.length }} en total</span>
+  </div>
+
+  <ng-container *ngIf="items.length; else empty">
+    <div class="eventos-grid">
+      <app-eventos-card
+        *ngFor="let ev of items; trackBy: trackByTitulo"
+        [evento]="ev">
+      </app-eventos-card>
+    </div>
+  </ng-container>
+
+  <ng-template #empty>
+    <div class="empty-state text-center">
+      <i class="bi bi-calendar2-week fs-1 d-block mb-2"></i>
+      <p class="mb-0">No hay eventos programados por ahora.</p>
+    </div>
+  </ng-template>
+</div>
