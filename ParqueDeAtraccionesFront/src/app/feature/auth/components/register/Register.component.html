@@ -12,7 +12,7 @@
             <div class="brand-underline"></div>
           </div>
         </div>
-        
+
         <p class="brand-tagline">Creá tu cuenta y empezá la aventura</p>
       </div>
 
@@ -57,7 +57,7 @@
 
           <div class="mb-3">
             <label for="birthDate" class="form-label">
-              Fecha de nacimiento 
+              Fecha de nacimiento
               <span class="text-muted small">(opcional)</span>
             </label>
             <input
@@ -67,6 +67,20 @@
               formControlName="birthDate"
               autocomplete="bday"
             />
+          </div>
+
+          <!-- Agregar después del campo birthDate y antes de acceptTerms -->
+          <div class="form-group">
+            <label for="membresia">Nivel de Membresía</label>
+            <select
+              id="membresia"
+              formControlName="membresia"
+              class="form-control"
+            >
+              <option value="Basica">Básica</option>
+              <option value="Premium">Premium</option>
+              <option value="VIP">VIP</option>
+            </select>
           </div>
 
           <div class="mb-3">
@@ -88,7 +102,8 @@
                 class="btn btn-outline-secondary"
                 (click)="togglePassword()"
                 [attr.aria-pressed]="showPassword()"
-                aria-label="Mostrar u ocultar contraseña">
+                aria-label="Mostrar u ocultar contraseña"
+              >
                 <span *ngIf="!showPassword()">Mostrar</span>
                 <span *ngIf="showPassword()">Ocultar</span>
               </button>
@@ -99,13 +114,17 @@
           </div>
 
           <div class="mb-3">
-            <label for="confirmPassword" class="form-label">Confirmar contraseña</label>
+            <label for="confirmPassword" class="form-label"
+              >Confirmar contraseña</label
+            >
             <div class="input-group">
               <input
                 id="confirmPassword"
                 [type]="showConfirmPassword() ? 'text' : 'password'"
                 class="form-control"
-                [class.is-invalid]="isInvalid('confirmPassword') || passwordsDoNotMatch"
+                [class.is-invalid]="
+                  isInvalid('confirmPassword') || passwordsDoNotMatch
+                "
                 placeholder="Repetí tu contraseña"
                 formControlName="confirmPassword"
                 autocomplete="new-password"
@@ -116,7 +135,8 @@
                 class="btn btn-outline-secondary"
                 (click)="toggleConfirmPassword()"
                 [attr.aria-pressed]="showConfirmPassword()"
-                aria-label="Mostrar u ocultar contraseña">
+                aria-label="Mostrar u ocultar contraseña"
+              >
                 <span *ngIf="!showConfirmPassword()">Mostrar</span>
                 <span *ngIf="showConfirmPassword()">Ocultar</span>
               </button>
@@ -128,19 +148,30 @@
 
           <div class="mb-4">
             <div class="form-check">
-              <input 
-                class="form-check-input" 
-                type="checkbox" 
-                id="acceptTerms" 
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="acceptTerms"
                 formControlName="acceptTerms"
-                [class.is-invalid]="f.acceptTerms.invalid && (f.acceptTerms.dirty || f.acceptTerms.touched)"
-              >
+                [class.is-invalid]="
+                  f.acceptTerms.invalid &&
+                  (f.acceptTerms.dirty || f.acceptTerms.touched)
+                "
+              />
               <label class="form-check-label" for="acceptTerms">
-                Acepto los 
-                <a href="/terminos" class="link-secondary" target="_blank">términos y condiciones</a>
+                Acepto los
+                <a href="/terminos" class="link-secondary" target="_blank"
+                  >términos y condiciones</a
+                >
               </label>
             </div>
-            <div class="invalid-feedback d-block" *ngIf="f.acceptTerms.invalid && (f.acceptTerms.dirty || f.acceptTerms.touched)">
+            <div
+              class="invalid-feedback d-block"
+              *ngIf="
+                f.acceptTerms.invalid &&
+                (f.acceptTerms.dirty || f.acceptTerms.touched)
+              "
+            >
               Debés aceptar los términos y condiciones.
             </div>
           </div>
@@ -148,8 +179,14 @@
           <button
             type="submit"
             class="btn btn-primary w-100 d-flex align-items-center justify-content-center"
-            [disabled]="form.invalid || loading()">
-            <span class="spinner-border spinner-border-sm me-2" *ngIf="loading()" role="status" aria-hidden="true"></span>
+            [disabled]="form.invalid || loading()"
+          >
+            <span
+              class="spinner-border spinner-border-sm me-2"
+              *ngIf="loading()"
+              role="status"
+              aria-hidden="true"
+            ></span>
             Crear cuenta
           </button>
         </form>
@@ -158,8 +195,10 @@
 
         <div class="text-center">
           <p class="mb-0 text-muted">
-            ¿Ya tenés cuenta? 
-            <a routerLink="/login" class="link-secondary fw-semibold">Iniciá sesión</a>
+            ¿Ya tenés cuenta?
+            <a routerLink="/login" class="link-secondary fw-semibold"
+              >Iniciá sesión</a
+            >
           </p>
         </div>
       </div>
