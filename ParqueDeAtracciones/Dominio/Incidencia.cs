@@ -7,6 +7,7 @@ public class Incidencia
     private string? _descripcion;
     private int _duracion;
     private DateTime _fechaHoraInicio;
+    private Guid? _atraccionId;
     public Incidencia()
     {
         _id = Guid.NewGuid();
@@ -79,6 +80,12 @@ public class Incidencia
     {
         get => _fechaHoraInicio;
         set => _fechaHoraInicio = value;
+    }
+
+    public Guid AtraccionId
+    {
+        get => (Guid)_atraccionId!;
+        set => _atraccionId = value;
     }
 
     public bool EstaActiva(DateTime fechaHoraConsulta)

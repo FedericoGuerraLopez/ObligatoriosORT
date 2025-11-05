@@ -232,6 +232,9 @@ public class IncidenciaTests
     [TestMethod]
     public void AtraccionId_AsignarGuidValido_DeberiaAsignarCorrectamente()
     {
-        throw new NotImplementedException();
+        var incidencia = new Incidencia();
+        var atraccionIdEsperado = Guid.NewGuid();
+        incidencia.AtraccionId = atraccionIdEsperado;
+        Assert.AreEqual(atraccionIdEsperado, incidencia.AtraccionId);
     }
 }
