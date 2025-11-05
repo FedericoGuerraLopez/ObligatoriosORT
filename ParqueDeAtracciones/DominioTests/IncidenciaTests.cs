@@ -166,6 +166,11 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_DuracionDe24Horas_DeberiaFuncionarCorrectamente()
     {
-        throw new NotImplementedException();
+        var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
+        var incidencia = new Incidencia("Test", "Descripción", 1440, fechaInicio);
+        var medioDia = new DateTime(2025, 11, 6, 5, 0, 0); // mediodia
+        var exactamente24Horas = new DateTime(2025, 11, 6, 10, 0, 0);
+        Assert.IsTrue(incidencia.EstaActiva(medioDia));
+        Assert.IsFalse(incidencia.EstaActiva(exactamente24Horas));
     }
 }
