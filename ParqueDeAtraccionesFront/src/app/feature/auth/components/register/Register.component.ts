@@ -58,27 +58,21 @@ export class RegisterComponent {
   }
 
   onSubmit(): void {
-    // Limpiar mensajes anteriores
     this.successMessage.set(null);
     this.errorMessage.set(null);
 
-    // Validar formulario
     if (this.form.invalid || this.loading()) {
       return;
     }
 
-    // Activar loading
     this.loading.set(true);
 
-    // Obtener los datos del formulario
     const formData = this.form.getRawValue();
     
-    // Separar el nombre completo en nombre y apellido
     const nameParts = formData.fullName.trim().split(' ');
     const nombre = nameParts[0];
-    const apellido = nameParts.slice(1).join(' ') || nombre; // Si no hay apellido, usar el nombre
+    const apellido = nameParts.slice(1).join(' ') || nombre;
 
-    // Construir el objeto UsuarioRequest según el backend
     const usuarioData: UsuarioRequest = {
       nombre: nombre,
       apellido: apellido,
@@ -88,23 +82,18 @@ export class RegisterComponent {
         {
           nombre: 'RolVisitante',
           fecha: formData.birthDate || null,
-          nivelMembresia: formData.nivelMembresia // Usar el valor seleccionado
+          nivelMembresia: formData.nivelMembresia
         }
       ],
       ticketsIds: null
     };
 
-    // Llamar al servicio y suscribirse al Observable
     this.usuarioService.registrarVisitante(usuarioData).subscribe({
       next: (response) => {
-        // Éxito - el usuario fue registrado
         this.loading.set(false);
         this.successMessage.set('¡Registro exitoso! Redirigiendo al inicio de sesión...');
-        
-        // Limpiar el formulario
         this.form.reset();
         
-        // Redirigir al login después de 2 segundos
         setTimeout(() => {
           this.router.navigate(['/login']);
         }, 2000);
@@ -112,7 +101,6 @@ export class RegisterComponent {
         console.log('Usuario registrado con ID:', response.id);
       },
       error: (error: Error) => {
-        // Error - mostrar mensaje al usuario
         this.loading.set(false);
         this.errorMessage.set(error.message);
         console.error('Error en el registro:', error);

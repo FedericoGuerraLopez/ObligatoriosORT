@@ -8,10 +8,8 @@ import { environment } from './enviroment';
   providedIn: 'root'
 })
 export class UsuarioService {
-  // URL base del backend desde el archivo de environment
   private readonly API_URL = `${environment.apiUrl}/usuarios`;
   
-  // Signals para manejo de estado
   isLoading = signal(false);
   error = signal<string | null>(null);
 
@@ -30,7 +28,6 @@ export class UsuarioService {
         
         let errorMessage = 'Ocurrió un error al registrar el usuario';
         
-        // Extraer el mensaje de error del backend
         const backendError = this.extractErrorMessage(error);
         
         if (error.status === 400) {
@@ -50,24 +47,16 @@ export class UsuarioService {
       })
     );
   }
-
-  /**
-   * Extrae el mensaje de error del HttpErrorResponse
-   * Maneja diferentes formatos de respuesta del backend
-   */
   private extractErrorMessage(error: HttpErrorResponse): string | null {
-    // Si error.error es un string
     if (typeof error.error === 'string') {
       return error.error;
     }
     
-    // Si error.error es un objeto con propiedad 'message'
     if (error.error && typeof error.error === 'object') {
       if ('message' in error.error && typeof error.error.message === 'string') {
         return error.error.message;
       }
       
-      // Otros posibles campos de mensaje
       if ('error' in error.error && typeof error.error.error === 'string') {
         return error.error.error;
       }
@@ -77,7 +66,6 @@ export class UsuarioService {
       }
     }
     
-    // Si no se pudo extraer el mensaje
     return null;
   }
 }
