@@ -77,4 +77,10 @@ public class IncidenciaTests
         var incidencia = new Incidencia();
         Assert.AreNotEqual(Guid.Empty, incidencia.Id);
     }
+
+    [TestMethod]
+    public void NuevaIncidencia_CuandoConstructorRecibeParametros_EntoncesCreaYAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
