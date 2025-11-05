@@ -10,4 +10,10 @@ public class IncidenciaTests
         var incidencia = new Incidencia();
         Assert.IsNotNull(incidencia);
     }
+
+    [TestMethod]
+    public void NuevaIncidencia_CuandoNombreEsNulo_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
