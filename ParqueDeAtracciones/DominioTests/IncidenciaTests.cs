@@ -7,6 +7,7 @@ public class IncidenciaTests
     [TestMethod]
     public void NuevaIncidencia_CuandoConstructorNoEsNulo_EntoncesEsCreado()
     {
-        throw new NotImplementedException();
+        var incidencia = new Incidencia();
+        Assert.IsNotNull(incidencia);
     }
 }
