@@ -173,4 +173,10 @@ public class IncidenciaTests
         Assert.IsTrue(incidencia.EstaActiva(medioDia));
         Assert.IsFalse(incidencia.EstaActiva(exactamente24Horas));
     }
+
+    [TestMethod]
+    public void EstaActiva_IncidenciaQueCruzaMedianoche_DeberiaFuncionarCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
