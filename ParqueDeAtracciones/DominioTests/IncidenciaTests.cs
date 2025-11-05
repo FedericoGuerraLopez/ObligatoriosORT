@@ -12,8 +12,10 @@ public class IncidenciaTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
     public void NuevaIncidencia_CuandoNombreEsNulo_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var incidencia = new Incidencia();
+        incidencia.Nombre = null!;
     }
 }
