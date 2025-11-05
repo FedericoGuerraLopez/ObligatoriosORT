@@ -30,6 +30,22 @@ public class IncidenciaRequestTest
     [TestMethod]
     public void IncidenciaRequest_ObtenerPropiedades_DeberiaRetornarValoresAsignados()
     {
-        throw new NotImplementedException();
+        var nombre = "Incidencia técnica";
+        var descripcion = "Falla en motor principal";
+        var fechaHoraInicio = new DateTime(2025, 11, 5, 10, 30, 0);
+        var duracionMinutos = 120;
+        var atraccionId = Guid.NewGuid();
+        var request = new IncidenciaRequest(nombre, descripcion, duracionMinutos,
+            fechaHoraInicio, atraccionId);
+        var nombreObtenido = request.Nombre;
+        var descripcionObtenida = request.Descripcion;
+        var fechaHoraInicioObtenida = request.FechaHoraInicio;
+        var duracionMinutosObtenida = request.DuracionMinutos;
+        var atraccionIdObtenida = request.AtraccionId;
+        Assert.AreEqual(nombre, nombreObtenido);
+        Assert.AreEqual(descripcion, descripcionObtenida);
+        Assert.AreEqual(fechaHoraInicio, fechaHoraInicioObtenida);
+        Assert.AreEqual(duracionMinutos, duracionMinutosObtenida);
+        Assert.AreEqual(atraccionId, atraccionIdObtenida);
     }
 }
