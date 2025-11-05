@@ -228,4 +228,10 @@ public class IncidenciaTests
         var fechaFinObtenida = incidencia.ObtenerFechaHoraFin();
         Assert.AreEqual(fechaFinEsperada, fechaFinObtenida);
     }
+
+    [TestMethod]
+    public void AtraccionId_AsignarGuidValido_DeberiaAsignarCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
