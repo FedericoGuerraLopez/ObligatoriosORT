@@ -145,6 +145,10 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_FechaConsultaUnSegundoAntesDeFin_DeberiaRetornarTrue()
     {
-        throw new NotImplementedException();
+        var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
+        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio);
+        var fechaConsulta = new DateTime(2025, 11, 5, 10, 59, 59);
+        var resultado = incidencia.EstaActiva(fechaConsulta);
+        Assert.IsTrue(resultado)
     }
 }
