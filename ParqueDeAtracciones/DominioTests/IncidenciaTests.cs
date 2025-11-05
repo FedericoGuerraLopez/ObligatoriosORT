@@ -56,6 +56,9 @@ public class IncidenciaTests
     [TestMethod]
     public void NuevaIncidencia_CuandoDuracionEsValida_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var incidencia = new Incidencia();
+        var duracionEsperado = 100;
+        incidencia.Duracion = duracionEsperado;
+        Assert.AreEqual(duracionEsperado, incidencia.Duracion);
     }
 }
