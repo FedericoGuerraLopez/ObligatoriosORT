@@ -39,6 +39,9 @@ public class IncidenciaTests
     [TestMethod]
     public void NuevaIncidencia_CuandoDescripcionEsValida_EntoncesSeAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        var incidencia = new Incidencia();
+        var descripcionEsperado = "cambioDescripcion";
+        incidencia.Descripcion = descripcionEsperado;
+        Assert.AreEqual(descripcionEsperado, incidencia.Descripcion);
     }
 }
