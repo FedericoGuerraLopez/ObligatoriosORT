@@ -33,4 +33,10 @@ public class IncidenciaResponseTest
         Assert.AreEqual(atraccionIdEsperada, response.AtraccionId);
         Assert.AreEqual(fechaHoraFinEsperada, response.FechaHoraFin);
     }
+
+    [TestMethod]
+    public void IncidenciaResponse_ObtenerPropiedades_DeberiaRetornarValoresDelConstructor()
+    {
+        throw new NotImplementedException();
+    }
 }
