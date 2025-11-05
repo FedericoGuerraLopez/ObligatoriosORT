@@ -134,6 +134,11 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_FechaConsultaUnMinutoDespues_DeberiaRetornarFalse()
     {
-        throw new NotImplementedException();
+        // Arrange
+        var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
+        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio);
+        var fechaConsulta = new DateTime(2025, 11, 5, 11, 1, 0);
+        var resultado = incidencia.EstaActiva(fechaConsulta);
+        Assert.IsFalse(resultado);
     }
 }
