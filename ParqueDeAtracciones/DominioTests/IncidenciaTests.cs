@@ -22,6 +22,9 @@ public class IncidenciaTests
     [TestMethod]
     public void NuevaIncidencia_CuandoNombreEsValido_EntoncesSeAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        var incidencia = new Incidencia();
+        var nombreEsperado = "cambioNombre";
+        incidencia.Nombre = nombreEsperado;
+        Assert.AreEqual(nombreEsperado, incidencia.Nombre);
     }
 }
