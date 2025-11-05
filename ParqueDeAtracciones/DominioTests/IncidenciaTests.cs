@@ -35,4 +35,10 @@ public class IncidenciaTests
         var incidencia = new Incidencia();
         incidencia.Descripcion = null!;
     }
+
+    [TestMethod]
+    public void NuevaIncidencia_CuandoDescripcionEsValida_EntoncesSeAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
