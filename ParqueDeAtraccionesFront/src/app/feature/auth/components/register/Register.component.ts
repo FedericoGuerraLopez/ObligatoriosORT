@@ -31,6 +31,7 @@ export class RegisterComponent {
       password: ['', [Validators.required, Validators.minLength(6)]],
       confirmPassword: ['', [Validators.required]],
       birthDate: [''],
+      nivelMembresia: ['Basica', [Validators.required]], // Nuevo campo con valor por defecto
       acceptTerms: [false, [Validators.requiredTrue]]
     }, {
       validators: this.passwordMatchValidator
@@ -85,9 +86,9 @@ export class RegisterComponent {
       contrasena: formData.password,
       roles: [
         {
-          nombre: 'Visitante',
+          nombre: 'RolVisitante',
           fecha: formData.birthDate || null,
-          nivelMembresia: null
+          nivelMembresia: formData.nivelMembresia // Usar el valor seleccionado
         }
       ],
       ticketsIds: null
@@ -123,7 +124,7 @@ export class RegisterComponent {
     return this.form.controls; 
   }
   
-  isInvalid(ctrlName: 'fullName' | 'email' | 'password' | 'confirmPassword' | 'birthDate'): boolean {
+  isInvalid(ctrlName: 'fullName' | 'email' | 'password' | 'confirmPassword' | 'birthDate' | 'nivelMembresia'): boolean {
     const c = this.form.controls[ctrlName];
     return c.invalid && (c.dirty || c.touched);
   }
