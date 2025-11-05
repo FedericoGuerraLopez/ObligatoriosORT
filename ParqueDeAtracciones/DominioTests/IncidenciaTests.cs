@@ -44,4 +44,10 @@ public class IncidenciaTests
         incidencia.Descripcion = descripcionEsperado;
         Assert.AreEqual(descripcionEsperado, incidencia.Descripcion);
     }
+
+    [TestMethod]
+    public void NuevaIncidencia_CuandoDuracionEsMenorQueUno_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
