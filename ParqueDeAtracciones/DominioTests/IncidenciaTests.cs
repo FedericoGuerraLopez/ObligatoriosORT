@@ -196,4 +196,10 @@ public class IncidenciaTests
         var resultado = incidencia.EstaActiva(fechaMuyAnterior);
         Assert.IsFalse(resultado);
     }
+
+    [TestMethod]
+    public void EstaActiva_FechaMuyPosterior_DeberiaRetornarFalse()
+    {
+        throw new NotImplementedException();
+    }
 }
