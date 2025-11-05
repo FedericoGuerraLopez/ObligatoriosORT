@@ -74,6 +74,7 @@ public class IncidenciaTests
     [TestMethod]
     public void NuevaIncidencia_CuandoSeAsignaId_EntoncesSeAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        var incidencia = new Incidencia();
+        Assert.AreNotEqual(Guid.Empty, incidencia.Id);
     }
 }

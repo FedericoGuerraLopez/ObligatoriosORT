@@ -16,6 +16,12 @@ public class Incidencia
         _fechaHoraInicio = DateTime.Now;
     }
 
+    public Guid Id
+    {
+        get => (Guid)_id!;
+        set => _id = value;
+    }
+
     public string Nombre
     {
         get => _nombre;
