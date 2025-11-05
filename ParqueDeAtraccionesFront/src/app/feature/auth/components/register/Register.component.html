@@ -20,6 +20,19 @@
         <h2 class="register-title">Crear cuenta</h2>
         <p class="register-subtitle">Completá los datos para registrarte.</p>
 
+        <!-- Mensajes de éxito y error -->
+        <div class="alert alert-success alert-dismissible fade show" role="alert" *ngIf="successMessage()">
+          <i class="bi bi-check-circle-fill me-2"></i>
+          {{ successMessage() }}
+          <button type="button" class="btn-close" (click)="successMessage.set(null)" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="alert alert-danger alert-dismissible fade show" role="alert" *ngIf="errorMessage()">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          {{ errorMessage() }}
+          <button type="button" class="btn-close" (click)="errorMessage.set(null)" aria-label="Cerrar"></button>
+        </div>
+
         <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
           <div class="mb-3">
             <label for="fullName" class="form-label">Nombre completo</label>
@@ -67,20 +80,6 @@
               formControlName="birthDate"
               autocomplete="bday"
             />
-          </div>
-
-          <!-- Agregar después del campo birthDate y antes de acceptTerms -->
-          <div class="form-group">
-            <label for="membresia">Nivel de Membresía</label>
-            <select
-              id="membresia"
-              formControlName="membresia"
-              class="form-control"
-            >
-              <option value="Basica">Básica</option>
-              <option value="Premium">Premium</option>
-              <option value="VIP">VIP</option>
-            </select>
           </div>
 
           <div class="mb-3">
@@ -187,7 +186,7 @@
               role="status"
               aria-hidden="true"
             ></span>
-            Crear cuenta
+            {{ loading() ? 'Registrando...' : 'Crear cuenta' }}
           </button>
         </form>
 
