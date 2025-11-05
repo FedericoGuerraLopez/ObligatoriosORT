@@ -3,8 +3,8 @@ namespace Dominio;
 public class Incidencia
 {
     private Guid _id;
-    private string _nombre;
-    private string _descripcion;
+    private string? _nombre;
+    private string? _descripcion;
     private int _duracion;
     private DateTime _fechaHoraInicio;
     public Incidencia()
@@ -16,13 +16,22 @@ public class Incidencia
         _fechaHoraInicio = DateTime.Now;
     }
 
+    public Incidencia(string? nombre, string? descripcion, int duracion, DateTime fechaHoraInicio)
+    {
+        Id = Guid.NewGuid();
+        Nombre = nombre;
+        Descripcion = descripcion;
+        Duracion = duracion;
+        FechaHoraInicio = fechaHoraInicio;
+    }
+
     public Guid Id
     {
         get => (Guid)_id!;
         set => _id = value;
     }
 
-    public string Nombre
+    public string? Nombre
     {
         get => _nombre;
         set
@@ -37,7 +46,7 @@ public class Incidencia
         }
     }
 
-    public string Descripcion
+    public string? Descripcion
     {
         get => _descripcion;
         set

@@ -81,6 +81,14 @@ public class IncidenciaTests
     [TestMethod]
     public void NuevaIncidencia_CuandoConstructorRecibeParametros_EntoncesCreaYAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        var nombre = "cambioDeTecnico";
+        var descripcion = "VolveRepetto";
+        var fechaHoraInicio = new DateTime(2025, 11, 15, 14, 30, 0);
+        var duracion = 100;
+        var incidencia = new Incidencia(nombre, descripcion, duracion, fechaHoraInicio);
+        Assert.AreEqual(nombre, incidencia.Nombre);
+        Assert.AreEqual(descripcion, incidencia.Descripcion);
+        Assert.AreEqual(duracion, incidencia.Duracion);
+        Assert.AreEqual(fechaHoraInicio, incidencia.FechaHoraInicio);
     }
 }
