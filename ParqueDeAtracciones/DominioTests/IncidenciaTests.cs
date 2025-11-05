@@ -85,18 +85,21 @@ public class IncidenciaTests
         var descripcion = "VolveRepetto";
         var fechaHoraInicio = new DateTime(2025, 11, 15, 14, 30, 0);
         var duracion = 100;
-        var incidencia = new Incidencia(nombre, descripcion, duracion, fechaHoraInicio);
+        var atraccionIdEsperado = Guid.NewGuid();
+        var incidencia = new Incidencia(nombre, descripcion, duracion, fechaHoraInicio, atraccionIdEsperado);
         Assert.AreEqual(nombre, incidencia.Nombre);
         Assert.AreEqual(descripcion, incidencia.Descripcion);
         Assert.AreEqual(duracion, incidencia.Duracion);
         Assert.AreEqual(fechaHoraInicio, incidencia.FechaHoraInicio);
+        Assert.AreEqual(atraccionIdEsperado, incidencia.AtraccionId);
     }
 
     [TestMethod]
     public void EstaActivaEsInvocado_FechaConsultaDentroDelRango_DeberiaRetornarTrue()
     {
+        var atraccionIdEsperado = Guid.NewGuid();
         var fecha = new DateTime(2025, 11, 5, 10, 0, 0);
-        var incidencia = new Incidencia("Test", "Descripción", 120, fecha);
+        var incidencia = new Incidencia("Test", "Descripción", 120, fecha, atraccionIdEsperado);
         var fechaConsulta = new DateTime(2025, 11, 5, 11, 0, 0);
         var resultado = incidencia.EstaActiva(fechaConsulta);
         Assert.IsTrue(resultado);
@@ -105,8 +108,9 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActivaEsInvocada_FechaConsultaExactamenteEnInicio_DeberiaRetornarTrue()
     {
+        var atraccionIdEsperado = Guid.NewGuid();
         var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
-        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio);
+        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio, atraccionIdEsperado);
         var resultado = incidencia.EstaActiva(fechaInicio);
         Assert.IsTrue(resultado);
     }
@@ -114,8 +118,9 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_FechaConsultaExactamenteEnFin_DeberiaRetornarFalse()
     {
+        var atraccionIdEsperado = Guid.NewGuid();
         var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
-        var incidencia = new Incidencia("Test", "Descripción", 120, fechaInicio);
+        var incidencia = new Incidencia("Test", "Descripción", 120, fechaInicio, atraccionIdEsperado);
         var fechaFin = new DateTime(2025, 11, 5, 12, 0, 0);
         var resultado = incidencia.EstaActiva(fechaFin);
         Assert.IsFalse(resultado);
@@ -124,8 +129,9 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_FechaConsultaUnMinutoAntes_DeberiaRetornarFalse()
     {
+        var atraccionIdEsperado = Guid.NewGuid();
         var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
-        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio);
+        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio, atraccionIdEsperado);
         var fechaConsulta = new DateTime(2025, 11, 5, 9, 59, 0);
         var resultado = incidencia.EstaActiva(fechaConsulta);
         Assert.IsFalse(resultado);
@@ -134,9 +140,9 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_FechaConsultaUnMinutoDespues_DeberiaRetornarFalse()
     {
-        // Arrange
+        var atraccionIdEsperado = Guid.NewGuid();
         var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
-        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio);
+        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio, atraccionIdEsperado);
         var fechaConsulta = new DateTime(2025, 11, 5, 11, 1, 0);
         var resultado = incidencia.EstaActiva(fechaConsulta);
         Assert.IsFalse(resultado);
@@ -145,8 +151,9 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_FechaConsultaUnSegundoAntesDeFin_DeberiaRetornarTrue()
     {
+        var atraccionIdEsperado = Guid.NewGuid();
         var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
-        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio);
+        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio, atraccionIdEsperado);
         var fechaConsulta = new DateTime(2025, 11, 5, 10, 59, 59);
         var resultado = incidencia.EstaActiva(fechaConsulta);
         Assert.IsTrue(resultado);
@@ -155,8 +162,9 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_DuracionDeUnMinuto_DeberiaFuncionarCorrectamente()
     {
+        var atraccionIdEsperado = Guid.NewGuid();
         var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
-        var incidencia = new Incidencia("Test", "Descripción", 1, fechaInicio);
+        var incidencia = new Incidencia("Test", "Descripción", 1, fechaInicio, atraccionIdEsperado);
         var dentroDelRango = new DateTime(2025, 11, 5, 10, 0, 30);
         var fueraDelRango = new DateTime(2025, 11, 5, 10, 1, 0);
         Assert.IsTrue(incidencia.EstaActiva(dentroDelRango));
@@ -166,8 +174,9 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_DuracionDe24Horas_DeberiaFuncionarCorrectamente()
     {
+        var atraccionIdEsperado = Guid.NewGuid();
         var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
-        var incidencia = new Incidencia("Test", "Descripción", 1440, fechaInicio);
+        var incidencia = new Incidencia("Test", "Descripción", 1440, fechaInicio, atraccionIdEsperado);
         var medioDia = new DateTime(2025, 11, 5, 22, 0, 0);
         var exactamente24Horas = new DateTime(2025, 11, 6, 10, 0, 0);
         Assert.IsTrue(incidencia.EstaActiva(medioDia));
@@ -177,8 +186,9 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_IncidenciaQueCruzaMedianoche_DeberiaFuncionarCorrectamente()
     {
+        var atraccionIdEsperado = Guid.NewGuid();
         var fechaInicio = new DateTime(2025, 11, 5, 23, 0, 0);
-        var incidencia = new Incidencia("Test", "Descripción", 120, fechaInicio);
+        var incidencia = new Incidencia("Test", "Descripción", 120, fechaInicio, atraccionIdEsperado);
         var antesDeMedianoche = new DateTime(2025, 11, 5, 23, 59, 0);
         var despuesDeMedianoche = new DateTime(2025, 11, 6, 0, 1, 0);
         var despuesDeFin = new DateTime(2025, 11, 6, 1, 0, 0);
@@ -190,8 +200,9 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_FechaMuyAnterior_DeberiaRetornarFalse()
     {
+        var atraccionIdEsperado = Guid.NewGuid();
         var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
-        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio);
+        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio, atraccionIdEsperado);
         var fechaMuyAnterior = new DateTime(2020, 1, 1, 0, 0, 0);
         var resultado = incidencia.EstaActiva(fechaMuyAnterior);
         Assert.IsFalse(resultado);
@@ -200,8 +211,9 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_FechaMuyPosterior_DeberiaRetornarFalse()
     {
+        var atraccionIdEsperado = Guid.NewGuid();
         var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
-        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio);
+        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio, atraccionIdEsperado);
         var fechaMuyPosterior = new DateTime(2030, 12, 31, 23, 59, 0);
         var resultado = incidencia.EstaActiva(fechaMuyPosterior);
         Assert.IsFalse(resultado);
@@ -210,8 +222,9 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_DuracionGrande_DeberiaFuncionarCorrectamente()
     {
+        var atraccionIdEsperado = Guid.NewGuid();
         var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
-        var incidencia = new Incidencia("Test", "Descripción", 10080, fechaInicio);
+        var incidencia = new Incidencia("Test", "Descripción", 10080, fechaInicio, atraccionIdEsperado);
         var enMedio = new DateTime(2025, 11, 8, 10, 0, 0);
         var alFinal = new DateTime(2025, 11, 12, 10, 0, 0);
         Assert.IsTrue(incidencia.EstaActiva(enMedio));
@@ -221,9 +234,10 @@ public class IncidenciaTests
     [TestMethod]
     public void ObtenerFechaHoraFin_CalcularFechaFin_DeberiaRetornarFechaInicioMasDuracion()
     {
+        var atraccionIdEsperado = Guid.NewGuid();
         var fechaInicio = new DateTime(2025, 11, 5, 10, 30, 0);
         var duracionMinutos = 151;
-        var incidencia = new Incidencia("Test", "Descripción", duracionMinutos, fechaInicio);
+        var incidencia = new Incidencia("Test", "Descripción", duracionMinutos, fechaInicio, atraccionIdEsperado);
         var fechaFinEsperada = new DateTime(2025, 11, 5, 13, 1, 0);
         var fechaFinObtenida = incidencia.ObtenerFechaHoraFin();
         Assert.AreEqual(fechaFinEsperada, fechaFinObtenida);
@@ -241,6 +255,9 @@ public class IncidenciaTests
     [TestMethod]
     public void AtraccionId_ConstructorConParametros_DeberiaAsignarCorrectamente()
     {
-        throw new NotImplementedException();
+        var atraccionIdEsperado = Guid.NewGuid();
+        var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
+        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio, atraccionIdEsperado);
+        Assert.AreEqual(atraccionIdEsperado, incidencia.AtraccionId);
     }
 }

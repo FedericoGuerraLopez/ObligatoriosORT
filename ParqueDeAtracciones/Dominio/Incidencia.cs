@@ -17,13 +17,14 @@ public class Incidencia
         _fechaHoraInicio = DateTime.Now;
     }
 
-    public Incidencia(string? nombre, string? descripcion, int duracion, DateTime fechaHoraInicio)
+    public Incidencia(string? nombre, string? descripcion, int duracion, DateTime fechaHoraInicio, Guid atraccionId)
     {
         Id = Guid.NewGuid();
         Nombre = nombre;
         Descripcion = descripcion;
         Duracion = duracion;
         FechaHoraInicio = fechaHoraInicio;
+        AtraccionId = atraccionId;
     }
 
     public Guid Id
