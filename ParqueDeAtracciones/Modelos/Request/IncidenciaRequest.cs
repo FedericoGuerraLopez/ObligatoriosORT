@@ -5,8 +5,8 @@ namespace Modelos.Request;
 public class IncidenciaRequest(
     string? nombre,
     string descripcion,
-    DateTime fechaHoraInicio,
     int duracionMinutos,
+    DateTime fechaHoraInicio,
     Guid atraccionId)
 {
     public string? Nombre { get; set; } = nombre;
