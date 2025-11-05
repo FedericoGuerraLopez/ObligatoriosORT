@@ -177,6 +177,13 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_IncidenciaQueCruzaMedianoche_DeberiaFuncionarCorrectamente()
     {
-        throw new NotImplementedException();
+        var fechaInicio = new DateTime(2025, 11, 5, 23, 0, 0);
+        var incidencia = new Incidencia("Test", "Descripción", 120, fechaInicio);
+        var antesDeMedianoche = new DateTime(2025, 11, 5, 23, 59, 0);
+        var despuesDeMedianoche = new DateTime(2025, 11, 6, 0, 1, 0);
+        var despuesDeFin = new DateTime(2025, 11, 6, 1, 0, 0);
+        Assert.IsTrue(incidencia.EstaActiva(antesDeMedianoche));
+        Assert.IsTrue(incidencia.EstaActiva(despuesDeMedianoche));
+        Assert.IsFalse(incidencia.EstaActiva(despuesDeFin));
     }
 }
