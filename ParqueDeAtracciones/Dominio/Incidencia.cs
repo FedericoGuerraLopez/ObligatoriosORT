@@ -4,10 +4,12 @@ public class Incidencia
 {
     private string _nombre;
     private string _descripcion;
+    private int _duracion;
     public Incidencia()
     {
         _nombre = "Mantenimiento";
         _descripcion = "Descripcion";
+        _duracion = 30;
     }
 
     public string Nombre
@@ -33,6 +35,20 @@ public class Incidencia
                 var mensaje = "La descripcion no puede ser nulo ni vacio.";
                 throw new ArgumentNullException(mensaje);
             }
+        }
+    }
+
+    public int Duracion
+    {
+        get => _duracion;
+        set
+        {
+            if (value <= 0)
+            {
+                throw new ArgumentException("La duración debe ser mayor a 0 minutos.");
+            }
+
+            _duracion = value;
         }
     }
 }

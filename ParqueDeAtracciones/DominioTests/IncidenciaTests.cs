@@ -46,8 +46,10 @@ public class IncidenciaTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void NuevaIncidencia_CuandoDuracionEsMenorQueUno_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var incidencias = new Incidencia();
+        incidencias.Duracion = 0;
     }
 }
