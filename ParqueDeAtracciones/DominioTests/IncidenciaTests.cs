@@ -186,4 +186,10 @@ public class IncidenciaTests
         Assert.IsTrue(incidencia.EstaActiva(despuesDeMedianoche));
         Assert.IsFalse(incidencia.EstaActiva(despuesDeFin));
     }
+
+    [TestMethod]
+    public void EstaActiva_FechaMuyAnterior_DeberiaRetornarFalse()
+    {
+        throw new NotImplementedException();
+    }
 }
