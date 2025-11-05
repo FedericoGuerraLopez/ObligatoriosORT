@@ -221,6 +221,11 @@ public class IncidenciaTests
     [TestMethod]
     public void ObtenerFechaHoraFin_CalcularFechaFin_DeberiaRetornarFechaInicioMasDuracion()
     {
-        throw new NotImplementedException();
+        var fechaInicio = new DateTime(2025, 11, 5, 10, 30, 0);
+        var duracionMinutos = 151;
+        var incidencia = new Incidencia("Test", "Descripción", duracionMinutos, fechaInicio);
+        var fechaFinEsperada = new DateTime(2025, 11, 5, 13, 1, 0);
+        var fechaFinObtenida = incidencia.ObtenerFechaHoraFin();
+        Assert.AreEqual(fechaFinEsperada, fechaFinObtenida);
     }
 }

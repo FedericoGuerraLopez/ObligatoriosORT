@@ -83,7 +83,12 @@ public class Incidencia
 
     public bool EstaActiva(DateTime fechaHoraConsulta)
     {
-        var fechaHoraFin = FechaHoraInicio.AddMinutes(Duracion);
+        var fechaHoraFin = FechaHoraInicio.AddMinutes(_duracion);
         return fechaHoraConsulta >= FechaHoraInicio && fechaHoraConsulta < fechaHoraFin;
+    }
+
+    public DateTime ObtenerFechaHoraFin()
+    {
+        return FechaHoraInicio.AddMinutes(_duracion);
     }
 }
