@@ -237,4 +237,10 @@ public class IncidenciaTests
         incidencia.AtraccionId = atraccionIdEsperado;
         Assert.AreEqual(atraccionIdEsperado, incidencia.AtraccionId);
     }
+
+    [TestMethod]
+    public void AtraccionId_ConstructorConParametros_DeberiaAsignarCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
