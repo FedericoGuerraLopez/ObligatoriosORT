@@ -95,6 +95,10 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActivaEsInvocado_FechaConsultaDentroDelRango_DeberiaRetornarTrue()
     {
-        throw new NotImplementedException();
+        var fecha = new DateTime(2025, 11, 5, 10, 0, 0);
+        var incidencia = new Incidencia("Test", "Descripción", 120, fecha);
+        var fechaConsulta = new DateTime(2025, 11, 5, 11, 0, 0);
+        var resultado = incidencia.EstaActiva(fechaConsulta);
+        Assert.IsTrue(resultado);
     }
 }

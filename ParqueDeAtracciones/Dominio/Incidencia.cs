@@ -80,4 +80,10 @@ public class Incidencia
         get => _fechaHoraInicio;
         set => _fechaHoraInicio = value;
     }
+
+    public bool EstaActiva(DateTime fechaHoraConsulta)
+    {
+        var fechaHoraFin = FechaHoraInicio.AddMinutes(Duracion);
+        return fechaHoraConsulta >= FechaHoraInicio && fechaHoraConsulta < fechaHoraFin;
+    }
 }
