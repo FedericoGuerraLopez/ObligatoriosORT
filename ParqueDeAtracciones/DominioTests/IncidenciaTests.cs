@@ -162,4 +162,10 @@ public class IncidenciaTests
         Assert.IsTrue(incidencia.EstaActiva(dentroDelRango));
         Assert.IsFalse(incidencia.EstaActiva(fueraDelRango));
     }
+
+    [TestMethod]
+    public void EstaActiva_DuracionDe24Horas_DeberiaFuncionarCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
