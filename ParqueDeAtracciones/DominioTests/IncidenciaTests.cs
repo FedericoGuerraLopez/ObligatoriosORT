@@ -91,4 +91,10 @@ public class IncidenciaTests
         Assert.AreEqual(duracion, incidencia.Duracion);
         Assert.AreEqual(fechaHoraInicio, incidencia.FechaHoraInicio);
     }
+
+    [TestMethod]
+    public void EstaActivaEsInvocado_FechaConsultaDentroDelRango_DeberiaRetornarTrue()
+    {
+        throw new NotImplementedException();
+    }
 }
