@@ -2,12 +2,14 @@ namespace Dominio;
 
 public class Incidencia
 {
+    private Guid _id;
     private string _nombre;
     private string _descripcion;
     private int _duracion;
     private DateTime _fechaHoraInicio;
     public Incidencia()
     {
+        _id = Guid.NewGuid();
         _nombre = "Mantenimiento";
         _descripcion = "Descripcion";
         _duracion = 30;

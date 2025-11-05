@@ -70,4 +70,10 @@ public class IncidenciaTests
         incidencia.FechaHoraInicio = fechaEsperada;
         Assert.AreEqual(fechaEsperada, incidencia.FechaHoraInicio);
     }
+
+    [TestMethod]
+    public void NuevaIncidencia_CuandoSeAsignaId_EntoncesSeAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
