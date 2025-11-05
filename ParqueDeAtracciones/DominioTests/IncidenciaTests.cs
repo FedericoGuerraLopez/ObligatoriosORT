@@ -260,4 +260,10 @@ public class IncidenciaTests
         var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio, atraccionIdEsperado);
         Assert.AreEqual(atraccionIdEsperado, incidencia.AtraccionId);
     }
+
+    [TestMethod]
+    public void AtraccionId_AsignarGuidEmpty_DeberiaAsignarCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
