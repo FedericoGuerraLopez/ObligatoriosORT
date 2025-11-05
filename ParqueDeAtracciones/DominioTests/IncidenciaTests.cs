@@ -61,4 +61,10 @@ public class IncidenciaTests
         incidencia.Duracion = duracionEsperado;
         Assert.AreEqual(duracionEsperado, incidencia.Duracion);
     }
+
+    [TestMethod]
+    public void NuevaIncidencia_CuandoSeAsignaFechaValida_EntoncesSeAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
