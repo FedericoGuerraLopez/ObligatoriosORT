@@ -168,7 +168,7 @@ public class IncidenciaTests
     {
         var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
         var incidencia = new Incidencia("Test", "Descripción", 1440, fechaInicio);
-        var medioDia = new DateTime(2025, 11, 6, 5, 0, 0); // mediodia
+        var medioDia = new DateTime(2025, 11, 5, 22, 0, 0);
         var exactamente24Horas = new DateTime(2025, 11, 6, 10, 0, 0);
         Assert.IsTrue(incidencia.EstaActiva(medioDia));
         Assert.IsFalse(incidencia.EstaActiva(exactamente24Horas));
@@ -216,5 +216,11 @@ public class IncidenciaTests
         var alFinal = new DateTime(2025, 11, 12, 10, 0, 0);
         Assert.IsTrue(incidencia.EstaActiva(enMedio));
         Assert.IsFalse(incidencia.EstaActiva(alFinal));
+    }
+
+    [TestMethod]
+    public void ObtenerFechaHoraFin_CalcularFechaFin_DeberiaRetornarFechaInicioMasDuracion()
+    {
+        throw new NotImplementedException();
     }
 }
