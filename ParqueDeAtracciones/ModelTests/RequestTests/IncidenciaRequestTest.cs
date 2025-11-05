@@ -26,4 +26,10 @@ public class IncidenciaRequestTest
         Assert.AreEqual(duracionMinutosEsperada, request.DuracionMinutos);
         Assert.AreEqual(atraccionIdEsperada, request.AtraccionId);
     }
+
+    [TestMethod]
+    public void IncidenciaRequest_ObtenerPropiedades_DeberiaRetornarValoresAsignados()
+    {
+        throw new NotImplementedException();
+    }
 }
