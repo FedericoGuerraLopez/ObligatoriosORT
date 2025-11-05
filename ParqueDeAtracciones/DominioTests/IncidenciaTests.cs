@@ -18,4 +18,10 @@ public class IncidenciaTests
         var incidencia = new Incidencia();
         incidencia.Nombre = null!;
     }
+
+    [TestMethod]
+    public void NuevaIncidencia_CuandoNombreEsValido_EntoncesSeAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
