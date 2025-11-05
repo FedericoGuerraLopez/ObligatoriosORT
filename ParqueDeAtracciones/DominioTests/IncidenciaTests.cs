@@ -105,6 +105,9 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActivaEsInvocada_FechaConsultaExactamenteEnInicio_DeberiaRetornarTrue()
     {
-        throw new NotImplementedException();
+        var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
+        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio);
+        var resultado = incidencia.EstaActiva(fechaInicio);
+        Assert.IsTrue(resultado);
     }
 }
