@@ -200,6 +200,10 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_FechaMuyPosterior_DeberiaRetornarFalse()
     {
-        throw new NotImplementedException();
+        var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
+        var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio);
+        var fechaMuyPosterior = new DateTime(2030, 12, 31, 23, 59, 0);
+        var resultado = incidencia.EstaActiva(fechaMuyPosterior);
+        Assert.IsFalse(resultado);
     }
 }
