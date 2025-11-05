@@ -48,4 +48,10 @@ public class IncidenciaRequestTest
         Assert.AreEqual(duracionMinutos, duracionMinutosObtenida);
         Assert.AreEqual(atraccionId, atraccionIdObtenida);
     }
+
+    [TestMethod]
+    public void ToEntity_ConvertirRequestAEntidad_DeberiaCrearIncidenciaConLosMismosValores()
+    {
+        throw new NotImplementedException();
+    }
 }
