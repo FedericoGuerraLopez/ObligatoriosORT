@@ -27,4 +27,10 @@ public class IncidenciaTests
         incidencia.Nombre = nombreEsperado;
         Assert.AreEqual(nombreEsperado, incidencia.Nombre);
     }
+
+    [TestMethod]
+    public void NuevaIncidencia_CuandoDescripcionEsNulo_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
