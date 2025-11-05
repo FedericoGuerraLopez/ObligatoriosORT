@@ -52,6 +52,20 @@ public class IncidenciaRequestTest
     [TestMethod]
     public void ToEntity_ConvertirRequestAEntidad_DeberiaCrearIncidenciaConLosMismosValores()
     {
-        throw new NotImplementedException();
+        var nombre = "Mantenimiento preventivo";
+        var descripcion = "Revisión trimestral de seguridad";
+        var fechaHoraInicio = new DateTime(2025, 11, 15, 8, 30, 0);
+        var duracionMinutos = 150;
+        var atraccionId = Guid.NewGuid();
+        var request = new IncidenciaRequest(nombre, descripcion, duracionMinutos,
+            fechaHoraInicio, atraccionId);
+        var incidencia = request.ToEntity();
+        Assert.IsNotNull(incidencia);
+        Assert.AreEqual(nombre, incidencia.Nombre);
+        Assert.AreEqual(descripcion, incidencia.Descripcion);
+        Assert.AreEqual(fechaHoraInicio, incidencia.FechaHoraInicio);
+        Assert.AreEqual(duracionMinutos, incidencia.Duracion);
+        Assert.AreEqual(atraccionId, incidencia.AtraccionId);
+        Assert.AreNotEqual(Guid.Empty, incidencia.Id);
     }
 }
