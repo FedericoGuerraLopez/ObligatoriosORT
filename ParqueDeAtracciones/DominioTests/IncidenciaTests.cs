@@ -155,6 +155,11 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_DuracionDeUnMinuto_DeberiaFuncionarCorrectamente()
     {
-        throw new NotImplementedException();
+        var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
+        var incidencia = new Incidencia("Test", "Descripción", 1, fechaInicio);
+        var dentroDelRango = new DateTime(2025, 11, 5, 10, 0, 30);
+        var fueraDelRango = new DateTime(2025, 11, 5, 10, 1, 0);
+        Assert.IsTrue(incidencia.EstaActiva(dentroDelRango));
+        Assert.IsFalse(incidencia.EstaActiva(fueraDelRango));
     }
 }
