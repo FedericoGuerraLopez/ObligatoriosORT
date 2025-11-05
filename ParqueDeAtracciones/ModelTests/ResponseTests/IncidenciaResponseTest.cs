@@ -37,6 +37,23 @@ public class IncidenciaResponseTest
     [TestMethod]
     public void IncidenciaResponse_ObtenerPropiedades_DeberiaRetornarValoresDelConstructor()
     {
-        throw new NotImplementedException();
+        var fechaHoraInicio = new DateTime(2025, 11, 5, 10, 0, 0);
+        var duracionMinutos = 90;
+        var atraccionId = Guid.NewGuid();
+
+        var incidencia = new Incidencia(
+            "Falla eléctrica",
+            "Corte de energía en sector A",
+            duracionMinutos,
+            fechaHoraInicio,
+            atraccionId);
+        var response = new IncidenciaResponse(incidencia);
+        Assert.AreEqual(incidencia.Id, response.Id);
+        Assert.AreEqual(incidencia.Nombre, response.Nombre);
+        Assert.AreEqual(incidencia.Descripcion, response.Descripcion);
+        Assert.AreEqual(incidencia.FechaHoraInicio, response.FechaHoraInicio);
+        Assert.AreEqual(incidencia.Duracion, response.DuracionMinutos);
+        Assert.AreEqual(incidencia.AtraccionId, response.AtraccionId);
+        Assert.AreEqual(incidencia.ObtenerFechaHoraFin(), response.FechaHoraFin);
     }
 }
