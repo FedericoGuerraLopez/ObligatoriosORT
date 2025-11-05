@@ -210,6 +210,11 @@ public class IncidenciaTests
     [TestMethod]
     public void EstaActiva_DuracionGrande_DeberiaFuncionarCorrectamente()
     {
-        throw new NotImplementedException();
+        var fechaInicio = new DateTime(2025, 11, 5, 10, 0, 0);
+        var incidencia = new Incidencia("Test", "Descripción", 10080, fechaInicio);
+        var enMedio = new DateTime(2025, 11, 8, 10, 0, 0);
+        var alFinal = new DateTime(2025, 11, 12, 10, 0, 0);
+        Assert.IsTrue(incidencia.EstaActiva(enMedio));
+        Assert.IsFalse(incidencia.EstaActiva(alFinal));
     }
 }
