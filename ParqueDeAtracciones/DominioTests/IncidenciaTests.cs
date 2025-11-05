@@ -65,6 +65,9 @@ public class IncidenciaTests
     [TestMethod]
     public void NuevaIncidencia_CuandoSeAsignaFechaValida_EntoncesSeAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        var incidencia = new Incidencia();
+        var fechaEsperada = new DateTime(2025, 11, 15, 14, 30, 0);
+        incidencia.FechaHoraInicio = fechaEsperada;
+        Assert.AreEqual(fechaEsperada, incidencia.FechaHoraInicio);
     }
 }

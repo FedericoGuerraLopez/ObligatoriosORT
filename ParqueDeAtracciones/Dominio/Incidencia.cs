@@ -5,11 +5,13 @@ public class Incidencia
     private string _nombre;
     private string _descripcion;
     private int _duracion;
+    private DateTime _fechaHoraInicio;
     public Incidencia()
     {
         _nombre = "Mantenimiento";
         _descripcion = "Descripcion";
         _duracion = 30;
+        _fechaHoraInicio = DateTime.Now;
     }
 
     public string Nombre
@@ -50,5 +52,11 @@ public class Incidencia
 
             _duracion = value;
         }
+    }
+
+    public DateTime FechaHoraInicio
+    {
+        get => _fechaHoraInicio;
+        set => _fechaHoraInicio = value;
     }
 }
