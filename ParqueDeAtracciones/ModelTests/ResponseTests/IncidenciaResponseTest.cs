@@ -1,3 +1,6 @@
+using Dominio;
+using Modelos.Response;
+
 namespace ModelTests.ResponseTests;
 
 [TestClass]
@@ -6,6 +9,28 @@ public class IncidenciaResponseTest
     [TestMethod]
     public void IncidenciaResponse_SetearPropiedades_DeberiaAsignarCorrectamente()
     {
-        throw new NotImplementedException();
+        var idEsperado = Guid.NewGuid();
+        var nombreEsperado = "Mantenimiento";
+        var descripcionEsperada = "Revisión general";
+        var fechaHoraInicioEsperada = new DateTime(2025, 11, 10, 9, 0, 0);
+        var duracionMinutosEsperada = 240;
+        var atraccionIdEsperada = Guid.NewGuid();
+        var fechaHoraFinEsperada = new DateTime(2025, 11, 10, 13, 0, 0);
+        var incidencia = new Incidencia(nombreEsperado, descripcionEsperada, duracionMinutosEsperada, fechaHoraInicioEsperada, atraccionIdEsperada);
+        var response = new IncidenciaResponse(incidencia);
+        response.Id = idEsperado;
+        response.Nombre = nombreEsperado;
+        response.Descripcion = descripcionEsperada;
+        response.FechaHoraInicio = fechaHoraInicioEsperada;
+        response.DuracionMinutos = duracionMinutosEsperada;
+        response.AtraccionId = atraccionIdEsperada;
+        response.FechaHoraFin = fechaHoraFinEsperada;
+        Assert.AreEqual(idEsperado, response.Id);
+        Assert.AreEqual(nombreEsperado, response.Nombre);
+        Assert.AreEqual(descripcionEsperada, response.Descripcion);
+        Assert.AreEqual(fechaHoraInicioEsperada, response.FechaHoraInicio);
+        Assert.AreEqual(duracionMinutosEsperada, response.DuracionMinutos);
+        Assert.AreEqual(atraccionIdEsperada, response.AtraccionId);
+        Assert.AreEqual(fechaHoraFinEsperada, response.FechaHoraFin);
     }
 }
