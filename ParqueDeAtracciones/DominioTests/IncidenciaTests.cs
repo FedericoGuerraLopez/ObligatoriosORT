@@ -52,4 +52,10 @@ public class IncidenciaTests
         var incidencias = new Incidencia();
         incidencias.Duracion = 0;
     }
+
+    [TestMethod]
+    public void NuevaIncidencia_CuandoDuracionEsValida_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
