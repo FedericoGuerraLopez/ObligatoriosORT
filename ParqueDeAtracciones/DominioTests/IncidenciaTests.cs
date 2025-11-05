@@ -130,4 +130,10 @@ public class IncidenciaTests
         var resultado = incidencia.EstaActiva(fechaConsulta);
         Assert.IsFalse(resultado);
     }
+
+    [TestMethod]
+    public void EstaActiva_FechaConsultaUnMinutoDespues_DeberiaRetornarFalse()
+    {
+        throw new NotImplementedException();
+    }
 }
