@@ -24,6 +24,8 @@ public class Incidencia
                 var mensaje = "El nombre no puede ser nulo ni vacio.";
                 throw new ArgumentNullException(mensaje);
             }
+
+            _nombre = value;
         }
     }
 
@@ -37,6 +39,8 @@ public class Incidencia
                 var mensaje = "La descripcion no puede ser nulo ni vacio.";
                 throw new ArgumentNullException(mensaje);
             }
+
+            _descripcion = value;
         }
     }
 
