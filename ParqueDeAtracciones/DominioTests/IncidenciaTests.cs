@@ -149,6 +149,12 @@ public class IncidenciaTests
         var incidencia = new Incidencia("Test", "Descripción", 60, fechaInicio);
         var fechaConsulta = new DateTime(2025, 11, 5, 10, 59, 59);
         var resultado = incidencia.EstaActiva(fechaConsulta);
-        Assert.IsTrue(resultado)
+        Assert.IsTrue(resultado);
+    }
+
+    [TestMethod]
+    public void EstaActiva_DuracionDeUnMinuto_DeberiaFuncionarCorrectamente()
+    {
+        throw new NotImplementedException();
     }
 }
