@@ -231,4 +231,10 @@ public class AtraccionTests
         Assert.IsTrue(resultado.Contains(incidenciaActiva2));
         Assert.IsFalse(resultado.Contains(incidenciaInactiva));
     }
+
+    [TestMethod]
+    public void ObtenerIncidenciasActivas_CuandoNoHayActivas_EntoncesRetornaListaVacia()
+    {
+        throw new NotImplementedException();
+    }
 }
