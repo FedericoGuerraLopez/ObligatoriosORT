@@ -4,8 +4,11 @@ using Servicios.Interfaces;
 
 namespace Servicios;
 
-public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServicio
+public class AtraccionServicio(IRepoAtraccion atraccionRepo, IFechaHoraServicio fechaHoraServicio) : IAtraccionServicio
 {
+    private readonly IRepoAtraccion _atraccionRepo = atraccionRepo;
+    private readonly IFechaHoraServicio _fechaHoraServicio = fechaHoraServicio;
+
     public Guid AgregarAtraccion(Atraccion atraccion)
     {
         ArgumentNullException.ThrowIfNull(atraccion);
@@ -77,12 +80,15 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServici
 
     public List<Incidencia> ObtenerIncidenciasPorAtraccion(Guid idAtraccion)
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(idAtraccion) ?? throw new KeyNotFoundException();
+        return atraccion.Incidencias;
     }
 
     public List<Incidencia> ObtenerIncidenciasActivas(Guid idAtraccion)
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(idAtraccion) ?? throw new KeyNotFoundException();
+        var fechaHoraActual = fechaHoraServicio.ObtenerAhora();
+        return atraccion.ObtenerIncidenciasActivas(fechaHoraActual);
     }
 
     public bool TieneIncidenciasActivas(Guid idAtraccion)
