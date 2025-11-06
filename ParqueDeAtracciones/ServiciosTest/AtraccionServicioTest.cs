@@ -2,6 +2,7 @@ using DataAccess.Repositorios.Interfaces;
 using Dominio;
 using Moq;
 using Servicios;
+using Servicios.Interfaces;
 
 namespace ServiciosTest;
 
@@ -11,12 +12,14 @@ public class AtraccionServicioTest
     private static Mock<IRepoAtraccion> _atraccionRepositorio = null!;
     private Atraccion _atraccion = null!;
     private AtraccionServicio _atraccionServicio = null!;
+    private Mock<IFechaHoraServicio> _fechaHoraServicioMock = null!;
 
     [TestInitialize]
     public void OnInitialized()
     {
         _atraccionRepositorio = new Mock<IRepoAtraccion>(MockBehavior.Strict);
-        _atraccionServicio = new AtraccionServicio(_atraccionRepositorio.Object);
+        _fechaHoraServicioMock = new Mock<IFechaHoraServicio>(MockBehavior.Strict);
+        _atraccionServicio = new AtraccionServicio(_atraccionRepositorio.Object, _fechaHoraServicioMock.Object);
         _atraccion = new Atraccion();
     }
 
@@ -239,5 +242,11 @@ public class AtraccionServicioTest
         Assert.AreEqual(1, incidencias.Count);
         Assert.AreEqual(incidencia, incidencias[0]);
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
+    }
+
+    [TestMethod]
+    public void ObtenerIncidenciasActivas_CuandoHayIncidenciasActivas_EntoncesRetornaListaDeActivas()
+    {
+        throw new NotImplementedException();
     }
 }
