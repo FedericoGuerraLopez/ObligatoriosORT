@@ -72,4 +72,10 @@ public class RepoIncidenciaTest
         Assert.IsNotNull(incidencia);
         Assert.AreEqual(incidencia.Id, _incidencia!.Id);
     }
+
+    [TestMethod]
+    public void ExisteIncidencia_CuandoIncidenciaExiste_EntoncesRetornaTrue()
+    {
+        throw new NotImplementedException();
+    }
 }
