@@ -63,4 +63,10 @@ public class RepoIncidenciaTest
         var idFalsa = Guid.NewGuid();
         _repoIncidencia?.ObtenerIncidencia(idFalsa);
     }
+
+    [TestMethod]
+    public void ObtenerIncidencia_CuandoExisteIncidenciaConEseID_RetornaLaIncidenciaConSusDatosCorrectos()
+    {
+        throw new NotImplementedException();
+    }
 }
