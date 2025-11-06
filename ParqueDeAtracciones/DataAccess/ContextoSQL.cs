@@ -23,6 +23,8 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 
     public DbSet<Canje> Canjes { get; set; } = null!;
 
+    public DbSet<Incidencia> Incidencias { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         ConfigSchema(modelBuilder);

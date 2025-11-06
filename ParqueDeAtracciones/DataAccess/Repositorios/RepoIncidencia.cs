@@ -1,3 +1,4 @@
+using System.Data.Entity.Infrastructure;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
 
@@ -7,7 +8,17 @@ public class RepoIncidencia(ContextoSQL context) : IRepoIncidencia
 {
     public Guid CrearIncidencia(Incidencia incidencia)
     {
-        throw new NotImplementedException();
+        try
+        {
+            context.Incidencias.Add(incidencia);
+            context.SaveChanges();
+        }
+        catch (Exception ex)
+        {
+            throw new DbUpdateException(ex.Message);
+        }
+
+        return incidencia.Id;
     }
 
     public void EliminarIncidencia(Guid incidenciaId)
