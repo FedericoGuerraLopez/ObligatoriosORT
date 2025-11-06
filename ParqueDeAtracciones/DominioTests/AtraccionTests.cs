@@ -177,4 +177,10 @@ public class AtraccionTests
         atraccion.AgregarIncidencia(incidencia);
         Assert.AreEqual(1, atraccion.Incidencias.Count);
     }
+
+    [TestMethod]
+    public void TieneIncidenciaActiva_CuandoHayIncidenciaActiva_EntoncesRetornaTrue()
+    {
+        throw new NotImplementedException();
+    }
 }
