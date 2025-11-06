@@ -243,4 +243,10 @@ public class AtraccionTests
         List<Incidencia> resultado = atraccion.ObtenerIncidenciasActivas(fechaHoraActual);
         Assert.AreEqual(0, resultado.Count);
     }
+
+    [TestMethod]
+    public void Constructor_CuandoSeInvoca_EntoncesInicializaIncidenciasComoListaVacia()
+    {
+        throw new NotImplementedException();
+    }
 }
