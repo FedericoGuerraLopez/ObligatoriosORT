@@ -90,23 +90,6 @@ public class AtraccionTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void NuevaAtraccion_CuandoLaCantidadDeIncidenciasEsMenorACero_EntoncesLanzaExcepcion()
-    {
-        var atraccion = new Atraccion();
-        atraccion.CantidadIncidencias = -1;
-    }
-
-    [TestMethod]
-    public void NuevaAtraccion_CuandoLaCantidadDeIncidenciasEsMayorACero_EntoncesSeAsignaCorrectamente()
-    {
-        var atraccion = new Atraccion();
-        var cantidadIncidenciasEsperada = 1899;
-        atraccion.CantidadIncidencias = cantidadIncidenciasEsperada;
-        Assert.AreEqual(atraccion.CantidadIncidencias, cantidadIncidenciasEsperada);
-    }
-
-    [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void NuevaAtraccion_CuandoElTipoEsNulo_EntoncesLanzaExcepcion()
     {
@@ -184,5 +167,11 @@ public class AtraccionTests
         var aforo = 11;
         atraccion.AforoActual = aforo;
         Assert.AreEqual(aforo, atraccion.AforoActual);
+    }
+
+    [TestMethod]
+    public void Atraccion_CuandoLeAgregoUnaIncidencia_EntoncesSeAsignaCorrectamente()
+    {
+        throw new NotImplementedException();
     }
 }

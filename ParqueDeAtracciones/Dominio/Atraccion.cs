@@ -3,7 +3,6 @@ namespace Dominio;
 public class Atraccion
 {
     private int _aforoActual;
-    private int _cantidadIncidencias;
     private int _capacidadMaxima;
     private string? _descripcion;
     private int _edadMinima;
@@ -20,7 +19,6 @@ public class Atraccion
         EdadMinima = 15;
         CapacidadMaxima = 15;
         AforoActual = 5;
-        CantidadIncidencias = 0;
     }
 
     public Atraccion(string? nombre, string? tipo, int edadMinima, int aforoActual, int capacidadMaxima,
@@ -33,7 +31,6 @@ public class Atraccion
         CapacidadMaxima = capacidadMaxima;
         AforoActual = aforoActual;
         Descripcion = descripcion;
-        CantidadIncidencias = cantidadIncidencias;
     }
 
     public Guid Id
@@ -143,20 +140,6 @@ public class Atraccion
             }
 
             _aforoActual = value;
-        }
-    }
-
-    public int CantidadIncidencias
-    {
-        get => _cantidadIncidencias;
-        set
-        {
-            if(value < 0)
-            {
-                throw new ArgumentException("La cantidad de incidencias no puede ser menor a 0");
-            }
-
-            _cantidadIncidencias = value;
         }
     }
 }
