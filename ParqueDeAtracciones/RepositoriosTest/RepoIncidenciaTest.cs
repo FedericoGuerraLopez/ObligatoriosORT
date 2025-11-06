@@ -51,6 +51,8 @@ public class RepoIncidenciaTest
     [TestMethod]
     public void CrearIncidencia_CuandoLaIncidenciaEsValida_EntoncesSeAgregaCorrectamenteALaDB()
     {
-        throw new NotImplementedException();
+        _repoIncidencia?.CrearIncidencia(_incidencia!);
+        List<Incidencia> incidencias = _repoIncidencia!.ObtenerIncidencias();
+        Assert.AreEqual(incidencias.Count, 1);
     }
 }
