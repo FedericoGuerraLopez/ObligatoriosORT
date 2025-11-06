@@ -231,6 +231,13 @@ public class AtraccionServicioTest
     [TestMethod]
     public void ObtenerIncidenciasPorAtraccion_CuandoAtraccionExiste_EntoncesRetornaListaDeIncidencias()
     {
-        throw new NotImplementedException();
+        var idAtraccion = Guid.NewGuid();
+        var incidencia = new Incidencia("Test", "Descripción", 60, DateTime.Now, idAtraccion);
+        _atraccion.AgregarIncidencia(incidencia);
+        _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
+        List<Incidencia> incidencias = _atraccionServicio.ObtenerIncidenciasPorAtraccion(idAtraccion);
+        Assert.AreEqual(1, incidencias.Count);
+        Assert.AreEqual(incidencia, incidencias[0]);
+        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
     }
 }
