@@ -189,4 +189,10 @@ public class AtraccionTests
         var resultado = atraccion.TieneIncidenciaActiva(fechaHoraActual);
         Assert.IsTrue(resultado);
     }
+
+    [TestMethod]
+    public void TieneIncidenciaActiva_CuandoNoHayIncidenciasActivas_EntoncesRetornaFalse()
+    {
+        throw new NotImplementedException();
+    }
 }
