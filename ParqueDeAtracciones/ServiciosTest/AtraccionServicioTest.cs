@@ -151,81 +151,6 @@ public class AtraccionServicioTest
     }
 
     [TestMethod]
-    public void ObtenerCantidadDeIncidencias_LlamaAlRepositorioCorrectamente_RetornaCantidadDeIncidenciasDeAtraccion()
-    {
-        var idAtraccion = Guid.NewGuid();
-        _atraccionRepositorio.Setup(logic => logic.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
-        var resultado = _atraccionServicio.ObtenerCantidadDeIncidencias(idAtraccion);
-        Assert.AreEqual(resultado, 0);
-        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
-    }
-
-    [TestMethod]
-    public void ObtenerCapacidadDeIncidencias_SiNoExisteAtraccion_TiraExcepcion()
-    {
-        var idAtraccion = Guid.NewGuid();
-
-        _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
-
-        Assert.ThrowsException<KeyNotFoundException>(() =>
-            _atraccionServicio.ObtenerCantidadDeIncidencias(idAtraccion));
-
-        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
-        _atraccionRepositorio.VerifyNoOtherCalls();
-    }
-
-    [TestMethod]
-    public void AgregarIncidenciaPorID_LlamaAlRepositorioCorerctamente_AumentaCorrectamenteLaIncidenciaDeAtraccion()
-    {
-        var idAtraccion = Guid.NewGuid();
-        _atraccionRepositorio.Setup(logic => logic.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
-        _atraccionRepositorio.Setup(logic => logic.GuardarCambios());
-        _atraccionServicio.AgregarIncidenciaPorID(idAtraccion);
-        Assert.AreEqual(_atraccion.CantidadIncidencias, 1);
-        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
-        _atraccionRepositorio.Verify(r => r.GuardarCambios(), Times.Once);
-    }
-
-    [TestMethod]
-    public void AgregarIncidenciaPorID_SiNoExisteAtraccion_TiraExcepcion()
-    {
-        var idAtraccion = Guid.NewGuid();
-
-        _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
-
-        Assert.ThrowsException<KeyNotFoundException>(() => _atraccionServicio.AgregarIncidenciaPorID(idAtraccion));
-
-        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
-        _atraccionRepositorio.VerifyNoOtherCalls();
-    }
-
-    [TestMethod]
-    public void EliminarIncidenciaPorID_LlamaAlRepositorioCorerctamente_DecrementaCorrectamenteLaIncidenciaDeAtraccion()
-    {
-        var idAtraccion = Guid.NewGuid();
-        _atraccion.CantidadIncidencias = 3;
-        _atraccionRepositorio.Setup(logic => logic.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
-        _atraccionRepositorio.Setup(logic => logic.GuardarCambios());
-        _atraccionServicio.EliminarIncidenciaPorID(idAtraccion);
-        Assert.AreEqual(_atraccion.CantidadIncidencias, 2);
-        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
-        _atraccionRepositorio.Verify(r => r.GuardarCambios(), Times.Once);
-    }
-
-    [TestMethod]
-    public void EliminarIncidenciaPorID_SiNoExisteAtraccion_TiraExcepcion()
-    {
-        var idAtraccion = Guid.NewGuid();
-
-        _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
-
-        Assert.ThrowsException<KeyNotFoundException>(() => _atraccionServicio.EliminarIncidenciaPorID(idAtraccion));
-
-        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
-        _atraccionRepositorio.VerifyNoOtherCalls();
-    }
-
-    [TestMethod]
     public void ModificarAtraccion_SiNoExisteAtraccion_TiraExcepcion()
     {
         var idAtraccion = Guid.NewGuid();
@@ -301,5 +226,11 @@ public class AtraccionServicioTest
         Assert.IsFalse(resultado);
 
         _atraccionRepositorio.Verify(r => r.ExisteAtraccion(atraccionID), Times.Once);
+    }
+
+    [TestMethod]
+    public void ObtenerIncidenciasPorAtraccion_CuandoAtraccionExiste_EntoncesRetornaListaDeIncidencias()
+    {
+        throw new NotImplementedException();
     }
 }

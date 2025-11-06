@@ -54,7 +54,6 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServici
         atraccion.Descripcion = atraccionCopiar.Descripcion;
         atraccion.CapacidadMaxima = atraccionCopiar.CapacidadMaxima;
         atraccion.AforoActual = atraccionCopiar.AforoActual;
-        atraccion.CantidadIncidencias = atraccionCopiar.CantidadIncidencias;
         atraccion.Tipo = atraccionCopiar.Tipo;
         atraccion.EdadMinima = atraccionCopiar.EdadMinima;
         atraccionRepo.ModificarAtraccion(idAtraccion, atraccion);
@@ -66,24 +65,29 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServici
         return atraccion.CapacidadMaxima - atraccion.AforoActual;
     }
 
-    public int ObtenerCantidadDeIncidencias(Guid id)
+    public void AgregarIncidenciaPorID(Guid id)
     {
-        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
-        return atraccion.CantidadIncidencias;
+        throw new NotImplementedException();
     }
 
     public void EliminarIncidenciaPorID(Guid id)
     {
-        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
-        atraccion.CantidadIncidencias--;
-        atraccionRepo.GuardarCambios();
+        throw new NotImplementedException();
     }
 
-    public void AgregarIncidenciaPorID(Guid id)
+    public List<Incidencia> ObtenerIncidenciasPorAtraccion(Guid idAtraccion)
     {
-        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
-        atraccion.CantidadIncidencias++;
-        atraccionRepo.GuardarCambios();
+        throw new NotImplementedException();
+    }
+
+    public List<Incidencia> ObtenerIncidenciasActivas(Guid idAtraccion)
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool TieneIncidenciasActivas(Guid idAtraccion)
+    {
+        throw new NotImplementedException();
     }
 
     public bool ExisteAtraccion(Guid idAtraccion)
