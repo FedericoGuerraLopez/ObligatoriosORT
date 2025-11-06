@@ -112,4 +112,10 @@ public class RepoIncidenciaTest
         var idFalsa = Guid.NewGuid();
         _repoIncidencia?.EliminarIncidencia(idFalsa);
     }
+
+    [TestMethod]
+    public void CrearIncidencia_CuandoSeCreaBien_EntoncesRetornaElId()
+    {
+        throw new NotImplementedException();
+    }
 }
