@@ -235,6 +235,12 @@ public class AtraccionTests
     [TestMethod]
     public void ObtenerIncidenciasActivas_CuandoNoHayActivas_EntoncesRetornaListaVacia()
     {
-        throw new NotImplementedException();
+        var atraccion = new Atraccion();
+        var fechaHoraActual = new DateTime(2025, 11, 5, 10, 0, 0);
+        var incidenciaInactiva = new Incidencia("Mantenimiento", "Pasado", 60,
+            new DateTime(2025, 11, 4, 10, 0, 0), atraccion.Id);
+        atraccion.AgregarIncidencia(incidenciaInactiva);
+        List<Incidencia> resultado = atraccion.ObtenerIncidenciasActivas(fechaHoraActual);
+        Assert.AreEqual(0, resultado.Count);
     }
 }
