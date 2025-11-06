@@ -1,3 +1,4 @@
+using System.Data.Entity;
 using System.Data.Entity.Infrastructure;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
@@ -28,7 +29,15 @@ public class RepoIncidencia(ContextoSQL context) : IRepoIncidencia
 
     public Incidencia ObtenerIncidencia(Guid incidenciaId)
     {
-        throw new NotImplementedException();
+        Incidencia? incidencia = context.Set<Incidencia>()
+            .FirstOrDefault(i => i.Id == incidenciaId);
+
+        if (incidencia is null)
+        {
+            throw new KeyNotFoundException($"No se encontró una Incidencia con ese id.");
+        }
+
+        return incidencia;
     }
 
     public List<Incidencia> ObtenerIncidencias()
