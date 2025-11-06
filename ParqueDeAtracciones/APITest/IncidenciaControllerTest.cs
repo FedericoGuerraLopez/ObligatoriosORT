@@ -1,4 +1,5 @@
 using Dominio;
+using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Moq;
 using ParqueDeAtracciones.WebApi.Controllers;
@@ -24,5 +25,11 @@ public class IncidenciaControllerTest
             horario, Guid.NewGuid());
         _incidencia = new Incidencia("Test", "Descripción test", 60, new DateTime(2025, 11, 5, 10, 0, 0),
             Guid.NewGuid());
+    }
+
+    [TestMethod]
+    public void CrearIncidencia_CuandoSeInvoca_EntoncesRetornaCreated()
+    {
+        throw new NotImplementedException();
     }
 }
