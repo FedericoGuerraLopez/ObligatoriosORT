@@ -87,4 +87,10 @@ public class RepoIncidenciaTest
         var resultado = _repoIncidencia?.ExisteIncidencia(_incidencia!.Id);
         Assert.IsFalse(resultado);
     }
+
+    [TestMethod]
+    public void CrearIncidencia_CuandoYaExisteMismoId_EntoncesLanzaDbUpdateException()
+    {
+        throw new NotImplementedException();
+    }
 }
