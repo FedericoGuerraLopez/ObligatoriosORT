@@ -89,8 +89,10 @@ public class RepoIncidenciaTest
     }
 
     [TestMethod]
+    [ExpectedException(typeof(Microsoft.EntityFrameworkCore.DbUpdateException))]
     public void CrearIncidencia_CuandoYaExisteMismoId_EntoncesLanzaDbUpdateException()
     {
-        throw new NotImplementedException();
+        _repoIncidencia!.CrearIncidencia(_incidencia!);
+        _repoIncidencia!.CrearIncidencia(_incidencia!);
     }
 }
