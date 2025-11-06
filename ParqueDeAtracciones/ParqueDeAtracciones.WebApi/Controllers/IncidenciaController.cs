@@ -34,4 +34,13 @@ public class IncidenciaController(IIncidenciaServicio incidenciaServicio) : Cont
         var response = new IncidenciaResponse(incidenciaServicio.ObtenerIncidencia(idIncidencia));
         return Ok(response);
     }
+
+    [HttpGet]
+    [FiltroAutenticacion]
+    public IActionResult ObtenerIncidencias()
+    {
+        List<IncidenciaResponse> response = incidenciaServicio.ObtenerIncidencias()
+            .ConvertAll(incidencia => new IncidenciaResponse(incidencia));
+        return Ok(response);
+    }
 }
