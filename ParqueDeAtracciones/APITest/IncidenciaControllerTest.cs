@@ -59,4 +59,10 @@ public class IncidenciaControllerTest
         Assert.IsNotNull(okResult.Value);
         _incidenciaServicioMock.Verify(s => s.ObtenerIncidencia(idIncidencia), Times.Once);
     }
+
+    [TestMethod]
+    public void ObtenerIncidencias_CuandoHayIncidencias_EntoncesRetornaOkConLista()
+    {
+        throw new NotImplementedException();
+    }
 }
