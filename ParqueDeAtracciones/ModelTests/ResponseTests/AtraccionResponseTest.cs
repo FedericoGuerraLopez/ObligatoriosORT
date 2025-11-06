@@ -12,7 +12,7 @@ public class AtraccionResponseTest
         var nombre = "nombre de la atraccion request";
         var tipo = "Simulador";
         var descripcion = "descripcion";
-        var atraccion = new Atraccion(nombre, tipo, 4, 3, 5, descripcion, []);
+        var atraccion = new Atraccion(nombre, tipo, 4, 3, 5, descripcion);
         var resultado = new AtraccionResponse(atraccion);
         Assert.AreEqual(nombre, resultado.Nombre);
         Assert.AreEqual(tipo, resultado.Tipo);

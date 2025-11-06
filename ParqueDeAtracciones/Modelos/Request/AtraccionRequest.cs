@@ -28,6 +28,6 @@ public class AtraccionRequest
 
     public Atraccion ToEntity()
     {
-        return new Atraccion(Nombre, Tipo, EdadMinima, AforoActual, CapacidadMaxima, Descripcion, []);
+        return new Atraccion(Nombre, Tipo, EdadMinima, AforoActual, CapacidadMaxima, Descripcion);
     }
 }
