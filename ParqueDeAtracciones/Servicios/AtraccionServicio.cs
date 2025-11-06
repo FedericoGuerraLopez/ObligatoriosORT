@@ -65,16 +65,6 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo, IFechaHoraServicio 
         return atraccion.CapacidadMaxima - atraccion.AforoActual;
     }
 
-    public void AgregarIncidenciaPorID(Guid id)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void EliminarIncidenciaPorID(Guid id)
-    {
-        throw new NotImplementedException();
-    }
-
     public List<Incidencia> ObtenerIncidenciasPorAtraccion(Guid idAtraccion)
     {
         Atraccion atraccion = atraccionRepo.ObtenerAtraccion(idAtraccion) ?? throw new KeyNotFoundException();

@@ -12,8 +12,6 @@ public interface IAtraccionServicio
     public List<Atraccion> ObtenerAtracciones();
     public void ModificarAtraccion(Guid id, Atraccion atraccion);
     public int ObtenerCapacidadRestanteActual(Guid id);
-    public void AgregarIncidenciaPorID(Guid id);
-    public void EliminarIncidenciaPorID(Guid id);
     public List<Incidencia> ObtenerIncidenciasPorAtraccion(Guid idAtraccion);
     public List<Incidencia> ObtenerIncidenciasActivas(Guid idAtraccion);
     public bool TieneIncidenciasActivas(Guid idAtraccion);
