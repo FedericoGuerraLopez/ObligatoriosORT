@@ -22,7 +22,8 @@ public class RepoIncidencia(ContextoSQL context) : IRepoIncidencia
 
     public List<Incidencia> ObtenerIncidencias()
     {
-        throw new NotImplementedException();
+        return context.Set<Incidencia>()
+            .ToList();
     }
 
     public bool ExisteIncidencia(Guid incidenciaId)

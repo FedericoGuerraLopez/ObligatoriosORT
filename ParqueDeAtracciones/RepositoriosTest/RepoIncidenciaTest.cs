@@ -43,6 +43,8 @@ public class RepoIncidenciaTest
     [TestMethod]
     public void ObtenerIncidencias_CuandoNoHayIncidencias_EntoncesDevuelveListaEsVacia()
     {
-        throw new NotImplementedException();
+        List<Incidencia> incidencias = _repoIncidencia!.ObtenerIncidencias();
+        Assert.IsNotNull(incidencias);
+        Assert.AreEqual(incidencias.Count, 0);
     }
 }
