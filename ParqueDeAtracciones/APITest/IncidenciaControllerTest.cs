@@ -41,6 +41,10 @@ public class IncidenciaControllerTest
     [TestMethod]
     public void EliminarIncidencia_CuandoSeInvoca_EntoncesRetornaNoContent()
     {
-        throw new NotImplementedException();
+        var idIncidencia = Guid.NewGuid();
+        _incidenciaServicioMock.Setup(s => s.EliminarIncidencia(idIncidencia));
+        IActionResult resultado = _incidenciaController.EliminarIncidencia(idIncidencia);
+        Assert.IsInstanceOfType(resultado, typeof(NoContentResult));
+        _incidenciaServicioMock.Verify(s => s.EliminarIncidencia(idIncidencia), Times.Once);
     }
 }

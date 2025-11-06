@@ -17,4 +17,12 @@ public class IncidenciaController(IIncidenciaServicio incidenciaServicio) : Cont
         Guid id = incidenciaServicio.CrearIncidencia(request.ToEntity());
         return Created(string.Empty, id);
     }
+
+    [HttpDelete("{idIncidencia}")]
+    [FiltroAutorizacion(typeof(RolAdministrador), typeof(RolOperadorDeAtracciones))]
+    public IActionResult EliminarIncidencia([FromRoute] Guid idIncidencia)
+    {
+        incidenciaServicio.EliminarIncidencia(idIncidencia);
+        return NoContent();
+    }
 }
