@@ -295,4 +295,10 @@ public class AtraccionServicioTest
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
         _fechaHoraServicioMock.Verify(f => f.ObtenerAhora(), Times.Once);
     }
+
+    [TestMethod]
+    public void TieneIncidenciasActivas_CuandoNoHayIncidenciasActivas_EntoncesRetornaFalse()
+    {
+        throw new NotImplementedException();
+    }
 }
