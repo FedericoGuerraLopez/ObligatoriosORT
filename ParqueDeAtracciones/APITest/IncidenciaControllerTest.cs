@@ -30,6 +30,11 @@ public class IncidenciaControllerTest
     [TestMethod]
     public void CrearIncidencia_CuandoSeInvoca_EntoncesRetornaCreated()
     {
-        throw new NotImplementedException();
+        var idEsperado = Guid.NewGuid();
+        _incidenciaServicioMock.Setup(s => s.CrearIncidencia(It.IsAny<Incidencia>())).Returns(idEsperado);
+        IActionResult resultado = _incidenciaController.CrearIncidencia(_incidenciaRequest);
+        Assert.IsInstanceOfType(resultado, typeof(CreatedResult));
+        Assert.AreEqual(idEsperado, ((CreatedResult)resultado).Value);
+        _incidenciaServicioMock.Verify(s => s.CrearIncidencia(It.IsAny<Incidencia>()), Times.Once);
     }
 }
