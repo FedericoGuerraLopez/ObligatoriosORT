@@ -73,6 +73,10 @@ public class IncidenciaServicioTest
     [TestMethod]
     public void ObtenerIncidencia_CuandoIncidenciaNoExiste_EntoncesLanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var idIncidencia = Guid.NewGuid();
+        _incidenciaRepoMock.Setup(r => r.ExisteIncidencia(idIncidencia)).Returns(false);
+        Assert.ThrowsException<KeyNotFoundException>(() => _incidenciaServicio.ObtenerIncidencia(idIncidencia));
+        _incidenciaRepoMock.Verify(r => r.ExisteIncidencia(idIncidencia), Times.Once);
+        _incidenciaRepoMock.Verify(r => r.ObtenerIncidencia(It.IsAny<Guid>()), Times.Never);
     }
 }
