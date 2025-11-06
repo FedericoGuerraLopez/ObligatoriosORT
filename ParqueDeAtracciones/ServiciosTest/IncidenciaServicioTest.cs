@@ -47,4 +47,11 @@ public class IncidenciaServicioTest
         _incidenciaRepoMock.Verify(r => r.ExisteIncidencia(idIncidencia), Times.Once);
         _incidenciaRepoMock.Verify(r => r.EliminarIncidencia(idIncidencia), Times.Once);
     }
+
+    [TestMethod]
+    public void EliminarIncidencia_CuandoIncidenciaNoExiste_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
+
 }
