@@ -14,7 +14,6 @@ public class PuntuacionServicioTest
     private static Mock<IFechaHoraServicio> _reloj = null!;
     private int _aforoActual;
     private Atraccion? _atraccion;
-    private int _cantidadIncidencias;
     private int _capacidadMaxima;
     private string? _descripcion;
     private int _edadMinima;
@@ -38,10 +37,9 @@ public class PuntuacionServicioTest
         _capacidadMaxima = 15;
         _aforoActual = 5;
         _descripcion = "Montaña rusa de minecraft";
-        _cantidadIncidencias = 0;
 
         _atraccion = new Atraccion(_nombreAtraccion, _tipoMontana, _edadMinima, _aforoActual, _capacidadMaxima,
-            _descripcion, _cantidadIncidencias);
+            _descripcion);
 
         _usuario = new Usuario();
     }

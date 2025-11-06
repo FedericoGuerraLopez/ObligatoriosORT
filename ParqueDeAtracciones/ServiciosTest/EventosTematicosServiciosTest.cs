@@ -49,8 +49,8 @@ public class EventosTematicosServiciosTest
         var atraccionId1 = Guid.NewGuid();
         var atraccionId2 = Guid.NewGuid();
         var atraccionesIds = new List<Guid> { atraccionId1, atraccionId2 };
-        var atraccion1 = new Atraccion("Montaña Rusa", "Montaña rusa", 12, 0, 50, "Emocionante", 0);
-        var atraccion2 = new Atraccion("Simulador", "Simulador", 10, 0, 30, "Virtual", 0);
+        var atraccion1 = new Atraccion("Montaña Rusa", "Montaña rusa", 12, 0, 50, "Emocionante");
+        var atraccion2 = new Atraccion("Simulador", "Simulador", 10, 0, 30, "Virtual");
         _eventosTematicosMock.Setup(r => r.NombreEnUso(_eventosTematico.Nombre)).Returns(false);
         _atraccionServicioMock.Setup(s => s.ObtenerAtraccion(atraccionId1)).Returns(atraccion1);
         _atraccionServicioMock.Setup(s => s.ObtenerAtraccion(atraccionId2)).Returns(atraccion2);

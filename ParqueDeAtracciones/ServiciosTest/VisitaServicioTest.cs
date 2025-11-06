@@ -113,7 +113,6 @@ public class VisitaServicioTest
         var atraccionId = Guid.NewGuid();
 
         var atr = new Atraccion();
-        atr.CantidadIncidencias = 1;
         atr.AforoActual = 0;
 
         var usuario = new Usuario();
@@ -136,7 +135,6 @@ public class VisitaServicioTest
 
         var atr = new Atraccion();
         atr.AforoActual = atr.CapacidadMaxima;
-        atr.CantidadIncidencias = 0;
 
         var usuario = new Usuario();
 
