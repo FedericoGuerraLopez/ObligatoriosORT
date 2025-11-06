@@ -67,6 +67,9 @@ public class RepoIncidenciaTest
     [TestMethod]
     public void ObtenerIncidencia_CuandoExisteIncidenciaConEseID_RetornaLaIncidenciaConSusDatosCorrectos()
     {
-        throw new NotImplementedException();
+        _repoIncidencia?.CrearIncidencia(_incidencia!);
+        Incidencia? incidencia = _repoIncidencia?.ObtenerIncidencia(_incidencia!.Id);
+        Assert.IsNotNull(incidencia);
+        Assert.AreEqual(incidencia.Id, _incidencia!.Id);
     }
 }
