@@ -6,9 +6,6 @@ namespace Servicios;
 
 public class AtraccionServicio(IRepoAtraccion atraccionRepo, IFechaHoraServicio fechaHoraServicio) : IAtraccionServicio
 {
-    private readonly IRepoAtraccion _atraccionRepo = atraccionRepo;
-    private readonly IFechaHoraServicio _fechaHoraServicio = fechaHoraServicio;
-
     public Guid AgregarAtraccion(Atraccion atraccion)
     {
         ArgumentNullException.ThrowIfNull(atraccion);
@@ -93,7 +90,9 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo, IFechaHoraServicio 
 
     public bool TieneIncidenciasActivas(Guid idAtraccion)
     {
-        throw new NotImplementedException();
+        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(idAtraccion) ?? throw new KeyNotFoundException();
+        var fechaHoraActual = fechaHoraServicio.ObtenerAhora();
+        return atraccion.TieneIncidenciaActiva(fechaHoraActual);
     }
 
     public bool ExisteAtraccion(Guid idAtraccion)
