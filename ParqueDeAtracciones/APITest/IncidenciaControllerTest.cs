@@ -37,4 +37,10 @@ public class IncidenciaControllerTest
         Assert.AreEqual(idEsperado, ((CreatedResult)resultado).Value);
         _incidenciaServicioMock.Verify(s => s.CrearIncidencia(It.IsAny<Incidencia>()), Times.Once);
     }
+
+    [TestMethod]
+    public void EliminarIncidencia_CuandoSeInvoca_EntoncesRetornaNoContent()
+    {
+        throw new NotImplementedException();
+    }
 }
