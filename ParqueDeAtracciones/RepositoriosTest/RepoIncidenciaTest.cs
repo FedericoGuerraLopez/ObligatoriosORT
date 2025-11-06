@@ -1,0 +1,34 @@
+using DataAccess;
+using DataAccess.Repositorios;
+using Dominio;
+
+namespace RepositoriosTest;
+
+[TestClass]
+public class RepoIncidenciaTest
+{
+    private InMemoryContextoSQLFactory? _contextFactory;
+    private ContextoSQL? _contexto;
+    private RepoIncidencia? _repoIncidencia;
+    private Incidencia? _incidencia;
+    private Atraccion? _atraccion;
+
+    [TestInitialize]
+    public void OnTestInitialize()
+    {
+        _contextFactory = new InMemoryContextoSQLFactory();
+        _contexto = _contextFactory.CreateContextoDB();
+        _repoIncidencia = new RepoIncidencia(_contexto);
+        _atraccion = new Atraccion();
+        _contexto.Atracciones.Add(_atraccion);
+        _contexto.SaveChanges();
+        _incidencia = new Incidencia("Mantenimiento preventivo", "Revisión mensual de sistemas", 120,
+            new DateTime(2025, 11, 10, 8, 0, 0), _atraccion.Id);
+    }
+
+    [TestCleanup]
+    public void Cleanup()
+    {
+        _contexto?.Database.EnsureDeleted();
+    }
+}
