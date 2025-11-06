@@ -247,6 +247,20 @@ public class AtraccionServicioTest
     [TestMethod]
     public void ObtenerIncidenciasActivas_CuandoHayIncidenciasActivas_EntoncesRetornaListaDeActivas()
     {
-        throw new NotImplementedException();
+        var idAtraccion = Guid.NewGuid();
+        var fechaHoraActual = new DateTime(2025, 11, 5, 10, 30, 0);
+        var incidenciaActiva = new Incidencia("Activa", "Mantenimiento en curso", 60,
+            new DateTime(2025, 11, 5, 10, 0, 0), idAtraccion);
+        var incidenciaInactiva = new Incidencia("Inactiva", "Mantenimiento pasado", 60,
+            new DateTime(2025, 11, 4, 10, 0, 0), idAtraccion);
+        _atraccion.Incidencias.Add(incidenciaActiva);
+        _atraccion.Incidencias.Add(incidenciaInactiva);
+        _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
+        _fechaHoraServicioMock.Setup(f => f.ObtenerAhora()).Returns(fechaHoraActual);
+        List<Incidencia> incidenciasActivas = _atraccionServicio.ObtenerIncidenciasActivas(idAtraccion);
+        Assert.AreEqual(1, incidenciasActivas.Count);
+        Assert.AreEqual(incidenciaActiva, incidenciasActivas[0]);
+        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
+        _fechaHoraServicioMock.Verify(f => f.ObtenerAhora(), Times.Once);
     }
 }
