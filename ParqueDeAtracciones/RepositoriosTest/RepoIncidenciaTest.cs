@@ -35,6 +35,8 @@ public class RepoIncidenciaTest
     [TestMethod]
     public void ObtenerTodasLasIncidencias_CuandoLLamoAObtenerIncidencias_EntoncesDevuelveTodasLasIncidencias()
     {
-        throw new NotImplementedException();
+        _repoIncidencia?.CrearIncidencia(_incidencia!);
+        List<Incidencia> incidencias = _repoIncidencia!.ObtenerIncidencias();
+        Assert.AreEqual(incidencias.Count, 1);
     }
 }
