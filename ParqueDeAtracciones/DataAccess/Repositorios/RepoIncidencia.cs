@@ -1,7 +1,6 @@
-using System.Data.Entity;
-using System.Data.Entity.Infrastructure;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositorios;
 
@@ -49,6 +48,8 @@ public class RepoIncidencia(ContextoSQL context) : IRepoIncidencia
 
     public bool ExisteIncidencia(Guid incidenciaId)
     {
-        return QueryableExtensions.AsNoTracking(context.Set<Incidencia>()).Any(i => i.Id == incidenciaId);
+        return context.Set<Incidencia>()
+            .AsNoTracking()
+            .Any(i => i.Id == incidenciaId);
     }
 }
