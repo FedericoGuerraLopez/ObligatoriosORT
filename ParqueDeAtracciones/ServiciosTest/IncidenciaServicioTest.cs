@@ -30,4 +30,10 @@ public class IncidenciaServicioTest
         Assert.AreEqual(idEsperado, idRetorno);
         _incidenciaRepoMock.Verify(r => r.CrearIncidencia(_incidencia), Times.Once);
     }
+
+    [TestMethod]
+    public void CrearIncidencia_CuandoIncidenciaEsNull_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
