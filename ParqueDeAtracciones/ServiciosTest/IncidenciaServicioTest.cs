@@ -20,4 +20,10 @@ public class IncidenciaServicioTest
         _incidencia = new Incidencia("Mantenimiento", "Descripción test", 120,
             new DateTime(2025, 11, 5, 10, 0, 0), Guid.NewGuid());
     }
+
+    [TestMethod]
+    public void CrearIncidencia_CuandoIncidenciaEsValida_EntoncesRetornaGuidCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
