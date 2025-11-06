@@ -47,4 +47,10 @@ public class IncidenciaControllerTest
         Assert.IsInstanceOfType(resultado, typeof(NoContentResult));
         _incidenciaServicioMock.Verify(s => s.EliminarIncidencia(idIncidencia), Times.Once);
     }
+
+    [TestMethod]
+    public void ObtenerIncidencia_CuandoSeInvoca_EntoncesRetornaOkConIncidenciaResponse()
+    {
+        throw new NotImplementedException();
+    }
 }
