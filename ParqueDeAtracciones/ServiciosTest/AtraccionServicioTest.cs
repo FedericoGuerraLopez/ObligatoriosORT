@@ -299,6 +299,13 @@ public class AtraccionServicioTest
     [TestMethod]
     public void TieneIncidenciasActivas_CuandoNoHayIncidenciasActivas_EntoncesRetornaFalse()
     {
-        throw new NotImplementedException();
+        var idAtraccion = Guid.NewGuid();
+        var fechaHoraActual = new DateTime(2025, 11, 5, 10, 0, 0);
+        _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns(_atraccion);
+        _fechaHoraServicioMock.Setup(f => f.ObtenerAhora()).Returns(fechaHoraActual);
+        var tieneActivas = _atraccionServicio.TieneIncidenciasActivas(idAtraccion);
+        Assert.IsFalse(tieneActivas);
+        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
+        _fechaHoraServicioMock.Verify(f => f.ObtenerAhora(), Times.Once);
     }
 }
