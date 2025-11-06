@@ -83,6 +83,10 @@ public class IncidenciaServicioTest
     [TestMethod]
     public void ObtenerIncidencias_CuandoHayIncidencias_EntoncesRetornaLista()
     {
-        throw new NotImplementedException();
+        var listaEsperada = new List<Incidencia> { _incidencia };
+        _incidenciaRepoMock.Setup(metodoRepo => metodoRepo.ObtenerIncidencias()).Returns(listaEsperada);
+        List<Incidencia> listaRetorno = _incidenciaServicio.ObtenerIncidencias();
+        _incidenciaRepoMock.Verify(metodoRepo => metodoRepo.ObtenerIncidencias(), Times.Once);
+        CollectionAssert.AreEqual(listaEsperada, listaRetorno);
     }
 }

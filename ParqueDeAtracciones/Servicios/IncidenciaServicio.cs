@@ -34,6 +34,6 @@ public class IncidenciaServicio(IRepoIncidencia repoIncidencia) : IIncidenciaSer
 
     public List<Incidencia> ObtenerIncidencias()
     {
-        throw new NotImplementedException();
+        return repoIncidencia.ObtenerIncidencias();
     }
 }
