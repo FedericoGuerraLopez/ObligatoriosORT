@@ -55,4 +55,10 @@ public class RepoIncidenciaTest
         List<Incidencia> incidencias = _repoIncidencia!.ObtenerIncidencias();
         Assert.AreEqual(incidencias.Count, 1);
     }
+
+    [TestMethod]
+    public void ObtenerIncidencia_CuandoNoExisteIncidenciaConEseId_LanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
