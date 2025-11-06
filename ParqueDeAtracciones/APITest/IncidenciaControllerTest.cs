@@ -1,6 +1,7 @@
 using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
+using Modelos.Response;
 using Moq;
 using ParqueDeAtracciones.WebApi.Controllers;
 using Servicios.Interfaces;
@@ -70,5 +71,11 @@ public class IncidenciaControllerTest
         var okResult = (OkObjectResult)resultado;
         Assert.IsNotNull(okResult.Value);
         _incidenciaServicioMock.Verify(s => s.ObtenerIncidencias(), Times.Once);
+    }
+
+    [TestMethod]
+    public void ObtenerIncidencias_CuandoNoHayIncidencias_EntoncesRetornaListaVacia()
+    {
+        throw new NotImplementedException();
     }
 }
