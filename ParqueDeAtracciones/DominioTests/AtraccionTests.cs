@@ -205,6 +205,9 @@ public class AtraccionTests
     [TestMethod]
     public void TieneIncidenciaActiva_CuandoNoHayIncidencias_EntoncesRetornaFalse()
     {
-        throw new NotImplementedException();
+        var atraccion = new Atraccion();
+        var fechaHoraActual = new DateTime(2025, 11, 5, 10, 0, 0);
+        var resultado = atraccion.TieneIncidenciaActiva(fechaHoraActual);
+        Assert.IsFalse(resultado);
     }
 }
