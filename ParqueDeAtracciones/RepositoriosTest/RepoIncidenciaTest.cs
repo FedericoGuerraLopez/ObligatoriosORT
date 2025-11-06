@@ -76,6 +76,8 @@ public class RepoIncidenciaTest
     [TestMethod]
     public void ExisteIncidencia_CuandoIncidenciaExiste_EntoncesRetornaTrue()
     {
-        throw new NotImplementedException();
+        _repoIncidencia?.CrearIncidencia(_incidencia!);
+        var resultado = _repoIncidencia?.ExisteIncidencia(_incidencia!.Id);
+        Assert.IsTrue(resultado);
     }
 }

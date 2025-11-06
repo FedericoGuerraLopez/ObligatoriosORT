@@ -24,7 +24,9 @@ public class RepoIncidencia(ContextoSQL context) : IRepoIncidencia
 
     public void EliminarIncidencia(Guid incidenciaId)
     {
-        throw new NotImplementedException();
+        Incidencia incidencia = ObtenerIncidencia(incidenciaId);
+        context.Incidencias.Remove(incidencia);
+        context.SaveChanges();
     }
 
     public Incidencia ObtenerIncidencia(Guid incidenciaId)
@@ -42,12 +44,11 @@ public class RepoIncidencia(ContextoSQL context) : IRepoIncidencia
 
     public List<Incidencia> ObtenerIncidencias()
     {
-        return context.Set<Incidencia>()
-            .ToList();
+        return context.Set<Incidencia>().AsQueryable<Incidencia>().ToList();
     }
 
     public bool ExisteIncidencia(Guid incidenciaId)
     {
-        throw new NotImplementedException();
+        return QueryableExtensions.AsNoTracking(context.Set<Incidencia>()).Any(i => i.Id == incidenciaId);
     }
 }
