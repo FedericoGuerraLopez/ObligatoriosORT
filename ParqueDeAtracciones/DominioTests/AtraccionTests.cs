@@ -186,7 +186,7 @@ public class AtraccionTests
         var incidenciaActiva = new Incidencia("Mantenimiento", "Revisión de seguridad", 60,
             new DateTime(2025, 11, 5, 10, 0, 0), atraccion.Id);
         atraccion.AgregarIncidencia(incidenciaActiva);
-        bool resultado = atraccion.TieneIncidenciaActiva(fechaHoraActual);
+        var resultado = atraccion.TieneIncidenciaActiva(fechaHoraActual);
         Assert.IsTrue(resultado);
     }
 }
