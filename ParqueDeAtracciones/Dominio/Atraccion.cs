@@ -151,4 +151,9 @@ public class Atraccion
     {
         Incidencias.Add(incidencia);
     }
+
+    public bool TieneIncidenciaActiva(DateTime fechaHoraConsulta)
+    {
+        return Incidencias.Any(i => i.EstaActiva(fechaHoraConsulta));
+    }
 }

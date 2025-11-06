@@ -181,6 +181,12 @@ public class AtraccionTests
     [TestMethod]
     public void TieneIncidenciaActiva_CuandoHayIncidenciaActiva_EntoncesRetornaTrue()
     {
-        throw new NotImplementedException();
+        var atraccion = new Atraccion();
+        var fechaHoraActual = new DateTime(2025, 11, 5, 10, 30, 0);
+        var incidenciaActiva = new Incidencia("Mantenimiento", "Revisión de seguridad", 60,
+            new DateTime(2025, 11, 5, 10, 0, 0), atraccion.Id);
+        atraccion.AgregarIncidencia(incidenciaActiva);
+        bool resultado = atraccion.TieneIncidenciaActiva(fechaHoraActual);
+        Assert.IsTrue(resultado);
     }
 }
