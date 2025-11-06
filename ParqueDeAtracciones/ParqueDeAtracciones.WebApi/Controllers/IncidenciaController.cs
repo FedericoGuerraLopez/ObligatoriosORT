@@ -1,6 +1,7 @@
 using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
+using Modelos.Response;
 using ParqueDeAtracciones.WebApi.Filtros;
 using Servicios.Interfaces;
 
@@ -24,5 +25,13 @@ public class IncidenciaController(IIncidenciaServicio incidenciaServicio) : Cont
     {
         incidenciaServicio.EliminarIncidencia(idIncidencia);
         return NoContent();
+    }
+
+    [HttpGet("{idIncidencia}")]
+    [FiltroAutenticacion]
+    public IActionResult ObtenerIncidencia([FromRoute] Guid idIncidencia)
+    {
+        var response = new IncidenciaResponse(incidenciaServicio.ObtenerIncidencia(idIncidencia));
+        return Ok(response);
     }
 }

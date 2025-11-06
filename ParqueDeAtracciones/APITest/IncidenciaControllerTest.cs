@@ -51,6 +51,12 @@ public class IncidenciaControllerTest
     [TestMethod]
     public void ObtenerIncidencia_CuandoSeInvoca_EntoncesRetornaOkConIncidenciaResponse()
     {
-        throw new NotImplementedException();
+        var idIncidencia = Guid.NewGuid();
+        _incidenciaServicioMock.Setup(s => s.ObtenerIncidencia(idIncidencia)).Returns(_incidencia);
+        IActionResult resultado = _incidenciaController.ObtenerIncidencia(idIncidencia);
+        Assert.IsInstanceOfType(resultado, typeof(OkObjectResult));
+        var okResult = (OkObjectResult)resultado;
+        Assert.IsNotNull(okResult.Value);
+        _incidenciaServicioMock.Verify(s => s.ObtenerIncidencia(idIncidencia), Times.Once);
     }
 }
