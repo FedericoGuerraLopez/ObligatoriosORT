@@ -58,4 +58,9 @@ public class IncidenciaServicioTest
         _incidenciaRepoMock.Verify(r => r.EliminarIncidencia(It.IsAny<Guid>()), Times.Never);
     }
 
+    [TestMethod]
+    public void ObtenerIncidencia_CuandoIncidenciaExiste_EntoncesRetornaIncidencia()
+    {
+        throw new NotImplementedException();
+    }
 }
