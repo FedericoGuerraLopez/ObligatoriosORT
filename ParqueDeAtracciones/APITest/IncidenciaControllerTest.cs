@@ -76,6 +76,13 @@ public class IncidenciaControllerTest
     [TestMethod]
     public void ObtenerIncidencias_CuandoNoHayIncidencias_EntoncesRetornaListaVacia()
     {
-        throw new NotImplementedException();
+        _incidenciaServicioMock.Setup(s => s.ObtenerIncidencias()).Returns([]);
+        IActionResult resultado = _incidenciaController.ObtenerIncidencias();
+        Assert.IsInstanceOfType(resultado, typeof(OkObjectResult));
+        var okResult = (OkObjectResult)resultado;
+        var lista = okResult.Value as List<IncidenciaResponse>;
+        Assert.IsNotNull(lista);
+        Assert.AreEqual(0, lista.Count);
+        _incidenciaServicioMock.Verify(s => s.ObtenerIncidencias(), Times.Once);
     }
 }
