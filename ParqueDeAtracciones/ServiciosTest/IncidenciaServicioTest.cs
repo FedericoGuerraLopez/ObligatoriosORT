@@ -69,4 +69,10 @@ public class IncidenciaServicioTest
         _incidenciaRepoMock.Verify(r => r.ExisteIncidencia(idIncidencia), Times.Once);
         _incidenciaRepoMock.Verify(r => r.ObtenerIncidencia(idIncidencia), Times.Once);
     }
+
+    [TestMethod]
+    public void ObtenerIncidencia_CuandoIncidenciaNoExiste_EntoncesLanzaExcepcion()
+    {
+        throw new NotImplementedException();
+    }
 }
