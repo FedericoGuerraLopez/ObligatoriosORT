@@ -106,8 +106,10 @@ public class RepoIncidenciaTest
     }
 
     [TestMethod]
+    [ExpectedException(typeof(KeyNotFoundException))]
     public void EliminarIncidencia_CuandoIncidenciaNoExiste_LanzaExcepcion()
     {
-        throw new NotImplementedException();
+        var idFalsa = Guid.NewGuid();
+        _repoIncidencia?.EliminarIncidencia(idFalsa);
     }
 }
