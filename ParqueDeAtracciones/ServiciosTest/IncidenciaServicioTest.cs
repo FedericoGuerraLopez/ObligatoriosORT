@@ -36,4 +36,10 @@ public class IncidenciaServicioTest
     {
         Assert.ThrowsException<ArgumentNullException>(() => _incidenciaServicio.CrearIncidencia(null!));
     }
+
+    [TestMethod]
+    public void EliminarIncidencia_CuandoIncidenciaExiste_EntoncesEliminaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
