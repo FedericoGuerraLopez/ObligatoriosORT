@@ -99,6 +99,9 @@ public class RepoIncidenciaTest
     [TestMethod]
     public void EliminarIncidencia_CuandoIncidenciaExiste_EntoncesSeEliminaCorrectamente()
     {
-        throw new NotImplementedException();
+        _repoIncidencia?.CrearIncidencia(_incidencia!);
+        _repoIncidencia?.EliminarIncidencia(_incidencia!.Id);
+        List<Incidencia> incidencias = _repoIncidencia!.ObtenerIncidencias();
+        Assert.AreEqual(incidencias.Count, 0);
     }
 }
