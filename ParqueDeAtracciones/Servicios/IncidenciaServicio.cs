@@ -14,7 +14,12 @@ public class IncidenciaServicio(IRepoIncidencia repoIncidencia) : IIncidenciaSer
 
     public void EliminarIncidencia(Guid incidenciaId)
     {
-        throw new NotImplementedException();
+        if (!repoIncidencia.ExisteIncidencia(incidenciaId))
+        {
+            throw new KeyNotFoundException("No existe una incidencia con ese id");
+        }
+
+        repoIncidencia.EliminarIncidencia(incidenciaId);
     }
 
     public Incidencia ObtenerIncidencia(Guid incidenciaId)
