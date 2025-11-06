@@ -89,4 +89,10 @@ public class IncidenciaServicioTest
         _incidenciaRepoMock.Verify(metodoRepo => metodoRepo.ObtenerIncidencias(), Times.Once);
         CollectionAssert.AreEqual(listaEsperada, listaRetorno);
     }
+
+    [TestMethod]
+    public void ObtenerIncidencias_CuandoNoHayIncidencias_EntoncesRetornaListaVacia()
+    {
+        throw new NotImplementedException();
+    }
 }
