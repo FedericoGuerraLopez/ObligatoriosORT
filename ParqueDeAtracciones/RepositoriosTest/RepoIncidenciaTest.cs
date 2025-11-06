@@ -47,4 +47,10 @@ public class RepoIncidenciaTest
         Assert.IsNotNull(incidencias);
         Assert.AreEqual(incidencias.Count, 0);
     }
+
+    [TestMethod]
+    public void CrearIncidencia_CuandoLaIncidenciaEsValida_EntoncesSeAgregaCorrectamenteALaDB()
+    {
+        throw new NotImplementedException();
+    }
 }
