@@ -93,6 +93,9 @@ public class IncidenciaServicioTest
     [TestMethod]
     public void ObtenerIncidencias_CuandoNoHayIncidencias_EntoncesRetornaListaVacia()
     {
-        throw new NotImplementedException();
+        _incidenciaRepoMock.Setup(metodoRepo => metodoRepo.ObtenerIncidencias()).Returns([]);
+        List<Incidencia> listaRetorno = _incidenciaServicio.ObtenerIncidencias();
+        _incidenciaRepoMock.Verify(metodoRepo => metodoRepo.ObtenerIncidencias(), Times.Once);
+        Assert.AreEqual(0, listaRetorno.Count);
     }
 }
