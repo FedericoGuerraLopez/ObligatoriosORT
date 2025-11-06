@@ -251,4 +251,10 @@ public class AtraccionTests
         Assert.IsNotNull(atraccion.Incidencias);
         Assert.AreEqual(0, atraccion.Incidencias.Count);
     }
+
+    [TestMethod]
+    public void ConstructorConParametros_CuandoSeInvoca_EntoncesInicializaIncidenciasComoListaVacia()
+    {
+        throw new NotImplementedException();
+    }
 }
