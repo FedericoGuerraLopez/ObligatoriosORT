@@ -23,7 +23,7 @@ public class Atraccion
     }
 
     public Atraccion(string? nombre, string? tipo, int edadMinima, int aforoActual, int capacidadMaxima,
-        string? descripcion, List<Incidencia> incidencias)
+        string? descripcion)
     {
         Id = Guid.NewGuid();
         Nombre = nombre;
@@ -32,7 +32,7 @@ public class Atraccion
         CapacidadMaxima = capacidadMaxima;
         AforoActual = aforoActual;
         Descripcion = descripcion;
-        Incidencias = incidencias;
+        Incidencias = [];
     }
 
     public Guid Id
