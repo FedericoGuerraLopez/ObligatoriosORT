@@ -156,4 +156,9 @@ public class Atraccion
     {
         return Incidencias.Any(i => i.EstaActiva(fechaHoraConsulta));
     }
+
+    public List<Incidencia> ObtenerIncidenciasActivas(DateTime fechaHoraConsulta)
+    {
+        return Incidencias.Where(i => i.EstaActiva(fechaHoraConsulta)).ToList();
+    }
 }

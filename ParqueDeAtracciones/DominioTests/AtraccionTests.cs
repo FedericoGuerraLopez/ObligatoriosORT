@@ -214,6 +214,21 @@ public class AtraccionTests
     [TestMethod]
     public void ObtenerIncidenciasActivas_CuandoHayVariasActivas_EntoncesRetornaTodasLasActivas()
     {
-        throw new NotImplementedException();
+        var atraccion = new Atraccion();
+        var fechaHoraActual = new DateTime(2025, 11, 5, 10, 30, 0);
+        var incidenciaActiva1 = new Incidencia("Mantenimiento 1", "Revisión de seguridad", 60,
+            new DateTime(2025, 11, 5, 10, 0, 0), atraccion.Id);
+        var incidenciaActiva2 = new Incidencia("Mantenimiento 2", "Revisión eléctrica", 45,
+            new DateTime(2025, 11, 5, 10, 15, 0), atraccion.Id);
+        var incidenciaInactiva = new Incidencia("Mantenimiento 3", "Pasado", 60,
+            new DateTime(2025, 11, 4, 10, 0, 0), atraccion.Id);
+        atraccion.AgregarIncidencia(incidenciaActiva1);
+        atraccion.AgregarIncidencia(incidenciaActiva2);
+        atraccion.AgregarIncidencia(incidenciaInactiva);
+        List<Incidencia> resultado = atraccion.ObtenerIncidenciasActivas(fechaHoraActual);
+        Assert.AreEqual(2, resultado.Count);
+        Assert.IsTrue(resultado.Contains(incidenciaActiva1));
+        Assert.IsTrue(resultado.Contains(incidenciaActiva2));
+        Assert.IsFalse(resultado.Contains(incidenciaInactiva));
     }
 }
