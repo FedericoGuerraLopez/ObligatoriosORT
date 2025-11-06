@@ -95,4 +95,10 @@ public class RepoIncidenciaTest
         _repoIncidencia!.CrearIncidencia(_incidencia!);
         _repoIncidencia!.CrearIncidencia(_incidencia!);
     }
+
+    [TestMethod]
+    public void EliminarIncidencia_CuandoIncidenciaExiste_EntoncesSeEliminaCorrectamente()
+    {
+        throw new NotImplementedException();
+    }
 }
