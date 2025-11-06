@@ -31,4 +31,10 @@ public class RepoIncidenciaTest
     {
         _contexto?.Database.EnsureDeleted();
     }
+
+    [TestMethod]
+    public void ObtenerTodasLasIncidencias_CuandoLLamoAObtenerIncidencias_EntoncesDevuelveTodasLasIncidencias()
+    {
+        throw new NotImplementedException();
+    }
 }
