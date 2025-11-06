@@ -19,18 +19,20 @@ public class Atraccion
         EdadMinima = 15;
         CapacidadMaxima = 15;
         AforoActual = 5;
+        Incidencias = [];
     }
 
     public Atraccion(string? nombre, string? tipo, int edadMinima, int aforoActual, int capacidadMaxima,
-        string? descripcion, int cantidadIncidencias)
+        string? descripcion, List<Incidencia> incidencias)
     {
         Id = Guid.NewGuid();
         Nombre = nombre;
-        Tipo = tipo;
+        Tipo = tipo!;
         EdadMinima = edadMinima;
         CapacidadMaxima = capacidadMaxima;
         AforoActual = aforoActual;
         Descripcion = descripcion;
+        Incidencias = incidencias;
     }
 
     public Guid Id
@@ -141,5 +143,12 @@ public class Atraccion
 
             _aforoActual = value;
         }
+    }
+
+    public List<Incidencia> Incidencias { get; set; }
+
+    public void AgregarIncidencia(Incidencia incidencia)
+    {
+        Incidencias.Add(incidencia);
     }
 }

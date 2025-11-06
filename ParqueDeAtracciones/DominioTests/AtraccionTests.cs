@@ -172,6 +172,9 @@ public class AtraccionTests
     [TestMethod]
     public void Atraccion_CuandoLeAgregoUnaIncidencia_EntoncesSeAsignaCorrectamente()
     {
-        throw new NotImplementedException();
+        var atraccion = new Atraccion();
+        var incidencia = new Incidencia();
+        atraccion.AgregarIncidencia(incidencia);
+        Assert.AreEqual(1, atraccion.Incidencias.Count);
     }
 }
