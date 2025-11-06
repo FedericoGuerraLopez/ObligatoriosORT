@@ -255,6 +255,9 @@ public class AtraccionTests
     [TestMethod]
     public void ConstructorConParametros_CuandoSeInvoca_EntoncesInicializaIncidenciasComoListaVacia()
     {
-        throw new NotImplementedException();
+        var atraccion = new Atraccion("Test", "Montaña rusa", 12, 0, 20,
+            "Descripción", []);
+        Assert.IsNotNull(atraccion.Incidencias);
+        Assert.AreEqual(0, atraccion.Incidencias.Count);
     }
 }
