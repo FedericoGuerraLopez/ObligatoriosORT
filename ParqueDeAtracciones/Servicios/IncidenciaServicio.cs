@@ -8,7 +8,8 @@ public class IncidenciaServicio(IRepoIncidencia repoIncidencia) : IIncidenciaSer
 {
     public Guid CrearIncidencia(Incidencia incidencia)
     {
-        throw new NotImplementedException();
+        ArgumentNullException.ThrowIfNull(incidencia);
+        return repoIncidencia.CrearIncidencia(incidencia);
     }
 
     public void EliminarIncidencia(Guid incidenciaId)

@@ -24,6 +24,10 @@ public class IncidenciaServicioTest
     [TestMethod]
     public void CrearIncidencia_CuandoIncidenciaEsValida_EntoncesRetornaGuidCorrectamente()
     {
-        throw new NotImplementedException();
+        var idEsperado = Guid.NewGuid();
+        _incidenciaRepoMock.Setup(r => r.CrearIncidencia(_incidencia)).Returns(idEsperado);
+        Guid idRetorno = _incidenciaServicio.CrearIncidencia(_incidencia);
+        Assert.AreEqual(idEsperado, idRetorno);
+        _incidenciaRepoMock.Verify(r => r.CrearIncidencia(_incidencia), Times.Once);
     }
 }
