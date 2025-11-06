@@ -61,6 +61,12 @@ public class IncidenciaServicioTest
     [TestMethod]
     public void ObtenerIncidencia_CuandoIncidenciaExiste_EntoncesRetornaIncidencia()
     {
-        throw new NotImplementedException();
+        var idIncidencia = Guid.NewGuid();
+        _incidenciaRepoMock.Setup(r => r.ExisteIncidencia(idIncidencia)).Returns(true);
+        _incidenciaRepoMock.Setup(r => r.ObtenerIncidencia(idIncidencia)).Returns(_incidencia);
+        Incidencia incidenciaRecibida = _incidenciaServicio.ObtenerIncidencia(idIncidencia);
+        Assert.AreEqual(_incidencia, incidenciaRecibida);
+        _incidenciaRepoMock.Verify(r => r.ExisteIncidencia(idIncidencia), Times.Once);
+        _incidenciaRepoMock.Verify(r => r.ObtenerIncidencia(idIncidencia), Times.Once);
     }
 }
