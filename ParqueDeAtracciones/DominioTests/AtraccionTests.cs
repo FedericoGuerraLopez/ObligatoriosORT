@@ -247,6 +247,8 @@ public class AtraccionTests
     [TestMethod]
     public void Constructor_CuandoSeInvoca_EntoncesInicializaIncidenciasComoListaVacia()
     {
-        throw new NotImplementedException();
+        var atraccion = new Atraccion();
+        Assert.IsNotNull(atraccion.Incidencias);
+        Assert.AreEqual(0, atraccion.Incidencias.Count);
     }
 }
