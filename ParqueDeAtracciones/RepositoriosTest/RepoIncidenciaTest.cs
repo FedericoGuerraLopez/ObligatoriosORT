@@ -116,6 +116,7 @@ public class RepoIncidenciaTest
     [TestMethod]
     public void CrearIncidencia_CuandoSeCreaBien_EntoncesRetornaElId()
     {
-        throw new NotImplementedException();
+        Guid idRetornado = _repoIncidencia!.CrearIncidencia(_incidencia!);
+        Assert.AreEqual(_incidencia!.Id, idRetornado);
     }
 }
