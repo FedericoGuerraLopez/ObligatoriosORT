@@ -124,6 +124,12 @@ public class VisitaServicioTest
     }
 
     [TestMethod]
+    public void CrearVisita_AtraccionConIncidenciasPasadas_PermiteCrear()
+    {
+        throw new NotImplementedException();
+    }
+
+    [TestMethod]
     [ExpectedException(typeof(InvalidOperationException))]
     public void CrearVisita_AforoCompleto_TiraInvalidOperation()
     {
