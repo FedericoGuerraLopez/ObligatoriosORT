@@ -308,4 +308,57 @@ public class AtraccionServicioTest
         _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
         _fechaHoraServicioMock.Verify(f => f.ObtenerAhora(), Times.Once);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void AgregarAtraccion_CuandoNombreEsStringEmpty_TiraArgumentException()
+    {
+        var atraccion = new Atraccion
+        {
+            Nombre = string.Empty,
+            Tipo = "Montaña rusa",
+            Descripcion = "Test",
+            EdadMinima = 10,
+            CapacidadMaxima = 100,
+            AforoActual = 0
+        };
+        Assert.ThrowsException<ArgumentException>(() => _atraccionServicio.AgregarAtraccion(atraccion));
+        _atraccionRepositorio.Verify(r => r.AgregarAtraccion(It.IsAny<Atraccion>()), Times.Never);
+        _atraccionRepositorio.Verify(r => r.NombreEnUso(It.IsAny<string>()), Times.Never);
+    }
+
+    [TestMethod]
+    public void ObtenerIncidenciasPorAtraccion_CuandoAtraccionNoExiste_TiraKeyNotFoundException()
+    {
+        var idAtraccion = Guid.NewGuid();
+        _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
+        Assert.ThrowsException<KeyNotFoundException>(() =>
+            _atraccionServicio.ObtenerIncidenciasPorAtraccion(idAtraccion));
+        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
+        _atraccionRepositorio.VerifyNoOtherCalls();
+    }
+
+    [TestMethod]
+    public void ObtenerIncidenciasActivas_CuandoAtraccionNoExiste_TiraKeyNotFoundException()
+    {
+        var idAtraccion = Guid.NewGuid();
+        _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
+        Assert.ThrowsException<KeyNotFoundException>(() =>
+            _atraccionServicio.ObtenerIncidenciasActivas(idAtraccion));
+        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
+        _atraccionRepositorio.VerifyNoOtherCalls();
+        _fechaHoraServicioMock.VerifyNoOtherCalls();
+    }
+
+    [TestMethod]
+    public void TieneIncidenciasActivas_CuandoAtraccionNoExiste_TiraKeyNotFoundException()
+    {
+        var idAtraccion = Guid.NewGuid();
+        _atraccionRepositorio.Setup(r => r.ObtenerAtraccion(idAtraccion)).Returns((Atraccion?)null);
+        Assert.ThrowsException<KeyNotFoundException>(() =>
+            _atraccionServicio.TieneIncidenciasActivas(idAtraccion));
+        _atraccionRepositorio.Verify(r => r.ObtenerAtraccion(idAtraccion), Times.Once);
+        _atraccionRepositorio.VerifyNoOtherCalls();
+        _fechaHoraServicioMock.VerifyNoOtherCalls();
+    }
 }
