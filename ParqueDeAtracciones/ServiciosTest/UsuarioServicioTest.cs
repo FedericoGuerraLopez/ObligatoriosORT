@@ -178,7 +178,8 @@ public class UsuarioServicioTest
         Assert.AreEqual(usuarioExistente.Nombre, usuarioNuevo.Nombre);
         Assert.AreEqual(usuarioExistente.Apellido, usuarioNuevo.Apellido);
         Assert.AreEqual(usuarioExistente.Contrasena, usuarioNuevo.Contrasena);
-        Assert.AreEqual(usuarioExistente.Roles, usuarioNuevo.Roles);
+        Assert.AreEqual(1, usuarioExistente.Roles.Count);
+        Assert.IsInstanceOfType(usuarioExistente.Roles[0], typeof(RolAdministrador));
         _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(nfcUser), Times.Once);
         _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(nfcUser), Times.Once);
         _usuarioRepositorioMock.Verify(r => r.ModificarUsuario(nfcUser, usuarioExistente), Times.Once);
