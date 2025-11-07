@@ -77,4 +77,14 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
             .ConvertAll(i => new IncidenciaResponse(i));
         return Ok(response);
     }
+
+    [HttpGet("{idAtraccion:guid}/incidencias-activas")]
+    [FiltroAutenticacion]
+    public IActionResult ObtenerIncidenciasActivas([FromRoute] Guid idAtraccion)
+    {
+        List<IncidenciaResponse> response = atraccionServicio
+            .ObtenerIncidenciasActivas(idAtraccion)
+            .ConvertAll(i => new IncidenciaResponse(i));
+        return Ok(response);
+    }
 }

@@ -140,6 +140,16 @@ public class AtraccionControllerTest
     [TestMethod]
     public void ObtenerIncidenciasActivas_LlamaCorrectamenteAlServicio_EntoncesRetornaListaDeIncidenciasActivas()
     {
-        throw new NotImplementedException();
+        var id = Guid.NewGuid();
+        var incidenciaActiva = new Incidencia("Mantenimiento", "En curso", 60, DateTime.Now.AddMinutes(-30), id);
+        var listaActivas = new List<Incidencia> { incidenciaActiva };
+        _atraccionMock.Setup(s => s.ObtenerIncidenciasActivas(id)).Returns(listaActivas);
+        IActionResult? response = _controllerAtraccion.ObtenerIncidenciasActivas(id);
+        var ok = response as OkObjectResult;
+        Assert.IsNotNull(ok);
+        Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
+        var lista = ok.Value as List<IncidenciaResponse>;
+        Assert.AreEqual(1, lista!.Count);
+        _atraccionMock.Verify(s => s.ObtenerIncidenciasActivas(id), Times.Once);
     }
 }
