@@ -31,7 +31,7 @@ export class RegisterComponent {
       password: ['', [Validators.required, Validators.minLength(6)]],
       confirmPassword: ['', [Validators.required]],
       birthDate: [''],
-      nivelMembresia: ['Basica', [Validators.required]], // Nuevo campo con valor por defecto
+      nivelMembresia: ['Estándar', [Validators.required]],
       acceptTerms: [false, [Validators.requiredTrue]]
     }, {
       validators: this.passwordMatchValidator

@@ -13,8 +13,19 @@ export interface UsuarioRequest {
   ticketsIds: string[] | null;
 }
 
+export interface UsuarioLoginRequest {
+  Correo: string;
+  Contrasena: string;
+}
+
 export interface RegistroResponse {
   id: string;
+}
+
+export interface LoginResponse {
+  usuarioId: string;
+  sessionString: string;
+  roles: string[];
 }
 
 export type NivelMembresia = 'Basica' | 'Premium' | 'VIP';

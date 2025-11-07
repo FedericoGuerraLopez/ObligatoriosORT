@@ -2,7 +2,8 @@ import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import {AuthService} from '../../services/auth.service';
+import { AuthService } from '../../services/auth.service';
+import { UsuarioLoginRequest, UsuarioRequest } from '../../../../shared/usuario/models/usuario.models';
 import { Router } from '@angular/router';
 
 @Component({
@@ -15,36 +16,55 @@ import { Router } from '@angular/router';
 export class LoginComponent {
   loading = signal(false);
   showPassword = signal(false);
+  successMessage = signal<string | null>(null);
+  errorMessage = signal<string | null>(null);
   form;
 
   constructor(
     private fb: FormBuilder,
-    private authService: AuthService,
+    private loginService: AuthService,
     private router: Router
   ) {
-    this.form = this.fb.nonNullable.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+    this.form = this.fb.group({
+      Correo: this.fb.control('', { validators: [Validators.required, Validators.email], nonNullable: true }),
+      Contrasena: this.fb.control('', { validators: [Validators.required, Validators.minLength(6)], nonNullable: true }),
     });
   }
 
- async onSubmit(): Promise<void> {
+  async onSubmit(): Promise<void> {
+    this.successMessage.set(null);
+    this.errorMessage.set(null);
+
     if (this.form.invalid || this.loading()) return;
     this.loading.set(true);
 
     try {
-      const { email, password } = this.form.getRawValue();
-      const ok = await this.authService.login(email, password);
+      const formData = this.form.getRawValue();
 
-      if (ok) {
-        await this.router.navigate(['/home']);
-      } else {
-        console.warn('Credenciales inválidas');
-      }
-    } catch (err) {
-      console.error(err);
-    } finally {
-      this.loading.set(false);
+      const usuarioData: UsuarioLoginRequest = {
+        Correo: formData.Correo,
+        Contrasena: formData.Contrasena,
+      };
+
+      this.loginService.login(usuarioData).subscribe({
+        next: (response) => {
+          this.loading.set(false);
+          this.successMessage.set('¡Login exitoso! Redirigiendo a Home...');
+          this.form.reset();
+
+          setTimeout(() => {
+            this.router.navigate(['/home']);
+          }, 2000);
+          console.log('Usuario registrado con ID:', response.usuarioId, "y token: ", response.sessionString);
+        },
+        error: (error: Error) => {
+          this.loading.set(false);
+          this.errorMessage.set(error.message);
+        }
+      })
+    }
+    catch(ex){
+      console.log(ex);
     }
   }
 
@@ -52,8 +72,8 @@ export class LoginComponent {
     this.showPassword.set(!this.showPassword());
   }
 
-  isInvalid(ctrlName: 'email' | 'password'): boolean {
-    const c = this.form.controls[ctrlName];
-    return c.invalid && (c.dirty || c.touched);
+  isInvalid(control: 'Correo' | 'Contrasena'): boolean {
+    const c = this.form.controls[control];
+    return c.invalid && (c.touched || c.dirty);
   }
 }

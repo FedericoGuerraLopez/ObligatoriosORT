@@ -24,32 +24,32 @@
 
         <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
           <div class="mb-3">
-            <label for="email" class="form-label">Correo electrónico</label>
+            <label for="Correo" class="form-label">Correo electrónico</label>
             <input
-              id="email"
+              id="Correo"
               type="email"
               class="form-control"
-              [class.is-invalid]="isInvalid('email')"
+              [class.is-invalid]="isInvalid('Correo')"
               placeholder="usuario@correo.com"
-              formControlName="email"
+              formControlName="Correo"
               autocomplete="email"
               required
             />
-            <div class="invalid-feedback" *ngIf="isInvalid('email')">
+            <div class="invalid-feedback" *ngIf="isInvalid('Correo')">
               Ingresá un correo válido.
             </div>
           </div>
 
           <div class="mb-3">
-            <label for="password" class="form-label">Contraseña</label>
+            <label for="Contrasena" class="form-label">Contraseña</label>
             <div class="input-group">
               <input
-                id="password"
+                id="Contrasena"
                 [type]="showPassword() ? 'text' : 'password'"
                 class="form-control"
-                [class.is-invalid]="isInvalid('password')"
+                [class.is-invalid]="isInvalid('Contrasena')"
                 placeholder="Tu contraseña"
-                formControlName="password"
+                formControlName="Contrasena"
                 autocomplete="current-password"
                 required
                 minlength="6"
@@ -66,7 +66,7 @@
               </button>
               <div
                 class="invalid-feedback d-block"
-                *ngIf="isInvalid('password')"
+                *ngIf="isInvalid('Contrasena')"
               >
                 La contraseña debe tener al menos 6 caracteres.
               </div>

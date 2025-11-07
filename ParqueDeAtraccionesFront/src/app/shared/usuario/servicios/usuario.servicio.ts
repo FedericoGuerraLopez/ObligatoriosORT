@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, catchError, tap, throwError } from 'rxjs';
-import { UsuarioRequest, RegistroResponse } from '../models/usuario.models';
+import { UsuarioRequest, RegistroResponse, LoginResponse } from '../models/usuario.models';
 import { environment } from './enviroment';
 
 @Injectable({
@@ -47,6 +47,7 @@ export class UsuarioService {
       })
     );
   }
+
   private extractErrorMessage(error: HttpErrorResponse): string | null {
     if (typeof error.error === 'string') {
       return error.error;
