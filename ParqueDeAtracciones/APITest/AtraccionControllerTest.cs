@@ -1,6 +1,7 @@
 using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
+using Modelos.Response;
 using Moq;
 using ParqueDeAtracciones.WebApi.Controllers;
 using Servicios.Interfaces;
@@ -108,7 +109,17 @@ public class AtraccionControllerTest
     [TestMethod]
     public void ObtenerIncidenciasPorAtraccion_LlamaCorrectamenteAlServicio_EntoncesRetornaListaDeIncidencias()
     {
-        throw new NotImplementedException();
+        var id = Guid.NewGuid();
+        var incidencia = new Incidencia("Test", "Descripción", 60, DateTime.Now, id);
+        var listaIncidencias = new List<Incidencia> { incidencia };
+        _atraccionMock.Setup(s => s.ObtenerIncidenciasPorAtraccion(id)).Returns(listaIncidencias);
+        IActionResult? response = _controllerAtraccion.ObtenerIncidenciasPorAtraccion(id);
+        var ok = response as OkObjectResult;
+        Assert.IsNotNull(ok);
+        Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
+        Assert.IsInstanceOfType(ok.Value, typeof(List<IncidenciaResponse>));
+        var lista = ok.Value as List<IncidenciaResponse>;
+        Assert.AreEqual(1, lista!.Count);
+        _atraccionMock.Verify(s => s.ObtenerIncidenciasPorAtraccion(id), Times.Once);
     }
-
 }

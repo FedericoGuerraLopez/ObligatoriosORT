@@ -67,4 +67,14 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
         var capacidadRestante = atraccionServicio.ObtenerCapacidadRestanteActual(idAtraccion);
         return Ok(capacidadRestante);
     }
+
+    [HttpGet("{idAtraccion:guid}/incidencias")]
+    [FiltroAutenticacion]
+    public IActionResult ObtenerIncidenciasPorAtraccion([FromRoute] Guid idAtraccion)
+    {
+        List<IncidenciaResponse> response = atraccionServicio
+            .ObtenerIncidenciasPorAtraccion(idAtraccion)
+            .ConvertAll(i => new IncidenciaResponse(i));
+        return Ok(response);
+    }
 }
