@@ -156,7 +156,15 @@ public class AtraccionControllerTest
     [TestMethod]
     public void ObtenerIncidenciasActivas_CuandoNoHayIncidenciasActivas_EntoncesRetornaListaVacia()
     {
-        throw new NotImplementedException();
+        var id = Guid.NewGuid();
+        var listaVacia = new List<Incidencia>();
+        _atraccionMock.Setup(s => s.ObtenerIncidenciasActivas(id)).Returns(listaVacia);
+        IActionResult? response = _controllerAtraccion.ObtenerIncidenciasActivas(id);
+        var ok = response as OkObjectResult;
+        Assert.IsNotNull(ok);
+        var lista = ok.Value as List<IncidenciaResponse>;
+        Assert.AreEqual(0, lista!.Count);
+        _atraccionMock.Verify(s => s.ObtenerIncidenciasActivas(id), Times.Once);
     }
 
 }
