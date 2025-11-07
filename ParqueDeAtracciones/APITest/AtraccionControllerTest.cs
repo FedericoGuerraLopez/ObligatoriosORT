@@ -167,4 +167,9 @@ public class AtraccionControllerTest
         _atraccionMock.Verify(s => s.ObtenerIncidenciasActivas(id), Times.Once);
     }
 
+    [TestMethod]
+    public void TieneIncidenciasActivas_CuandoTieneIncidenciasActivas_EntoncesRetornaTrue()
+    {
+        throw new NotImplementedException();
+    }
 }
