@@ -68,27 +68,23 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
         return Ok(capacidadRestante);
     }
 
-    [HttpGet("{idAtraccion:guid}/cant-incidencias")]
-    [FiltroAutorizacion(typeof(RolOperadorDeAtracciones))]
-    public IActionResult ObtenerCantIncidencias([FromRoute] Guid idAtraccion)
+    [HttpGet("{idAtraccion:guid}/incidencias")]
+    [FiltroAutenticacion]
+    public IActionResult ObtenerIncidenciasPorAtraccion([FromRoute] Guid idAtraccion)
     {
-        var cantIncidencias = atraccionServicio.ObtenerCantidadDeIncidencias(idAtraccion);
-        return Ok(cantIncidencias);
+        List<IncidenciaResponse> response = atraccionServicio
+            .ObtenerIncidenciasPorAtraccion(idAtraccion)
+            .ConvertAll(i => new IncidenciaResponse(i));
+        return Ok(response);
     }
 
-    [HttpPut("{idAtraccion:guid}/agregar-incidencias")]
-    [FiltroAutorizacion(typeof(RolOperadorDeAtracciones))]
-    public IActionResult AgregarIncidenciaPorID([FromRoute] Guid idAtraccion)
+    [HttpGet("{idAtraccion:guid}/incidencias-activas")]
+    [FiltroAutenticacion]
+    public IActionResult ObtenerIncidenciasActivas([FromRoute] Guid idAtraccion)
     {
-        atraccionServicio.AgregarIncidenciaPorID(idAtraccion);
-        return NoContent();
-    }
-
-    [HttpPut("{idAtraccion:guid}/eliminar-incidencias")]
-    [FiltroAutorizacion(typeof(RolOperadorDeAtracciones))]
-    public IActionResult EliminarIncidenciaPorID([FromRoute] Guid idAtraccion)
-    {
-        atraccionServicio.EliminarIncidenciaPorID(idAtraccion);
-        return NoContent();
+        List<IncidenciaResponse> response = atraccionServicio
+            .ObtenerIncidenciasActivas(idAtraccion)
+            .ConvertAll(i => new IncidenciaResponse(i));
+        return Ok(response);
     }
 }

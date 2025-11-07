@@ -3,7 +3,6 @@ namespace Dominio;
 public class Atraccion
 {
     private int _aforoActual;
-    private int _cantidadIncidencias;
     private int _capacidadMaxima;
     private string? _descripcion;
     private int _edadMinima;
@@ -20,20 +19,20 @@ public class Atraccion
         EdadMinima = 15;
         CapacidadMaxima = 15;
         AforoActual = 5;
-        CantidadIncidencias = 0;
+        Incidencias = [];
     }
 
     public Atraccion(string? nombre, string? tipo, int edadMinima, int aforoActual, int capacidadMaxima,
-        string? descripcion, int cantidadIncidencias)
+        string? descripcion)
     {
         Id = Guid.NewGuid();
         Nombre = nombre;
-        Tipo = tipo;
+        Tipo = tipo!;
         EdadMinima = edadMinima;
         CapacidadMaxima = capacidadMaxima;
         AforoActual = aforoActual;
         Descripcion = descripcion;
-        CantidadIncidencias = cantidadIncidencias;
+        Incidencias = [];
     }
 
     public Guid Id
@@ -146,17 +145,20 @@ public class Atraccion
         }
     }
 
-    public int CantidadIncidencias
-    {
-        get => _cantidadIncidencias;
-        set
-        {
-            if(value < 0)
-            {
-                throw new ArgumentException("La cantidad de incidencias no puede ser menor a 0");
-            }
+    public List<Incidencia> Incidencias { get; set; }
 
-            _cantidadIncidencias = value;
-        }
+    public void AgregarIncidencia(Incidencia incidencia)
+    {
+        Incidencias.Add(incidencia);
+    }
+
+    public bool TieneIncidenciaActiva(DateTime fechaHoraConsulta)
+    {
+        return Incidencias.Any(i => i.EstaActiva(fechaHoraConsulta));
+    }
+
+    public List<Incidencia> ObtenerIncidenciasActivas(DateTime fechaHoraConsulta)
+    {
+        return Incidencias.Where(i => i.EstaActiva(fechaHoraConsulta)).ToList();
     }
 }

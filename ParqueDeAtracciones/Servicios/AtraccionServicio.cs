@@ -4,7 +4,7 @@ using Servicios.Interfaces;
 
 namespace Servicios;
 
-public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServicio
+public class AtraccionServicio(IRepoAtraccion atraccionRepo, IFechaHoraServicio fechaHoraServicio) : IAtraccionServicio
 {
     public Guid AgregarAtraccion(Atraccion atraccion)
     {
@@ -54,7 +54,6 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServici
         atraccion.Descripcion = atraccionCopiar.Descripcion;
         atraccion.CapacidadMaxima = atraccionCopiar.CapacidadMaxima;
         atraccion.AforoActual = atraccionCopiar.AforoActual;
-        atraccion.CantidadIncidencias = atraccionCopiar.CantidadIncidencias;
         atraccion.Tipo = atraccionCopiar.Tipo;
         atraccion.EdadMinima = atraccionCopiar.EdadMinima;
         atraccionRepo.ModificarAtraccion(idAtraccion, atraccion);
@@ -66,24 +65,24 @@ public class AtraccionServicio(IRepoAtraccion atraccionRepo) : IAtraccionServici
         return atraccion.CapacidadMaxima - atraccion.AforoActual;
     }
 
-    public int ObtenerCantidadDeIncidencias(Guid id)
+    public List<Incidencia> ObtenerIncidenciasPorAtraccion(Guid idAtraccion)
     {
-        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
-        return atraccion.CantidadIncidencias;
+        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(idAtraccion) ?? throw new KeyNotFoundException();
+        return atraccion.Incidencias;
     }
 
-    public void EliminarIncidenciaPorID(Guid id)
+    public List<Incidencia> ObtenerIncidenciasActivas(Guid idAtraccion)
     {
-        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
-        atraccion.CantidadIncidencias--;
-        atraccionRepo.GuardarCambios();
+        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(idAtraccion) ?? throw new KeyNotFoundException();
+        var fechaHoraActual = fechaHoraServicio.ObtenerAhora();
+        return atraccion.ObtenerIncidenciasActivas(fechaHoraActual);
     }
 
-    public void AgregarIncidenciaPorID(Guid id)
+    public bool TieneIncidenciasActivas(Guid idAtraccion)
     {
-        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(id) ?? throw new KeyNotFoundException();
-        atraccion.CantidadIncidencias++;
-        atraccionRepo.GuardarCambios();
+        Atraccion atraccion = atraccionRepo.ObtenerAtraccion(idAtraccion) ?? throw new KeyNotFoundException();
+        var fechaHoraActual = fechaHoraServicio.ObtenerAhora();
+        return atraccion.TieneIncidenciaActiva(fechaHoraActual);
     }
 
     public bool ExisteAtraccion(Guid idAtraccion)

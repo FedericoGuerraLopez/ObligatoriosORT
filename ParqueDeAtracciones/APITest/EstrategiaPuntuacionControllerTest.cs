@@ -31,7 +31,7 @@ public class EstrategiaPuntuacionControllerTest
         _estrategia = new PuntuacionPorAtraccion();
         _request = new EstrategiaPuntuacionRequest { AtraccionId = Guid.NewGuid(), UsuarioId = Guid.NewGuid() };
 
-        _atraccion = new Atraccion("Test", "Montaña rusa", 12, 0, 50, "Desc", 0);
+        _atraccion = new Atraccion("Test", "Montaña rusa", 12, 0, 50, "Desc");
         _usuario = new Usuario();
     }
 
@@ -98,8 +98,8 @@ public class EstrategiaPuntuacionControllerTest
     [TestMethod]
     public void CambiarEstrategiaActiva_ConEstrategiaPorCombo_LlamaAlServicioCorrectamente()
     {
-        var atraccion1 = new Atraccion("Montaña", "Montaña rusa", 12, 0, 50, "Desc", 0);
-        var atraccion2 = new Atraccion("Simulador", "Simulador", 10, 0, 30, "Desc", 0);
+        var atraccion1 = new Atraccion("Montaña", "Montaña rusa", 12, 0, 50, "Desc");
+        var atraccion2 = new Atraccion("Simulador", "Simulador", 10, 0, 30, "Desc");
 
         var req = new EstrategiaPuntuacionRequest
         {

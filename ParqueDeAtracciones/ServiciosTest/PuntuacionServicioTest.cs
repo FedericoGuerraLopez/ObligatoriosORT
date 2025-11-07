@@ -14,7 +14,6 @@ public class PuntuacionServicioTest
     private static Mock<IFechaHoraServicio> _reloj = null!;
     private int _aforoActual;
     private Atraccion? _atraccion;
-    private int _cantidadIncidencias;
     private int _capacidadMaxima;
     private string? _descripcion;
     private int _edadMinima;
@@ -38,10 +37,9 @@ public class PuntuacionServicioTest
         _capacidadMaxima = 15;
         _aforoActual = 5;
         _descripcion = "Montaña rusa de minecraft";
-        _cantidadIncidencias = 0;
 
         _atraccion = new Atraccion(_nombreAtraccion, _tipoMontana, _edadMinima, _aforoActual, _capacidadMaxima,
-            _descripcion, _cantidadIncidencias);
+            _descripcion);
 
         _usuario = new Usuario();
     }
@@ -279,5 +277,144 @@ public class PuntuacionServicioTest
         _puntuacionRepositorio.Verify(r => r.GuardarCambios(), Times.Once);
         _usuarioServicio.VerifyNoOtherCalls();
         _puntuacionRepositorio.VerifyNoOtherCalls();
+    }
+
+    [TestMethod]
+    public void RegistrarEvento_RestaPuntos_ActualizaSaldoCorrectamente()
+    {
+        var userId = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(userId))
+            .Returns(new Usuario("Test", "User", "test@mail.com", "Test123!"));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerSaldo(userId)).Returns(100);
+        _puntuacionRepositorio.Setup(r => r.AgregarMovimiento(It.IsAny<PuntuacionHistorial>()));
+        _puntuacionRepositorio.Setup(r => r.ActualizarSaldo(userId, 80)); // 100 - 20 = 80
+        _puntuacionRepositorio.Setup(r => r.GuardarCambios());
+        _reloj.Setup(r => r.ObtenerAhora()).Returns(new DateTime(2025, 11, 7, 10, 0, 0));
+
+        _puntuacionServicio.RegistrarEvento(
+            userId,
+            origen: "Canje",
+            detalle: "Recompensa canjeada",
+            puntos: -20,
+            estrategiaNombre: "N/A");
+
+        _puntuacionRepositorio.Verify(r => r.ActualizarSaldo(userId, 80), Times.Once);
+        _puntuacionRepositorio.Verify(r => r.GuardarCambios(), Times.Once);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void RegistrarEvento_ConOrigenNull_UsaStringEmpty()
+    {
+        var userId = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(userId))
+            .Returns(new Usuario("Test", "User", "test@mail.com", "Test123!"));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerSaldo(userId)).Returns(50);
+
+        PuntuacionHistorial? capturado = null;
+        _puntuacionRepositorio.Setup(r => r.AgregarMovimiento(It.IsAny<PuntuacionHistorial>()))
+            .Callback<PuntuacionHistorial>(p => capturado = p);
+
+        _puntuacionRepositorio.Setup(r => r.ActualizarSaldo(userId, 60));
+        _puntuacionRepositorio.Setup(r => r.GuardarCambios());
+        _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
+
+        _puntuacionServicio.RegistrarEvento(
+            userId,
+            origen: null,
+            detalle: "Test",
+            puntos: 10,
+            estrategiaNombre: "Test");
+
+        Assert.IsNotNull(capturado);
+        Assert.AreEqual(string.Empty, capturado.Origen);
+    }
+
+    [TestMethod]
+    public void RegistrarEvento_ConDetalleNull_UsaStringEmpty()
+    {
+        var userId = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(userId))
+            .Returns(new Usuario("Test", "User", "test@mail.com", "Test123!"));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerSaldo(userId)).Returns(50);
+
+        PuntuacionHistorial? capturado = null;
+        _puntuacionRepositorio.Setup(r => r.AgregarMovimiento(It.IsAny<PuntuacionHistorial>()))
+            .Callback<PuntuacionHistorial>(p => capturado = p);
+
+        _puntuacionRepositorio.Setup(r => r.ActualizarSaldo(userId, 60));
+        _puntuacionRepositorio.Setup(r => r.GuardarCambios());
+        _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
+
+        _puntuacionServicio.RegistrarEvento(
+            userId,
+            origen: "Test",
+            detalle: null,
+            puntos: 10,
+            estrategiaNombre: "Test");
+
+        Assert.IsNotNull(capturado);
+        Assert.AreEqual(string.Empty, capturado.Detalle);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void RegistrarEvento_ConEstrategiaNombreNull_UsaStringEmpty()
+    {
+        var userId = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(userId))
+            .Returns(new Usuario("Test", "User", "test@mail.com", "Test123!"));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerSaldo(userId)).Returns(50);
+
+        PuntuacionHistorial? capturado = null;
+        _puntuacionRepositorio.Setup(r => r.AgregarMovimiento(It.IsAny<PuntuacionHistorial>()))
+            .Callback<PuntuacionHistorial>(p => capturado = p);
+
+        _puntuacionRepositorio.Setup(r => r.ActualizarSaldo(userId, 60));
+        _puntuacionRepositorio.Setup(r => r.GuardarCambios());
+        _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
+
+        _puntuacionServicio.RegistrarEvento(
+            userId,
+            origen: "Test",
+            detalle: "Test",
+            puntos: 10,
+            estrategiaNombre: null);
+
+        Assert.IsNotNull(capturado);
+        Assert.AreEqual(string.Empty, capturado.EstrategiaNombre);
+    }
+
+    [TestMethod]
+    public void RegistrarEvento_SaldoJustoEnCero_NoLanzaExcepcion()
+    {
+        var userId = Guid.NewGuid();
+
+        _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(userId))
+            .Returns(new Usuario("Test", "User", "test@mail.com", "Test123!"));
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerSaldo(userId)).Returns(50);
+        _puntuacionRepositorio.Setup(r => r.AgregarMovimiento(It.IsAny<PuntuacionHistorial>()));
+        _puntuacionRepositorio.Setup(r => r.ActualizarSaldo(userId, 0));
+        _puntuacionRepositorio.Setup(r => r.GuardarCambios());
+        _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
+
+        _puntuacionServicio.RegistrarEvento(
+            userId,
+            origen: "Canje",
+            detalle: "Todo el saldo",
+            puntos: -50,
+            estrategiaNombre: "N/A");
+
+        _puntuacionRepositorio.Verify(r => r.ActualizarSaldo(userId, 0), Times.Once);
+        _puntuacionRepositorio.Verify(r => r.GuardarCambios(), Times.Once);
     }
 }

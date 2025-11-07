@@ -69,6 +69,6 @@ public class RepoCanjeTest
         };
 
         _repo!.AgregarCanje(canje);
-        _repo!.AgregarCanje(canje); // mismo Id → debe fallar
+        _repo!.AgregarCanje(canje);
     }
 }
