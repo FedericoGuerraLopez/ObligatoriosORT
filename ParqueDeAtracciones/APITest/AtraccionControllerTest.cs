@@ -152,4 +152,11 @@ public class AtraccionControllerTest
         Assert.AreEqual(1, lista!.Count);
         _atraccionMock.Verify(s => s.ObtenerIncidenciasActivas(id), Times.Once);
     }
+
+    [TestMethod]
+    public void ObtenerIncidenciasActivas_CuandoNoHayIncidenciasActivas_EntoncesRetornaListaVacia()
+    {
+        throw new NotImplementedException();
+    }
+
 }
