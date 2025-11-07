@@ -2,10 +2,6 @@ namespace Modelos.Request;
 
 public class RolRequest
 {
-    public RolRequest()
-    {
-    }
-
     public RolRequest(string nombre, DateTime? fecha, string? membresia)
     {
         Nombre = nombre;

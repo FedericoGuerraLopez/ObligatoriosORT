@@ -50,4 +50,20 @@ public class EventosTematicoRequestTest
         Assert.IsNotNull(request.AtraccionesIds);
         Assert.AreEqual(0, request.AtraccionesIds.Count);
     }
+
+    [TestMethod]
+    public void EventosTematicosRequest_CuandoUsoSetters_EntoncesAsignaCorrectamente()
+    {
+        var request = new EventosTematicosRequest("a", DateTime.Today, 1, 1, []);
+        request.Nombre = "Renuncia de Peirano";
+        request.FechaHora = new DateTime(2025, 10, 31);
+        request.Aforo = 500;
+        request.CostoAdicional = 150;
+        request.AtraccionesIds = [Guid.NewGuid(), Guid.NewGuid()];
+        Assert.AreEqual("Renuncia de Peirano", request.Nombre);
+        Assert.AreEqual(new DateTime(2025, 10, 31), request.FechaHora);
+        Assert.AreEqual(500, request.Aforo);
+        Assert.AreEqual(150, request.CostoAdicional);
+        Assert.AreEqual(2, request.AtraccionesIds.Count);
+    }
 }
