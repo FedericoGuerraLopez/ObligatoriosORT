@@ -27,7 +27,7 @@ public class VisitaServicio(
         Atraccion? atraccion = atraccionServicio.ObtenerAtraccion(atraccionId);
         Usuario usuario = usuarioServicio.ObtenerUsuarioPorID(usuarioId);
 
-        if(atraccion!.CantidadIncidencias > 0)
+        if(atraccionServicio.TieneIncidenciasActivas(atraccionId))
         {
             throw new InvalidOperationException("La atracción tiene incidencias activas y no admite ingresos.");
         }
@@ -76,7 +76,7 @@ public class VisitaServicio(
         visita.Puntuacion = puntosGanados;
 
         usuario.Visitas.Add(visita);
-        atraccion.AforoActual = atraccion.AforoActual + 1;
+        atraccion.AforoActual += 1;
         var visitaId = repo.Crear(visita);
         try
         {
