@@ -109,7 +109,18 @@ public class VisitaServicioTest
     [ExpectedException(typeof(InvalidOperationException))]
     public void CrearVisita_AtraccionConIncidenciasActivas_TiraInvalidOperation()
     {
-        throw new NotImplementedException();
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+        var atr = new Atraccion();
+        atr.AforoActual = 0;
+        var usuario = new Usuario();
+        _usuarioServicio.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
+        _servicioAtraccion.Setup(r => r.ExisteAtraccion(atraccionId)).Returns(true);
+        _usuarioServicio.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
+        _servicioAtraccion.Setup(r => r.ObtenerAtraccion(atraccionId)).Returns(atr);
+        _servicioAtraccion.Setup(s => s.TieneIncidenciasActivas(atraccionId)).Returns(true);
+        _puntuacionServicio.Setup(p => p.OtorgarPuntos(atr, usuario)).Returns(100);
+        _servicio.CrearVisita(usuarioId, atraccionId);
     }
 
     [TestMethod]
