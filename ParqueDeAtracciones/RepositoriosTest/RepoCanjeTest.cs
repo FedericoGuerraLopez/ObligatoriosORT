@@ -1,7 +1,6 @@
 using DataAccess;
 using DataAccess.Repositorios;
 using Dominio;
-using Microsoft.EntityFrameworkCore;
 
 namespace RepositoriosTest;
 

@@ -14,7 +14,7 @@ public class IncidenciaServicio(IRepoIncidencia repoIncidencia) : IIncidenciaSer
 
     public void EliminarIncidencia(Guid incidenciaId)
     {
-        if (!repoIncidencia.ExisteIncidencia(incidenciaId))
+        if(!repoIncidencia.ExisteIncidencia(incidenciaId))
         {
             throw new KeyNotFoundException("No existe una incidencia con ese id");
         }
@@ -24,7 +24,7 @@ public class IncidenciaServicio(IRepoIncidencia repoIncidencia) : IIncidenciaSer
 
     public Incidencia ObtenerIncidencia(Guid incidenciaId)
     {
-        if (!repoIncidencia.ExisteIncidencia(incidenciaId))
+        if(!repoIncidencia.ExisteIncidencia(incidenciaId))
         {
             throw new KeyNotFoundException("No existe una incidencia con ese id");
         }

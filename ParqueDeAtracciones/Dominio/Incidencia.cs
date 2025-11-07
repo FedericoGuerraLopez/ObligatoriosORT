@@ -68,7 +68,7 @@ public class Incidencia
         get => _duracion;
         set
         {
-            if (value <= 0)
+            if(value <= 0)
             {
                 throw new ArgumentException("La duración debe ser mayor a 0 minutos.");
             }

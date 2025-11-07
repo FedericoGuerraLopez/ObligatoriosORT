@@ -13,7 +13,7 @@ public class RepoIncidencia(ContextoSQL context) : IRepoIncidencia
             context.Incidencias.Add(incidencia);
             context.SaveChanges();
         }
-        catch (Exception ex)
+        catch(Exception ex)
         {
             throw new DbUpdateException(ex.Message);
         }
@@ -33,7 +33,7 @@ public class RepoIncidencia(ContextoSQL context) : IRepoIncidencia
         Incidencia? incidencia = context.Set<Incidencia>()
             .FirstOrDefault(i => i.Id == incidenciaId);
 
-        if (incidencia is null)
+        if(incidencia is null)
         {
             throw new KeyNotFoundException($"No se encontró una Incidencia con ese id.");
         }

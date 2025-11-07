@@ -15,7 +15,7 @@ public class IncidenciaControllerTest
     private IncidenciaController _incidenciaController = null!;
     private IncidenciaRequest _incidenciaRequest = null!;
     private Mock<IIncidenciaServicio> _incidenciaServicioMock = null!;
-    private DateTime horario = new DateTime(2025, 11, 10, 8, 0, 0);
+    private readonly DateTime horario = new DateTime(2025, 11, 10, 8, 0, 0);
 
     [TestInitialize]
     public void OnTestInitialize()
