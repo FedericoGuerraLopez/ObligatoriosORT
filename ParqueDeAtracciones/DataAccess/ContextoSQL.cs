@@ -39,8 +39,13 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             entity.Property(e => e.Tipo).HasMaxLength(25).IsRequired();
             entity.Property(e => e.Descripcion).HasMaxLength(100).IsRequired();
             entity.Property(e => e.EdadMinima).IsRequired();
-            entity.Property(e => e.CantidadIncidencias).IsRequired();
+            entity.Property(e => e.CapacidadMaxima).IsRequired();
             entity.Property(e => e.AforoActual).IsRequired();
+
+            entity.HasMany(a => a.Incidencias)
+                .WithOne()
+                .HasForeignKey(i => i.AtraccionId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
 
         // ========================
@@ -147,6 +152,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
         {
             entity.Property(r => r.FechaNacimiento).IsRequired();
             entity.Property(r => r.NivelMembresia).HasMaxLength(20).IsRequired();
+            entity.Property(r => r.Puntuacion).IsRequired().HasDefaultValue(0);
         });
 
         // ========================
@@ -304,6 +310,33 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 
             e.HasIndex(p => p.UsuarioId);
             e.HasIndex(p => new { p.UsuarioId, p.FechaHora });
+
+            e.HasOne<Usuario>()
+                .WithMany()
+                .HasForeignKey(p => p.UsuarioId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // ========================
+        // INCIDENCIA
+        // ========================
+        modelBuilder.Entity<Incidencia>(e =>
+        {
+            e.HasKey(i => i.Id);
+            e.Property(i => i.Nombre).HasMaxLength(50).IsRequired();
+            e.Property(i => i.Descripcion).HasMaxLength(200).IsRequired();
+            e.Property(i => i.Duracion).IsRequired();
+            e.Property(i => i.FechaHoraInicio).IsRequired();
+            e.Property(i => i.AtraccionId).IsRequired();
+
+            e.HasIndex(i => i.AtraccionId);
+            e.HasIndex(i => new { i.AtraccionId, i.FechaHoraInicio });
+
+            // Relación con Atraccion
+            e.HasOne<Atraccion>()
+                .WithMany()
+                .HasForeignKey(i => i.AtraccionId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }
