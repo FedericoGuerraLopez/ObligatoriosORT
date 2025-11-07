@@ -67,28 +67,4 @@ public class ControllerAtraccion(IAtraccionServicio atraccionServicio) : Control
         var capacidadRestante = atraccionServicio.ObtenerCapacidadRestanteActual(idAtraccion);
         return Ok(capacidadRestante);
     }
-
-    [HttpGet("{idAtraccion:guid}/cant-incidencias")]
-    [FiltroAutorizacion(typeof(RolOperadorDeAtracciones))]
-    public IActionResult ObtenerCantIncidencias([FromRoute] Guid idAtraccion)
-    {
-        var cantIncidencias = atraccionServicio.ObtenerCantidadDeIncidencias(idAtraccion);
-        return Ok(cantIncidencias);
-    }
-
-    [HttpPut("{idAtraccion:guid}/agregar-incidencias")]
-    [FiltroAutorizacion(typeof(RolOperadorDeAtracciones))]
-    public IActionResult AgregarIncidenciaPorID([FromRoute] Guid idAtraccion)
-    {
-        atraccionServicio.AgregarIncidenciaPorID(idAtraccion);
-        return NoContent();
-    }
-
-    [HttpPut("{idAtraccion:guid}/eliminar-incidencias")]
-    [FiltroAutorizacion(typeof(RolOperadorDeAtracciones))]
-    public IActionResult EliminarIncidenciaPorID([FromRoute] Guid idAtraccion)
-    {
-        atraccionServicio.EliminarIncidenciaPorID(idAtraccion);
-        return NoContent();
-    }
 }

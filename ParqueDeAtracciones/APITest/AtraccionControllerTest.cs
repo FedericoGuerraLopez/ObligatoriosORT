@@ -106,37 +106,9 @@ public class AtraccionControllerTest
     }
 
     [TestMethod]
-    public void ObtenerIncidenciasDeAtraccionPorID_LLamaCorrectamenteALServicio_EntoncesRetornaCorrectamente()
+    public void ObtenerIncidenciasPorAtraccion_LlamaCorrectamenteAlServicio_EntoncesRetornaListaDeIncidencias()
     {
-        var id = Guid.NewGuid();
-        _atraccionMock.Setup(s => s.ObtenerCantidadDeIncidencias(id)).Returns(0);
-        IActionResult? response = _controllerAtraccion.ObtenerCantIncidencias(id);
-        var ok = response as OkObjectResult;
-        Assert.IsNotNull(ok);
-        Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
-        Assert.AreEqual(0, ok.Value);
+        throw new NotImplementedException();
     }
 
-    [TestMethod]
-    public void AgregarIncidenciaPorID_LlamaCorrectamenteAlServicio_EntoncesRetornaCorrectamente()
-    {
-        var id = Guid.NewGuid();
-        _atraccionMock.Setup(s => s.AgregarIncidenciaPorID(id));
-
-        IActionResult? resp = _controllerAtraccion.AgregarIncidenciaPorID(id);
-
-        Assert.IsInstanceOfType(resp, typeof(NoContentResult));
-    }
-
-    [TestMethod]
-    public void EliminarIncidenciaPorID_LlamaCorrectamenteAlSevicio_EntoncesRetornaCorrectamente()
-    {
-        var id = Guid.NewGuid();
-
-        _atraccionMock.Setup(s => s.EliminarIncidenciaPorID(id));
-
-        IActionResult? resp = _controllerAtraccion.EliminarIncidenciaPorID(id);
-
-        Assert.IsInstanceOfType(resp, typeof(NoContentResult));
-    }
 }
