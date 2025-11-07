@@ -126,7 +126,35 @@ public class VisitaServicioTest
     [TestMethod]
     public void CrearVisita_AtraccionConIncidenciasPasadas_PermiteCrear()
     {
-        throw new NotImplementedException();
+        var usuarioId = Guid.NewGuid();
+        var atraccionId = Guid.NewGuid();
+        var ahora = new DateTime(2025, 10, 01, 12, 0, 0, DateTimeKind.Utc);
+        var esperado = Guid.NewGuid();
+        var usuario = new Usuario();
+        var atraccion = new Atraccion { CapacidadMaxima = 10, AforoActual = 0 };
+        var puntosEsperados = 100;
+        _usuarioServicio.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
+        _servicioAtraccion.Setup(r => r.ExisteAtraccion(atraccionId)).Returns(true);
+        _usuarioServicio.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
+        _servicioAtraccion.Setup(r => r.ObtenerAtraccion(atraccionId)).Returns(atraccion);
+        _servicioAtraccion.Setup(s => s.TieneIncidenciasActivas(atraccionId)).Returns(false);
+        _fechaMock.Setup(f => f.ObtenerAhora()).Returns(ahora);
+        _usuarioServicio.Setup(u => u.TieneTicketValidoParaAtraccion(usuarioId, atraccionId)).Returns(true);
+        _repoMock.Setup(r => r.ExisteVisitaActiva(usuarioId, atraccionId)).Returns(false);
+        _puntuacionServicio.Setup(p => p.OtorgarPuntos(atraccion, usuario)).Returns(puntosEsperados);
+        var estrategia = new Mock<EstrategiaPuntuacion>();
+        estrategia.Setup(e => e.Nombre).Returns("PorAtraccion");
+        _puntuacionServicio.Setup(p => p.ObtenerEstrategiaActiva()).Returns(estrategia.Object);
+        _puntuacionServicio.Setup(p => p.RegistrarEvento(usuarioId, "Visita", It.IsAny<string>(), 
+            puntosEsperados, "PorAtraccion"));
+        _repoMock.Setup(r => r.Crear(It.Is<Visita>(v =>
+            v.UsuarioId == usuarioId &&
+            v.AtraccionId == atraccionId &&
+            v.FechaVisita == ahora &&
+            v.Puntuacion == puntosEsperados))).Returns(esperado);
+        var ret = _servicio.CrearVisita(usuarioId, atraccionId);
+        Assert.AreEqual(esperado, ret);
+        _servicioAtraccion.Verify(s => s.TieneIncidenciasActivas(atraccionId), Times.Once);
     }
 
     [TestMethod]
