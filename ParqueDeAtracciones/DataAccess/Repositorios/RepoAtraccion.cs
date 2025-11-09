@@ -1,4 +1,3 @@
-using System.Data.Entity;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +8,9 @@ public class RepoAtraccion(ContextoSQL context) : IRepoAtraccion
 {
     public List<Atraccion> ObtenerAtracciones()
     {
-        return context.Set<Atraccion>().AsQueryable<Atraccion>().ToList();
+        return context.Set<Atraccion>()
+            .Include(a => a.Incidencias)
+            .ToList();
     }
 
     public void EliminarAtraccion(Guid idAtraccion)
@@ -21,7 +22,9 @@ public class RepoAtraccion(ContextoSQL context) : IRepoAtraccion
 
     public Atraccion ObtenerAtraccion(Guid idAtraccion)
     {
-        Atraccion? atr = context.Set<Atraccion>().Find(idAtraccion);
+        Atraccion? atr = context.Set<Atraccion>()
+            .Include(a => a.Incidencias)
+            .FirstOrDefault(a => a.Id == idAtraccion);
 
         if(atr is null)
         {
@@ -39,7 +42,7 @@ public class RepoAtraccion(ContextoSQL context) : IRepoAtraccion
     public Guid AgregarAtraccion(Atraccion atraccion)
     {
         Guid id = atraccion.Id;
-        var yaExisteId = QueryableExtensions.AsNoTracking(context.Set<Atraccion>()).Any(a => a.Id == id);
+        var yaExisteId = context.Atracciones!.AsNoTracking().Any(a => a.Id == id);
 
         if(yaExisteId)
         {
@@ -61,7 +64,7 @@ public class RepoAtraccion(ContextoSQL context) : IRepoAtraccion
 
     public bool ExisteAtraccion(Guid idAtraccion)
     {
-        return QueryableExtensions.AsNoTracking(context.Set<Atraccion>()).Any(a => a.Id == idAtraccion);
+        return context.Atracciones!.AsNoTracking().Any(a => a.Id == idAtraccion);
     }
 
     public void ModificarAtraccion(Guid id, Atraccion atraccion)
@@ -78,7 +81,6 @@ public class RepoAtraccion(ContextoSQL context) : IRepoAtraccion
         existe.EdadMinima = atraccion.EdadMinima;
         existe.CapacidadMaxima = atraccion.CapacidadMaxima;
         existe.AforoActual = atraccion.AforoActual;
-        existe.CantidadIncidencias = atraccion.CantidadIncidencias;
         context.SaveChanges();
     }
 

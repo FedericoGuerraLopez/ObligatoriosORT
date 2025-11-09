@@ -88,4 +88,22 @@ public class UsuarioRequestTest
         Assert.IsNotNull(usuario.TicketsIds);
         Assert.AreEqual(0, usuario.TicketsIds.Count);
     }
+
+    [TestMethod]
+    public void UsuarioRequest_CuandoUsoSetters_EntoncesAsignaCorrectamente()
+    {
+        var usuarioRequest = new UsuarioRequest("a", "b", "c@d.com", "Pass123!", [], null);
+        usuarioRequest.Nombre = "Juan";
+        usuarioRequest.Apellido = "Perez";
+        usuarioRequest.Email = "juan@mail.com";
+        usuarioRequest.Contrasena = "Juan123!";
+        usuarioRequest.Roles = [new RolRequest("RolAdministrador", null, null)];
+        usuarioRequest.TicketsIds = [Guid.NewGuid()];
+        Assert.AreEqual("Juan", usuarioRequest.Nombre);
+        Assert.AreEqual("Perez", usuarioRequest.Apellido);
+        Assert.AreEqual("juan@mail.com", usuarioRequest.Email);
+        Assert.AreEqual("Juan123!", usuarioRequest.Contrasena);
+        Assert.AreEqual(1, usuarioRequest.Roles.Count);
+        Assert.AreEqual(1, usuarioRequest.TicketsIds!.Count);
+    }
 }

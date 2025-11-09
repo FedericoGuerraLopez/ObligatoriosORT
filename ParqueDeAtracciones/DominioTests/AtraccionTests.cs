@@ -90,23 +90,6 @@ public class AtraccionTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void NuevaAtraccion_CuandoLaCantidadDeIncidenciasEsMenorACero_EntoncesLanzaExcepcion()
-    {
-        var atraccion = new Atraccion();
-        atraccion.CantidadIncidencias = -1;
-    }
-
-    [TestMethod]
-    public void NuevaAtraccion_CuandoLaCantidadDeIncidenciasEsMayorACero_EntoncesSeAsignaCorrectamente()
-    {
-        var atraccion = new Atraccion();
-        var cantidadIncidenciasEsperada = 1899;
-        atraccion.CantidadIncidencias = cantidadIncidenciasEsperada;
-        Assert.AreEqual(atraccion.CantidadIncidencias, cantidadIncidenciasEsperada);
-    }
-
-    [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void NuevaAtraccion_CuandoElTipoEsNulo_EntoncesLanzaExcepcion()
     {
@@ -140,21 +123,19 @@ public class AtraccionTests
         var edadMinimaAtraccion = 8;
         var capacidadMaximaAtraccion = 16;
         var descripcionAtraccion = "La mejor atraccion del pais";
-        var cantidadIncidenciasAtraccion = 0;
         var atraccion = new Atraccion(nombreAtraccion, tipoAtraccion, edadMinimaAtraccion, 11, capacidadMaximaAtraccion,
-            descripcionAtraccion, cantidadIncidenciasAtraccion);
+            descripcionAtraccion);
         Assert.AreEqual(nombreAtraccion, atraccion.Nombre);
         Assert.AreEqual(tipoAtraccion, atraccion.Tipo);
         Assert.AreEqual(edadMinimaAtraccion, atraccion.EdadMinima);
         Assert.AreEqual(capacidadMaximaAtraccion, atraccion.CapacidadMaxima);
         Assert.AreEqual(descripcionAtraccion, atraccion.Descripcion);
-        Assert.AreEqual(cantidadIncidenciasAtraccion, atraccion.CantidadIncidencias);
     }
 
     [TestMethod]
     public void NuevaAtraccion_CuandoSeAsignaId_EntoncesSeAsignaCorrectamente()
     {
-        var atraccion = new Atraccion("Superman", "Montaña rusa", 18, 22, 30, "Velocidad extrema", 0);
+        var atraccion = new Atraccion("Superman", "Montaña rusa", 18, 22, 30, "Velocidad extrema");
         Assert.AreNotEqual(Guid.Empty, atraccion.Id);
     }
 
@@ -184,5 +165,97 @@ public class AtraccionTests
         var aforo = 11;
         atraccion.AforoActual = aforo;
         Assert.AreEqual(aforo, atraccion.AforoActual);
+    }
+
+    [TestMethod]
+    public void Atraccion_CuandoLeAgregoUnaIncidencia_EntoncesSeAsignaCorrectamente()
+    {
+        var atraccion = new Atraccion();
+        var incidencia = new Incidencia();
+        atraccion.AgregarIncidencia(incidencia);
+        Assert.AreEqual(1, atraccion.Incidencias.Count);
+    }
+
+    [TestMethod]
+    public void TieneIncidenciaActiva_CuandoHayIncidenciaActiva_EntoncesRetornaTrue()
+    {
+        var atraccion = new Atraccion();
+        var fechaHoraActual = new DateTime(2025, 11, 5, 10, 30, 0);
+        var incidenciaActiva = new Incidencia("Mantenimiento", "Revisión de seguridad", 60,
+            new DateTime(2025, 11, 5, 10, 0, 0), atraccion.Id);
+        atraccion.AgregarIncidencia(incidenciaActiva);
+        var resultado = atraccion.TieneIncidenciaActiva(fechaHoraActual);
+        Assert.IsTrue(resultado);
+    }
+
+    [TestMethod]
+    public void TieneIncidenciaActiva_CuandoNoHayIncidenciasActivas_EntoncesRetornaFalse()
+    {
+        var atraccion = new Atraccion();
+        var fechaHoraActual = new DateTime(2025, 11, 5, 10, 0, 0);
+        var incidenciaInactiva = new Incidencia("Mantenimiento", "Revisión de seguridad", 60,
+            new DateTime(2025, 11, 4, 10, 0, 0), atraccion.Id);
+        atraccion.AgregarIncidencia(incidenciaInactiva);
+        var resultado = atraccion.TieneIncidenciaActiva(fechaHoraActual);
+        Assert.IsFalse(resultado);
+    }
+
+    [TestMethod]
+    public void TieneIncidenciaActiva_CuandoNoHayIncidencias_EntoncesRetornaFalse()
+    {
+        var atraccion = new Atraccion();
+        var fechaHoraActual = new DateTime(2025, 11, 5, 10, 0, 0);
+        var resultado = atraccion.TieneIncidenciaActiva(fechaHoraActual);
+        Assert.IsFalse(resultado);
+    }
+
+    [TestMethod]
+    public void ObtenerIncidenciasActivas_CuandoHayVariasActivas_EntoncesRetornaTodasLasActivas()
+    {
+        var atraccion = new Atraccion();
+        var fechaHoraActual = new DateTime(2025, 11, 5, 10, 30, 0);
+        var incidenciaActiva1 = new Incidencia("Mantenimiento 1", "Revisión de seguridad", 60,
+            new DateTime(2025, 11, 5, 10, 0, 0), atraccion.Id);
+        var incidenciaActiva2 = new Incidencia("Mantenimiento 2", "Revisión eléctrica", 45,
+            new DateTime(2025, 11, 5, 10, 15, 0), atraccion.Id);
+        var incidenciaInactiva = new Incidencia("Mantenimiento 3", "Pasado", 60,
+            new DateTime(2025, 11, 4, 10, 0, 0), atraccion.Id);
+        atraccion.AgregarIncidencia(incidenciaActiva1);
+        atraccion.AgregarIncidencia(incidenciaActiva2);
+        atraccion.AgregarIncidencia(incidenciaInactiva);
+        List<Incidencia> resultado = atraccion.ObtenerIncidenciasActivas(fechaHoraActual);
+        Assert.AreEqual(2, resultado.Count);
+        Assert.IsTrue(resultado.Contains(incidenciaActiva1));
+        Assert.IsTrue(resultado.Contains(incidenciaActiva2));
+        Assert.IsFalse(resultado.Contains(incidenciaInactiva));
+    }
+
+    [TestMethod]
+    public void ObtenerIncidenciasActivas_CuandoNoHayActivas_EntoncesRetornaListaVacia()
+    {
+        var atraccion = new Atraccion();
+        var fechaHoraActual = new DateTime(2025, 11, 5, 10, 0, 0);
+        var incidenciaInactiva = new Incidencia("Mantenimiento", "Pasado", 60,
+            new DateTime(2025, 11, 4, 10, 0, 0), atraccion.Id);
+        atraccion.AgregarIncidencia(incidenciaInactiva);
+        List<Incidencia> resultado = atraccion.ObtenerIncidenciasActivas(fechaHoraActual);
+        Assert.AreEqual(0, resultado.Count);
+    }
+
+    [TestMethod]
+    public void Constructor_CuandoSeInvoca_EntoncesInicializaIncidenciasComoListaVacia()
+    {
+        var atraccion = new Atraccion();
+        Assert.IsNotNull(atraccion.Incidencias);
+        Assert.AreEqual(0, atraccion.Incidencias.Count);
+    }
+
+    [TestMethod]
+    public void ConstructorConParametros_CuandoSeInvoca_EntoncesInicializaIncidenciasComoListaVacia()
+    {
+        var atraccion = new Atraccion("Test", "Montaña rusa", 12, 0, 20,
+            "Descripción");
+        Assert.IsNotNull(atraccion.Incidencias);
+        Assert.AreEqual(0, atraccion.Incidencias.Count);
     }
 }

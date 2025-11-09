@@ -1,19 +1,8 @@
 namespace Modelos.Request;
 
-public class RolRequest
+public class RolRequest(string nombre, DateTime? fecha, string? membresia)
 {
-    public RolRequest()
-    {
-    }
-
-    public RolRequest(string nombre, DateTime? fecha, string? membresia)
-    {
-        Nombre = nombre;
-        Fecha = fecha;
-        NivelMembresia = membresia;
-    }
-
-    public string Nombre { get; set; } = string.Empty;
-    public DateTime? Fecha { get; set; }
-    public string? NivelMembresia { get; set; }
+    public string Nombre { get; set; } = nombre;
+    public DateTime? Fecha { get; set; } = fecha;
+    public string? NivelMembresia { get; set; } = membresia;
 }

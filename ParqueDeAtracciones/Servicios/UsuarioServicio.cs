@@ -38,8 +38,25 @@ public class UsuarioServicio(
         usuarioAModificar.Nombre = usuario.Nombre;
         usuarioAModificar.Apellido = usuario.Apellido;
         usuarioAModificar.Contrasena = usuario.Contrasena;
-        usuarioAModificar.Roles = usuario.Roles;
+        ActualizarRolesInteligente(usuarioAModificar, usuario.Roles);
         usuarioRepositorio.ModificarUsuario(id, usuarioAModificar);
+    }
+
+    private void ActualizarRolesInteligente(Usuario usuarioExistente, List<Rol> rolesRecibidos)
+    {
+        var visitanteRecibido = rolesRecibidos.OfType<RolVisitante>().FirstOrDefault();
+        if(visitanteRecibido == null)
+        {
+            return;
+        }
+
+        var visitanteExistente = usuarioExistente.Roles.OfType<RolVisitante>().FirstOrDefault();
+        if(visitanteExistente == null)
+        {
+            return;
+        }
+
+        visitanteExistente.FechaNacimiento = visitanteRecibido.FechaNacimiento;
     }
 
     public Usuario ObtenerUsuarioPorID(Guid id)

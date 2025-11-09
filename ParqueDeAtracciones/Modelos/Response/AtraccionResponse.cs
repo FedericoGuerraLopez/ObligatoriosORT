@@ -10,5 +10,4 @@ public class AtraccionResponse(Atraccion atraccion)
     public int CapacidadMaxima { get; set; } = atraccion.CapacidadMaxima;
     public int EdadMinima { get; set; } = atraccion.EdadMinima;
     public int AforoActual { get; set; } = atraccion.AforoActual;
-    public int CantIncidencias { get; set; } = atraccion.CantidadIncidencias;
 }
