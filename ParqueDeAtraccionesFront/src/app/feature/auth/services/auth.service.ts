@@ -1,28 +1,76 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Observable, catchError, tap, throwError } from 'rxjs';
+import { LoginResponse, UsuarioLoginRequest } from '../../../shared/usuario/models/usuario.models';
+import { environment } from '../../../shared/usuario/servicios/enviroment';
 
 @Injectable({
   providedIn: 'root'
 })
-
 export class AuthService {
-  private isLogged = false;
+  private readonly API_URL = `${environment.apiUrl}/sesiones`;
+  
+  isLoading = signal(false);
+  error = signal<string | null>(null);
 
-  public login(email: string, password: string): boolean {
-    if (email === 'gonzalosoba2004@gmail.com' && password === 'gonzaGOD') {
-      this.isLogged = true;
-      localStorage.setItem('token', 'token-back');
-      return true;
+  constructor(private http: HttpClient) {}
+
+  login(data : UsuarioLoginRequest): Observable<LoginResponse>{
+    this.isLoading.set(true);
+    this.error.set(null);
+
+    return this.http.post<LoginResponse>(`${this.API_URL}`, data).pipe(
+      tap(() => {
+        this.isLoading.set(false);
+      }),
+      catchError((error: HttpErrorResponse) => {
+        this.isLoading.set(false);
+        
+        let errorMessage = 'Ocurrió un error iniciar sesión';
+        
+        const backendError = this.extractErrorMessage(error);
+        
+        if (error.status === 400) {
+          errorMessage = backendError || 'Datos inválidos. Verifica la información ingresada.';
+        } else if (error.status === 409) {
+          errorMessage = backendError || '';
+        } else if (error.status === 500) {
+          errorMessage = backendError || 'Error en el servidor. Inténtalo más tarde.';
+        } else if (error.status === 0) {
+          errorMessage = 'No se pudo conectar con el servidor. Verifica tu conexión.';
+        } else if (backendError) {
+          errorMessage = backendError;
+        }
+        
+        this.error.set(errorMessage);
+        return throwError(() => new Error(errorMessage));
+      })
+    );
+  }
+
+  logout(){
+    undefined;
+  }
+
+  private extractErrorMessage(error: HttpErrorResponse): string | null {
+    if (typeof error.error === 'string') {
+      return error.error;
     }
-    alert("Invalid credential");
-    return false;
-  }
-
-  public logout(): void {
-    this.isLogged = false;
-    localStorage.removeItem('token');
-  }
-
-  public isUserLogged(): boolean {
-    return this.isLogged;
+    
+    if (error.error && typeof error.error === 'object') {
+      if ('message' in error.error && typeof error.error.message === 'string') {
+        return error.error.message;
+      }
+      
+      if ('error' in error.error && typeof error.error.error === 'string') {
+        return error.error.error;
+      }
+      
+      if ('title' in error.error && typeof error.error.title === 'string') {
+        return error.error.title;
+      }
+    }
+    
+    return null;
   }
 }
