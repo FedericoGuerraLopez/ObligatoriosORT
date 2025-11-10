@@ -7,21 +7,15 @@ namespace Servicios;
 
 public class UsuarioServicio(
     IRepoUsuario usuarioRepositorio,
-    IFechaHoraServicio fechaHora,
-    ITicketServicio ticketServicio) : IUsuarioServicio
+    IFechaHoraServicio fechaHora) : IUsuarioServicio
 {
-    public Guid CrearUsuario(Usuario usuario, List<Guid>? ticketsIds)
+    public Guid CrearUsuario(Usuario usuario)
     {
         ArgumentNullException.ThrowIfNull(usuario);
 
         if(usuario.Correo != null && usuarioRepositorio.EmailEnUso(usuario.Correo))
         {
             throw new InvalidOperationException("El email ya existe");
-        }
-
-        if(ticketsIds != null && ticketsIds.Count > 0)
-        {
-            ValidarYAgregarTickets(usuario, ticketsIds);
         }
 
         return usuarioRepositorio.CrearUsuario(usuario);
@@ -162,25 +156,6 @@ public class UsuarioServicio(
         }
 
         var usuario = req.ToEntity();
-        return CrearUsuario(usuario, null);
-    }
-
-    private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)
-    {
-        foreach(Guid ticketId in ticketsIds)
-        {
-            Ticket ticketReal;
-            try
-            {
-                ticketReal = ticketServicio.ObtenerTicketPorQr(ticketId);
-            }
-            catch(InvalidOperationException)
-            {
-                throw new InvalidOperationException(
-                    $"El ticket con ID {ticketId} no existe en el sistema.");
-            }
-
-            usuario.AgregarTicket(ticketReal);
-        }
+        return CrearUsuario(usuario);
     }
 }

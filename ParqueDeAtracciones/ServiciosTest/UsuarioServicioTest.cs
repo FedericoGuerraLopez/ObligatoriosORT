@@ -24,8 +24,7 @@ public class UsuarioServicioTest
         _ticketServicioMock = new Mock<ITicketServicio>(MockBehavior.Strict);
         _usuarioServicio = new UsuarioServicio(
             _usuarioRepositorioMock.Object,
-            _fechaHoraMock.Object,
-            _ticketServicioMock.Object);
+            _fechaHoraMock.Object);
         _usuario = new Usuario();
     }
 
@@ -36,7 +35,7 @@ public class UsuarioServicioTest
         _usuario.Correo = "correo@gmail.com";
         _usuarioRepositorioMock.Setup(r => r.EmailEnUso(_usuario.Correo)).Returns(false);
         _usuarioRepositorioMock.Setup(r => r.CrearUsuario(_usuario)).Returns(idUsuarioEsperado);
-        Guid idRecibido = _usuarioServicio.CrearUsuario(_usuario, null);
+        Guid idRecibido = _usuarioServicio.CrearUsuario(_usuario);
 
         Assert.AreEqual(idUsuarioEsperado, idRecibido);
         _usuarioRepositorioMock.Verify(r => r.CrearUsuario(_usuario), Times.Once);
@@ -48,7 +47,7 @@ public class UsuarioServicioTest
     {
         _usuario.Correo = "correo@gmail.com";
         _usuarioRepositorioMock.Setup(r => r.EmailEnUso(_usuario.Correo)).Returns(true);
-        Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.CrearUsuario(_usuario, null));
+        Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.CrearUsuario(_usuario));
         _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
         _usuarioRepositorioMock.Verify(r => r.EmailEnUso(_usuario.Correo), Times.Once);
     }
@@ -56,43 +55,7 @@ public class UsuarioServicioTest
     [TestMethod]
     public void AgregarUsuario_CuandoElUsuarioEsNull_EntoncesLanzaExcepcion()
     {
-        Assert.ThrowsException<ArgumentNullException>(() => _usuarioServicio.CrearUsuario(null!, null));
-        _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
-    }
-
-    [TestMethod]
-    public void CrearUsuario_ConTicketsValidos_SeAgreganCorrectamente()
-    {
-        var idUsuarioEsperado = Guid.NewGuid();
-        var ticketId1 = Guid.NewGuid();
-        var ticketId2 = Guid.NewGuid();
-        var ticketsIds = new List<Guid> { ticketId1, ticketId2 };
-        var ticket1 = new Ticket("General", DateTime.Now, null);
-        var ticket2 = new Ticket("General", DateTime.Now, null);
-        _usuario.Correo = "correo@gmail.com";
-        _usuarioRepositorioMock.Setup(r => r.EmailEnUso(_usuario.Correo)).Returns(false);
-        _ticketServicioMock.Setup(s => s.ObtenerTicketPorQr(ticketId1)).Returns(ticket1);
-        _ticketServicioMock.Setup(s => s.ObtenerTicketPorQr(ticketId2)).Returns(ticket2);
-        _usuarioRepositorioMock.Setup(r => r.CrearUsuario(_usuario)).Returns(idUsuarioEsperado);
-        Guid id = _usuarioServicio.CrearUsuario(_usuario, ticketsIds);
-        Assert.AreEqual(idUsuarioEsperado, id);
-        Assert.AreEqual(2, _usuario.Tickets.Count);
-        _ticketServicioMock.Verify(s => s.ObtenerTicketPorQr(ticketId1), Times.Once);
-        _ticketServicioMock.Verify(s => s.ObtenerTicketPorQr(ticketId2), Times.Once);
-    }
-
-    [TestMethod]
-    public void CrearUsuario_ConTicketInexistente_LanzaExcepcion()
-    {
-        var ticketIdInexistente = Guid.NewGuid();
-        var ticketsIds = new List<Guid> { ticketIdInexistente };
-        _usuario.Correo = "correo@gmail.com";
-        _usuarioRepositorioMock.Setup(r => r.EmailEnUso(_usuario.Correo)).Returns(false);
-        _ticketServicioMock.Setup(s => s.ObtenerTicketPorQr(ticketIdInexistente))
-            .Throws(new InvalidOperationException("El ticket no existe"));
-        InvalidOperationException excepcion = Assert.ThrowsException<InvalidOperationException>(() =>
-            _usuarioServicio.CrearUsuario(_usuario, ticketsIds));
-        Assert.IsTrue(excepcion.Message.Contains("no existe en el sistema"));
+        Assert.ThrowsException<ArgumentNullException>(() => _usuarioServicio.CrearUsuario(null!));
         _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
     }
 
@@ -103,7 +66,7 @@ public class UsuarioServicioTest
         _usuario.Correo = "correo@gmail.com";
         _usuarioRepositorioMock.Setup(r => r.EmailEnUso(_usuario.Correo)).Returns(false);
         _usuarioRepositorioMock.Setup(r => r.CrearUsuario(_usuario)).Returns(idUsuarioEsperado);
-        Guid id = _usuarioServicio.CrearUsuario(_usuario, null);
+        Guid id = _usuarioServicio.CrearUsuario(_usuario);
         Assert.AreEqual(idUsuarioEsperado, id);
         Assert.AreEqual(0, _usuario.Tickets.Count);
     }
