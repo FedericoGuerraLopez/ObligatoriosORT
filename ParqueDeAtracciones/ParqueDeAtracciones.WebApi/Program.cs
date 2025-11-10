@@ -12,23 +12,11 @@ builder.Services.AddDbContext<ContextoSQL>(opts =>
 
 builder.Services.AddControllers(options => options.Filters.Add<FiltroExcepcion>());
 
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-
 builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddServices(builder.Configuration);
-WebApplication app = builder.Build();
-
-// Configure the HTTP request pipeline.
-
-if(app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-
-    app.UseSwaggerUI();
-}
 
 // CORS configuration
 builder.Services.AddCors(options =>
@@ -40,6 +28,17 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod();
     });
 });
+
+WebApplication app = builder.Build();
+
+// Configure the HTTP request pipeline.
+
+if(app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+
+    app.UseSwaggerUI();
+}
 
 app.UseCors("AllowAngular");
 

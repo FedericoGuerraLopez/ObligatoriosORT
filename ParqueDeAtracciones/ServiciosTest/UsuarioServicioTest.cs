@@ -24,8 +24,7 @@ public class UsuarioServicioTest
         _ticketServicioMock = new Mock<ITicketServicio>(MockBehavior.Strict);
         _usuarioServicio = new UsuarioServicio(
             _usuarioRepositorioMock.Object,
-            _fechaHoraMock.Object,
-            _ticketServicioMock.Object);
+            _fechaHoraMock.Object);
         _usuario = new Usuario();
     }
 
