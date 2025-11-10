@@ -1,9 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, OnInit, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AtraccionCardComponent } from '../atracciones-card/atracciones-card.component';
-import { Atraccion } from '../../models/atraccion.models'
-
-
+import { Atraccion } from '../../models/atraccion.models';
+import { AtraccionService } from '../../services/atraccion.service';
 
 @Component({
   selector: 'app-atracciones-list',
@@ -12,43 +11,33 @@ import { Atraccion } from '../../models/atraccion.models'
   templateUrl: './atracciones-list.component.html',
   styleUrls: ['./atracciones-list.component.css']
 })
-export class AtraccionesListComponent {
-  @Input() atracciones: Atraccion[] | null = null;
+export class AtraccionesListComponent implements OnInit {
+  
+  constructor(public atraccionService: AtraccionService) {
+    // Effect para reaccionar a cambios en las atracciones
+    effect(() => {
+      const atracciones = this.atraccionService.atracciones();
+      console.log('Atracciones cargadas:', atracciones);
+    });
+  }
 
-  /** Datos mock para demo*/
-  demo: Atraccion[] = [
-    {
-      nombre: 'La Tormenta del Dragón',
-      descripcion: 'Una montaña rusa con giros imposibles y caídas vertiginosas.',
-      tipo: 'Montaña rusa',
-      edadMinima: 12,
-      capacidadMaxima: 24
-    },
-    {
-      nombre: 'Vuelo Andino 4D',
-      descripcion: 'Simulador inmersivo con efectos de viento y lluvia.',
-      tipo: 'Simulador',
-      edadMinima: 8,
-      capacidadMaxima: 16
-    },
-    {
-      nombre: 'Show Nocturno Aurora',
-      descripcion: 'Espectáculo de luces, agua y música en vivo.',
-      tipo: 'Espectáculo',
-      edadMinima: 0,
-      capacidadMaxima: 200
-    },
-    {
-      nombre: 'Zona RoboLab',
-      descripcion: 'Área interactiva con minijuegos de lógica y robots.',
-      tipo: 'Zona interactiva',
-      edadMinima: 6,
-      capacidadMaxima: 30
-    }
-  ];
+  ngOnInit(): void {
+    // Cargar atracciones al inicializar el componente
+    this.atraccionService.cargarAtracciones();
+  }
 
-  /** Getter: usa input si existe, si no usa mock */
+  /** Getter para obtener las atracciones desde el servicio */
   get items(): Atraccion[] {
-    return this.atracciones ?? this.demo;
+    return this.atraccionService.atracciones();
+  }
+
+  /** Getter para verificar si está cargando */
+  get isLoading(): boolean {
+    return this.atraccionService.isLoading();
+  }
+
+  /** Getter para obtener mensaje de error */
+  get error(): string | null {
+    return this.atraccionService.error();
   }
 }

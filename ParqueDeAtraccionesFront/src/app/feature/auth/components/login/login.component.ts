@@ -49,6 +49,8 @@ export class LoginComponent {
       this.loginService.login(usuarioData).subscribe({
         next: (response) => {
           this.loading.set(false);
+          localStorage.setItem('sessionString', response.sessionString);
+          localStorage.setItem('usuarioId', response.usuarioId);
           this.successMessage.set('¡Login exitoso! Redirigiendo a Home...');
           this.form.reset();
 

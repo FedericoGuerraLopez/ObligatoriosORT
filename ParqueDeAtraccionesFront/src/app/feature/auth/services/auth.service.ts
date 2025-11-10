@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, catchError, tap, throwError } from 'rxjs';
 import { LoginResponse, UsuarioLoginRequest } from '../../../shared/usuario/models/usuario.models';
-import { environment } from '../../../shared/usuario/servicios/enviroment';
+import { environment } from '../../../shared/enviroment';
 
 @Injectable({
   providedIn: 'root'
@@ -48,8 +48,18 @@ export class AuthService {
     );
   }
 
-  logout(){
-    undefined;
+  isUserLogged(): boolean {
+    const token = localStorage.getItem('sessionString');
+    return token !== null && token !== undefined && token.length > 0;
+  }
+
+  getToken(): string | null {
+    return localStorage.getItem('sessionString');
+  }
+
+  logout(): void {
+    localStorage.removeItem('sessionString');
+    localStorage.removeItem('usuarioId');
   }
 
   private extractErrorMessage(error: HttpErrorResponse): string | null {

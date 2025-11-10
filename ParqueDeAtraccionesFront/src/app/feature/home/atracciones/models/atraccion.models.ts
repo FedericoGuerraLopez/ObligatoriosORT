@@ -1,7 +1,9 @@
-export interface Atraccion{
+export interface Atraccion {
     nombre: string;
     descripcion: string;
-    tipo: 'Montaña rusa' | 'Simulador' | 'Espectáculo' | 'Zona interactiva';
+    tipo: string;
     edadMinima: number;
     capacidadMaxima: number;
-};
+    aforoActual?: number;
+    cantIncidencias?: number;
+}
