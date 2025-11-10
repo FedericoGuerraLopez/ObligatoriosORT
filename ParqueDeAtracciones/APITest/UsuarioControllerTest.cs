@@ -42,10 +42,10 @@ public class UsuarioControllerTest
     {
         var idUsuarioRetorno = Guid.NewGuid();
         _usuarioServicioMock.Setup(metodoInterfaz =>
-                metodoInterfaz.CrearUsuario(It.IsAny<Usuario>(), It.IsAny<List<Guid>?>()))
+                metodoInterfaz.CrearUsuario(It.IsAny<Usuario>()))
             .Returns(idUsuarioRetorno);
         IActionResult respuestaController = _controllerUsuario.CrearUsuario(_usuarioRequest);
-        _usuarioServicioMock.Verify(u => u.CrearUsuario(It.IsAny<Usuario>(), It.IsAny<List<Guid>?>()), Times.Once);
+        _usuarioServicioMock.Verify(u => u.CrearUsuario(It.IsAny<Usuario>()), Times.Once);
         Assert.IsInstanceOfType(respuestaController, typeof(CreatedResult));
         Assert.AreEqual(idUsuarioRetorno, ((CreatedResult)respuestaController).Value);
     }

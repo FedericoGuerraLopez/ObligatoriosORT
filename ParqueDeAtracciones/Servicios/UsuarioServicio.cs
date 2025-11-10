@@ -9,7 +9,7 @@ public class UsuarioServicio(
     IRepoUsuario usuarioRepositorio,
     IFechaHoraServicio fechaHora) : IUsuarioServicio
 {
-    public Guid CrearUsuario(Usuario usuario, List<Guid>? ticketsIds)
+    public Guid CrearUsuario(Usuario usuario)
     {
         ArgumentNullException.ThrowIfNull(usuario);
 
@@ -156,6 +156,6 @@ public class UsuarioServicio(
         }
 
         var usuario = req.ToEntity();
-        return CrearUsuario(usuario, null);
+        return CrearUsuario(usuario);
     }
 }
