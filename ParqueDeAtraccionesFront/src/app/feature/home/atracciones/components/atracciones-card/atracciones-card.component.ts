@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { Atraccion } from '../../models/atraccion.models';
+import { Atraccion } from '../../../../../shared/atraccion/models/atraccion.models';
 
 @Component({
   selector: 'app-atraccion-card',

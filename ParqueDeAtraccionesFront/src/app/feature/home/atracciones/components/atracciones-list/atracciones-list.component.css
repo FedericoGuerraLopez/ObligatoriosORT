@@ -19,6 +19,35 @@
   font-size: .95rem;
 }
 
+.btn-add {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: white;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: 0 2px 8px rgba(0, 119, 182, 0.2);
+}
+
+.btn-add:hover {
+  background: #005a8c;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 119, 182, 0.3);
+}
+
+.btn-add:active {
+  transform: scale(0.95);
+}
+
 .atracciones-grid{
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -33,6 +62,16 @@
   border-radius: 16px;
   background: linear-gradient(180deg, rgba(144,224,239,.08), transparent);
 }
+
+.btn-add i {
+  color: #0077B6;
+  transition: color .2s ease;
+}
+
+.btn-add:hover i {
+  color: #fff;
+}
+
 
 @media (min-width: 1200px){
   .atracciones-grid{

@@ -1,7 +1,14 @@
 <div class="atracciones-wrapper">
   <div class="header d-flex align-items-center justify-content-between">
-    <h2 class="m-0">Atracciones</h2>
-    <span class="count text-muted" *ngIf="!isLoading">{{ items.length }} en total</span>
+    <div class="d-flex align-items-center gap-2">
+      <h2 class="m-0">Atracciones</h2>
+      <button class="btn-add" title="Agregar atracción" routerLink="/agregar-atraccion">
+        <i class="bi bi-plus-lg"></i>
+      </button>
+    </div>
+    <span class="count text-muted" *ngIf="!isLoading"
+      >{{ items.length }} en total</span
+    >
   </div>
 
   <!-- Estado de carga -->
