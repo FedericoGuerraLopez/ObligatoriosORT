@@ -25,4 +25,11 @@ public class RecompensaController(IRecompensaServicio recompensaServicio) : Cont
         Guid canjeId = _recompensaServicio.CanjearRecompensa(req.UsuarioId, idRecompensa);
         return Created(string.Empty, canjeId);
     }
+
+    [HttpGet]
+    public IActionResult ObtenerRecompensas()
+    {
+        var lista = _recompensaServicio.ObtenerRecompensas();
+        return Ok(lista);
+    }
 }
