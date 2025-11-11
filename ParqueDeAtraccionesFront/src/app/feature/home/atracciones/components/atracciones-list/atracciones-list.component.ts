@@ -1,54 +1,57 @@
-import { Component, Input } from '@angular/core';
+import { Component, OnInit, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { AtraccionCardComponent } from '../atracciones-card/atracciones-card.component';
-import { Atraccion } from '../../models/atraccion.models'
-
-
+import { Atraccion } from '../../../../../shared/atraccion/models/atraccion.models';
+import { AtraccionService } from '../../services/atraccion.service';
 
 @Component({
   selector: 'app-atracciones-list',
   standalone: true,
-  imports: [CommonModule, AtraccionCardComponent],
+  imports: [CommonModule, AtraccionCardComponent, RouterLink],
   templateUrl: './atracciones-list.component.html',
   styleUrls: ['./atracciones-list.component.css']
 })
-export class AtraccionesListComponent {
-  @Input() atracciones: Atraccion[] | null = null;
+export class AtraccionesListComponent implements OnInit {
+  
+  constructor(public atraccionService: AtraccionService) {
+    effect(() => {
+      const atracciones = this.atraccionService.atracciones();
+    });
+  }
 
-  /** Datos mock para demo*/
-  demo: Atraccion[] = [
-    {
-      nombre: 'La Tormenta del Dragón',
-      descripcion: 'Una montaña rusa con giros imposibles y caídas vertiginosas.',
-      tipo: 'Montaña rusa',
-      edadMinima: 12,
-      capacidadMaxima: 24
-    },
-    {
-      nombre: 'Vuelo Andino 4D',
-      descripcion: 'Simulador inmersivo con efectos de viento y lluvia.',
-      tipo: 'Simulador',
-      edadMinima: 8,
-      capacidadMaxima: 16
-    },
-    {
-      nombre: 'Show Nocturno Aurora',
-      descripcion: 'Espectáculo de luces, agua y música en vivo.',
-      tipo: 'Espectáculo',
-      edadMinima: 0,
-      capacidadMaxima: 200
-    },
-    {
-      nombre: 'Zona RoboLab',
-      descripcion: 'Área interactiva con minijuegos de lógica y robots.',
-      tipo: 'Zona interactiva',
-      edadMinima: 6,
-      capacidadMaxima: 30
+  ngOnInit(): void {
+    this.atraccionService.cargarAtracciones();
+  }
+
+  eliminarAtraccion(atraccion: Atraccion): void {
+    if (!atraccion.id) {
+      alert('ERROR: No se pudo obtener el ID de la atracción');
+      return;
     }
-  ];
+    
+    if (confirm(`¿Estás seguro de que deseas eliminar "${atraccion.nombre}"?`)) {
+      this.atraccionService.eliminarAtraccion(atraccion.id).subscribe({
+        next: () => {
+          alert('Atracción eliminada exitosamente');
+          this.atraccionService.cargarAtracciones();
+        },
+        error: (error) => {
+          alert(`Error al eliminar: ${error.message || 'Error desconocido'}`);
+        }
+      });
+    }
+  }
 
-  /** Getter: usa input si existe, si no usa mock */
   get items(): Atraccion[] {
-    return this.atracciones ?? this.demo;
+    return this.atraccionService.atracciones();
+  }
+
+  get isLoading(): boolean {
+    return this.atraccionService.isLoading();
+  }
+
+  get error(): string | null {
+    return this.atraccionService.error();
   }
 }
