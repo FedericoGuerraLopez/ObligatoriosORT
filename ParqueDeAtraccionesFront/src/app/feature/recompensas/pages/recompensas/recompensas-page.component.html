@@ -1,0 +1,48 @@
+<h2 class="mb-3">Recompensas</h2>
+
+<!-- error / carga -->
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+<div *ngIf="cargando" class="text-center my-3">
+  <div class="spinner-border text-primary"></div>
+</div>
+
+<!-- ingreso usuario -->
+<section class="mb-4">
+  <h5>Usuario</h5>
+  <form [formGroup]="formCanje" class="d-flex gap-2">
+    <input class="form-control" placeholder="UsuarioId (GUID)" formControlName="usuarioId" />
+  </form>
+</section>
+
+<!-- listado -->
+<section class="row g-3">
+  <div class="col-md-4" *ngFor="let r of recompensas">
+    <app-recompensa-card [recompensa]="r" (canjear)="canjear(r)"></app-recompensa-card>
+  </div>
+</section>
+
+<!-- crear -->
+<hr />
+<section class="mt-4">
+  <h5>Nueva recompensa</h5>
+  <form [formGroup]="formCrear" class="row g-3">
+    <div class="col-sm-6">
+      <input class="form-control" placeholder="Nombre" formControlName="nombre" />
+    </div>
+    <div class="col-sm-6">
+      <input class="form-control" placeholder="Nivel Membresía" formControlName="nivelMembresiaRequerido" />
+    </div>
+    <div class="col-12">
+      <textarea class="form-control" placeholder="Descripción" formControlName="descripcion"></textarea>
+    </div>
+    <div class="col-sm-6">
+      <input type="number" class="form-control" placeholder="Costo puntos" formControlName="costoPuntos" />
+    </div>
+    <div class="col-sm-6">
+      <input type="number" class="form-control" placeholder="Cantidad disponible" formControlName="cantidadDisponible" />
+    </div>
+    <div class="col-12">
+      <button type="button" class="btn btn-success w-100" (click)="crear()">Crear recompensa</button>
+    </div>
+  </form>
+</section>
