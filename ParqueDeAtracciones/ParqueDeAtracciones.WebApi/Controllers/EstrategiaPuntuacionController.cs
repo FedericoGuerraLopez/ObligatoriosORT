@@ -10,7 +10,8 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 public class EstrategiaPuntuacionController(
     IPuntuacionServicio puntuacionServicio,
     IAtraccionServicio atraccionServicio,
-    IUsuarioServicio usuarioServicio) : Controller
+    IUsuarioServicio usuarioServicio, IEstrategiaLogic loader
+    ) : Controller
 {
     [HttpGet("activa")]
     [FiltroAutenticacion]
@@ -55,5 +56,15 @@ public class EstrategiaPuntuacionController(
         var resp = new EstrategiaPuntuacionResponse { Puntos = puntos };
 
         return Ok(resp);
+    }
+
+    [HttpGet("plugins")]
+
+    public IActionResult ListarPlugins()
+    {
+        var estrategias = loader.GetAllEstrategias()
+            .Select(e => new { e.Nombre, TypeFullName = e.GetType().FullName })
+            .ToList();
+        return Ok(estrategias);
     }
 }

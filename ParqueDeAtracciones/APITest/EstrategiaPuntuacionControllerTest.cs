@@ -13,6 +13,7 @@ public class EstrategiaPuntuacionControllerTest
 {
     private Atraccion _atraccion = null!;
     private Mock<IAtraccionServicio> _atraccionMock = null!;
+    private Mock<IEstrategiaLogic> _estrategiaMock = null!;
     private EstrategiaPuntuacionController _controller = null!;
     private EstrategiaPuntuacion _estrategia = null!;
     private Mock<IPuntuacionServicio> _puntuacionMock = null!;
@@ -26,8 +27,9 @@ public class EstrategiaPuntuacionControllerTest
         _puntuacionMock = new Mock<IPuntuacionServicio>(MockBehavior.Strict);
         _atraccionMock = new Mock<IAtraccionServicio>(MockBehavior.Strict);
         _usuarioMock = new Mock<IUsuarioServicio>(MockBehavior.Strict);
+        _estrategiaMock = new Mock<IEstrategiaLogic>(MockBehavior.Strict);
         _controller =
-            new EstrategiaPuntuacionController(_puntuacionMock.Object, _atraccionMock.Object, _usuarioMock.Object);
+            new EstrategiaPuntuacionController(_puntuacionMock.Object, _atraccionMock.Object, _usuarioMock.Object, _estrategiaMock.Object);
         _estrategia = new PuntuacionPorAtraccion();
         _request = new EstrategiaPuntuacionRequest { AtraccionId = Guid.NewGuid(), UsuarioId = Guid.NewGuid() };
 

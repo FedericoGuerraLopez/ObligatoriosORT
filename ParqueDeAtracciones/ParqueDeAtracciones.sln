@@ -23,6 +23,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RepositoriosTest", "Reposit
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ServiceFactory", "ServiceFactory\ServiceFactory.csproj", "{D4FDF991-1592-42E7-98AB-FE64D4CB870D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EstrategiaPorAtraccion", "EstrategiaPorAtraccion\EstrategiaPorAtraccion.csproj", "{68F92BBE-5BCA-489A-9638-5141E9CA1831}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -76,5 +78,9 @@ Global
 		{D4FDF991-1592-42E7-98AB-FE64D4CB870D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D4FDF991-1592-42E7-98AB-FE64D4CB870D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D4FDF991-1592-42E7-98AB-FE64D4CB870D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{68F92BBE-5BCA-489A-9638-5141E9CA1831}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{68F92BBE-5BCA-489A-9638-5141E9CA1831}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{68F92BBE-5BCA-489A-9638-5141E9CA1831}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{68F92BBE-5BCA-489A-9638-5141E9CA1831}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
