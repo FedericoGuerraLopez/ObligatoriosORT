@@ -182,4 +182,34 @@ public class RepoRecompensaTest
         var after = _repo.ObtenerRecompensa(id);
         Assert.AreEqual(999, after!.CantidadDisponible);
     }
+
+    [TestMethod]
+    public void ObtenerRecompensas_CuandoNoHay_RetornaListaVacia()
+    {
+        // Arrange: base en memoria recién creada, sin inserts
+
+        // Act
+        var lista = _repo!.ObtenerRecompensas();
+
+        // Assert
+        Assert.IsNotNull(lista);
+        Assert.AreEqual(0, lista.Count);
+    }
+
+    [TestMethod]
+    public void ObtenerRecompensas_CuandoExisten_RetornaTodasOrdenadasPorNombre()
+    {
+        _repo!.AgregarRecompensa(_r1);
+        _repo!.AgregarRecompensa(_r2);
+        var lista = _repo.ObtenerRecompensas();
+        Assert.IsNotNull(lista);
+        Assert.AreEqual(2, lista.Count);
+        Assert.AreEqual("Combo Snacks", lista[0].Nombre);
+        Assert.AreEqual("FastPass", lista[1].Nombre);
+        var fastPass = lista.First(r => r.Nombre == "FastPass");
+        Assert.AreEqual(_r1.Descripcion, fastPass.Descripcion);
+        Assert.AreEqual(_r1.CostoPuntos, fastPass.CostoPuntos);
+        Assert.AreEqual(_r1.CantidadDisponible, fastPass.CantidadDisponible);
+        Assert.AreEqual(_r1.NivelMembresiaRequerido, fastPass.NivelMembresiaRequerido);
+    }
 }

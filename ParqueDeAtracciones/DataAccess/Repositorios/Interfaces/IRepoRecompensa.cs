@@ -10,4 +10,6 @@ public interface IRepoRecompensa
     Recompensa? ObtenerRecompensa(Guid id);
     void ModificarRecompensa(Guid recompensaId, Recompensa recompensa);
     void GuardarCambios();
+
+    List<Recompensa> ObtenerRecompensas();
 }
