@@ -1,4 +1,5 @@
 using Dominio;
+using EstrategiaPorAtraccion;
 using Modelos.Request;
 
 namespace ModelTests.RequestTests;

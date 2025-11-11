@@ -1,8 +1,8 @@
-﻿using Dominio;
+using Dominio;
 
 namespace EstrategiaPorAtraccion;
 
-public class Class1 : EstrategiaPuntuacion
+public class PuntuacionPorAtraccion : EstrategiaPuntuacion
 {
     private static readonly Dictionary<string, int> PuntosPorTipo = new()
     {

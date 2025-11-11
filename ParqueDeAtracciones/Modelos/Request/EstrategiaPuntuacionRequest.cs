@@ -1,4 +1,5 @@
 using Dominio;
+using EstrategiaPorAtraccion;
 
 namespace Modelos.Request;
 

@@ -2,6 +2,7 @@ using System.Data.Entity;
 using DataAccess;
 using DataAccess.Repositorios;
 using Dominio;
+using EstrategiaPorAtraccion;
 
 namespace RepositoriosTest;
 

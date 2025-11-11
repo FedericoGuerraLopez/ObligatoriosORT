@@ -27,6 +27,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\EstrategiaPorAtraccion\EstrategiaPorAtraccion.csproj" />
         <ProjectReference Include="..\Modelos\Modelos.csproj"/>
     </ItemGroup>
 
