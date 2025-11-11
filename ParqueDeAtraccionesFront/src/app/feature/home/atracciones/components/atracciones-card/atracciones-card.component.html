@@ -17,5 +17,14 @@
         Capacidad máxima: <strong>{{ atraccion.capacidadMaxima }}</strong>
       </li>
     </ul>
+
+    <button 
+      class="btn-delete" 
+      (click)="onDelete(); $event.stopPropagation()"
+      title="Eliminar atracción"
+      type="button"
+    >
+      <i class="bi bi-trash"></i>
+    </button>
   </div>
 </div>

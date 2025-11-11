@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { Atraccion } from '../../../../../shared/atraccion/models/atraccion.models';
 
 @Component({
@@ -7,6 +7,14 @@ import { Atraccion } from '../../../../../shared/atraccion/models/atraccion.mode
   templateUrl: './atracciones-card.component.html',
   styleUrls: ['./atracciones-card.component.css']
 })
-export class AtraccionCardComponent {
+export class AtraccionCardComponent implements OnInit {
   @Input() atraccion!: Atraccion;
+  @Output() delete = new EventEmitter<Atraccion>();
+
+  ngOnInit(): void {
+  }
+
+  onDelete(): void {
+    this.delete.emit(this.atraccion);
+  }
 }

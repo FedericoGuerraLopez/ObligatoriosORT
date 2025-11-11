@@ -4,6 +4,7 @@ namespace Modelos.Response;
 
 public class AtraccionResponse(Atraccion atraccion)
 {
+    public Guid Id { get; set; } = atraccion.Id;
     public string? Nombre { get; set; } = atraccion.Nombre;
     public string? Tipo { get; set; } = atraccion.Tipo;
     public string? Descripcion { get; set; } = atraccion.Descripcion;

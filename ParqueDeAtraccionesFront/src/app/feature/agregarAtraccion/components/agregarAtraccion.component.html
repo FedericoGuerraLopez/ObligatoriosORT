@@ -38,10 +38,10 @@
             formControlName="tipo"
           >
             <option value="">Seleccione un tipo</option>
-            <option value="Montaña Rusa">Montaña rusa</option>
+            <option value="Montaña rusa">Montaña rusa</option>
             <option value="Simulador">Simulador</option>
-            <option value="Simulador">Espectaculo</option>
-            <option value="Simulador">Zona interactiva</option>
+            <option value="Espectaculo">Espectaculo</option>
+            <option value="Zona interactiva">Zona interactiva</option>
           </select>
           <div class="error-message" *ngIf="atraccionForm.get('tipo')?.invalid && atraccionForm.get('tipo')?.touched">
             Debe seleccionar un tipo

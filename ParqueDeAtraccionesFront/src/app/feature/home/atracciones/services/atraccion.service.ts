@@ -2,21 +2,21 @@ import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../shared/enviroment';
-import { Atraccion } from '../../../../shared/atraccion/models/atraccion.models';
+import { AtraccionResponse } from '../../../../shared/atraccion/models/atraccion.models';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AtraccionService {
   private apiUrl = `${environment.apiUrl}/atracciones`;
-  atracciones = signal<Atraccion[]>([]);
+  atracciones = signal<AtraccionResponse[]>([]);
   isLoading = signal<boolean>(false);
   error = signal<string | null>(null);
 
   constructor(private http: HttpClient) {}
 
-  obtenerAtracciones(): Observable<Atraccion[]> {
-    return this.http.get<Atraccion[]>(this.apiUrl);
+  obtenerAtracciones(): Observable<AtraccionResponse[]> {
+    return this.http.get<AtraccionResponse[]>(this.apiUrl);
   }
 
   cargarAtracciones(): void {
@@ -36,7 +36,11 @@ export class AtraccionService {
     });
   }
 
-  obtenerAtraccionPorId(id: string): Observable<Atraccion> {
-    return this.http.get<Atraccion>(`${this.apiUrl}/${id}`);
+  obtenerAtraccionPorId(id: string): Observable<AtraccionResponse> {
+    return this.http.get<AtraccionResponse>(`${this.apiUrl}/${id}`);
+  }
+
+  eliminarAtraccion(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

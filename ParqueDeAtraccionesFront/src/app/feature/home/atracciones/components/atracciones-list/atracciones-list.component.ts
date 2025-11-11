@@ -15,15 +15,32 @@ import { AtraccionService } from '../../services/atraccion.service';
 export class AtraccionesListComponent implements OnInit {
   
   constructor(public atraccionService: AtraccionService) {
-    // Effect para reaccionar a cambios en las atracciones
     effect(() => {
       const atracciones = this.atraccionService.atracciones();
-      console.log('Atracciones cargadas:', atracciones);
     });
   }
 
   ngOnInit(): void {
     this.atraccionService.cargarAtracciones();
+  }
+
+  eliminarAtraccion(atraccion: Atraccion): void {
+    if (!atraccion.id) {
+      alert('ERROR: No se pudo obtener el ID de la atracción');
+      return;
+    }
+    
+    if (confirm(`¿Estás seguro de que deseas eliminar "${atraccion.nombre}"?`)) {
+      this.atraccionService.eliminarAtraccion(atraccion.id).subscribe({
+        next: () => {
+          alert('Atracción eliminada exitosamente');
+          this.atraccionService.cargarAtracciones();
+        },
+        error: (error) => {
+          alert(`Error al eliminar: ${error.message || 'Error desconocido'}`);
+        }
+      });
+    }
   }
 
   get items(): Atraccion[] {

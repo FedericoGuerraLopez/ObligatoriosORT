@@ -29,9 +29,9 @@ export class AgregarAtraccionComponent implements OnInit {
     this.atraccionForm = this.fb.group({
       nombre: ['', [Validators.required, Validators.minLength(3)]],
       tipo: ['', Validators.required],
-      descripcion: ['', [Validators.required]],
-      capacidadMaxima: [0, [Validators.required, Validators.min(1)]],
-      edadMinima: [0, [Validators.required, Validators.min(0)]]
+      descripcion: ['', [Validators.required, Validators.minLength(10)]],
+      capacidadMaxima: [1, [Validators.required, Validators.min(1)]],
+      edadMinima: [1, [Validators.required, Validators.min(1), Validators.max(100)]]
     });
   }
 
