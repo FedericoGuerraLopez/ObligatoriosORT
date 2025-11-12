@@ -1,40 +1,38 @@
-import { Component, OnInit } from '@angular/core';
+// src/app/feature/recompensas/pages/recompensas/recompensas-page.component.ts
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, Validators, FormGroup } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, Validators, FormGroup, FormControl } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+
 import { RecompensasService } from '../../services/recompensa.service';
-import { Recompensa, CrearRecompensaRequest, CanjeRequest } from '../../models/recompensa.models';
+import { Recompensa, CanjeRequest } from '../../models/recompensa.models';
 import { RecompensaCardComponent } from '../../components/recompensa-card/recompensa-card.component';
+import { NavbarComponent } from '../../../home/navegador/Navbar.component';
+
+type CanjeForm = FormGroup<{
+  usuarioId: FormControl<string>;
+}>;
 
 @Component({
   selector: 'app-recompensas-page',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RecompensaCardComponent],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, RecompensaCardComponent,NavbarComponent],
   templateUrl: './recompensas-page.component.html',
   styleUrls: ['./recompensas-page.component.css']
 })
 export class RecompensasPageComponent implements OnInit {
+
+  private readonly fb = inject(FormBuilder);
+  private readonly svc = inject(RecompensasService);
+  private readonly router = inject(Router);
+
   recompensas: Recompensa[] = [];
   cargando = false;
   error: string | null = null;
 
-  // solo declarar
-  formCanje!: FormGroup;
-  formCrear!: FormGroup;
-
-  constructor(private fb: FormBuilder, private recompensasSrv: RecompensasService) {
-    // ✅ inicializar aquí (ya existe this.fb)
-    this.formCanje = this.fb.nonNullable.group({
-      usuarioId: ['', [Validators.required, Validators.pattern(/^[0-9a-fA-F-]{36}$/)]],
-    });
-
-    this.formCrear = this.fb.nonNullable.group({
-      nombre: ['', Validators.required],
-      descripcion: ['', Validators.required],
-      costoPuntos: [0, [Validators.required, Validators.min(1)]],
-      cantidadDisponible: [1, [Validators.required, Validators.min(1)]],
-      nivelMembresiaRequerido: ['Ninguno']
-    });
-  }
+  formCanje: CanjeForm = this.fb.nonNullable.group({
+    usuarioId: this.fb.nonNullable.control('', { validators: [Validators.required] })
+  });
 
   ngOnInit(): void {
     this.cargar();
@@ -42,44 +40,33 @@ export class RecompensasPageComponent implements OnInit {
 
   cargar(): void {
     this.cargando = true;
-    this.recompensasSrv.obtenerTodas().subscribe({
-      next: lista => { this.recompensas = lista; this.cargando = false; },
-      error: _ => { this.error = 'Error al cargar recompensas'; this.cargando = false; }
+    this.error = null;
+
+    this.svc.obtenerTodas().subscribe({
+      next: (data) => {
+        this.recompensas = data;
+        this.cargando = false;
+      },
+      error: () => {
+        this.error = 'No se pudieron cargar las recompensas';
+        this.cargando = false;
+      }
     });
   }
 
-  canjear(r: Recompensa): void {
-    if (this.formCanje.invalid) { alert('Ingresá un usuarioId válido.'); return; }
-    const req: CanjeRequest = { usuarioId: this.formCanje.getRawValue().usuarioId };
-    this.recompensasSrv.canjear(r.id, req).subscribe({
-      next: id => { alert(`Canje creado: ${id}`); this.cargar(); },
-      error: _ => alert('Error al canjear la recompensa')
-    });
-  }
+  onCanjear(rec: Recompensa): void {
+    if (this.formCanje.invalid) {
+      this.formCanje.markAllAsTouched();
+      return;
+    }
 
-  crear(): void {
-    if (this.formCrear.invalid) { alert('Completá todos los campos'); return; }
-    const raw = this.formCrear.getRawValue();
-    const payload: CrearRecompensaRequest = {
-      nombre: raw.nombre,
-      descripcion: raw.descripcion,
-      costoPuntos: Number(raw.costoPuntos),
-      cantidadDisponible: Number(raw.cantidadDisponible),
-      nivelMembresiaRequerido: raw.nivelMembresiaRequerido
-    };
-    this.recompensasSrv.crear(payload).subscribe({
-      next: id => {
-        alert(`Recompensa creada: ${id}`);
-        this.formCrear.reset({
-          nombre: '',
-          descripcion: '',
-          costoPuntos: 0,
-          cantidadDisponible: 1,
-          nivelMembresiaRequerido: 'Ninguno'
-        });
+    const req: CanjeRequest = { usuarioId: this.formCanje.controls.usuarioId.value };
+    this.svc.canjear(rec.id, req).subscribe({
+      next: (id) => {
+        alert(`Canje creado: ${id}`);
         this.cargar();
       },
-      error: _ => alert('Error al crear recompensa')
+      error: () => alert('Error al canjear')
     });
   }
 }

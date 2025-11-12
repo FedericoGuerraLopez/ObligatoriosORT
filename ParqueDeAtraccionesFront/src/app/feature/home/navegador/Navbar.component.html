@@ -28,8 +28,15 @@
             >Home</a
           >
         </li>
-        <li class="nav-item">
-  <a class="nav-link" routerLink="/recompensas">Recompensas</a>
+      <li class="nav-item">
+  <a class="nav-link px-4" routerLink="/recompensas" routerLinkActive="active" (click)="closeMenu()">
+    Canjear
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link px-4" routerLink="/recompensas/crear" routerLinkActive="active" (click)="closeMenu()">
+    Crear recompensa
+  </a>
 </li>
         <li class="nav-item">
           <a
