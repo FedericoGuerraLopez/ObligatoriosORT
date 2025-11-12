@@ -10,11 +10,16 @@ import { Atraccion } from '../../../../../shared/atraccion/models/atraccion.mode
 export class AtraccionCardComponent implements OnInit {
   @Input() atraccion!: Atraccion;
   @Output() delete = new EventEmitter<Atraccion>();
+  @Output() edit = new EventEmitter<Atraccion>();
 
   ngOnInit(): void {
   }
 
   onDelete(): void {
     this.delete.emit(this.atraccion);
+  }
+
+  onEdit(): void {
+    this.edit.emit(this.atraccion);
   }
 }

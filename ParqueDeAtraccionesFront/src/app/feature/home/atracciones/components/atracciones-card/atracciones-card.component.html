@@ -18,6 +18,15 @@
       </li>
     </ul>
 
+    <button
+      class="btn-edit"
+      (click)="onEdit(); $event.stopPropagation()"
+      title="Menu de incidencias de la atracción"
+      type="button"
+    >
+      <i class="bi bi-wrench"></i>
+    </button>
+
     <button 
       class="btn-delete" 
       (click)="onDelete(); $event.stopPropagation()"
