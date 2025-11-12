@@ -1,4 +1,3 @@
-
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, FormGroup, FormControl } from '@angular/forms';
@@ -12,13 +11,13 @@ type CrearForm = FormGroup<{
   descripcion: FormControl<string>;
   costoPuntos: FormControl<number>;
   cantidadDisponible: FormControl<number>;
-  nivelMembresiaRequerido: FormControl<NivelMembresia | 'Ninguno' >;
+  nivelMembresiaRequerido: FormControl<NivelMembresia | 'Ninguno'>;
 }>;
 
 @Component({
   selector: 'app-crear-recompensa-page',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink,NavbarComponent],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, NavbarComponent],
   templateUrl: './crear-recompensa-page.component.html'
 })
 export class CrearRecompensaPageComponent {
@@ -28,6 +27,7 @@ export class CrearRecompensaPageComponent {
   private readonly router = inject(Router);
 
   niveles: ReadonlyArray<NivelMembresia | 'Ninguno'> = ['Ninguno', 'Estandar', 'Premium', 'VIP'];
+  mensajeExito = '';
 
   form: CrearForm = this.fb.nonNullable.group({
     nombre: this.fb.nonNullable.control('', [Validators.required, Validators.maxLength(80)]),
@@ -54,9 +54,18 @@ export class CrearRecompensaPageComponent {
     };
 
     this.svc.crear(req).subscribe({
-      next: (id) => {
-        alert(`Recompensa creada: ${id}`);
-        this.router.navigate(['/recompensas']);
+      next: () => {
+        this.mensajeExito = '✅ Recompensa creada con éxito';
+        this.form.reset({
+          nombre: '',
+          descripcion: '',
+          costoPuntos: 0,
+          cantidadDisponible: 1,
+          nivelMembresiaRequerido: 'Ninguno'
+        });
+        setTimeout(() => {
+          this.mensajeExito = '';
+        }, 1000);
       },
       error: () => alert('Error al crear recompensa')
     });

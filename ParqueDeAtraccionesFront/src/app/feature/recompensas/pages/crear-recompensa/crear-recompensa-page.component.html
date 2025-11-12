@@ -2,6 +2,9 @@
 
 <h2 class="mb-3">Nueva recompensa</h2>
 
+<div *ngIf="mensajeExito" class="alert alert-success text-center fw-semibold" role="alert">
+  {{ mensajeExito }}
+</div>
 
 <form class="row g-3" [formGroup]="form" (ngSubmit)="crear()">
   <div class="col-12">
