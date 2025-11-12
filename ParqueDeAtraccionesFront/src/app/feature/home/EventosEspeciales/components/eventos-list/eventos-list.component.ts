@@ -1,61 +1,58 @@
-import { Component, Input } from '@angular/core';
+import { Component, OnInit, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { EventosCardComponent } from '../eventos-card/eventos-card.component';
-import { EventoEspecial } from '../../models/eventos-especiales.models';
+import { EventosService } from '../../services/eventosTematicos.service';
+import { EventoTematicoResponse } from '../../../../../shared/eventoTematico/models/eventoTematico.models';
 
 @Component({
   selector: 'app-eventos-list',
   standalone: true,
-  imports: [CommonModule, EventosCardComponent],
+  imports: [CommonModule, EventosCardComponent, RouterLink],
   templateUrl: './eventos-list.component.html',
   styleUrls: ['./eventos-list.component.css']
 })
-export class EventosListComponent {
-  @Input() eventos: EventoEspecial[] | null = null;
-
-
-  /** Mock de ejemplo */
-  demo: EventoEspecial[] = [
-    {
-      titulo: 'Noche de Luces y Música',
-      fecha: '2025-12-15',
-      hora: '20:30',
-      aforo: 300,
-      costoAdicional: 250,
-      atraccionesIncluidas: [
-        'La Tormenta del Dragón', 'Vuelo Andino 4D', 'Show Nocturno Aurora',
-        'RoboLab', 'Carrera Cósmica', 'Torre del Vértigo', 'Caverna Láser'
-      ]
-    },
-    {
-      titulo: 'Mañana Familiar',
-      fecha: '2025-11-22',
-      hora: '10:00',
-      aforo: 500,
-      costoAdicional: 0,
-      atraccionesIncluidas: [
-        'Zona RoboLab', 'Circuito Splash', 'Carrusel Vintage', 'MiniTren',
-        'Cine 3D Kids'
-      ]
-    },
-    {
-      titulo: 'After Office Riders',
-      fecha: '2025-12-02',
-      hora: '19:00',
-      aforo: 180,
-      costoAdicional: 150,
-      atraccionesIncluidas: [
-        'La Tormenta del Dragón', 'Torre del Vértigo', 'Caverna Láser'
-      ]
-    }
-  ];
-
-  /** Fuente final: si llega input lo usa y si no, el mock */
-  get items(): EventoEspecial[] {
-    return (this.eventos ?? this.demo).slice().sort((a, b) =>
-      new Date(a.fecha as string).getTime() - new Date(b.fecha as string).getTime()
-    );
+export class EventosListComponent implements OnInit {
+  
+  constructor(public eventoService: EventosService) {
+    effect(() => {
+      const eventos = this.eventoService.eventos();
+      console.log('Eventos cargados:', eventos);
+    });
   }
 
-  trackByTitulo = (_: number, e: EventoEspecial) => e.titulo;
+  ngOnInit(): void {
+    this.eventoService.cargarEventos();
+  }
+
+  eliminarEvento(evento: EventoTematicoResponse): void {
+    if (!evento.id) {
+      alert('ERROR: No se pudo obtener el ID del evento');
+      return;
+    }
+    
+    if (confirm(`¿Estás seguro de que deseas eliminar "${evento.nombre}"?`)) {
+      this.eventoService.eliminarEvento(evento.id).subscribe({
+        next: () => {
+          alert('Evento eliminado exitosamente');
+          this.eventoService.cargarEventos();
+        },
+        error: (error) => {
+          alert(`Error al eliminar: ${error.message || 'Error desconocido'}`);
+        }
+      });
+    }
+  }
+
+  get items(): EventoTematicoResponse[] {
+    return this.eventoService.eventos();
+  }
+
+  get isLoading(): boolean {
+    return this.eventoService.isLoading();
+  }
+
+  get error(): string | null {
+    return this.eventoService.error();
+  }
 }
