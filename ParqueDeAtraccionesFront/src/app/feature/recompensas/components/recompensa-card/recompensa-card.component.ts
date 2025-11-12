@@ -1,7 +1,8 @@
-// ✅ IMPORTS CORRECTOS
+
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Recompensa } from '../../models/recompensa.models';
+import { NavbarComponent } from '../../../home/navegador/Navbar.component';
 
 @Component({
   selector: 'app-recompensa-card',

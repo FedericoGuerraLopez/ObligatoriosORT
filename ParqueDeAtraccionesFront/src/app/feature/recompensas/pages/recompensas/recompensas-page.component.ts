@@ -1,4 +1,4 @@
-// src/app/feature/recompensas/pages/recompensas/recompensas-page.component.ts
+
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, FormGroup, FormControl } from '@angular/forms';
