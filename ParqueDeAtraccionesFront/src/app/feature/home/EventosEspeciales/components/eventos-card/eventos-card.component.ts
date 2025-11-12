@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter  } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EventoTematicoResponse } from '../../../../../shared/eventoTematico/models/eventoTematico.models';
 
@@ -12,6 +12,7 @@ import { EventoTematicoResponse } from '../../../../../shared/eventoTematico/mod
 
 export class EventosCardComponent {
   @Input({ required: true }) evento!: EventoTematicoResponse;
+  @Output() delete = new EventEmitter<EventoTematicoResponse>();
 
   expanded = false;
 
@@ -35,5 +36,9 @@ export class EventosCardComponent {
   get horaFormateada(): string {
     const fecha = new Date(this.evento.fechaHora);
     return fecha.toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  onDelete(): void {
+    this.delete.emit(this.evento);
   }
 }

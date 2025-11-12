@@ -192,7 +192,6 @@
   margin-top: 1rem;
 }
 
-/* Form Actions */
 .form-actions {
   display: flex;
   gap: 1rem;
@@ -239,7 +238,6 @@
   cursor: not-allowed;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .agregar-evento-container {
     padding: 0 0.5rem;

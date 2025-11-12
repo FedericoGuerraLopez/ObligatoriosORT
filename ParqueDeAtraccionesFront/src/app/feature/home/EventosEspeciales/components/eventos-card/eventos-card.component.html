@@ -58,5 +58,14 @@
         {{ expanded ? 'Ver menos' : 'Ver todas' }}
       </button>
     </div>
+
+        <button 
+      class="btn-delete" 
+      (click)="onDelete(); $event.stopPropagation()"
+      title="Eliminar evento"
+      type="button"
+    >
+      <i class="bi bi-trash"></i>
+    </button>
   </div>
 </div>
