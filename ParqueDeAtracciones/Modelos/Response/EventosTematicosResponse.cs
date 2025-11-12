@@ -4,6 +4,7 @@ namespace Modelos.Response;
 
 public class EventosTematicosResponse(EventoTematico obtenerEventoTematico)
 {
+    public Guid Id { get; set; } = obtenerEventoTematico.Id;
     public string? Nombre { get; set; } = obtenerEventoTematico.Nombre;
 
     public DateTime FechaHora { get; set; } = obtenerEventoTematico.FechaHora;
