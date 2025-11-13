@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { IncidenciaService } from '../../services/incidencia.service';
 import { IncidenciaRequest } from '../../models/incidencia.models';
 
@@ -14,7 +15,7 @@ import { IncidenciaRequest } from '../../models/incidencia.models';
 export class IncidenciaFormComponent {
   @Output() incidenciaCreada = new EventEmitter<void>();
 
-  showForm = signal(false);
+  showForm = signal(true);
   successMessage = signal<string | null>(null);
   errorMessage = signal<string | null>(null);
 
@@ -22,7 +23,8 @@ export class IncidenciaFormComponent {
 
   constructor(
     private fb: FormBuilder,
-    public incidenciaService: IncidenciaService
+    public incidenciaService: IncidenciaService,
+    private router: Router
   ) {
     this.form = this.fb.group({
       nombre: this.fb.control('', {
@@ -49,17 +51,7 @@ export class IncidenciaFormComponent {
   }
 
   toggleForm(): void {
-    this.showForm.set(!this.showForm());
-    if (this.showForm()) {
-      this.resetMessages();
-      this.form.reset({
-        nombre: '',
-        descripcion: '',
-        duracionMinutos: 30,
-        fechaHoraInicio: this.getDefaultDateTime(),
-        atraccionId: ''
-      });
-    }
+    this.router.navigate(['/home']);
   }
 
   async onSubmit(): Promise<void> {
@@ -80,22 +72,9 @@ export class IncidenciaFormComponent {
 
       this.incidenciaService.crearIncidencia(incidenciaData).subscribe({
         next: (id) => {
-          this.successMessage.set('Incidencia creada exitosamente!');
-          this.form.reset({
-            nombre: '',
-            descripcion: '',
-            duracionMinutos: 30,
-            fechaHoraInicio: this.getDefaultDateTime(),
-            atraccionId: ''
-          });
-
-          setTimeout(() => {
-            this.successMessage.set(null);
-            this.showForm.set(false);
-            this.incidenciaCreada.emit();
-          }, 2000);
-
           console.log('Incidencia creada con ID:', id);
+          this.incidenciaCreada.emit();
+          this.router.navigate(['/home']);
         },
         error: (error: Error) => {
           this.errorMessage.set(error.message);

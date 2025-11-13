@@ -1,15 +1,4 @@
 <div class="incidencia-form-wrapper">
-  <!-- Botón para mostrar/ocultar formulario -->
-  <div class="d-flex justify-content-end mb-3">
-    <button
-      type="button"
-      class="btn btn-primary"
-      (click)="toggleForm()">
-      <i class="bi" [ngClass]="showForm() ? 'bi-x-lg' : 'bi-plus-lg'"></i>
-      {{ showForm() ? 'Cancelar' : 'Nueva Incidencia' }}
-    </button>
-  </div>
-
   <!-- Formulario colapsable -->
   <div class="form-container" *ngIf="showForm()">
     <div class="card shadow-sm">
