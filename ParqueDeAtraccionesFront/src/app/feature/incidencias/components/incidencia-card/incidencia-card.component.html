@@ -21,10 +21,11 @@
         <button
           type="button"
           class="btn btn-danger btn-sm btn-delete"
-          (click)="solicitarConfirmacion()"
+          (click)="eliminarIncidencia()"
           [disabled]="eliminando()"
           title="Eliminar incidencia">
-          <i class="bi bi-trash-fill"></i>
+          <span class="spinner-border spinner-border-sm" *ngIf="eliminando()"></span>
+          <i class="bi bi-trash-fill" *ngIf="!eliminando()"></i>
         </button>
       </div>
     </div>
@@ -59,38 +60,6 @@
             <div class="label">Atracción ID</div>
             <div class="value small">{{ incidencia.atraccionId.substring(0, 8) }}...</div>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal de confirmación -->
-    <div class="confirmation-overlay" *ngIf="mostrarConfirmacion()" (click)="cancelarEliminacion()">
-      <div class="confirmation-dialog" (click)="$event.stopPropagation()">
-        <div class="confirmation-header">
-          <i class="bi bi-exclamation-triangle-fill text-warning"></i>
-          <h5 class="mb-0">Confirmar eliminación</h5>
-        </div>
-        <div class="confirmation-body">
-          <p class="mb-0">¿Estás seguro de que deseas eliminar la incidencia <strong>"{{ incidencia.nombre }}"</strong>?</p>
-          <p class="text-muted small mb-0">Esta acción no se puede deshacer.</p>
-        </div>
-        <div class="confirmation-actions">
-          <button
-            type="button"
-            class="btn btn-outline-secondary"
-            (click)="cancelarEliminacion()"
-            [disabled]="eliminando()">
-            Cancelar
-          </button>
-          <button
-            type="button"
-            class="btn btn-danger"
-            (click)="confirmarEliminacion()"
-            [disabled]="eliminando()">
-            <span class="spinner-border spinner-border-sm me-1" *ngIf="eliminando()"></span>
-            <i class="bi bi-trash-fill me-1" *ngIf="!eliminando()"></i>
-            {{ eliminando() ? 'Eliminando...' : 'Eliminar' }}
-          </button>
         </div>
       </div>
     </div>
