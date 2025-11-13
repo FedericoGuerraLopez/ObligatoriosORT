@@ -1,19 +1,21 @@
-import { Component, OnInit, effect } from '@angular/core';
+import { Component, OnInit, effect, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AtraccionCardComponent } from '../atracciones-card/atracciones-card.component';
 import { Atraccion } from '../../../../../shared/atraccion/models/atraccion.models';
 import { AtraccionService } from '../../services/atraccion.service';
+import { IncidenciaListComponent } from '../../../../incidencias/components/incidencia-list/incidencia-list.component';
 
 @Component({
   selector: 'app-atracciones-list',
   standalone: true,
-  imports: [CommonModule, AtraccionCardComponent, RouterLink],
+  imports: [CommonModule, AtraccionCardComponent, RouterLink, IncidenciaListComponent],
   templateUrl: './atracciones-list.component.html',
   styleUrls: ['./atracciones-list.component.css']
 })
 export class AtraccionesListComponent implements OnInit {
-  
+  atraccionSeleccionada = signal<Atraccion | null>(null);
+
   constructor(public atraccionService: AtraccionService) {
     effect(() => {
       const atracciones = this.atraccionService.atracciones();
@@ -29,7 +31,7 @@ export class AtraccionesListComponent implements OnInit {
       alert('ERROR: No se pudo obtener el ID de la atracción');
       return;
     }
-    
+
     if (confirm(`¿Estás seguro de que deseas eliminar "${atraccion.nombre}"?`)) {
       this.atraccionService.eliminarAtraccion(atraccion.id).subscribe({
         next: () => {
@@ -41,6 +43,14 @@ export class AtraccionesListComponent implements OnInit {
         }
       });
     }
+  }
+
+  verIncidencias(atraccion: Atraccion): void {
+    this.atraccionSeleccionada.set(atraccion);
+  }
+
+  cerrarIncidencias(): void {
+    this.atraccionSeleccionada.set(null);
   }
 
   get items(): Atraccion[] {

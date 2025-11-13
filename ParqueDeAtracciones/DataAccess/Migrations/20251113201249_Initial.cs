@@ -140,8 +140,7 @@ namespace DataAccess.Migrations
                     Descripcion = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     Duracion = table.Column<int>(type: "int", nullable: false),
                     FechaHoraInicio = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    AtraccionId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    AtraccionId1 = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
+                    AtraccionId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -152,11 +151,6 @@ namespace DataAccess.Migrations
                         principalTable: "Atracciones",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Incidencias_Atracciones_AtraccionId1",
-                        column: x => x.AtraccionId1,
-                        principalTable: "Atracciones",
-                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -390,11 +384,6 @@ namespace DataAccess.Migrations
                 name: "IX_Incidencias_AtraccionId_FechaHoraInicio",
                 table: "Incidencias",
                 columns: new[] { "AtraccionId", "FechaHoraInicio" });
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Incidencias_AtraccionId1",
-                table: "Incidencias",
-                column: "AtraccionId1");
 
             migrationBuilder.CreateIndex(
                 name: "IX_PuntuacionHistorial_UsuarioId",

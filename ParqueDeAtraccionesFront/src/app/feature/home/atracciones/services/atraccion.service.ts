@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../shared/enviroment';
 import { AtraccionResponse } from '../../../../shared/atraccion/models/atraccion.models';
+import { Incidencia } from '../../../incidencias/models/incidencia.models';
 
 @Injectable({
   providedIn: 'root'
@@ -42,5 +43,9 @@ export class AtraccionService {
 
   eliminarAtraccion(id: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  obtenerIncidenciasPorAtraccion(idAtraccion: string): Observable<Incidencia[]> {
+    return this.http.get<Incidencia[]>(`${this.apiUrl}/${idAtraccion}/incidencias`);
   }
 }
