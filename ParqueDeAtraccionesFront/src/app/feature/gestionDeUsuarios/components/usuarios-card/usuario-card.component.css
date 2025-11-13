@@ -176,7 +176,6 @@
   justify-content: flex-end;
 }
 
-/* Asegurar que los badges se vean bien en contenedor */
 .roles-container .badge {
   margin: 0;
 }

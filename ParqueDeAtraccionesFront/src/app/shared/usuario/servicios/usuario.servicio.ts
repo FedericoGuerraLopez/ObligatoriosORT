@@ -173,4 +173,45 @@ export class UsuarioService {
 
     return null;
   }
+
+  crearUsuario(data: UsuarioRequest): Observable<RegistroResponse> {
+    this.isLoading.set(true);
+    this.error.set(null);
+
+    return this.http
+      .post<RegistroResponse>(this.API_URL, data)
+      .pipe(
+        tap(() => {
+          this.isLoading.set(false);
+        }),
+        catchError((error: HttpErrorResponse) => {
+          this.isLoading.set(false);
+
+          let errorMessage = 'Ocurrió un error al crear el usuario';
+
+          const backendError = this.extractErrorMessage(error);
+
+          if (error.status === 400) {
+            errorMessage =
+              backendError ||
+              'Datos inválidos. Verifica la información ingresada.';
+          } else if (error.status === 409) {
+            errorMessage =
+              backendError ||
+              'El email ya está registrado. Por favor usa otro.';
+          } else if (error.status === 500) {
+            errorMessage =
+              backendError || 'Error en el servidor. Inténtalo más tarde.';
+          } else if (error.status === 0) {
+            errorMessage =
+              'No se pudo conectar con el servidor. Verifica tu conexión.';
+          } else if (backendError) {
+            errorMessage = backendError;
+          }
+
+          this.error.set(errorMessage);
+          return throwError(() => new Error(errorMessage));
+        }),
+      );
+  }
 }

@@ -1,13 +1,15 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { UsuarioCardComponent } from '../usuarios-card/usuario-card.component';
 import { UsuarioService } from '../../../../shared/usuario/servicios/usuario.servicio';
 import { Usuario } from '../../../../shared/usuario/models/usuario.models';
+import { NavbarComponent } from '../../../home/navegador/Navbar.component';
 
 @Component({
   selector: 'app-usuarios-list',
   standalone: true,
-  imports: [CommonModule, UsuarioCardComponent],
+  imports: [CommonModule, RouterModule, NavbarComponent, UsuarioCardComponent],
   templateUrl: './usuario-list.component.html',
   styleUrl: './usuario-list.component.css'
 })

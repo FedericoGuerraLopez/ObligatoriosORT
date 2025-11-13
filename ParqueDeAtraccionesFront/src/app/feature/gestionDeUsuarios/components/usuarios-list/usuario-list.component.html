@@ -1,10 +1,22 @@
+<app-navbar></app-navbar>
 <div class="usuarios-container">
   <div class="header-section">
-    <h1 class="titulo-principal">
-      <i class="bi bi-people-fill me-2"></i>
-      Usuarios Registrados
-    </h1>
-    <p class="subtitulo">Gestión de usuarios del parque</p>
+    <div class="title-container">
+      <div>
+        <h1 class="titulo-principal">
+          <i class="bi bi-people-fill me-2"></i>
+          Usuarios Registrados
+        </h1>
+        <p class="subtitulo">Gestión de usuarios del parque</p>
+      </div>
+      <button 
+        class="btn btn-primary btn-crear-usuario"
+        routerLink="/crear-usuario"
+      >
+        <i class="bi bi-person-plus-fill me-2"></i>
+        Crear Usuario
+      </button>
+    </div>
   </div>
 
   @if (loading()) {
@@ -51,6 +63,13 @@
         <div>
           <div class="stat-number">{{ contarAdministradores() }}</div>
           <div class="stat-label">Administradores</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i class="bi bi-shield-check"></i>
+        <div>
+          <div class="stat-number">{{ contarOperadores() }}</div>
+          <div class="stat-label">Operadores</div>
         </div>
       </div>
     </div>
