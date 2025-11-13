@@ -1,7 +1,7 @@
-import { Component, EventEmitter, Output, signal } from '@angular/core';
+import { Component, EventEmitter, Output, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { IncidenciaService } from '../../services/incidencia.service';
 import { IncidenciaRequest } from '../../models/incidencia.models';
 
@@ -12,19 +12,21 @@ import { IncidenciaRequest } from '../../models/incidencia.models';
   templateUrl: './incidencia-form.component.html',
   styleUrls: ['./incidencia-form.component.css']
 })
-export class IncidenciaFormComponent {
+export class IncidenciaFormComponent implements OnInit {
   @Output() incidenciaCreada = new EventEmitter<void>();
 
   showForm = signal(true);
   successMessage = signal<string | null>(null);
   errorMessage = signal<string | null>(null);
+  atraccionNombre = signal<string | null>(null);
 
   form;
 
   constructor(
     private fb: FormBuilder,
     public incidenciaService: IncidenciaService,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {
     this.form = this.fb.group({
       nombre: this.fb.control('', {
@@ -47,6 +49,23 @@ export class IncidenciaFormComponent {
         validators: [Validators.required],
         nonNullable: true
       })
+    });
+  }
+
+  ngOnInit(): void {
+    // Leer los query params de la URL
+    this.route.queryParams.subscribe(params => {
+      const atraccionId = params['atraccionId'];
+      const nombre = params['nombre'];
+
+      if (atraccionId) {
+        this.form.patchValue({ atraccionId });
+        console.log('AtraccionId recibido de queryParams:', atraccionId);
+      }
+
+      if (nombre) {
+        this.atraccionNombre.set(nombre);
+      }
     });
   }
 

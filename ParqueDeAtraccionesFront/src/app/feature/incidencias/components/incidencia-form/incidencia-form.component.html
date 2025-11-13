@@ -110,10 +110,12 @@
             <!-- ID de Atracción -->
             <div class="col-md-6">
               <label for="atraccionId" class="form-label">
-                ID de Atracción
+                <span *ngIf="!atraccionNombre()">ID de Atracción</span>
+                <span *ngIf="atraccionNombre()">Atracción</span>
                 <span class="text-danger">*</span>
               </label>
               <input
+                *ngIf="!atraccionNombre()"
                 id="atraccionId"
                 type="text"
                 class="form-control"
@@ -123,10 +125,24 @@
                 autocomplete="off"
                 required
               />
-              <div class="invalid-feedback" *ngIf="isInvalid('atraccionId')">
+              <input
+                *ngIf="atraccionNombre()"
+                id="atraccionId"
+                type="text"
+                class="form-control"
+                [value]="atraccionNombre()"
+                readonly
+                disabled
+              />
+              <input
+                *ngIf="atraccionNombre()"
+                type="hidden"
+                formControlName="atraccionId"
+              />
+              <div class="invalid-feedback" *ngIf="isInvalid('atraccionId') && !atraccionNombre()">
                 {{ getErrorMessage('atraccionId') }}
               </div>
-              <small class="form-text text-muted">
+              <small class="form-text text-muted" *ngIf="!atraccionNombre()">
                 Ingresa el GUID de la atracción afectada
               </small>
             </div>

@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DataAccess.Migrations
 {
     [DbContext(typeof(ContextoSQL))]
-    [Migration("20251110031613_Initial")]
+    [Migration("20251113201249_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -172,9 +172,6 @@ namespace DataAccess.Migrations
                     b.Property<Guid>("AtraccionId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("AtraccionId1")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<string>("Descripcion")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -194,8 +191,6 @@ namespace DataAccess.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AtraccionId");
-
-                    b.HasIndex("AtraccionId1");
 
                     b.HasIndex("AtraccionId", "FechaHoraInicio");
 
@@ -558,14 +553,10 @@ namespace DataAccess.Migrations
             modelBuilder.Entity("Dominio.Incidencia", b =>
                 {
                     b.HasOne("Dominio.Atraccion", null)
-                        .WithMany()
+                        .WithMany("Incidencias")
                         .HasForeignKey("AtraccionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("Dominio.Atraccion", null)
-                        .WithMany("Incidencias")
-                        .HasForeignKey("AtraccionId1");
                 });
 
             modelBuilder.Entity("Dominio.PuntuacionHistorial", b =>
