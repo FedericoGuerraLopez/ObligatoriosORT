@@ -1,33 +1,48 @@
 <app-navbar></app-navbar>
 
-<h2 class="mb-3">Fecha y hora del sistema</h2>
+<div class="fh-page d-flex align-items-center justify-content-center">
+  <div class="card fh-card shadow">
+    <div class="card-body p-4 p-md-5">
 
-<div *ngIf="horaActual" class="mb-4 text-center">
-  <p class="fs-5 fw-semibold">
-    Hora actual: {{ horaActual.fechaHora }}
-  </p>
-  <p class="text-muted">
-    Estado: {{ horaActual.esConfigurada ? 'Fijada manualmente' : 'Reloj del sistema' }}
-  </p>
-</div>
+      <div class="text-center mb-4">
+        <div class="fh-title-container">
+          <h1 class="fh-title">
+            <span class="fh-primary">Fecha & Hora</span>
+            <span class="fh-accent">del Sistema</span>
+          </h1>
+          <div class="fh-underline"></div>
+        </div>
+      </div>
 
-<div *ngIf="mensajeExito" class="alert alert-success text-center fw-semibold" role="alert">
-  {{ mensajeExito }}
-</div>
+      <div *ngIf="horaActual" class="mb-4 text-center">
+        <p class="fh-current fw-semibold">
+          {{ horaActual.fechaHora }}
+        </p>
+        <p class="text-muted">
+          {{ horaActual.esConfigurada ? 'Fijada manualmente' : 'Usando reloj del sistema' }}
+        </p>
+      </div>
 
-<form class="row g-3" [formGroup]="form" (ngSubmit)="configurar()">
-  <div class="col-12">
-    <label class="form-label">Nueva fecha/hora</label>
-    <input
-      type="datetime-local"
-      class="form-control"
-      formControlName="fecha"
-    />
+      <div *ngIf="mensajeExito" class="alert alert-success text-center fw-semibold" role="alert">
+        {{ mensajeExito }}
+      </div>
+
+      <form class="row g-3" [formGroup]="form" (ngSubmit)="configurar()">
+        <div class="col-12">
+          <label class="form-label">Nueva fecha/hora</label>
+          <input
+            type="datetime-local"
+            class="form-control fh-input"
+            formControlName="fecha"
+          />
+        </div>
+
+        <div class="col-12">
+          <button class="btn btn-primary w-100 fh-btn" type="submit">
+            Guardar nueva hora
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
-
-  <div class="col-12">
-    <button class="btn btn-primary w-100" type="submit">
-      Guardar nueva hora
-    </button>
-  </div>
-</form>
+</div>
