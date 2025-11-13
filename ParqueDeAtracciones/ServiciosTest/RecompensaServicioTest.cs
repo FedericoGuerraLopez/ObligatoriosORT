@@ -216,7 +216,7 @@ public class RecompensaServicioTest
     public void ObtenerRecompensas_SinDatos_RetornaListaVacia()
     {
         // Arrange
-        _recompensaRepo.Setup(r => r.ObtenerRecompensas()).Returns(new List<Recompensa>());
+        _recompensaRepo.Setup(r => r.ObtenerRecompensas()).Returns([]);
 
         // Act
         var lista = _svc.ObtenerRecompensas();
@@ -256,7 +256,7 @@ public class RecompensaServicioTest
             NivelMembresiaRequerido = null
         };
 
-        _recompensaRepo.Setup(r => r.ObtenerRecompensas()).Returns(new List<Recompensa> { r1, r2 });
+        _recompensaRepo.Setup(r => r.ObtenerRecompensas()).Returns([r1, r2]);
 
         // Act
         var lista = _svc.ObtenerRecompensas();

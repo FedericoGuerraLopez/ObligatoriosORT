@@ -89,7 +89,7 @@ public class RecompensaControllerTest
 
         _recompensaMock
             .Setup(s => s.ObtenerRecompensas())
-            .Returns(new List<Recompensa> { r1, r2 });
+            .Returns([r1, r2]);
 
         IActionResult? response = _controllerRecompensa.ObtenerRecompensas();
 
