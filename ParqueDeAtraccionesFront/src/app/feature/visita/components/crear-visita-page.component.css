@@ -1,54 +1,140 @@
-/* Título consistente con las otras pages */
-h2 {
-  font-weight: 600;
-  color: #333;
+:root {
+  --color-primary: #0077B6;
+  --color-accent:  #90E0EF;
+  --color-text:    #222222;
+  --radius: 16px;
 }
 
-/* Contenedor del formulario (mismo estilo que AgregarAtracción y Recompensas) */
-form {
-  max-width: 600px;
-  margin: 0 auto; /* centrado */
+.visit-page {
+  min-height: calc(100dvh - 70px);
+  padding: 24px;
+  background: linear-gradient(135deg, #CAF0F8 0%, #ADE8F4 20%, #F6F6F6 60%);
+  position: relative;
+}
+
+.visit-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(0, 119, 182, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(144, 224, 239, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.visit-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  border: 0;
+  border-radius: var(--radius);
   background: #ffffff;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 2px 8px rgba(0,0,0,.04),
+    0 8px 24px rgba(0, 119, 182, .08),
+    0 16px 48px rgba(0,0,0,.06);
+  z-index: 1;
+  animation: visitFadeInUp 0.45s ease-out;
 }
 
-/* Inputs y selects uniformes */
-input.form-control,
-select.form-select,
-textarea.form-control {
-  font-size: 15px;
-  padding: 10px;
-  border-radius: 6px;
+.visit-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  border-radius: var(--radius) var(--radius) 0 0;
 }
 
-/* Botón */
-button[type="submit"] {
-  padding: 10px;
-  font-size: 16px;
+.visit-title-container {
+  text-align: center;
+}
+
+.visit-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.visit-primary {
+  color: var(--color-primary);
+  font-size: 2.2rem;
+  letter-spacing: -0.03em;
+  text-shadow: 1px 1px 0 rgba(144, 224, 239, 0.3);
+}
+
+.visit-accent {
+  color: var(--color-text);
+  font-size: 1.4rem;
   font-weight: 600;
 }
 
-/* Mensaje de éxito */
+.visit-underline {
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  border-radius: 3px;
+  margin: 0.5rem auto 0;
+}
+
+.visit-subtitle {
+  font-size: 0.95rem;
+  color: #6c757d;
+}
+
+form {
+  margin-top: 1rem;
+}
+
+select.form-select {
+  font-size: 0.95rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 10px;
+  border: 1px solid #d0d0d0;
+  transition: all 0.2s;
+}
+
+select.form-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 .25rem rgba(0, 119, 182, .15);
+  outline: 0;
+}
+
+.form-label {
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.visit-btn {
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
 .alert-success {
-  max-width: 600px;
-  margin: 0 auto 20px auto;
+  border-radius: 10px;
+  font-size: 0.95rem;
 }
 
-/* Espaciado inferior general */
-.col-12 {
-  margin-bottom: 10px;
+@keyframes visitFadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Mobile optimización */
 @media (max-width: 576px) {
-  form {
-    padding: 15px;
+  .visit-title .visit-primary {
+    font-size: 1.8rem;
   }
-
-  button[type="submit"] {
-    font-size: 15px;
-    padding: 9px;
+  .visit-title .visit-accent {
+    font-size: 1.3rem;
   }
 }
