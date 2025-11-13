@@ -77,4 +77,9 @@ public class RecompensaServicio(
 
         return canje.Id;
     }
+
+    public List<Recompensa> ObtenerRecompensas()
+    {
+        return recompensaRepo.ObtenerRecompensas();
+    }
 }

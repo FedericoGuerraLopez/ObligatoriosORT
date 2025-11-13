@@ -6,6 +6,8 @@ import { PerfilComponent} from './feature/perfil/perfil.component';
 import { AgregarAtraccionComponent } from './feature/agregarAtraccion/components/agregarAtraccion.component';
 import { AgregarEventoComponent } from './feature/agregarEventoTematico/components/agregarEvento.component';
 import { authGuard } from './core/guards/auth.guard';
+import { RecompensasPageComponent } from './feature/recompensas/pages/recompensas/recompensas-page.component';
+import { CrearRecompensaPageComponent } from './feature/recompensas/pages/crear-recompensa/crear-recompensa-page.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -19,4 +21,12 @@ export const routes: Routes = [
   { path: 'reclamar-recompensa', component: HomeComponent, canActivate: [authGuard] },
   { path: 'historial', component: HomeComponent, canActivate: [authGuard] },
   { path: 'perfil', component: PerfilComponent, canActivate: [authGuard] },
+  { path: 'home', component: HomeComponent },
+  { path: 'atracciones', component: HomeComponent },
+  { path: 'reclamar-recompensa', component: HomeComponent },
+  { path: 'historial', component: HomeComponent },
+  { path: 'perfil', component: PerfilComponent },
+  { path: 'recompensas', component: RecompensasPageComponent },
+  { path: 'recompensas/canjear', redirectTo: 'recompensas', pathMatch: 'full' },
+  { path: 'recompensas/crear', component: CrearRecompensaPageComponent },
 ];
