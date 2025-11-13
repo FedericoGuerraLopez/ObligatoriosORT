@@ -77,4 +77,12 @@ public class RepoRecompensa(ContextoSQL context) : IRepoRecompensa
     {
         context.SaveChanges();
     }
+
+    public List<Recompensa> ObtenerRecompensas()
+    {
+        return context.Set<Recompensa>()
+            .AsNoTracking()
+            .OrderBy(r => r.Nombre)
+            .ToList();
+    }
 }
