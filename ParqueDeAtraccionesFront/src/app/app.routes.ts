@@ -5,6 +5,7 @@ import { HomeComponent } from './feature/home/Home.component';
 import { PerfilComponent} from './feature/perfil/perfil.component';
 import { AgregarAtraccionComponent } from './feature/agregarAtraccion/components/agregarAtraccion.component';
 import { AgregarEventoComponent } from './feature/agregarEventoTematico/components/agregarEvento.component';
+import { UsuariosListComponent } from './feature/usuarios/components/usuarios-list/usuario-list.component';
 import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
@@ -14,6 +15,7 @@ export const routes: Routes = [
 
   { path: 'home', component: HomeComponent, canActivate: [authGuard] },
   { path: 'atracciones', component: HomeComponent, canActivate: [authGuard] },
+  { path: 'usuarios', component: UsuariosListComponent, canActivate: [authGuard] },
   { path: 'agregar-atraccion', component: AgregarAtraccionComponent, canActivate: [authGuard] },
   { path: 'agregar-evento', component: AgregarEventoComponent, canActivate: [authGuard] },
   { path: 'reclamar-recompensa', component: HomeComponent, canActivate: [authGuard] },
