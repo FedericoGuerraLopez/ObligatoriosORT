@@ -5,11 +5,12 @@ import { ReactiveFormsModule, FormBuilder, Validators, FormGroup, FormControl } 
 import { NavbarComponent } from '../../home/navegador/Navbar.component';
 import { VisitaService } from '../services/visita.service';
 import { Usuario, Atraccion, CrearVisitaRequest } from '../models/visita.models';
+import {FechaHoraService } from  '../../fecha-hora/services/fecha-hora.service';
 
 type CrearVisitaForm = FormGroup<{
   usuarioId: FormControl<string>;
   atraccionId: FormControl<string>;
-  fecha: FormControl<string>;
+ 
 }>;
 
 @Component({
@@ -22,6 +23,7 @@ export class CrearVisitaPageComponent implements OnInit {
 
   private fb = inject(FormBuilder);
   private svc = inject(VisitaService);
+  private fechaSvc = inject(FechaHoraService);
 
   usuarios: Usuario[] = [];
   atracciones: Atraccion[] = [];
@@ -31,13 +33,19 @@ export class CrearVisitaPageComponent implements OnInit {
   form: CrearVisitaForm = this.fb.nonNullable.group({
     usuarioId: this.fb.nonNullable.control('', Validators.required),
     atraccionId: this.fb.nonNullable.control('', Validators.required),
-    fecha: this.fb.nonNullable.control('', Validators.required)
+
   });
 
-  ngOnInit(): void {
-    this.cargarUsuarios();
-    this.cargarAtracciones();
-  }
+ fechaActual = '';
+
+ngOnInit(): void {
+  this.cargarUsuarios();
+  this.cargarAtracciones();
+
+  this.fechaSvc.obtener().subscribe({
+    next: r => this.fechaActual = r.fechaHora
+  });
+}
 
   cargarUsuarios(): void {
     this.svc.obtenerUsuarios().subscribe({
@@ -62,7 +70,8 @@ export class CrearVisitaPageComponent implements OnInit {
     const req: CrearVisitaRequest = {
       usuarioId: v.usuarioId,
       atraccionId: v.atraccionId,
-      fecha: v.fecha
+      fecha: this.fechaActual
+
     };
 
     this.svc.crear(req).subscribe({
