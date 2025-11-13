@@ -266,8 +266,7 @@ public class RecompensaServicioTest
         Assert.AreEqual(2, lista.Count);
         CollectionAssert.AreEquivalent(
             new[] { "FastPass", "Combo Snacks" },
-            lista.Select(x => x.Nombre).ToArray()
-        );
+            lista.Select(x => x.Nombre).ToArray());
 
         _recompensaRepo.Verify(r => r.ObtenerRecompensas(), Times.Once);
         _recompensaRepo.VerifyNoOtherCalls();

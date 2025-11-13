@@ -103,8 +103,7 @@ public class RecompensaControllerTest
         Assert.AreEqual(2, arr.Length);
         CollectionAssert.AreEquivalent(
             new[] { "FastPass", "Combo Snacks" },
-            arr.Select(x => x.Nombre).ToArray()
-        );
+            arr.Select(x => x.Nombre).ToArray());
 
         _recompensaMock.Verify(s => s.ObtenerRecompensas(), Times.Once);
         _recompensaMock.VerifyNoOtherCalls();
