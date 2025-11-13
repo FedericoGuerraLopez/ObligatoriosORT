@@ -1,19 +1,19 @@
 <app-navbar></app-navbar>
 
-<h2 class="mb-3">Recompensas</h2>
+<div class="d-flex align-items-center gap-3 mb-3">
+  <h2 class="mb-0">Recompensas</h2>
+  <button
+    class="btn btn-primary rounded-circle d-flex justify-content-center align-items-center fab-inline"
+    routerLink="/recompensas/crear"
+  >
+    <span class="fs-3">+</span>
+  </button>
+</div>
 
 <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
 <div *ngIf="cargando" class="text-center my-3">
   <div class="spinner-border text-primary"></div>
 </div>
-
-<section class="mb-4">
-  <h5>Usuario</h5>
-  <form [formGroup]="formCanje" class="d-flex gap-2">
-    <input class="form-control" placeholder="UsuarioId (GUID)" formControlName="usuarioId" />
-  </form>
-  <small class="text-muted">Ingresá el GUID del usuario que va a canjear.</small>
-</section>
 
 <section class="mb-4">
   <div class="row g-3">
