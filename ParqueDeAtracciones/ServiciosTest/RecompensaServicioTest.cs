@@ -211,4 +211,68 @@ public class RecompensaServicioTest
         _puntosSrv.VerifyNoOtherCalls();
         _reloj.VerifyNoOtherCalls();
     }
+
+    [TestMethod]
+    public void ObtenerRecompensas_SinDatos_RetornaListaVacia()
+    {
+        // Arrange
+        _recompensaRepo.Setup(r => r.ObtenerRecompensas()).Returns([]);
+
+        // Act
+        var lista = _svc.ObtenerRecompensas();
+
+        // Assert
+        Assert.IsNotNull(lista);
+        Assert.AreEqual(0, lista.Count);
+
+        _recompensaRepo.Verify(r => r.ObtenerRecompensas(), Times.Once);
+        _recompensaRepo.VerifyNoOtherCalls();
+        _canjeRepo.VerifyNoOtherCalls();
+        _usuarioServicio.VerifyNoOtherCalls();
+        _puntosSrv.VerifyNoOtherCalls();
+        _reloj.VerifyNoOtherCalls();
+    }
+
+    [TestMethod]
+    public void ObtenerRecompensas_ConDatos_RetornaListaDelRepo()
+    {
+        // Arrange
+        var r1 = new Recompensa
+        {
+            Id = Guid.NewGuid(),
+            Nombre = "FastPass",
+            Descripcion = "Acceso prioritario",
+            CostoPuntos = 100,
+            CantidadDisponible = 10,
+            NivelMembresiaRequerido = "VIP"
+        };
+        var r2 = new Recompensa
+        {
+            Id = Guid.NewGuid(),
+            Nombre = "Combo Snacks",
+            Descripcion = "Pop + Nachos",
+            CostoPuntos = 80,
+            CantidadDisponible = 5,
+            NivelMembresiaRequerido = null
+        };
+
+        _recompensaRepo.Setup(r => r.ObtenerRecompensas()).Returns([r1, r2]);
+
+        // Act
+        var lista = _svc.ObtenerRecompensas();
+
+        // Assert
+        Assert.IsNotNull(lista);
+        Assert.AreEqual(2, lista.Count);
+        CollectionAssert.AreEquivalent(
+            new[] { "FastPass", "Combo Snacks" },
+            lista.Select(x => x.Nombre).ToArray());
+
+        _recompensaRepo.Verify(r => r.ObtenerRecompensas(), Times.Once);
+        _recompensaRepo.VerifyNoOtherCalls();
+        _canjeRepo.VerifyNoOtherCalls();
+        _usuarioServicio.VerifyNoOtherCalls();
+        _puntosSrv.VerifyNoOtherCalls();
+        _reloj.VerifyNoOtherCalls();
+    }
 }

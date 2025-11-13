@@ -25,28 +25,39 @@
             routerLinkActive="active"
             [routerLinkActiveOptions]="{ exact: true }"
             (click)="closeMenu()"
-            >Home</a
-          >
+          >Home</a>
         </li>
+
+        <!-- ÚNICO botón de Recompensas (abre canje/listado) -->
         <li class="nav-item">
           <a
             class="nav-link px-4"
-            routerLink="/reclamar-recompensa"
+            routerLink="/recompensas"
             routerLinkActive="active"
             (click)="closeMenu()"
-            >Reclamar Recompensa</a
-          >
+          >Recompensas</a>
         </li>
+
         <li class="nav-item">
           <a
             class="nav-link px-4"
             routerLink="/historial"
             routerLinkActive="active"
             (click)="closeMenu()"
-            >Historial</a
+          >Historial</a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link px-4"
+            routerLink="/usuarios"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+            >Usuarios</a
           >
         </li>
       </ul>
+
+      
 
       <a
         routerLink="/perfil"
