@@ -9,6 +9,7 @@ import { UsuariosListComponent } from './feature/gestionDeUsuarios/components/us
 import { CrearUsuarioComponent } from './feature/crearUsuario/components/crearUsuario.component';
 import { authGuard } from './core/guards/auth.guard';
 import { RecompensasPageComponent } from './feature/recompensas/pages/recompensas/recompensas-page.component';
+import { EstrategiaComponent } from './feature/estrategia/components/estrategia.component';
 import { CrearRecompensaPageComponent } from './feature/recompensas/pages/crear-recompensa/crear-recompensa-page.component';
 
 export const routes: Routes = [
@@ -25,12 +26,8 @@ export const routes: Routes = [
   { path: 'reclamar-recompensa', component: HomeComponent, canActivate: [authGuard] },
   { path: 'historial', component: HomeComponent, canActivate: [authGuard] },
   { path: 'perfil', component: PerfilComponent, canActivate: [authGuard] },
-  { path: 'home', component: HomeComponent },
-  { path: 'atracciones', component: HomeComponent },
-  { path: 'reclamar-recompensa', component: HomeComponent },
-  { path: 'historial', component: HomeComponent },
-  { path: 'perfil', component: PerfilComponent },
-  { path: 'recompensas', component: RecompensasPageComponent },
+  { path: 'estrategia', component: EstrategiaComponent, canActivate: [authGuard] },
+  { path: 'recompensas', component: RecompensasPageComponent, canActivate: [authGuard]},
   { path: 'recompensas/canjear', redirectTo: 'recompensas', pathMatch: 'full' },
-  { path: 'recompensas/crear', component: CrearRecompensaPageComponent },
+  { path: 'recompensas/crear', component: CrearRecompensaPageComponent, canActivate: [authGuard] },
 ];
