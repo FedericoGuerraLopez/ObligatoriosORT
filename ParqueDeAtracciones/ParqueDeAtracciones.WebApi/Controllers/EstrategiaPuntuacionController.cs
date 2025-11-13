@@ -7,6 +7,8 @@ using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
 
+[ApiController]
+[Route("estrategiapuntuacion")]
 public class EstrategiaPuntuacionController(
     IPuntuacionServicio puntuacionServicio,
     IAtraccionServicio atraccionServicio,
