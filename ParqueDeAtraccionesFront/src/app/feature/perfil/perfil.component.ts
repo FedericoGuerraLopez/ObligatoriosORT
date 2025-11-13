@@ -1,14 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../auth/services/auth.service';
-
-interface UserProfile {
-  email: string;
-  nombre: string;
-  apellido: string;
-  fechaNacimiento?: string;
-}
+import { UsuarioService } from '../../shared/usuario/servicios/usuario.servicio';
+import { Usuario } from '../../shared/usuario/models/usuario.models';
 
 @Component({
   selector: 'app-perfil',
@@ -18,15 +13,13 @@ interface UserProfile {
   styleUrls: ['./perfil.component.css']
 })
 export class PerfilComponent implements OnInit {
-  usuario: UserProfile = {
-    email: '',
-    nombre: '',
-    apellido: '',
-    fechaNacimiento: ''
-  };
+  usuario = signal<Usuario | null>(null);
+  isLoading = signal<boolean>(true);
+  error = signal<string | null>(null);
 
   constructor(
     private authService: AuthService,
+    private usuarioService: UsuarioService,
     private router: Router
   ) {}
 
@@ -35,16 +28,27 @@ export class PerfilComponent implements OnInit {
   }
 
   cargarDatosUsuario(): void {
-    const email = localStorage.getItem('userEmail') || 'gonzalosoba2004@gmail.com';
-    const fullName = localStorage.getItem('userName') || 'Gonzalo Soba';
-    const [nombre, ...apellidoArr] = fullName.split(' ');
+    const usuarioId = localStorage.getItem('usuarioId');
     
-    this.usuario = {
-      email: email,
-      nombre: nombre || 'Usuario',
-      apellido: apellidoArr.join(' ') || 'Invitado',
-      fechaNacimiento: localStorage.getItem('userBirthDate') || undefined
-    };
+    if (!usuarioId) {
+      console.error('No se encontró el ID del usuario en localStorage');
+      this.error.set('No se pudo cargar la información del usuario');
+      this.isLoading.set(false);
+      return;
+    }
+
+    this.usuarioService.obtenerUsuarioPorId(usuarioId).subscribe({
+      next: (usuario) => {
+        console.log('Datos del usuario obtenidos:', usuario);
+        this.usuario.set(usuario);
+        this.isLoading.set(false);
+      },
+      error: (err) => {
+        console.error('Error al obtener datos del usuario:', err);
+        this.error.set('Error al cargar los datos del perfil');
+        this.isLoading.set(false);
+      }
+    });
   }
 
   async logout(): Promise<void> {
@@ -53,20 +57,25 @@ export class PerfilComponent implements OnInit {
     if (confirmar) {
       this.authService.logout();
       await this.router.navigate(['/login']);
+      window.location.reload();
     }
   }
 
   getInitials(): string {
-    const inicial1 = this.usuario.nombre.charAt(0).toUpperCase();
-    const inicial2 = this.usuario.apellido.charAt(0).toUpperCase();
+    const user = this.usuario();
+    if (!user) return '??';
+    
+    const inicial1 = user.nombre?.charAt(0).toUpperCase() || '?';
+    const inicial2 = user.apellido?.charAt(0).toUpperCase() || '?';
     return `${inicial1}${inicial2}`;
   }
 
   calcularEdad(): number | null {
-    if (!this.usuario.fechaNacimiento) return null;
+    const user = this.usuario();
+    if (!user || !user.fechaNacimiento) return null;
     
     const hoy = new Date();
-    const nacimiento = new Date(this.usuario.fechaNacimiento);
+    const nacimiento = new Date(user.fechaNacimiento);
     let edad = hoy.getFullYear() - nacimiento.getFullYear();
     const mes = hoy.getMonth() - nacimiento.getMonth();
     
@@ -75,5 +84,17 @@ export class PerfilComponent implements OnInit {
     }
     
     return edad;
+  }
+
+  formatFechaNacimiento(): string {
+    const user = this.usuario();
+    if (!user || !user.fechaNacimiento) return '';
+    
+    const fecha = new Date(user.fechaNacimiento);
+    const dia = fecha.getDate().toString().padStart(2, '0');
+    const mes = (fecha.getMonth() + 1).toString().padStart(2, '0');
+    const anio = fecha.getFullYear();
+    
+    return `${dia}/${mes}/${anio}`;
   }
 }
