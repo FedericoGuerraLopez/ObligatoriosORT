@@ -8,6 +8,8 @@ import { AgregarEventoComponent } from './feature/agregarEventoTematico/componen
 import { authGuard } from './core/guards/auth.guard';
 import { RecompensasPageComponent } from './feature/recompensas/pages/recompensas/recompensas-page.component';
 import { CrearRecompensaPageComponent } from './feature/recompensas/pages/crear-recompensa/crear-recompensa-page.component';
+import { CrearVisitaPageComponent } from './feature/visita/components/crear-visita.components';
+
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -29,4 +31,5 @@ export const routes: Routes = [
   { path: 'recompensas', component: RecompensasPageComponent },
   { path: 'recompensas/canjear', redirectTo: 'recompensas', pathMatch: 'full' },
   { path: 'recompensas/crear', component: CrearRecompensaPageComponent },
+  { path: 'visitas/crear', component: CrearVisitaPageComponent },
 ];

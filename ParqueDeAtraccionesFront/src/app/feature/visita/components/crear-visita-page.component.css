@@ -1,0 +1,54 @@
+/* Título consistente con las otras pages */
+h2 {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Contenedor del formulario (mismo estilo que AgregarAtracción y Recompensas) */
+form {
+  max-width: 600px;
+  margin: 0 auto; /* centrado */
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Inputs y selects uniformes */
+input.form-control,
+select.form-select,
+textarea.form-control {
+  font-size: 15px;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* Botón */
+button[type="submit"] {
+  padding: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Mensaje de éxito */
+.alert-success {
+  max-width: 600px;
+  margin: 0 auto 20px auto;
+}
+
+/* Espaciado inferior general */
+.col-12 {
+  margin-bottom: 10px;
+}
+
+/* Mobile optimización */
+@media (max-width: 576px) {
+  form {
+    padding: 15px;
+  }
+
+  button[type="submit"] {
+    font-size: 15px;
+    padding: 9px;
+  }
+}

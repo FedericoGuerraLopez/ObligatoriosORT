@@ -1,0 +1,42 @@
+<app-navbar></app-navbar>
+
+<h2 class="mb-3">Crear visita</h2>
+
+<div *ngIf="mensajeExito" class="alert alert-success fw-semibold text-center">
+  {{ mensajeExito }}
+</div>
+
+<form class="row g-3" [formGroup]="form" (ngSubmit)="crear()">
+
+  <div class="col-12">
+    <label class="form-label">Usuario</label>
+    <select class="form-select" formControlName="usuarioId">
+      <option value="">Seleccionar usuario</option>
+      <option *ngFor="let u of usuarios" [value]="u.id">
+        {{ u.nombre }} {{ u.apellido }} ({{ u.email }})
+      </option>
+    </select>
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Atracción</label>
+    <select class="form-select" formControlName="atraccionId">
+      <option value="">Seleccionar atracción</option>
+      <option *ngFor="let a of atracciones" [value]="a.id">
+        {{ a.nombre }} — Edad mínima: {{ a.edadMinima }}
+      </option>
+    </select>
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Fecha de visita</label>
+    <input type="datetime-local" class="form-control" formControlName="fecha">
+  </div>
+
+  <div class="col-12">
+    <button class="btn btn-primary w-100" type="submit">
+      Crear visita
+    </button>
+  </div>
+
+</form>
