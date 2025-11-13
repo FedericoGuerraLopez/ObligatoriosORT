@@ -1,0 +1,33 @@
+<app-navbar></app-navbar>
+
+<h2 class="mb-3">Fecha y hora del sistema</h2>
+
+<div *ngIf="horaActual" class="mb-4 text-center">
+  <p class="fs-5 fw-semibold">
+    Hora actual: {{ horaActual.fechaHora }}
+  </p>
+  <p class="text-muted">
+    Estado: {{ horaActual.esConfigurada ? 'Fijada manualmente' : 'Reloj del sistema' }}
+  </p>
+</div>
+
+<div *ngIf="mensajeExito" class="alert alert-success text-center fw-semibold" role="alert">
+  {{ mensajeExito }}
+</div>
+
+<form class="row g-3" [formGroup]="form" (ngSubmit)="configurar()">
+  <div class="col-12">
+    <label class="form-label">Nueva fecha/hora</label>
+    <input
+      type="datetime-local"
+      class="form-control"
+      formControlName="fecha"
+    />
+  </div>
+
+  <div class="col-12">
+    <button class="btn btn-primary w-100" type="submit">
+      Guardar nueva hora
+    </button>
+  </div>
+</form>
