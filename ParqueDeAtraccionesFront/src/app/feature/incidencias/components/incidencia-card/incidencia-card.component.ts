@@ -26,12 +26,30 @@ export class IncidenciaCardComponent {
     return ahora >= inicio && ahora < fin;
   }
 
+  get estaPendiente(): boolean {
+    const ahora = new Date();
+    const inicio = new Date(this.incidencia.fechaHoraInicio);
+    return ahora < inicio;
+  }
+
   get estadoTexto(): string {
-    return this.estaActiva ? 'Activa' : 'Finalizada';
+    if (this.estaActiva) {
+      return 'Activa';
+    } else if (this.estaPendiente) {
+      return 'Pendiente';
+    } else {
+      return 'Finalizada';
+    }
   }
 
   get estadoClase(): string {
-    return this.estaActiva ? 'bg-danger' : 'bg-secondary';
+    if (this.estaActiva) {
+      return 'bg-danger';  // Rojo para activa
+    } else if (this.estaPendiente) {
+      return 'bg-warning';  // Amarillo para pendiente
+    } else {
+      return 'bg-secondary';  // Gris para finalizada
+    }
   }
 
   solicitarConfirmacion(): void {
