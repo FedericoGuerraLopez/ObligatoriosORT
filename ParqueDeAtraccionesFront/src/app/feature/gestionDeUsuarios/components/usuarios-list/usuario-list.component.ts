@@ -38,6 +38,7 @@ export class UsuariosListComponent implements OnInit {
         console.error('Error al cargar usuarios:', err);
         this.error.set('No se pudieron cargar los usuarios. Por favor, intenta de nuevo.');
         this.loading.set(false);
+        
       }
     });
   }
