@@ -267,4 +267,44 @@ export class UsuarioService {
         }),
       );
   }
+
+  actualizarUsuario(usuarioId: string, data: UsuarioRequest): Observable<RegistroResponse> {
+    this.isLoading.set(true);
+    this.error.set(null);
+
+    return this.http
+      .put<RegistroResponse>(`${this.API_URL}/${usuarioId}`, data)
+      .pipe(
+        tap(() => {
+          this.isLoading.set(false);
+        }),
+        catchError((error: HttpErrorResponse) => {
+          this.isLoading.set(false);
+
+          let errorMessage = 'Ocurrió un error al actualizar el usuario';
+
+          const backendError = this.extractErrorMessage(error);
+
+          if (error.status === 400) {
+            errorMessage =
+              backendError ||
+              'Datos inválidos. Verifica la información ingresada.';
+          } else if (error.status === 404) {
+            errorMessage =
+              backendError || 'Usuario no encontrado.';
+          } else if (error.status === 500) {
+            errorMessage =
+              backendError || 'Error en el servidor. Inténtalo más tarde.';
+          } else if (error.status === 0) {
+            errorMessage =
+              'No se pudo conectar con el servidor. Verifica tu conexión.';
+          } else if (backendError) {
+            errorMessage = backendError;
+          }
+
+          this.error.set(errorMessage);
+          return throwError(() => new Error(errorMessage));
+        }),
+      );
+  }
 }
