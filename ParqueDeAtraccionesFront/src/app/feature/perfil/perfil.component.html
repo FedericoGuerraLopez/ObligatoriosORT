@@ -117,7 +117,7 @@
                     <i class="bi bi-ticket-perforated-fill"></i>
                   </div>
                   <div class="stat-info">
-                    <div class="stat-value">0</div>
+                    <div class="stat-value">{{ usuario()?.cantidadTickets || 0 }}</div>
                     <div class="stat-label">Tickets comprados</div>
                   </div>
                 </div>
@@ -127,7 +127,7 @@
                     <i class="bi bi-calendar-check-fill"></i>
                   </div>
                   <div class="stat-info">
-                    <div class="stat-value">0</div>
+                    <div class="stat-value">{{ usuario()?.cantidadEventos || 0 }}</div>
                     <div class="stat-label">Eventos asistidos</div>
                   </div>
                 </div>
@@ -137,7 +137,7 @@
                     <i class="bi bi-star-fill"></i>
                   </div>
                   <div class="stat-info">
-                    <div class="stat-value">0</div>
+                    <div class="stat-value">{{ usuario()?.cantidadAtracciones || 0 }}</div>
                     <div class="stat-label">Atracciones visitadas</div>
                   </div>
                 </div>

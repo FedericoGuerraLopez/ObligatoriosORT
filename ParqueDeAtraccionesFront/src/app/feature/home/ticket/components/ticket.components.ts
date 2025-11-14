@@ -51,15 +51,24 @@ export class TicketComponent implements OnInit {
 
     this.form.controls.tipo.valueChanges.subscribe((tipo: TipoEntrada) => {
       const eventoCtrl = this.form.controls.eventoId;
+      const fechaCtrl = this.form.controls.fecha;
 
       if (tipo === 'Evento Especial') {
         eventoCtrl.enable({ emitEvent: false });
         eventoCtrl.setValidators([Validators.required]);
+        // Deshabilitar el campo de fecha cuando se selecciona Evento Especial
+        fechaCtrl.clearValidators();
+        fechaCtrl.disable({ emitEvent: false });
+        fechaCtrl.updateValueAndValidity({ emitEvent: false });
       } else {
         eventoCtrl.setValue('', { emitEvent: false });
         eventoCtrl.clearValidators();
         eventoCtrl.disable({ emitEvent: false });
         this.selectedEvento.set(null);
+        // Habilitar el campo de fecha para entrada general
+        fechaCtrl.enable({ emitEvent: false });
+        fechaCtrl.setValidators([Validators.required]);
+        fechaCtrl.updateValueAndValidity({ emitEvent: false });
       }
       eventoCtrl.updateValueAndValidity({ emitEvent: false });
     });
@@ -79,16 +88,22 @@ export class TicketComponent implements OnInit {
     this.compraOk.set(null);
     this.errorMsg.set(null);
 
-    if (this.form.invalid) {
-      this.errorMsg.set('Por favor, completa todos los campos requeridos.');
-      return;
+    const tipo = this.form.controls.tipo.value;
+
+    // Validación especial dependiendo del tipo
+    if (tipo === 'Evento Especial') {
+      if (!this.form.controls.eventoId.value) {
+        this.errorMsg.set('Por favor, selecciona un evento.');
+        return;
+      }
+    } else {
+      if (!this.form.controls.fecha.value) {
+        this.errorMsg.set('Por favor, selecciona una fecha.');
+        return;
+      }
     }
 
     this.comprando.set(true);
-
-    const tipo = this.form.controls.tipo.value;
-    const fechaValue = this.form.controls.fecha.value;
-    const fechaISO = new Date(fechaValue + 'T12:00:00').toISOString();
 
     let ticketRequest: TicketRequest;
 
@@ -102,12 +117,20 @@ export class TicketComponent implements OnInit {
         return;
       }
 
+      // Usar la fecha del evento automáticamente
+      // Extraer solo la parte de fecha (YYYY-MM-DD) y convertir a ISO sin afectar la zona horaria
+      const fechaEventoStr = evento.fechaHora.split('T')[0]; // Obtiene solo "YYYY-MM-DD"
+      const fechaEvento = new Date(fechaEventoStr + 'T12:00:00').toISOString();
+
       ticketRequest = {
         tipo: tipo,
-        fechaVisita: fechaISO,
+        fechaVisita: fechaEvento,
         eventoTematicoId: eventoId
       };
     } else {
+      const fechaValue = this.form.controls.fecha.value;
+      const fechaISO = new Date(fechaValue + 'T12:00:00').toISOString();
+
       ticketRequest = {
         tipo: tipo,
         fechaVisita: fechaISO,

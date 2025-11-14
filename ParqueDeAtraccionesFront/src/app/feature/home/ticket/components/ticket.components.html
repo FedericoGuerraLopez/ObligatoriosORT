@@ -11,11 +11,7 @@
 
     <form [formGroup]="form" (ngSubmit)="comprar()" novalidate>
       <div class="row g-3">
-        <div class="col-12 col-md-4">
-          <label class="form-label">Fecha de visita</label>
-          <input type="date" class="form-control" formControlName="fecha" [min]="hoy">
-        </div>
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-md-6">
           <label class="form-label">Tipo de entrada</label>
           <div class="d-flex gap-3 pt-2">
             <div class="form-check">
@@ -29,16 +25,25 @@
           </div>
         </div>
 
-        <div class="col-12 col-md-4" *ngIf="form.get('tipo')?.value === 'Evento Especial'">
-          <label class="form-label">Evento especial</label>
-          <select class="form-select" formControlName="eventoId">
-            <option value="" disabled>Seleccioná un evento</option>
-            <option *ngFor="let e of eventos()" [value]="e.id">
-              {{ e.nombre }} — {{ e.fechaHora | date:'dd/MM/yyyy HH:mm' }}
-            </option>
-          </select>
-          <div class="form-text" *ngIf="selectedEvento() as ev">
-            Aforo máximo: <strong>{{ ev.aforo }}</strong> personas
+        <div class="col-12 col-md-6">
+          <!-- Campo de fecha para entrada General -->
+          <div *ngIf="form.get('tipo')?.value === 'General'">
+            <label class="form-label">Fecha de visita</label>
+            <input type="date" class="form-control" formControlName="fecha" [min]="hoy">
+          </div>
+
+          <!-- Campo de evento para entrada Evento Especial -->
+          <div *ngIf="form.get('tipo')?.value === 'Evento Especial'">
+            <label class="form-label">Evento especial</label>
+            <select class="form-select" formControlName="eventoId">
+              <option value="" disabled>Seleccioná un evento</option>
+              <option *ngFor="let e of eventos()" [value]="e.id">
+                {{ e.nombre }} — {{ e.fechaHora | date:'dd/MM/yyyy HH:mm' }}
+              </option>
+            </select>
+            <div class="form-text" *ngIf="selectedEvento() as ev">
+              Aforo: <strong>{{ ev.aforo }}</strong> personas | Fecha: <strong>{{ ev.fechaHora | date:'dd/MM/yyyy HH:mm' }}</strong>
+            </div>
           </div>
         </div>
       </div>
