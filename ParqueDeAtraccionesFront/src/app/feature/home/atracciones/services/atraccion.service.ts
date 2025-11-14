@@ -52,4 +52,12 @@ export class AtraccionService {
   actualizarAtraccion(id: string, atraccionData: AtraccionRequest): Observable<AtraccionResponse> {
     return this.http.put<AtraccionResponse>(`${this.apiUrl}/${id}`, atraccionData);
   }
+
+  obtenerAforoActual(id: string): Observable<number> {
+    return this.http.get<number>(`${this.apiUrl}/${id}/aforo-actual`);
+  }
+
+  obtenerCapacidadRestante(id: string): Observable<number> {
+    return this.http.get<number>(`${this.apiUrl}/${id}/capacidad-restante`);
+  }
 }
