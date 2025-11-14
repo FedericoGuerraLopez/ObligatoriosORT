@@ -6,6 +6,7 @@ public class UsuarioResponse
 {
     public UsuarioResponse(Usuario usuario)
     {
+        Id = usuario.Nfc;
         Nombre = usuario.Nombre;
         Apellido = usuario.Apellido;
         Email = usuario.Correo;
@@ -13,6 +14,7 @@ public class UsuarioResponse
         Tickets = ConvertirTicketResponse(usuario.Tickets);
     }
 
+    public Guid Id { get; set; }
     public string? Nombre { get; set; }
     public string? Apellido { get; set; }
     public string? Email { get; set; }

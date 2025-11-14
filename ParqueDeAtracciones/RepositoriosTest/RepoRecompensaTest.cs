@@ -186,9 +186,6 @@ public class RepoRecompensaTest
     [TestMethod]
     public void ObtenerRecompensas_CuandoNoHay_RetornaListaVacia()
     {
-        // Arrange: base en memoria recién creada, sin inserts
-
-        // Act
         var lista = _repo!.ObtenerRecompensas();
 
         // Assert
