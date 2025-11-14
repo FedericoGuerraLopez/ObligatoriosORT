@@ -11,6 +11,7 @@ export class AtraccionCardComponent implements OnInit {
   @Input() atraccion!: Atraccion;
   @Output() delete = new EventEmitter<Atraccion>();
   @Output() edit = new EventEmitter<Atraccion>();
+  @Output() modify = new EventEmitter<Atraccion>();
 
   ngOnInit(): void {
   }
@@ -21,5 +22,9 @@ export class AtraccionCardComponent implements OnInit {
 
   onEdit(): void {
     this.edit.emit(this.atraccion);
+  }
+
+  onModify(): void {
+    this.modify.emit(this.atraccion);
   }
 }

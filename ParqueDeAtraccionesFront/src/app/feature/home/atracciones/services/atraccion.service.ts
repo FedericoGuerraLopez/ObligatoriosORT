@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../shared/enviroment';
-import { AtraccionResponse } from '../../../../shared/atraccion/models/atraccion.models';
+import { AtraccionResponse, AtraccionRequest } from '../../../../shared/atraccion/models/atraccion.models';
 import { Incidencia } from '../../../incidencias/models/incidencia.models';
 
 @Injectable({
@@ -47,5 +47,9 @@ export class AtraccionService {
 
   obtenerIncidenciasPorAtraccion(idAtraccion: string): Observable<Incidencia[]> {
     return this.http.get<Incidencia[]>(`${this.apiUrl}/${idAtraccion}/incidencias`);
+  }
+
+  actualizarAtraccion(id: string, atraccionData: AtraccionRequest): Observable<AtraccionResponse> {
+    return this.http.put<AtraccionResponse>(`${this.apiUrl}/${id}`, atraccionData);
   }
 }
