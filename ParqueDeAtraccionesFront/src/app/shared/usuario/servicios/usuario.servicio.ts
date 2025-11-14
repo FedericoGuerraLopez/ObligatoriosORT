@@ -255,12 +255,12 @@ export class UsuarioService {
       );
   }
 
-  actualizarUsuario(email: string, data: UsuarioRequest): Observable<RegistroResponse> {
+  actualizarUsuario(usuarioId: string, data: UsuarioRequest): Observable<RegistroResponse> {
     this.isLoading.set(true);
     this.error.set(null);
 
     return this.http
-      .put<RegistroResponse>(`${this.API_URL}/${email}`, data)
+      .put<RegistroResponse>(`${this.API_URL}/${usuarioId}`, data)
       .pipe(
         tap(() => {
           this.isLoading.set(false);

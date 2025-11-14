@@ -20,7 +20,7 @@ export class CrearUsuarioComponent implements OnInit {
   errorMessage = signal<string | null>(null);
   successMessage = signal<string | null>(null);
   modoEdicion = signal<boolean>(false);
-  emailUsuario = signal<string | null>(null);
+  usuarioId = signal<string | null>(null);
 
   rolesSeleccionados = signal<{
     visitante: boolean;
@@ -71,20 +71,23 @@ export class CrearUsuarioComponent implements OnInit {
       next: (usuario) => {
         console.log('Datos del usuario obtenidos para edición:', usuario);
 
-        // Guardar el email para usarlo en la actualización
-        this.emailUsuario.set(usuario.email);
+        // Guardar el usuarioId para usarlo en la actualización
+        this.usuarioId.set(usuarioId);
 
         // Pre-cargar datos del formulario
         this.form.patchValue({
           nombre: usuario.nombre,
           apellido: usuario.apellido,
           email: usuario.email,
-          contrasena: '******' // Valor dummy para modo edición
+          contrasena: ''
         });
 
-        // Deshabilitar campos según modo edición
+        // Deshabilitar campo email en modo edición
         this.form.get('email')?.disable();
+
+        // Hacer contraseña opcional en modo edición
         this.form.get('contrasena')?.clearValidators();
+        this.form.get('contrasena')?.setValidators([Validators.minLength(6)]);
         this.form.get('contrasena')?.updateValueAndValidity();
 
         // Pre-seleccionar roles
@@ -187,36 +190,42 @@ export class CrearUsuarioComponent implements OnInit {
     this.successMessage.set(null);
 
     const roles: RolRequest[] = [];
+    const formData = this.form.getRawValue(); // Obtener valores incluyendo campos deshabilitados
 
     if (this.rolesSeleccionados().visitante) {
       roles.push({
-        nombre: 'RolVisitante',
-        fecha: this.form.value.fechaNacimiento || this.form.get('fechaNacimiento')?.value,
-        nivelMembresia: this.form.value.nivelMembresia || this.form.get('nivelMembresia')?.value
+        Nombre: 'RolVisitante',
+        Fecha: formData.fechaNacimiento,
+        NivelMembresia: formData.nivelMembresia
       });
     }
 
     if (this.rolesSeleccionados().administrador) {
       roles.push({
-        nombre: 'RolAdministrador',
-        fecha: null,
-        nivelMembresia: null
+        Nombre: 'RolAdministrador',
+        Fecha: null,
+        NivelMembresia: null
       });
     }
 
     if (this.rolesSeleccionados().operador) {
       roles.push({
-        nombre: 'RolOperadorDeAtracciones',
-        fecha: null,
-        nivelMembresia: null
+        Nombre: 'RolOperadorDeAtracciones',
+        Fecha: null,
+        NivelMembresia: null
       });
     }
 
+    // En modo edición, si la contraseña está vacía, enviar valor dummy
+    const contrasenaFinal = this.modoEdicion() && (!formData.contrasena || formData.contrasena.trim() === '')
+      ? '******'
+      : formData.contrasena;
+
     const usuarioRequest: UsuarioRequest = {
-      nombre: this.form.value.nombre,
-      apellido: this.form.value.apellido,
-      email: this.modoEdicion() ? this.emailUsuario()! : this.form.value.email,
-      contrasena: this.modoEdicion() ? '******' : this.form.value.contrasena,
+      nombre: formData.nombre,
+      apellido: formData.apellido,
+      email: formData.email,
+      contrasena: contrasenaFinal,
       roles: roles,
       ticketsIds: null
     };
@@ -225,7 +234,7 @@ export class CrearUsuarioComponent implements OnInit {
       // Modo edición - actualizar usuario
       console.log('Actualizando usuario:', usuarioRequest);
 
-      this.usuarioService.actualizarUsuario(this.emailUsuario()!, usuarioRequest).subscribe({
+      this.usuarioService.actualizarUsuario(this.usuarioId()!, usuarioRequest).subscribe({
         next: (response) => {
           console.log('Usuario actualizado exitosamente:', response);
           this.loading.set(false);
