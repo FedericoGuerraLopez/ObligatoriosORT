@@ -1,0 +1,63 @@
+<div class="puntos-wrapper">
+  <div class="header d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-2">
+      <h2 class="m-0">Historial de puntos</h2>
+    </div>
+
+    <div class="d-flex flex-column text-end">
+      <span class="count text-muted" *ngIf="!isLoading">
+        {{ items.length }} movimientos
+      </span>
+      <span class="saldo" *ngIf="saldoTotal !== null">
+        Saldo actual: <strong>{{ saldoTotal }}</strong> pts
+      </span>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p class="mt-3 mb-0">Cargando historial...</p>
+  </div>
+
+  <div *ngIf="error && !isLoading" class="alert alert-danger" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    {{ error }}
+  </div>
+
+  <ng-container *ngIf="!isLoading && !error">
+    <ng-container *ngIf="items.length; else empty">
+      <div class="puntos-grid">
+        <div class="punto-card" *ngFor="let h of items">
+          <div class="punto-header d-flex justify-content-between align-items-center">
+            <div class="punto-origen">
+              <span class="badge-origen">{{ h.origen }}</span>
+              <div class="punto-detalle">{{ h.detalle }}</div>
+            </div>
+            <div class="punto-puntos" [ngClass]="puntosClase(h.puntos)">
+              {{ h.puntos > 0 ? '+' + h.puntos : h.puntos }}
+            </div>
+          </div>
+
+          <div class="punto-footer d-flex justify-content-between align-items-center mt-2">
+            <div class="punto-estrategia">
+              <i class="bi bi-lightning-charge-fill me-1"></i>
+              {{ h.estrategia }}
+            </div>
+            <div class="punto-fecha text-muted">
+              {{ h.fechaHora | date: 'short' }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #empty>
+      <div class="empty-state text-center">
+        <i class="bi bi-stars fs-1 d-block mb-2"></i>
+        <p class="mb-0">Todavía no hay movimientos de puntos registrados.</p>
+      </div>
+    </ng-template>
+  </ng-container>
+</div>

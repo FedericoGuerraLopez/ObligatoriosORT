@@ -26,7 +26,7 @@ export class CrearRecompensaPageComponent {
   private readonly svc = inject(RecompensasService);
   private readonly router = inject(Router);
 
-  niveles: ReadonlyArray<NivelMembresia | 'Ninguno'> = ['Ninguno', 'Estandar', 'Premium', 'VIP'];
+  niveles: ReadonlyArray<NivelMembresia | 'Ninguno'> = ['Ninguno', 'Estándar', 'Premium', 'VIP'];
   mensajeExito = '';
 
   form: CrearForm = this.fb.nonNullable.group({
