@@ -3,13 +3,14 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
-import { UsuarioLoginRequest, UsuarioRequest } from '../../../../shared/usuario/models/usuario.models';
+import { UsuarioLoginRequest } from '../../../../shared/usuario/models/usuario.models';
 import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, FormsModule],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })
@@ -18,6 +19,8 @@ export class LoginComponent {
   showPassword = signal(false);
   successMessage = signal<string | null>(null);
   errorMessage = signal<string | null>(null);
+  modalAbierto = signal(false);
+  nuevaFecha = '';
   form;
 
   constructor(
@@ -40,7 +43,6 @@ export class LoginComponent {
 
     try {
       const formData = this.form.getRawValue();
-
       const usuarioData: UsuarioLoginRequest = {
         Correo: formData.Correo,
         Contrasena: formData.Contrasena,
@@ -57,17 +59,14 @@ export class LoginComponent {
           setTimeout(() => {
             this.router.navigate(['/home']);
           }, 2000);
-          console.log('Usuario registrado con ID:', response.usuarioId, "y token: ", response.sessionString);
         },
         error: (error: Error) => {
           this.loading.set(false);
           this.errorMessage.set(error.message);
         }
-      })
+      });
     }
-    catch(ex){
-      console.log(ex);
-    }
+    catch {}
   }
 
   togglePassword(): void {
@@ -77,5 +76,26 @@ export class LoginComponent {
   isInvalid(control: 'Correo' | 'Contrasena'): boolean {
     const c = this.form.controls[control];
     return c.invalid && (c.touched || c.dirty);
+  }
+
+  abrirConfig(): void {
+    this.modalAbierto.set(true);
+  }
+
+  cerrarConfig(): void {
+    this.modalAbierto.set(false);
+  }
+
+  guardarFecha(): void {
+    if (!this.nuevaFecha) return;
+
+    fetch('http://localhost:5082/FechaHoras', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fecha: this.nuevaFecha })
+    }).then(() => {
+      alert('Fecha configurada correctamente');
+      this.cerrarConfig();
+    }).catch(() => alert('Error configurando fecha'));
   }
 }

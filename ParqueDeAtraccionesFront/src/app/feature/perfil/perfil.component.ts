@@ -4,11 +4,12 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../auth/services/auth.service';
 import { UsuarioService } from '../../shared/usuario/servicios/usuario.servicio';
 import { Usuario } from '../../shared/usuario/models/usuario.models';
+import { PuntuacionHistorialListComponent } from '../puntuacion-historial/components/puntuacion-historial-list/puntuacion-historial-list.component';
 
 @Component({
   selector: 'app-perfil',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, PuntuacionHistorialListComponent],
   templateUrl: './perfil.component.html',
   styleUrls: ['./perfil.component.css']
 })

@@ -12,6 +12,9 @@ import { authGuard } from './core/guards/auth.guard';
 import { RecompensasPageComponent } from './feature/recompensas/pages/recompensas/recompensas-page.component';
 import { EstrategiaComponent } from './feature/estrategia/components/estrategia.component';
 import { CrearRecompensaPageComponent } from './feature/recompensas/pages/crear-recompensa/crear-recompensa-page.component';
+import { CrearVisitaPageComponent } from './feature/visita/components/crear-visita.components';
+import { ConfigurarFechaHoraPageComponent } from './feature/fecha-hora/pages/configurar-fecha-hora-page/configurar-fecha-hora-page.component';
+
 import { Pagina404Component } from './feature/pagina404/pagina404.component';
 
 export const routes: Routes = [
@@ -32,6 +35,9 @@ export const routes: Routes = [
   { path: 'estrategia', component: EstrategiaComponent, canActivate: [authGuard] },
   { path: 'recompensas', component: RecompensasPageComponent, canActivate: [authGuard]},
   { path: 'recompensas/canjear', redirectTo: 'recompensas', pathMatch: 'full' },
+  { path: 'recompensas/crear', component: CrearRecompensaPageComponent },
+  { path: 'visitas/crear', component: CrearVisitaPageComponent },
+  { path: 'fecha-hora', component: ConfigurarFechaHoraPageComponent },
   { path: 'recompensas/crear', component: CrearRecompensaPageComponent, canActivate: [authGuard] },
   { path: '**', component: Pagina404Component }
 ];

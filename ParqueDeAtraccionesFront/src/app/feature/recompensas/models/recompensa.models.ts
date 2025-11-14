@@ -1,4 +1,4 @@
-export type NivelMembresia = 'Ninguno' | 'Estandar' | 'Premium' | 'VIP';
+export type NivelMembresia = 'Ninguno' | 'Estándar' | 'Premium' | 'VIP';
 
 export interface Recompensa {
   id: string;

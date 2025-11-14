@@ -30,7 +30,8 @@
           *ngFor="let a of items"
           [atraccion]="a"
           (delete)="eliminarAtraccion($event)"
-          (edit)="verIncidencias($event)">
+          (edit)="verIncidencias($event)"
+          (modify)="modificarAtraccion($event)">
         </app-atraccion-card>
       </div>
     </ng-container>

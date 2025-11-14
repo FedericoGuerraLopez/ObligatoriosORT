@@ -1,6 +1,6 @@
 import { Component, OnInit, effect, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 import { AtraccionCardComponent } from '../atracciones-card/atracciones-card.component';
 import { Atraccion } from '../../../../../shared/atraccion/models/atraccion.models';
 import { AtraccionService } from '../../services/atraccion.service';
@@ -16,7 +16,10 @@ import { IncidenciaListComponent } from '../../../../incidencias/components/inci
 export class AtraccionesListComponent implements OnInit {
   atraccionSeleccionada = signal<Atraccion | null>(null);
 
-  constructor(public atraccionService: AtraccionService) {
+  constructor(
+    public atraccionService: AtraccionService,
+    private router: Router
+  ) {
     effect(() => {
       const atracciones = this.atraccionService.atracciones();
     });
@@ -51,6 +54,14 @@ export class AtraccionesListComponent implements OnInit {
 
   cerrarIncidencias(): void {
     this.atraccionSeleccionada.set(null);
+  }
+
+  modificarAtraccion(atraccion: Atraccion): void {
+    if (!atraccion.id) {
+      alert('ERROR: No se pudo obtener el ID de la atracción');
+      return;
+    }
+    this.router.navigate(['/agregar-atraccion'], { queryParams: { id: atraccion.id } });
   }
 
   get items(): Atraccion[] {
