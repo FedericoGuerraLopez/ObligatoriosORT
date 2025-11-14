@@ -16,6 +16,18 @@
         <i class="bi bi-people-fill"></i>
         Capacidad máxima: <strong>{{ atraccion.capacidadMaxima }}</strong>
       </li>
+      <li>
+        <i class="bi bi-person-check-fill"></i>
+        Aforo actual:
+        <strong *ngIf="!cargandoAforo()">{{ aforoActual() }}</strong>
+        <span *ngIf="cargandoAforo()" class="spinner-border spinner-border-sm" role="status"></span>
+      </li>
+      <li>
+        <i class="bi bi-person-dash-fill"></i>
+        Capacidad restante:
+        <strong *ngIf="!cargandoAforo()">{{ capacidadRestante() }}</strong>
+        <span *ngIf="cargandoAforo()" class="spinner-border spinner-border-sm" role="status"></span>
+      </li>
     </ul>
 
     <button
