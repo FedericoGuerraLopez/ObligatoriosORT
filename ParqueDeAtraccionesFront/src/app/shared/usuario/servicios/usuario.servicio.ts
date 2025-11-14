@@ -99,6 +99,46 @@ export class UsuarioService {
     );
   }
 
+    obtenerUsuarioPorId(usuarioId: string): Observable<Usuario> {
+    this.isLoading.set(true);
+    this.error.set(null);
+
+    return this.http.get<UsuarioResponse>(`${this.API_URL}/${usuarioId}`).pipe(
+      map((usuarioResponse) => {
+        console.log('UsuarioResponse del backend (RAW):', usuarioResponse);
+        return this.procesarUsuario(usuarioResponse);
+      }),
+      tap((usuarioProcesado) => {
+        console.log('Usuario procesado:', usuarioProcesado);
+        this.isLoading.set(false);
+      }),
+      catchError((error: HttpErrorResponse) => {
+        this.isLoading.set(false);
+
+        let errorMessage = 'Ocurrió un error al obtener el usuario';
+
+        const backendError = this.extractErrorMessage(error);
+
+        if (error.status === 401) {
+          errorMessage = 'No tienes autorización para ver esta información.';
+        } else if (error.status === 404) {
+          errorMessage = 'Usuario no encontrado.';
+        } else if (error.status === 500) {
+          errorMessage =
+            backendError || 'Error en el servidor. Inténtalo más tarde.';
+        } else if (error.status === 0) {
+          errorMessage =
+            'No se pudo conectar con el servidor. Verifica tu conexión.';
+        } else if (backendError) {
+          errorMessage = backendError;
+        }
+
+        this.error.set(errorMessage);
+        return throwError(() => new Error(errorMessage));
+      }),
+    );
+  }
+
   private procesarUsuario(usuarioResponse: UsuarioResponse): Usuario {
     const usuario: Usuario = {
       nombre: usuarioResponse.nombre || '',
