@@ -17,7 +17,7 @@ type CrearForm = FormGroup<{
 @Component({
   selector: 'app-crear-recompensa-page',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, NavbarComponent],
+  imports: [CommonModule, ReactiveFormsModule, NavbarComponent],
   templateUrl: './crear-recompensa-page.component.html'
 })
 export class CrearRecompensaPageComponent {
@@ -26,7 +26,7 @@ export class CrearRecompensaPageComponent {
   private readonly svc = inject(RecompensasService);
   private readonly router = inject(Router);
 
-  niveles: ReadonlyArray<NivelMembresia | 'Ninguno'> = ['Ninguno', 'Estandar', 'Premium', 'VIP'];
+  niveles: ReadonlyArray<NivelMembresia | 'Ninguno'> = ['Ninguno', 'Estándar', 'Premium', 'VIP'];
   mensajeExito = '';
 
   form: CrearForm = this.fb.nonNullable.group({

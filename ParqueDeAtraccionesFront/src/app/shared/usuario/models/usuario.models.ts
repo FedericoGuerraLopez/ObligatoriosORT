@@ -50,6 +50,7 @@ export interface UsuarioResponse {
   roles: RolResponse[];
   tickets: TicketResponse[];
 }
+
 export interface Usuario {
   nombre: string;
   apellido: string;
@@ -60,4 +61,7 @@ export interface Usuario {
   membership?: string;
   puntuacion?: number;
   fechaNacimiento?: Date;
+  cantidadTickets?: number;
+  cantidadEventos?: number;
+  cantidadAtracciones?: number;
 }

@@ -146,7 +146,15 @@ export class UsuarioService {
       email: usuarioResponse.email || '',
       rol: 'Sin roles',
       roles: [],
+      cantidadTickets: 0,
+      cantidadEventos: 0,
+      cantidadAtracciones: 0,
     };
+
+    // Procesar tickets
+    if (usuarioResponse.tickets && Array.isArray(usuarioResponse.tickets)) {
+      usuario.cantidadTickets = usuarioResponse.tickets.length;
+    }
 
     if (usuarioResponse.roles && usuarioResponse.roles.length > 0) {
       const rolesArray: string[] = [];
@@ -159,6 +167,11 @@ export class UsuarioService {
           usuario.edad = this.calcularEdad(fechaNac);
           usuario.membership = rolResponse.membresia;
           usuario.puntuacion = rolResponse.puntuacion;
+          
+          // Procesar visitas si existen
+          if (rolResponse.visita && Array.isArray(rolResponse.visita)) {
+            usuario.cantidadAtracciones = rolResponse.visita.length;
+          }
         } else if (rolResponse.nombre.toLowerCase().includes('administrador')) {
           rolesArray.push('Administrador');
         } else if (rolResponse.nombre.toLowerCase().includes('operador')) {

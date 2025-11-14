@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, FormGroup, FormControl } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 import { RecompensasService } from '../../services/recompensa.service';
 import { Recompensa, CanjeRequest } from '../../models/recompensa.models';
@@ -25,22 +25,20 @@ export class RecompensasPageComponent implements OnInit {
   cargando = false;
   error: string | null = null;
 
-  // Mantenemos el form por simplicidad interna, pero ocultamos el input en el HTML
+  mensajeExito: string | null = null;
+  mensajeError: string | null = null;
+
   formCanje: CanjeForm = this.fb.nonNullable.group({
     usuarioId: this.fb.nonNullable.control('', { validators: [Validators.required] })
   });
 
   ngOnInit(): void {
-    // Tomar usuarioId del storage al iniciar
     const id = this.getUsuarioIdFromStorage();
     this.formCanje.controls.usuarioId.setValue(id);
-
     this.cargar();
   }
 
   private getUsuarioIdFromStorage(): string {
-    // Clave esperada: 'usuarioId' (según LoginResponse.usuarioId)
-    // Si lo guardaron con otra clave, podés agregar alternativas acá:
     return (
       localStorage.getItem('usuarioId') ||
       sessionStorage.getItem('usuarioId') ||
@@ -65,20 +63,28 @@ export class RecompensasPageComponent implements OnInit {
   }
 
   onCanjear(rec: Recompensa): void {
-    // Armamos el request usando el usuarioId del storage
+    this.mensajeExito = null;
+    this.mensajeError = null;
+
     const usuarioId = this.formCanje.controls.usuarioId.value;
     if (!usuarioId) {
-      alert('No se encontró el usuario logueado. Volvé a iniciar sesión.');
+      this.mensajeError = 'No se encontró el usuario logueado. Volvé a iniciar sesión.';
       return;
     }
 
     const req: CanjeRequest = { usuarioId };
     this.svc.canjear(rec.id, req).subscribe({
       next: (id) => {
-        alert(`Canje creado: ${id}`);
+        this.mensajeExito = `Canje realizado correctamente.`;
         this.cargar();
       },
-      error: () => alert('Error al canjear')
+      error: (err) => {
+        const msg =
+          typeof err.error === 'string' && err.error
+            ? err.error
+            : 'No se pudo realizar el canje. Verificá que tengas puntos suficientes y que la recompensa esté disponible.';
+        this.mensajeError = msg;
+      }
     });
   }
 }
