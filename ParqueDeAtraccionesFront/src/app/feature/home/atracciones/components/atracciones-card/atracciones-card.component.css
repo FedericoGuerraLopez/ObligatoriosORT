@@ -11,6 +11,11 @@
   background: var(--color-surface);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   overflow: hidden;
+  position: relative;
+}
+
+.atraccion-card .card-body {
+  padding-bottom: 3.5rem;
 }
 
 .atraccion-card:hover {
