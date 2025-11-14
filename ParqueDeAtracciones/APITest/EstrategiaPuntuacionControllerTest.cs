@@ -29,10 +29,19 @@ public class EstrategiaPuntuacionControllerTest
         _atraccionMock = new Mock<IAtraccionServicio>(MockBehavior.Strict);
         _usuarioMock = new Mock<IUsuarioServicio>(MockBehavior.Strict);
         _estrategiaMock = new Mock<IEstrategiaLogic>(MockBehavior.Strict);
-        _controller =
-            new EstrategiaPuntuacionController(_puntuacionMock.Object, _atraccionMock.Object, _usuarioMock.Object, _estrategiaMock.Object);
+
+        _controller = new EstrategiaPuntuacionController(
+            _puntuacionMock.Object,
+            _atraccionMock.Object,
+            _usuarioMock.Object,
+            _estrategiaMock.Object);
+
         _estrategia = new PuntuacionPorAtraccion();
-        _request = new EstrategiaPuntuacionRequest { AtraccionId = Guid.NewGuid(), UsuarioId = Guid.NewGuid() };
+        _request = new EstrategiaPuntuacionRequest
+        {
+            AtraccionId = Guid.NewGuid(),
+            UsuarioId = Guid.NewGuid()
+        };
 
         _atraccion = new Atraccion("Test", "Montaña rusa", 12, 0, 50, "Desc");
         _usuario = new Usuario();
@@ -127,6 +136,78 @@ public class EstrategiaPuntuacionControllerTest
     }
 
     [TestMethod]
+    public void CambiarEstrategiaActiva_ConPlugin_UsaLoaderYServicioCorrectamente()
+    {
+        // Usamos una estrategia conocida como si fuera "plugin"
+        var plugin = new PuntuacionPorAtraccion();
+        var pluginTypeFullName = plugin.GetType().FullName;
+
+        var req = new EstrategiaPuntuacionRequest
+        {
+            PluginTypeFullName = pluginTypeFullName
+        };
+
+        _estrategiaMock.Setup(l => l.GetAllEstrategias())
+            .Returns(new List<EstrategiaPuntuacion> { plugin });
+
+        _puntuacionMock.Setup(s => s.CambiarEstrategiaActiva(plugin));
+
+        IActionResult controllerResponde = _controller.CambiarEstrategiaActiva(req);
+
+        Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
+        _estrategiaMock.Verify(l => l.GetAllEstrategias(), Times.Once);
+        _puntuacionMock.Verify(s => s.CambiarEstrategiaActiva(plugin), Times.Once);
+    }
+
+    [TestMethod]
+    public void CambiarEstrategiaActiva_ConPluginInexistente_RetornaBadRequest()
+    {
+        var req = new EstrategiaPuntuacionRequest
+        {
+            PluginTypeFullName = "Plugins.AlgoQueNoExiste"
+        };
+
+        _estrategiaMock.Setup(l => l.GetAllEstrategias())
+            .Returns(new List<EstrategiaPuntuacion>()); // vacío
+
+        IActionResult controllerResponde = _controller.CambiarEstrategiaActiva(req);
+
+        var result = controllerResponde as BadRequestObjectResult;
+
+        Assert.IsNotNull(result);
+        Assert.IsInstanceOfType(result, typeof(BadRequestObjectResult));
+        _estrategiaMock.Verify(l => l.GetAllEstrategias(), Times.Once);
+        _puntuacionMock.Verify(
+            s => s.CambiarEstrategiaActiva(It.IsAny<EstrategiaPuntuacion>()),
+            Times.Never);
+    }
+
+    [TestMethod]
+    public void ListarPlugins_RetornaOkConListaDePlugins()
+    {
+        var plugin1 = new PuntuacionPorAtraccion();
+        var plugin2 = new PuntuacionPorAtraccion();
+        var estrategias = new List<EstrategiaPuntuacion> { plugin1, plugin2 };
+
+        _estrategiaMock.Setup(l => l.GetAllEstrategias())
+            .Returns(estrategias);
+
+        IActionResult controllerResponde = _controller.ListarPlugins();
+        var result = controllerResponde as OkObjectResult;
+
+        Assert.IsNotNull(result);
+        Assert.IsInstanceOfType(result, typeof(OkObjectResult));
+        Assert.IsNotNull(result!.Value);
+
+        // Como es un tipo anónimo, lo tratamos como IEnumerable<object>
+        var lista = result.Value as IEnumerable<object>;
+        Assert.IsNotNull(lista);
+        Assert.AreEqual(2, lista!.Count());
+
+        _estrategiaMock.Verify(l => l.GetAllEstrategias(), Times.Once);
+    }
+
+    [TestMethod]
     public void OtorgarPuntos_LlamaCorrectamenteAlServicio_RetornaOkConPuntos()
     {
         _atraccionMock.Setup(s => s.ObtenerAtraccion(_request.AtraccionId!.Value))
@@ -159,8 +240,8 @@ public class EstrategiaPuntuacionControllerTest
         var result = controllerResponde as OkObjectResult;
 
         Assert.IsNotNull(result);
-        var response = result.Value as EstrategiaPuntuacionResponse;
+        var response = result!.Value as EstrategiaPuntuacionResponse;
         Assert.IsNotNull(response);
-        Assert.AreEqual(150, response.Puntos);
+        Assert.AreEqual(150, response!.Puntos);
     }
 }
