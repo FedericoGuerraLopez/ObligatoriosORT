@@ -23,3 +23,37 @@
   background-color:#00659a;
   border-color:#006196;
 }
+
+/* Animación suave para el cambio de campos */
+.col-md-6 > div {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Transición suave para los campos del formulario */
+.form-control, .form-select {
+  transition: all 0.2s ease-in-out;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.2rem rgba(0, 119, 182, 0.25);
+}
+
+/* Estilo para el texto de ayuda */
+.form-text {
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  color: #6c757d;
+  animation: fadeIn 0.3s ease-in-out;
+}
