@@ -146,16 +146,24 @@
 
             <div class="actions-section mt-5">
               <div class="d-flex flex-column flex-md-row gap-3">
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   class="btn btn-outline-primary flex-grow-1"
                   routerLink="/home">
                   <i class="bi bi-arrow-left me-2"></i>
                   Volver al inicio
                 </button>
-                
-                <button 
-                  type="button" 
+
+                <button
+                  type="button"
+                  class="btn btn-primary flex-grow-1"
+                  routerLink="/modificar-usuario">
+                  <i class="bi bi-pencil-square me-2"></i>
+                  Modificar Usuario
+                </button>
+
+                <button
+                  type="button"
                   class="btn btn-danger flex-grow-1"
                   (click)="logout()">
                   <i class="bi bi-box-arrow-right me-2"></i>
