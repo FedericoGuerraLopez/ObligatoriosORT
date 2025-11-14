@@ -27,7 +27,6 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
     }
 
     [HttpGet("{idUsuario}")]
-    [FiltroAutenticacion]
     public IActionResult ObtenerUsuario([FromRoute] Guid idUsuario)
     {
         var usuarioResponse = new UsuarioResponse(usuarioServicio.ObtenerUsuarioPorID(idUsuario));

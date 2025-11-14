@@ -1,23 +1,25 @@
+// src/app/feature/visitas/pages/crear-visita-page/crear-visita-page.component.ts
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, FormGroup, FormControl } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
 
 import { NavbarComponent } from '../../home/navegador/Navbar.component';
 import { VisitaService } from '../services/visita.service';
 import { Usuario, Atraccion, CrearVisitaRequest } from '../models/visita.models';
-import {FechaHoraService } from  '../../fecha-hora/services/fecha-hora.service';
+import { FechaHoraService } from '../../fecha-hora/services/fecha-hora.service';
 
 type CrearVisitaForm = FormGroup<{
   usuarioId: FormControl<string>;
   atraccionId: FormControl<string>;
- 
 }>;
 
 @Component({
   selector: 'app-crear-visita-page',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, NavbarComponent],
-  templateUrl: './crear-visita-page.component.html'
+  templateUrl: './crear-visita-page.component.html',
+  styleUrls: ['./crear-visita-page.component.css']
 })
 export class CrearVisitaPageComponent implements OnInit {
 
@@ -29,37 +31,39 @@ export class CrearVisitaPageComponent implements OnInit {
   atracciones: Atraccion[] = [];
 
   mensajeExito = '';
+  mensajeError = '';
+  fechaActual = '';
 
   form: CrearVisitaForm = this.fb.nonNullable.group({
     usuarioId: this.fb.nonNullable.control('', Validators.required),
-    atraccionId: this.fb.nonNullable.control('', Validators.required),
-
+    atraccionId: this.fb.nonNullable.control('', Validators.required)
   });
 
- fechaActual = '';
+  ngOnInit(): void {
+    this.cargarUsuarios();
+    this.cargarAtracciones();
 
-ngOnInit(): void {
-  this.cargarUsuarios();
-  this.cargarAtracciones();
-
-  this.fechaSvc.obtener().subscribe({
-    next: r => this.fechaActual = r.fechaHora
-  });
-}
+    this.fechaSvc.obtener().subscribe({
+      next: r => this.fechaActual = r.fechaHora
+    });
+  }
 
   cargarUsuarios(): void {
     this.svc.obtenerUsuarios().subscribe({
-      next: (u) => this.usuarios = u
+      next: u => this.usuarios = u
     });
   }
 
   cargarAtracciones(): void {
     this.svc.obtenerAtracciones().subscribe({
-      next: (a) => this.atracciones = a
+      next: a => this.atracciones = a
     });
   }
 
   crear(): void {
+    this.mensajeExito = '';
+    this.mensajeError = '';
+
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -69,9 +73,7 @@ ngOnInit(): void {
 
     const req: CrearVisitaRequest = {
       usuarioId: v.usuarioId,
-      atraccionId: v.atraccionId,
-      fecha: this.fechaActual
-
+      atraccionId: v.atraccionId
     };
 
     this.svc.crear(req).subscribe({
@@ -79,7 +81,12 @@ ngOnInit(): void {
         this.mensajeExito = `Visita creada exitosamente con ID: ${id}`;
         this.form.reset();
       },
-      error: () => alert('Error al crear visita')
+      error: (err: HttpErrorResponse) => {
+        const msg = typeof err.error === 'string' && err.error
+          ? err.error
+          : 'No se pudo crear la visita. Verificá usuario, atracción, edad, tickets y rol del operador.';
+        this.mensajeError = msg;
+      }
     });
   }
 }

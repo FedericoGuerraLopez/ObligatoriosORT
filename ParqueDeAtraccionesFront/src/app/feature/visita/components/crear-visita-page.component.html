@@ -1,3 +1,4 @@
+<!-- src/app/feature/visitas/pages/crear-visita-page/crear-visita-page.component.html -->
 <app-navbar></app-navbar>
 
 <div class="visit-page d-flex align-items-center justify-content-center">
@@ -13,11 +14,18 @@
           <p class="visit-subtitle mt-2">
             Seleccioná el visitante y la atracción para registrar una nueva visita.
           </p>
+          <p class="visit-date" *ngIf="fechaActual">
+            Fecha actual del sistema: <strong>{{ fechaActual }}</strong>
+          </p>
         </div>
       </div>
 
       <div *ngIf="mensajeExito" class="alert alert-success fw-semibold text-center" role="alert">
         {{ mensajeExito }}
+      </div>
+
+      <div *ngIf="mensajeError" class="alert alert-danger fw-semibold text-center" role="alert">
+        {{ mensajeError }}
       </div>
 
       <form class="row g-3" [formGroup]="form" (ngSubmit)="crear()">

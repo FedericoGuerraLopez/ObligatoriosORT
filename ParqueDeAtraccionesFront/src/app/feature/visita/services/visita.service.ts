@@ -1,3 +1,4 @@
+// src/app/feature/visitas/services/visita.service.ts
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
@@ -19,8 +20,13 @@ export class VisitaService {
   }
 
   crear(req: CrearVisitaRequest): Observable<string> {
+    const payload = {
+      UsuarioId: req.usuarioId,
+      AtraccionId: req.atraccionId
+    };
+
     return this.http
-      .post(`${BASE_URL}/visitas`, req, { responseType: 'text' })
+      .post(`${BASE_URL}/visitas`, payload, { responseType: 'text' })
       .pipe(map(text => text.replace(/"/g, '')));
   }
 }

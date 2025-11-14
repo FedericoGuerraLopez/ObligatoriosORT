@@ -1,7 +1,6 @@
 export interface CrearVisitaRequest {
   usuarioId: string;
   atraccionId: string;
-  fecha: string;
 }
 
 export interface Usuario {
