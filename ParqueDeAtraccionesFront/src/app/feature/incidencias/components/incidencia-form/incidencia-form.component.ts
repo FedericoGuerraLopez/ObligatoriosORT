@@ -1,6 +1,7 @@
-import { Component, EventEmitter, Output, signal } from '@angular/core';
+import { Component, EventEmitter, Output, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, ActivatedRoute } from '@angular/router';
 import { IncidenciaService } from '../../services/incidencia.service';
 import { IncidenciaRequest } from '../../models/incidencia.models';
 
@@ -11,18 +12,21 @@ import { IncidenciaRequest } from '../../models/incidencia.models';
   templateUrl: './incidencia-form.component.html',
   styleUrls: ['./incidencia-form.component.css']
 })
-export class IncidenciaFormComponent {
+export class IncidenciaFormComponent implements OnInit {
   @Output() incidenciaCreada = new EventEmitter<void>();
 
-  showForm = signal(false);
+  showForm = signal(true);
   successMessage = signal<string | null>(null);
   errorMessage = signal<string | null>(null);
+  atraccionNombre = signal<string | null>(null);
 
   form;
 
   constructor(
     private fb: FormBuilder,
-    public incidenciaService: IncidenciaService
+    public incidenciaService: IncidenciaService,
+    private router: Router,
+    private route: ActivatedRoute
   ) {
     this.form = this.fb.group({
       nombre: this.fb.control('', {
@@ -48,18 +52,25 @@ export class IncidenciaFormComponent {
     });
   }
 
+  ngOnInit(): void {
+    // Leer los query params de la URL
+    this.route.queryParams.subscribe(params => {
+      const atraccionId = params['atraccionId'];
+      const nombre = params['nombre'];
+
+      if (atraccionId) {
+        this.form.patchValue({ atraccionId });
+        console.log('AtraccionId recibido de queryParams:', atraccionId);
+      }
+
+      if (nombre) {
+        this.atraccionNombre.set(nombre);
+      }
+    });
+  }
+
   toggleForm(): void {
-    this.showForm.set(!this.showForm());
-    if (this.showForm()) {
-      this.resetMessages();
-      this.form.reset({
-        nombre: '',
-        descripcion: '',
-        duracionMinutos: 30,
-        fechaHoraInicio: this.getDefaultDateTime(),
-        atraccionId: ''
-      });
-    }
+    this.router.navigate(['/home']);
   }
 
   async onSubmit(): Promise<void> {
@@ -70,32 +81,24 @@ export class IncidenciaFormComponent {
     try {
       const formData = this.form.getRawValue();
 
+      // Convertir la fecha/hora del input datetime-local sin cambiar la zona horaria
+      // El input datetime-local devuelve un string en formato "YYYY-MM-DDTHH:mm"
+      // Agregamos ":00Z" para tratarlo como UTC y evitar conversión de timezone
+      const fechaISO = formData.fechaHoraInicio + ':00.000Z';
+
       const incidenciaData: IncidenciaRequest = {
         nombre: formData.nombre,
         descripcion: formData.descripcion,
         duracionMinutos: formData.duracionMinutos,
-        fechaHoraInicio: new Date(formData.fechaHoraInicio).toISOString(),
+        fechaHoraInicio: fechaISO,
         atraccionId: formData.atraccionId
       };
 
       this.incidenciaService.crearIncidencia(incidenciaData).subscribe({
         next: (id) => {
-          this.successMessage.set('Incidencia creada exitosamente!');
-          this.form.reset({
-            nombre: '',
-            descripcion: '',
-            duracionMinutos: 30,
-            fechaHoraInicio: this.getDefaultDateTime(),
-            atraccionId: ''
-          });
-
-          setTimeout(() => {
-            this.successMessage.set(null);
-            this.showForm.set(false);
-            this.incidenciaCreada.emit();
-          }, 2000);
-
           console.log('Incidencia creada con ID:', id);
+          this.incidenciaCreada.emit();
+          this.router.navigate(['/home']);
         },
         error: (error: Error) => {
           this.errorMessage.set(error.message);
