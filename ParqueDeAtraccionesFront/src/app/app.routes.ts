@@ -12,6 +12,7 @@ import { authGuard } from './core/guards/auth.guard';
 import { RecompensasPageComponent } from './feature/recompensas/pages/recompensas/recompensas-page.component';
 import { EstrategiaComponent } from './feature/estrategia/components/estrategia.component';
 import { CrearRecompensaPageComponent } from './feature/recompensas/pages/crear-recompensa/crear-recompensa-page.component';
+import { Pagina404Component } from './feature/pagina404/pagina404.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -32,4 +33,5 @@ export const routes: Routes = [
   { path: 'recompensas', component: RecompensasPageComponent, canActivate: [authGuard]},
   { path: 'recompensas/canjear', redirectTo: 'recompensas', pathMatch: 'full' },
   { path: 'recompensas/crear', component: CrearRecompensaPageComponent, canActivate: [authGuard] },
+  { path: '**', component: Pagina404Component }
 ];
