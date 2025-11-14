@@ -89,15 +89,15 @@ textarea.form-control {
 }
 
 .btn-primary {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
+  background-color: #28a745;
+  border-color: #28a745;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #005f8f;
-  border-color: #005f8f;
+  background-color: #218838;
+  border-color: #1e7e34;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 119, 182, 0.25);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.25);
 }
 
 .btn-outline-secondary {
