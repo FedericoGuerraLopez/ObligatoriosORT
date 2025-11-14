@@ -50,7 +50,6 @@ export class CrearUsuarioComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // Verificar si estamos en modo edición basándonos en la ruta
     if (this.router.url.includes('/modificar-usuario')) {
       this.modoEdicion.set(true);
       this.cargarDatosUsuario();
@@ -70,11 +69,8 @@ export class CrearUsuarioComponent implements OnInit {
     this.usuarioService.obtenerUsuarioPorId(usuarioId).subscribe({
       next: (usuario) => {
         console.log('Datos del usuario obtenidos para edición:', usuario);
-
-        // Guardar el usuarioId para usarlo en la actualización
         this.usuarioId.set(usuarioId);
 
-        // Pre-cargar datos del formulario
         this.form.patchValue({
           nombre: usuario.nombre,
           apellido: usuario.apellido,
@@ -82,15 +78,8 @@ export class CrearUsuarioComponent implements OnInit {
           contrasena: ''
         });
 
-        // Deshabilitar campo email en modo edición
         this.form.get('email')?.disable();
 
-        // Hacer contraseña opcional en modo edición
-        this.form.get('contrasena')?.clearValidators();
-        this.form.get('contrasena')?.setValidators([Validators.minLength(6)]);
-        this.form.get('contrasena')?.updateValueAndValidity();
-
-        // Pre-seleccionar roles
         if (usuario.roles && usuario.roles.length > 0) {
           const rolesActuales = {
             visitante: usuario.roles.some(r => r.toLowerCase() === 'visitante'),
@@ -100,7 +89,6 @@ export class CrearUsuarioComponent implements OnInit {
 
           this.rolesSeleccionados.set(rolesActuales);
 
-          // Si es visitante, cargar datos específicos y deshabilitar membresía
           if (rolesActuales.visitante) {
             if (usuario.fechaNacimiento) {
               const fecha = new Date(usuario.fechaNacimiento);
@@ -115,7 +103,6 @@ export class CrearUsuarioComponent implements OnInit {
               this.form.patchValue({
                 nivelMembresia: usuario.membership
               });
-              // Deshabilitar membresía en modo edición
               this.form.get('nivelMembresia')?.disable();
             }
           }
@@ -134,12 +121,11 @@ export class CrearUsuarioComponent implements OnInit {
   }
 
   toggleRol(rol: 'visitante' | 'administrador' | 'operador'): void {
-    // En modo edición, solo permitir cambiar fecha de visitante
     if (this.modoEdicion()) {
       if (rol !== 'visitante') {
-        return; // No permitir cambiar otros roles en modo edición
+        return;
       }
-      return; // No permitir deseleccionar visitante si ya está seleccionado
+      return;
     }
 
     this.rolesSeleccionados.update(roles => ({
@@ -190,7 +176,7 @@ export class CrearUsuarioComponent implements OnInit {
     this.successMessage.set(null);
 
     const roles: RolRequest[] = [];
-    const formData = this.form.getRawValue(); // Obtener valores incluyendo campos deshabilitados
+    const formData = this.form.getRawValue();
 
     if (this.rolesSeleccionados().visitante) {
       roles.push({
@@ -216,22 +202,16 @@ export class CrearUsuarioComponent implements OnInit {
       });
     }
 
-    // En modo edición, si la contraseña está vacía, enviar valor dummy
-    const contrasenaFinal = this.modoEdicion() && (!formData.contrasena || formData.contrasena.trim() === '')
-      ? '******'
-      : formData.contrasena;
-
     const usuarioRequest: UsuarioRequest = {
       nombre: formData.nombre,
       apellido: formData.apellido,
       email: formData.email,
-      contrasena: contrasenaFinal,
+      contrasena: formData.contrasena,
       roles: roles,
       ticketsIds: null
     };
 
     if (this.modoEdicion()) {
-      // Modo edición - actualizar usuario
       console.log('Actualizando usuario:', usuarioRequest);
 
       this.usuarioService.actualizarUsuario(this.usuarioId()!, usuarioRequest).subscribe({
@@ -251,7 +231,6 @@ export class CrearUsuarioComponent implements OnInit {
         }
       });
     } else {
-      // Modo creación - crear usuario
       console.log('Enviando solicitud de creación de usuario:', usuarioRequest);
 
       this.usuarioService.crearUsuario(usuarioRequest).subscribe({
