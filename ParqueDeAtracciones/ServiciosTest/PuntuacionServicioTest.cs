@@ -145,7 +145,8 @@ public class PuntuacionServicioTest
         // Arrange
         var config = new EstrategiaActivaConfig
         {
-            TipoEstrategia = "PorAtraccion", IdentificadorEstrategia = "PorAtraccion"
+            TipoEstrategia = "PorAtraccion",
+            IdentificadorEstrategia = "PorAtraccion"
         };
         _puntuacionRepositorio.Setup(r => r.ObtenerConfigEstrategiaActiva()).Returns(config);
         _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
@@ -178,7 +179,8 @@ public class PuntuacionServicioTest
         // Arrange
         var config = new EstrategiaActivaConfig
         {
-            TipoEstrategia = "PorAtraccion", IdentificadorEstrategia = "PorAtraccion"
+            TipoEstrategia = "PorAtraccion",
+            IdentificadorEstrategia = "PorAtraccion"
         };
         _puntuacionRepositorio.Setup(r => r.ObtenerConfigEstrategiaActiva()).Returns(config);
         _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
@@ -267,7 +269,8 @@ public class PuntuacionServicioTest
         // Arrange
         var config = new EstrategiaActivaConfig
         {
-            TipoEstrategia = "Plugin", IdentificadorEstrategia = "Namespace.PluginInexistente"
+            TipoEstrategia = "Plugin",
+            IdentificadorEstrategia = "Namespace.PluginInexistente"
         };
 
         _puntuacionRepositorio.Setup(r => r.ObtenerConfigEstrategiaActiva()).Returns(config);
@@ -318,9 +321,7 @@ public class PuntuacionServicioTest
         // Arrange
         var config = new EstrategiaActivaConfig
         {
-            TipoEstrategia = "PorCombo",
-            IdentificadorEstrategia = "PorCombo",
-            ConfiguracionJson = null
+            TipoEstrategia = "PorCombo", IdentificadorEstrategia = "PorCombo", ConfiguracionJson = null
         };
 
         _puntuacionRepositorio.Setup(r => r.ObtenerConfigEstrategiaActiva()).Returns(config);

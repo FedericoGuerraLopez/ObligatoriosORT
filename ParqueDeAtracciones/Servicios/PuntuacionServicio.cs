@@ -19,14 +19,14 @@ public class PuntuacionServicio(
 
     public EstrategiaPuntuacion ObtenerEstrategiaActiva()
     {
-        if (_estrategiaActiva != null)
+        if(_estrategiaActiva != null)
         {
             return _estrategiaActiva;
         }
 
         var config = repoPuntuacion.ObtenerConfigEstrategiaActiva();
 
-        if (config == null)
+        if(config == null)
         {
             _estrategiaActiva = new PuntuacionPorAtraccion();
             _estrategiaActiva.ConfigurarProveedorFecha(reloj.ObtenerAhora);
@@ -52,34 +52,30 @@ public class PuntuacionServicio(
 
         estrategiaNueva.ConfigurarProveedorFecha(reloj.ObtenerAhora);
 
-        var config = new EstrategiaActivaConfig
-        {
-            ActualizadoEn = DateTime.Now
-        };
+        var config = new EstrategiaActivaConfig { ActualizadoEn = DateTime.Now };
 
         var tipoEstrategia = estrategiaNueva.GetType().Name;
 
-        if (estrategiaNueva is PuntuacionPorCombo combo)
+        if(estrategiaNueva is PuntuacionPorCombo combo)
         {
             config.TipoEstrategia = "PorCombo";
             config.IdentificadorEstrategia = "PorCombo";
             config.ConfiguracionJson = JsonSerializer.Serialize(new
             {
-                PuntosBonificacion = combo.PuntosBonificacion,
-                VentanaMinutos = combo.VentanaMinutos
+                PuntosBonificacion = combo.PuntosBonificacion, VentanaMinutos = combo.VentanaMinutos
             });
         }
-        else if (tipoEstrategia == "PuntuacionPorAtraccion")
+        else if(tipoEstrategia == "PuntuacionPorAtraccion")
         {
             config.TipoEstrategia = "PorAtraccion";
             config.IdentificadorEstrategia = "PorAtraccion";
         }
-        else if (tipoEstrategia == "PuntuacionPorEvento")
+        else if(tipoEstrategia == "PuntuacionPorEvento")
         {
             config.TipoEstrategia = "PorEvento";
             config.IdentificadorEstrategia = "PorEvento";
         }
-        else if (estrategiaNueva.GetType().Assembly != typeof(EstrategiaPuntuacion).Assembly)
+        else if(estrategiaNueva.GetType().Assembly != typeof(EstrategiaPuntuacion).Assembly)
         {
             // Es un plugin (viene de otro ensamblado)
             config.TipoEstrategia = "Plugin";
@@ -148,7 +144,7 @@ public class PuntuacionServicio(
         var estrategias = estrategiaLogic.GetAllEstrategias();
         var estrategia = estrategias.FirstOrDefault(e => e.GetType().FullName == typeFullName);
 
-        if (estrategia == null)
+        if(estrategia == null)
         {
             throw new InvalidOperationException(
                 $"No se pudo cargar el plugin '{typeFullName}'. " +
@@ -160,13 +156,13 @@ public class PuntuacionServicio(
 
     private EstrategiaPuntuacion CargarEstrategiaPorCombo(string? json)
     {
-        if (string.IsNullOrEmpty(json))
+        if(string.IsNullOrEmpty(json))
         {
             throw new InvalidOperationException("Configuración de PorCombo no encontrada.");
         }
 
         var config = JsonSerializer.Deserialize<ComboConfig>(json);
-        if (config == null)
+        if(config == null)
         {
             throw new InvalidOperationException("Configuración de PorCombo inválida.");
         }
@@ -186,6 +182,6 @@ public class PuntuacionServicio(
     {
         public int PuntosBonificacion { get; set; }
         public int VentanaMinutos { get; set; }
-        public List<Guid> AtraccionesIds { get; set; } = new();
+        public List<Guid> AtraccionesIds { get; set; } = [];
     }
 }

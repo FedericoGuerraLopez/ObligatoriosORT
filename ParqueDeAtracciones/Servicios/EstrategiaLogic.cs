@@ -6,12 +6,13 @@ using Servicios.Interfaces;
 [assembly: ExcludeFromCodeCoverage]
 
 namespace Servicios;
+
 public class EstrategiaLogic(IFechaHoraServicio fechaHoraServicio) : IEstrategiaLogic
 {
     public List<EstrategiaPuntuacion> GetAllEstrategias()
     {
         var pluginsPath = "./Plugins";
-        if (!Directory.Exists(pluginsPath))
+        if(!Directory.Exists(pluginsPath))
         {
             return [];
         }
@@ -19,18 +20,18 @@ public class EstrategiaLogic(IFechaHoraServicio fechaHoraServicio) : IEstrategia
         var filePaths = Directory.GetFiles(pluginsPath);
         List<EstrategiaPuntuacion> availableEstrategias = [];
 
-        foreach (var file in filePaths)
+        foreach(var file in filePaths)
         {
-            if (FileIsDll(file))
+            if(FileIsDll(file))
             {
-                FileInfo dllFile = new FileInfo(file);
-                Assembly myAssembly = Assembly.LoadFile(dllFile.FullName);
+                var dllFile = new FileInfo(file);
+                var myAssembly = Assembly.LoadFile(dllFile.FullName);
 
-                foreach (Type type in myAssembly.GetTypes())
+                foreach(Type type in myAssembly.GetTypes())
                 {
-                    if (ImplementsRequiredBase(type))
+                    if(ImplementsRequiredBase(type))
                     {
-                        EstrategiaPuntuacion? instance = (EstrategiaPuntuacion)Activator.CreateInstance(type);
+                        var instance = (EstrategiaPuntuacion)Activator.CreateInstance(type);
                         if(instance != null)
                         {
                             instance.ConfigurarProveedorFecha(fechaHoraServicio.ObtenerAhora);

@@ -1,6 +1,4 @@
-using Dominio;
-
-namespace EstrategiaPorAtraccion;
+namespace Dominio;
 
 public class PuntuacionPorAtraccion : EstrategiaPuntuacion
 {

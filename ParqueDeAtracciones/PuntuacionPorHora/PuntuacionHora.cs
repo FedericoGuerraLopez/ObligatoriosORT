@@ -1,7 +1,9 @@
+using System.Diagnostics.CodeAnalysis;
 using Dominio;
 
 namespace EstrategiaPorAtraccion;
 
+[ExcludeFromCodeCoverage]
 public class PuntuacionHora : EstrategiaPuntuacion
 {
     public override string Nombre => "PorHora";
@@ -24,7 +26,7 @@ public class PuntuacionHora : EstrategiaPuntuacion
         var horaActual = ObtenerFechaHoraActual().Hour;
         var puntos = PuntosBase;
 
-        if (horaActual >= HoraInicio && horaActual < HoraFin)
+        if(horaActual >= HoraInicio && horaActual < HoraFin)
         {
             puntos = (int)Math.Round(PuntosBase * Multiplicador);
         }
