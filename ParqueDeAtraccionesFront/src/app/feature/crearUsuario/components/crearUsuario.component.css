@@ -136,7 +136,6 @@
   margin-left: 1.75rem;
 }
 
-/* Visitante Options */
 .visitante-options {
   background-color: #e7f6fd;
   border-left: 3px solid #0077B6;
@@ -155,7 +154,6 @@
   }
 }
 
-/* Buttons */
 .btn {
   border-radius: 0.5rem;
   padding: 0.75rem 1.5rem;
@@ -206,7 +204,6 @@
   color: white;
 }
 
-/* Alerts */
 .alert {
   border-radius: 0.75rem;
   border: none;
@@ -240,7 +237,6 @@
   color: #856404;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .crear-usuario-page {
     padding: 1rem 0;

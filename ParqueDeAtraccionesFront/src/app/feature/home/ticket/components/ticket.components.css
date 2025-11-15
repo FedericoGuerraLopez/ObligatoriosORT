@@ -24,7 +24,6 @@
   border-color:#006196;
 }
 
-/* Animación suave para el cambio de campos */
 .col-md-6 > div {
   animation: fadeIn 0.3s ease-in-out;
 }
@@ -40,7 +39,6 @@
   }
 }
 
-/* Transición suave para los campos del formulario */
 .form-control, .form-select {
   transition: all 0.2s ease-in-out;
 }
@@ -50,7 +48,6 @@
   box-shadow: 0 0 0 0.2rem rgba(0, 119, 182, 0.25);
 }
 
-/* Estilo para el texto de ayuda */
 .form-text {
   font-size: 0.875rem;
   margin-top: 0.5rem;

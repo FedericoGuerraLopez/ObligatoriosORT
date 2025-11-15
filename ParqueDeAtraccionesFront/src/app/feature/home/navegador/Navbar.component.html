@@ -12,7 +12,6 @@
 
     <div class="collapse navbar-collapse" [class.show]="menuOpen" id="mainNav">
       <ul class="navbar-nav mx-auto">
-
         <li class="nav-item">
           <a class="nav-link px-4" routerLink="/home" routerLinkActive="active"
             [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
@@ -42,6 +41,64 @@
           <a class="nav-link px-4" routerLink="/reporte-uso" routerLinkActive="active" (click)="closeMenu()">
             Uso de atracciones
           </a>
+          <a
+            class="nav-link px-4"
+            routerLink="/home"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMenu()"
+            >Home</a
+          >
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link px-4"
+            routerLink="/recompensas"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+            >Recompensas</a
+          >
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link px-4"
+            routerLink="/visitas/crear"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+            >Crear visita</a
+          >
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link px-4"
+            routerLink="/historial"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+            >Historial</a
+          >
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link px-4"
+            routerLink="/ranking"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+            >Ranking</a
+          >
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link px-4"
+            routerLink="/fecha-hora"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+            >Fecha/Hora</a
+          >
         </li>
 
         <li class="nav-item">
@@ -56,8 +113,17 @@
         <li class="nav-item">
           <a class="nav-link px-4" routerLink="/usuarios" routerLinkActive="active" (click)="closeMenu()">Usuarios</a>
         </li>
-      </ul>
 
+        <li class="nav-item">
+          <a
+            class="nav-link px-4"
+            routerLink="/mi-actividad"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+            >Mi Actividad</a
+          >
+        </li>
+      </ul>
 
 
       <a routerLink="/perfil" class="btn btn-sm d-none d-md-inline-flex align-items-center">

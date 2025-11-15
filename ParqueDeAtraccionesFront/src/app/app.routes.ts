@@ -15,6 +15,8 @@ import { CrearRecompensaPageComponent } from './feature/recompensas/pages/crear-
 import { CrearVisitaPageComponent } from './feature/visita/components/crear-visita.components';
 import { ConfigurarFechaHoraPageComponent } from './feature/fecha-hora/pages/configurar-fecha-hora-page/configurar-fecha-hora-page.component';
 import { ReporteUsoAtraccionesComponent } from './feature/reporte/components/reporte-uso-atracciones/reporte-uso-atracciones.component';
+import { MiActividadComponent } from './feature/miActividad/components/miActividad.component';
+import { RankingComponent } from './feature/rankingDiario/components/ranking.component';
 import { Pagina404Component } from './feature/pagina404/pagina404.component';
 import { VisitasActivasPageComponent } from './feature/visita/pages/visitas-activas-page.component';
 
@@ -28,6 +30,7 @@ export const routes: Routes = [
   { path: 'atracciones', component: HomeComponent, canActivate: [authGuard] },
   { path: 'usuarios', component: UsuariosListComponent, canActivate: [authGuard] },
   { path: 'crear-usuario', component: CrearUsuarioComponent, canActivate: [authGuard] },
+  { path: 'modificar-usuario', component: CrearUsuarioComponent, canActivate: [authGuard] },
   { path: 'agregar-atraccion', component: AgregarAtraccionComponent, canActivate: [authGuard] },
   { path: 'agregar-evento', component: AgregarEventoComponent, canActivate: [authGuard] },
   { path: 'crear-incidencia', component: IncidenciaFormComponent, canActivate: [authGuard] },
@@ -35,7 +38,9 @@ export const routes: Routes = [
   { path: 'historial', component: HomeComponent, canActivate: [authGuard] },
   { path: 'perfil', component: PerfilComponent, canActivate: [authGuard] },
   { path: 'estrategia', component: EstrategiaComponent, canActivate: [authGuard] },
+  { path: 'mi-actividad', component: MiActividadComponent, canActivate: [authGuard] },
   { path: 'recompensas', component: RecompensasPageComponent, canActivate: [authGuard]},
+  { path: 'ranking', component: RankingComponent, canActivate: [authGuard]},
   { path: 'recompensas/canjear', redirectTo: 'recompensas', pathMatch: 'full' },
   { path: 'recompensas/crear', component: CrearRecompensaPageComponent },
   { path: 'visitas/crear', component: CrearVisitaPageComponent },

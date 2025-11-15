@@ -4,9 +4,9 @@
     <div class="card crear-usuario-card shadow">
       <div class="card-body p-4 p-md-5">
         <div class="text-center mb-4">
-          <i class="bi bi-person-plus-fill icon-header"></i>
-          <h1 class="page-title">Crear Nuevo Usuario</h1>
-          <p class="page-subtitle">Registrar un nuevo usuario en el sistema</p>
+          <i [class]="modoEdicion() ? 'bi bi-pencil-square icon-header' : 'bi bi-person-plus-fill icon-header'"></i>
+          <h1 class="page-title">{{ modoEdicion() ? 'Modificar Usuario' : 'Crear Nuevo Usuario' }}</h1>
+          <p class="page-subtitle">{{ modoEdicion() ? 'Actualizar información del usuario' : 'Registrar un nuevo usuario en el sistema' }}</p>
         </div>
 
         @if (errorMessage()) {
@@ -94,7 +94,9 @@
           </div>
 
           <div class="mb-3">
-            <label for="contrasena" class="form-label">Contraseña*</label>
+            <label for="contrasena" class="form-label">
+              Contraseña*
+            </label>
             <div class="input-group">
               <input
                 id="contrasena"
@@ -136,6 +138,7 @@
                 id="rolVisitante"
                 [checked]="rolesSeleccionados().visitante"
                 (change)="toggleRol('visitante')"
+                [disabled]="modoEdicion()"
               />
               <label class="form-check-label" for="rolVisitante">
                 <i class="bi bi-ticket-perforated me-2"></i>
@@ -171,7 +174,7 @@
                     required
                   >
                     <option value="">Seleccioná un nivel</option>
-                    <option value="Basica">Básica</option>
+                    <option value="Basica">Estándar</option>
                     <option value="Premium">Premium</option>
                     <option value="VIP">VIP</option>
                   </select>
@@ -189,6 +192,7 @@
                 id="rolAdministrador"
                 [checked]="rolesSeleccionados().administrador"
                 (change)="toggleRol('administrador')"
+                [disabled]="modoEdicion()"
               />
               <label class="form-check-label" for="rolAdministrador">
                 <i class="bi bi-shield-fill-check me-2"></i>
@@ -204,6 +208,7 @@
                 id="rolOperador"
                 [checked]="rolesSeleccionados().operador"
                 (change)="toggleRol('operador')"
+                [disabled]="modoEdicion()"
               />
               <label class="form-check-label" for="rolOperador">
                 <i class="bi bi-gear-fill me-2"></i>
@@ -224,7 +229,7 @@
             <button
               type="button"
               class="btn btn-outline-secondary flex-fill"
-              routerLink="/usuarios"
+              [routerLink]="modoEdicion() ? '/perfil' : '/usuarios'"
               [disabled]="loading()"
             >
               <i class="bi bi-arrow-left me-2"></i>
@@ -238,10 +243,10 @@
             >
               @if (loading()) {
                 <span class="spinner-border spinner-border-sm me-2"></span>
-                Creando...
+                {{ modoEdicion() ? 'Actualizando...' : 'Creando...' }}
               } @else {
-                <i class="bi bi-person-plus-fill me-2"></i>
-                Crear Usuario
+                <i [class]="modoEdicion() ? 'bi bi-pencil-square me-2' : 'bi bi-person-plus-fill me-2'"></i>
+                {{ modoEdicion() ? 'Actualizar Usuario' : 'Crear Usuario' }}
               }
             </button>
           </div>

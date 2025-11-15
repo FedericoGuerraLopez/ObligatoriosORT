@@ -1,6 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, FormGroup, FormControl } from '@angular/forms';
+import { Router } from '@angular/router';
 
 import { NavbarComponent } from '../../../home/navegador/Navbar.component';
 import { FechaHoraService } from '../../services/fecha-hora.service';
@@ -21,6 +22,7 @@ export class ConfigurarFechaHoraPageComponent implements OnInit {
 
   private fb = inject(FormBuilder);
   private svc = inject(FechaHoraService);
+  private router = inject(Router);
 
   horaActual: FechaHoraResponse | null = null;
   mensajeExito = '';
@@ -50,8 +52,9 @@ export class ConfigurarFechaHoraPageComponent implements OnInit {
     this.svc.configurar({ fecha: value.fecha }).subscribe({
       next: () => {
         this.mensajeExito = 'Fecha/hora configurada correctamente';
-        this.cargarHora();
-        this.form.reset();
+        setTimeout(() => {
+          this.router.navigate(['/home']);
+        }, 1000);
       },
       error: () => alert('Error al configurar la hora')
     });

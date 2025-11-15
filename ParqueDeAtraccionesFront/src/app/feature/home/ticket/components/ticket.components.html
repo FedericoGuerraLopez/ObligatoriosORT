@@ -26,13 +26,11 @@
         </div>
 
         <div class="col-12 col-md-6">
-          <!-- Campo de fecha para entrada General -->
           <div *ngIf="form.get('tipo')?.value === 'General'">
             <label class="form-label">Fecha de visita</label>
             <input type="date" class="form-control" formControlName="fecha" [min]="hoy">
           </div>
 
-          <!-- Campo de evento para entrada Evento Especial -->
           <div *ngIf="form.get('tipo')?.value === 'Evento Especial'">
             <label class="form-label">Evento especial</label>
             <select class="form-select" formControlName="eventoId">
