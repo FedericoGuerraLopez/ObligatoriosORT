@@ -53,6 +53,7 @@ public static class ParqueDeAtraccionesFactory
         serviceCollection.AddScoped<IPuntuacionServicio, PuntuacionServicio>();
         serviceCollection.AddScoped<IRecompensaServicio, RecompensaServicio>();
         serviceCollection.AddScoped<IIncidenciaServicio, IncidenciaServicio>();
+        serviceCollection.AddScoped<IEstrategiaLogic, EstrategiaLogic>();
 
         serviceCollection.AddDbContext<ContextoSQL>(options =>
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));

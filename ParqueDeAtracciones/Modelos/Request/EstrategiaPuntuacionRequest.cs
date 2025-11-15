@@ -1,4 +1,5 @@
 using Dominio;
+using EstrategiaPorAtraccion;
 
 namespace Modelos.Request;
 
@@ -13,6 +14,7 @@ public class EstrategiaPuntuacionRequest
     public int? PuntosBonificacion { get; set; }
     public int? VentanaMinutos { get; set; }
     public List<Guid>? AtraccionesIds { get; set; }
+    public string? PluginTypeFullName { get; set; }
 
     public EstrategiaPuntuacion ToEntity()
     {
