@@ -14,9 +14,12 @@ import { EstrategiaComponent } from './feature/estrategia/components/estrategia.
 import { CrearRecompensaPageComponent } from './feature/recompensas/pages/crear-recompensa/crear-recompensa-page.component';
 import { CrearVisitaPageComponent } from './feature/visita/components/crear-visita.components';
 import { ConfigurarFechaHoraPageComponent } from './feature/fecha-hora/pages/configurar-fecha-hora-page/configurar-fecha-hora-page.component';
+import { ReporteUsoAtraccionesComponent } from './feature/reporte/components/reporte-uso-atracciones/reporte-uso-atracciones.component';
 import { MiActividadComponent } from './feature/miActividad/components/miActividad.component';
 import { RankingComponent } from './feature/rankingDiario/components/ranking.component';
 import { Pagina404Component } from './feature/pagina404/pagina404.component';
+import { VisitasActivasPageComponent } from './feature/visita/pages/visitas-activas-page.component';
+
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -43,5 +46,8 @@ export const routes: Routes = [
   { path: 'visitas/crear', component: CrearVisitaPageComponent },
   { path: 'fecha-hora', component: ConfigurarFechaHoraPageComponent },
   { path: 'recompensas/crear', component: CrearRecompensaPageComponent, canActivate: [authGuard] },
+  {path: 'reporte-uso' , component : ReporteUsoAtraccionesComponent, canActivate: [authGuard]},
+  { path: 'visitas/activas', component: VisitasActivasPageComponent, canActivate: [authGuard] },
   { path: '**', component: Pagina404Component }
+  
 ];

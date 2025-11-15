@@ -2,7 +2,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
-import { CrearVisitaRequest, Atraccion, Usuario } from '../models/visita.models';
+import { CrearVisitaRequest, Atraccion, Usuario, Visita } from '../models/visita.models';
 
 const BASE_URL = 'http://localhost:5082';
 
@@ -28,5 +28,13 @@ export class VisitaService {
     return this.http
       .post(`${BASE_URL}/visitas`, payload, { responseType: 'text' })
       .pipe(map(text => text.replace(/"/g, '')));
+  }
+
+   obtenerVisitasPorUsuario(usuarioId: string): Observable<Visita[]> {
+    return this.http.get<Visita[]>(`${BASE_URL}/usuarios/${usuarioId}/visitas`);
+  }
+
+  marcarSalida(visitaId: string): Observable<void> {
+    return this.http.patch<void>(`${BASE_URL}/visitas/${visitaId}/salida`, null);
   }
 }
