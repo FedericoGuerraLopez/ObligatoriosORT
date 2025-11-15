@@ -9,7 +9,7 @@ public class EstrategiaActivaConfig
     public string IdentificadorEstrategia { get; set; } = "PorAtraccion";
 
     /// <summary>
-    /// Configuración JSON para estrategias que lo requieran
+    /// Gets or sets configuración JSON para estrategias que lo requieran
     /// Ejemplo PorCombo: {"PuntosBonificacion": 120, "VentanaMinutos": 15, "AtraccionesIds": [...]}
     /// </summary>
     public string? ConfiguracionJson { get; set; }

@@ -178,7 +178,7 @@ public class PuntuacionServicio(
             atracciones);
     }
 
-    private class ComboConfig
+    private sealed class ComboConfig
     {
         public int PuntosBonificacion { get; set; }
         public int VentanaMinutos { get; set; }

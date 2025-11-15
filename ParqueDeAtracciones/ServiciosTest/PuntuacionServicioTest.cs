@@ -70,8 +70,7 @@ public class PuntuacionServicioTest
 
         _puntuacionRepositorio.Setup(r => r.GuardarConfigEstrategiaActiva(It.Is<EstrategiaActivaConfig>(c =>
             c.TipoEstrategia == "PorAtraccion" &&
-            c.IdentificadorEstrategia == "PorAtraccion"
-        )));
+            c.IdentificadorEstrategia == "PorAtraccion")));
 
         // Act
         _puntuacionServicio.CambiarEstrategiaActiva(estrategia);
@@ -90,8 +89,7 @@ public class PuntuacionServicioTest
 
         _puntuacionRepositorio.Setup(r => r.GuardarConfigEstrategiaActiva(It.Is<EstrategiaActivaConfig>(c =>
             c.TipoEstrategia == "PorEvento" &&
-            c.IdentificadorEstrategia == "PorEvento"
-        )));
+            c.IdentificadorEstrategia == "PorEvento")));
 
         // Act
         _puntuacionServicio.CambiarEstrategiaActiva(estrategia);
@@ -111,8 +109,7 @@ public class PuntuacionServicioTest
 
         _puntuacionRepositorio.Setup(r => r.GuardarConfigEstrategiaActiva(It.Is<EstrategiaActivaConfig>(c =>
             c.TipoEstrategia == "PorCombo" &&
-            c.ConfiguracionJson != null
-        )));
+            c.ConfiguracionJson != null)));
 
         // Act
         _puntuacionServicio.CambiarEstrategiaActiva(estrategia);
