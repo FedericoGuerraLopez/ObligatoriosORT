@@ -67,15 +67,15 @@ public class RepoFechaHoraTest
     }
 
     [TestMethod]
-    public void ObtenerConfigurada_CuandoExisteFila_EntoncesRetornaFechaGuardada()
+    public void ObtenerConfigurada_CuandoExisteFila_EntoncesRetornaFechaGuardadaMasTiempoTranscurrido()
     {
         var guardada = new DateTime(2025, 10, 1, 9, 30, 0);
         _repo!.EstablecerConfigurada(guardada);
-
+        Thread.Sleep(100);
         DateTime? valor = _repo!.ObtenerFechaHoraConfigurada();
-
         Assert.IsNotNull(valor);
-        Assert.AreEqual(guardada, valor!.Value);
+        Assert.IsTrue(valor!.Value >= guardada);
+        Assert.IsTrue(valor.Value < guardada.AddSeconds(1));
     }
 
     [TestMethod]
