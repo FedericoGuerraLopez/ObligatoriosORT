@@ -5,6 +5,13 @@ using Servicios.Interfaces;
 namespace Servicios;
 public class EstrategiaLogic : IEstrategiaLogic
 {
+    private readonly IFechaHoraServicio _fechaHoraServicio;
+
+    public EstrategiaLogic(IFechaHoraServicio fechaHoraServicio)
+    {
+        _fechaHoraServicio = fechaHoraServicio;
+    }
+
     public List<EstrategiaPuntuacion> GetAllEstrategias()
     {
         var pluginsPath = "./Plugins";
@@ -30,6 +37,7 @@ public class EstrategiaLogic : IEstrategiaLogic
                         EstrategiaPuntuacion? instance = (EstrategiaPuntuacion)Activator.CreateInstance(type);
                         if(instance != null)
                         {
+                            instance.ConfigurarProveedorFecha(_fechaHoraServicio.ObtenerAhora);
                             availableEstrategias.Add(instance);
                         }
                     }

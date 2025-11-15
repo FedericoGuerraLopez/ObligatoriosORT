@@ -13,4 +13,7 @@ public interface IRepoPuntuacion
     void AgregarMovimiento(PuntuacionHistorial item);
     void ActualizarSaldo(Guid usuarioId, int nuevoTotal);
     void GuardarCambios();
+
+    EstrategiaActivaConfig? ObtenerConfigEstrategiaActiva();
+    void GuardarConfigEstrategiaActiva(EstrategiaActivaConfig config);
 }

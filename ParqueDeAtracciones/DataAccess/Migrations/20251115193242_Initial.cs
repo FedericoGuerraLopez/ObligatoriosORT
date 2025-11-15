@@ -33,15 +33,28 @@ namespace DataAccess.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Tipo = table.Column<string>(type: "nvarchar(21)", maxLength: 21, nullable: false),
+                    Discriminator = table.Column<string>(type: "nvarchar(21)", maxLength: 21, nullable: false),
                     PuntosBonificacion = table.Column<int>(type: "int", nullable: true),
-                    VentanaMinutos = table.Column<int>(type: "int", nullable: true),
-                    PuntosBase = table.Column<int>(type: "int", nullable: true),
-                    Multiplicador = table.Column<double>(type: "float", nullable: true)
+                    VentanaMinutos = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_EstrategiaActiva", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "EstrategiaActivaConfig",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false),
+                    TipoEstrategia = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                    IdentificadorEstrategia = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                    ConfiguracionJson = table.Column<string>(type: "nvarchar(4000)", maxLength: 4000, nullable: true),
+                    ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_EstrategiaActivaConfig", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -453,6 +466,9 @@ namespace DataAccess.Migrations
         {
             migrationBuilder.DropTable(
                 name: "Canjes");
+
+            migrationBuilder.DropTable(
+                name: "EstrategiaActivaConfig");
 
             migrationBuilder.DropTable(
                 name: "EventoTematicoAtraccion");

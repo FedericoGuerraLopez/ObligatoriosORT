@@ -13,6 +13,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
     public DbSet<EventoTematico> EventosTematicos { get; set; }
     public DbSet<Ticket> Tickets { get; set; }
     public DbSet<FechaHoraConfigurada> FechasHoraConfiguradas { get; set; } = default!;
+    public DbSet<EstrategiaActivaConfig> EstrategiaActivaConfigs { get; set; } = default!;
 
     public DbSet<EstrategiaPuntuacion> EstrategiaActiva { get; set; } = default!;
     public DbSet<Sesion>? Sesiones { get; set; }
@@ -107,20 +108,15 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
         // ========================
         // ESTRATEGIA PUNTUACION (TPH)
         // ========================
-        modelBuilder.Entity<EstrategiaPuntuacion>(b =>
+        modelBuilder.Entity<EstrategiaActivaConfig>(entity =>
         {
-            b.ToTable("EstrategiaActiva");
-            b.HasKey(e => e.Id);
-            b.HasDiscriminator<string>("Tipo")
-                .HasValue<PuntuacionPorAtraccion>("PorAtraccion")
-                .HasValue<PuntuacionPorEvento>("PorEvento")
-                .HasValue<PuntuacionPorCombo>("PorCombo");
-        });
-
-        modelBuilder.Entity<PuntuacionPorEvento>(b =>
-        {
-            b.Property(e => e.PuntosBase).HasField("_puntosBase").IsRequired();
-            b.Property(e => e.Multiplicador).HasField("_multiplicador").IsRequired();
+            entity.ToTable("EstrategiaActivaConfig");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Id).ValueGeneratedNever(); // Siempre usa Id = 1
+            entity.Property(x => x.TipoEstrategia).HasMaxLength(20).IsRequired();
+            entity.Property(x => x.IdentificadorEstrategia).HasMaxLength(500).IsRequired();
+            entity.Property(x => x.ConfiguracionJson).HasMaxLength(4000); // Opcional
+            entity.Property(x => x.ActualizadoEn).IsRequired();
         });
 
         modelBuilder.Entity<PuntuacionPorCombo>(b =>

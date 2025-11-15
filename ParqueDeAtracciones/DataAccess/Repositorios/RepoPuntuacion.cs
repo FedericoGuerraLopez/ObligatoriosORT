@@ -6,6 +6,37 @@ namespace DataAccess.Repositorios;
 
 public class RepoPuntuacion(ContextoSQL context) : IRepoPuntuacion
 {
+    public EstrategiaActivaConfig? ObtenerConfigEstrategiaActiva()
+    {
+        return context.EstrategiaActivaConfigs
+            .AsNoTracking()
+            .FirstOrDefault();
+    }
+
+    public void GuardarConfigEstrategiaActiva(EstrategiaActivaConfig config)
+    {
+        ArgumentNullException.ThrowIfNull(config);
+
+        var existente = context.EstrategiaActivaConfigs.FirstOrDefault();
+
+        if (existente == null)
+        {
+            // Primera vez: crear registro
+            config.Id = 1; // Siempre usa Id = 1
+            context.EstrategiaActivaConfigs.Add(config);
+        }
+        else
+        {
+            // Actualizar existente
+            existente.TipoEstrategia = config.TipoEstrategia;
+            existente.IdentificadorEstrategia = config.IdentificadorEstrategia;
+            existente.ConfiguracionJson = config.ConfiguracionJson;
+            existente.ActualizadoEn = DateTime.Now;
+        }
+
+        context.SaveChanges();
+    }
+
     public EstrategiaPuntuacion? ObtenerEstrategiaActiva()
     {
         return context.EstrategiaActiva.AsNoTracking().FirstOrDefault();
