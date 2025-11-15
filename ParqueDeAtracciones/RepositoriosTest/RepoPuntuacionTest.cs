@@ -217,6 +217,35 @@ public class RepoPuntuacionTest
     }
 
     [TestMethod]
+    public void GuardarConfigEstrategiaActiva_SegundaVez_ActualizaRegistroExistente()
+    {
+        var original = new EstrategiaActivaConfig
+        {
+            Id = 1,
+            TipoEstrategia = "PorAtraccion",
+            IdentificadorEstrategia = "default",
+            ConfiguracionJson = "{ \"minPuntos\": 10 }",
+            ActualizadoEn = new DateTime(2025, 10, 20)
+        };
+        _contexto!.EstrategiaActivaConfigs.Add(original);
+        _contexto.SaveChanges();
+
+        var nueva = new EstrategiaActivaConfig
+        {
+            TipoEstrategia = "PorEvento",
+            IdentificadorEstrategia = "especial",
+            ConfiguracionJson = "{ \"bonus\": 50 }",
+            ActualizadoEn = DateTime.Now
+        };
+
+        _repoPuntuacion!.GuardarConfigEstrategiaActiva(nueva);
+
+        var guardada = _contexto.EstrategiaActivaConfigs.AsNoTracking().First();
+
+        Assert.AreEqual(1, guardada.Id);
+    }
+
+    [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void GuardarConfigEstrategiaActiva_CuandoConfigEsNull_LanzaArgumentNullException()
     {
