@@ -1,7 +1,8 @@
-import { Component, Input, Output, EventEmitter, signal } from '@angular/core';
+import { Component, Input, Output, EventEmitter, signal, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Incidencia } from '../../models/incidencia.models';
 import { IncidenciaService } from '../../services/incidencia.service';
+import { FechaHoraService } from '../../../fecha-hora/services/fecha-hora.service';
 
 @Component({
   selector: 'app-incidencia-card',
@@ -10,23 +11,44 @@ import { IncidenciaService } from '../../services/incidencia.service';
   templateUrl: './incidencia-card.component.html',
   styleUrls: ['./incidencia-card.component.css']
 })
-export class IncidenciaCardComponent {
+export class IncidenciaCardComponent implements OnInit {
   @Input({ required: true }) incidencia!: Incidencia;
   @Output() incidenciaEliminada = new EventEmitter<void>();
 
   eliminando = signal(false);
+  fechaSistema = signal<Date | null>(null);
 
-  constructor(private incidenciaService: IncidenciaService) {}
+  private incidenciaService = inject(IncidenciaService);
+  private fechaHoraService = inject(FechaHoraService);
+
+  ngOnInit(): void {
+    this.cargarFechaSistema();
+  }
+
+  private cargarFechaSistema(): void {
+    this.fechaHoraService.obtener().subscribe({
+      next: (response) => {
+        this.fechaSistema.set(new Date(response.fechaHora));
+      },
+      error: () => {
+        this.fechaSistema.set(new Date());
+      }
+    });
+  }
 
   get estaActiva(): boolean {
-    const ahora = new Date();
+    const ahora = this.fechaSistema();
+    if (!ahora) return false;
+
     const inicio = new Date(this.incidencia.fechaHoraInicio);
     const fin = new Date(this.incidencia.fechaHoraFin);
     return ahora >= inicio && ahora < fin;
   }
 
   get estaPendiente(): boolean {
-    const ahora = new Date();
+    const ahora = this.fechaSistema();
+    if (!ahora) return false;
+
     const inicio = new Date(this.incidencia.fechaHoraInicio);
     return ahora < inicio;
   }
