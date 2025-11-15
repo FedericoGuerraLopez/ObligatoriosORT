@@ -1,0 +1,41 @@
+<app-navbar></app-navbar>
+
+<div class="d-flex align-items-center gap-3 mb-3">
+  <h2 class="mb-0">Recompensas</h2>
+  <button
+    class="btn btn-primary rounded-circle d-flex justify-content-center align-items-center fab-inline"
+    routerLink="/recompensas/crear"
+  >
+    <span class="fs-3">+</span>
+  </button>
+</div>
+
+<div *ngIf="mensajeExito" class="alert alert-success text-center fw-semibold" role="alert">
+  {{ mensajeExito }}
+</div>
+
+<div *ngIf="mensajeError" class="alert alert-danger text-center fw-semibold" role="alert">
+  {{ mensajeError }}
+</div>
+
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+<div *ngIf="cargando" class="text-center my-3">
+  <div class="spinner-border text-primary"></div>
+  <p class="mt-2 mb-0">Cargando recompensas...</p>
+</div>
+
+<section class="mb-4" *ngIf="!cargando">
+  <div class="row g-3">
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let r of recompensas">
+      <app-recompensa-card
+        [recompensa]="r"
+        (canjear)="onCanjear($event)">
+      </app-recompensa-card>
+    </div>
+  </div>
+
+  <div class="text-center text-muted mt-3" *ngIf="!recompensas.length && !error">
+    No hay recompensas disponibles por el momento.
+  </div>
+</section>

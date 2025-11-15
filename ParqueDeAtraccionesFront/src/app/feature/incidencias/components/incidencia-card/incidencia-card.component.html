@@ -1,0 +1,67 @@
+<div class="card incidencia-card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex align-items-start justify-content-between mb-2">
+      <div class="title-wrap flex-grow-1">
+        <h5 class="card-title mb-1 fw-bold">{{ incidencia.nombre }}</h5>
+        <div class="meta text-muted">
+          <span class="me-3">
+            <i class="bi bi-calendar-event me-1"></i>
+            {{ incidencia.fechaHoraInicio | date:'dd/MM/yyyy' }}
+          </span>
+          <span>
+            <i class="bi bi-clock me-1"></i>
+            {{ incidencia.fechaHoraInicio | date:'HH:mm' }}
+          </span>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge text-white fw-semibold" [ngClass]="estadoClase">
+          {{ estadoTexto }}
+        </span>
+        <button
+          type="button"
+          class="btn btn-danger btn-sm btn-delete"
+          (click)="eliminarIncidencia()"
+          [disabled]="eliminando()"
+          title="Eliminar incidencia">
+          <span class="spinner-border spinner-border-sm" *ngIf="eliminando()"></span>
+          <i class="bi bi-trash-fill" *ngIf="!eliminando()"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="descripcion mb-3">
+      <p class="mb-0 text-muted">{{ incidencia.descripcion }}</p>
+    </div>
+
+    <div class="datos row g-3">
+      <div class="col-6 col-md-4">
+        <div class="dato">
+          <i class="bi bi-hourglass-split"></i>
+          <div>
+            <div class="label">Duración</div>
+            <div class="value">{{ incidencia.duracionMinutos }} min</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="dato">
+          <i class="bi bi-clock-history"></i>
+          <div>
+            <div class="label">Hora fin</div>
+            <div class="value">{{ incidencia.fechaHoraFin | date:'HH:mm' }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="dato">
+          <i class="bi bi-geo-alt-fill"></i>
+          <div>
+            <div class="label">Atracción ID</div>
+            <div class="value small">{{ incidencia.atraccionId.substring(0, 8) }}...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

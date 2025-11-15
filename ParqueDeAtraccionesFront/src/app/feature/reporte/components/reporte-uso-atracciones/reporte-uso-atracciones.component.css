@@ -1,0 +1,130 @@
+/* src/app/feature/reportes/components/reporte-uso-atracciones/reporte-uso-atracciones.component.css */
+:root {
+  --color-primary: #0077B6;
+  --color-accent: #90E0EF;
+  --color-surface: #fff;
+  --color-text: #222;
+}
+
+.reporte-wrapper {
+  padding: 1rem 0;
+}
+
+.header h2 {
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+.filtro-form {
+  gap: 0.75rem;
+}
+
+.filtro-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.filtro-field .form-label {
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+
+.filtro-field .form-control {
+  font-size: 0.9rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 10px;
+}
+
+.btn-filtrar {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.reporte-resumen .count {
+  font-size: 0.95rem;
+}
+
+.reporte-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.reporte-card {
+  background: var(--color-surface);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  border: 1px solid rgba(0,0,0,.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.reporte-header {
+  gap: 0.75rem;
+}
+
+.reporte-nombre {
+  max-width: 65%;
+}
+
+.reporte-titulo {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.reporte-id {
+  font-size: 0.8rem;
+}
+
+.reporte-visitas {
+  text-align: right;
+}
+
+.reporte-visitas-num {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.reporte-visitas-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+.empty-state {
+  padding: 2.5rem 1rem;
+  color: #6c757d;
+  border: 2px dashed rgba(0,0,0,.08);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(144,224,239,.08), transparent);
+}
+
+.loading-state p {
+  color: #6c757d;
+}
+
+@media (min-width: 1200px) {
+  .reporte-grid {
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .filtro-form {
+    width: 100%;
+  }
+
+  .btn-filtrar {
+    width: 100%;
+  }
+}

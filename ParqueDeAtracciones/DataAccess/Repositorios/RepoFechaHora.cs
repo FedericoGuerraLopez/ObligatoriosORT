@@ -7,10 +7,20 @@ public class RepoFechaHora(ContextoSQL db) : IRepoFechaHora
 {
     public DateTime? ObtenerFechaHoraConfigurada()
     {
-        return db.FechasHoraConfiguradas
+        var configuracion = db.FechasHoraConfiguradas
             .AsNoTracking()
-            .FirstOrDefault(x => x.Id == 1)
-            ?.FechaHora;
+            .FirstOrDefault(x => x.Id == 1);
+
+        if(configuracion == null)
+        {
+            return null;
+        }
+
+        // Calcular el tiempo transcurrido desde que se configuró
+        TimeSpan tiempoTranscurrido = DateTime.UtcNow - configuracion.ActualizadoEn;
+
+        // Sumar el tiempo transcurrido a la fecha configurada
+        return configuracion.FechaHora.Add(tiempoTranscurrido);
     }
 
     public void EstablecerConfigurada(DateTime esperado)

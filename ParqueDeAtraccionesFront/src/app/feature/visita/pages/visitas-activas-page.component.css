@@ -1,0 +1,107 @@
+:root {
+  --color-primary: #0077B6;
+  --color-accent: #90E0EF;
+  --color-surface: #fff;
+  --color-text: #222;
+}
+
+.main-content {
+  min-height: calc(100vh - 70px);
+  background: linear-gradient(to bottom, #ffffff 0%, #F6F6F6 60%);
+}
+
+.container {
+  max-width: 1000px;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.page-subtitle {
+  font-size: 0.95rem;
+  color: #6c757d;
+  margin: 0;
+}
+
+.filtro-section .form-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.filtro-section .form-select {
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.visitas-header .count {
+  font-size: 0.95rem;
+}
+
+.visitas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.visita-card {
+  background: var(--color-surface);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  border: 1px solid rgba(0,0,0,.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.visita-titulo {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.visita-fecha {
+  font-size: 0.85rem;
+}
+
+.visita-estado {
+  font-size: 0.75rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+}
+
+.visita-actions .btn {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 2.5rem 1rem;
+  color: #6c757d;
+  border: 2px dashed rgba(0,0,0,.08);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(144,224,239,.08), transparent);
+}
+
+.loading-state p {
+  color: #6c757d;
+}
+
+@media (max-width: 576px) {
+  .page-title {
+    font-size: 1.6rem;
+  }
+
+  .page-subtitle {
+    font-size: 0.9rem;
+  }
+}

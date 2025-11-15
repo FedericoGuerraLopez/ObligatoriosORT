@@ -1,7 +1,7 @@
 export interface RolRequest {
-  nombre: string;
-  fecha: string | null;
-  nivelMembresia: string | null;
+  Nombre: string;
+  Fecha: string | null;
+  NivelMembresia: string | null;
 }
 
 export interface UsuarioRequest {
@@ -29,3 +29,39 @@ export interface LoginResponse {
 }
 
 export type NivelMembresia = 'Basica' | 'Premium' | 'VIP';
+
+export interface RolResponse {
+  nombre: string;
+  fechaNacimiento?: string;
+  membresia?: string;
+  visita?: any[];
+  puntuacion?: number;
+  Puntuacion?: number;
+}
+
+export interface TicketResponse {
+  codigoQR?: string;
+}
+
+export interface UsuarioResponse {
+  nombre: string;
+  apellido: string;
+  email: string;
+  roles: RolResponse[];
+  tickets: TicketResponse[];
+}
+
+export interface Usuario {
+  nombre: string;
+  apellido: string;
+  email: string;
+  edad?: number;
+  rol: string;
+  roles?: string[];
+  membership?: string;
+  puntuacion?: number;
+  fechaNacimiento?: Date;
+  cantidadTickets?: number;
+  cantidadEventos?: number;
+  cantidadAtracciones?: number;
+}

@@ -333,11 +333,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             e.HasIndex(i => i.AtraccionId);
             e.HasIndex(i => new { i.AtraccionId, i.FechaHoraInicio });
 
-            // Relación con Atraccion
-            e.HasOne<Atraccion>()
-                .WithMany()
-                .HasForeignKey(i => i.AtraccionId)
-                .OnDelete(DeleteBehavior.Cascade);
+            // La relación con Atraccion ya está configurada en la entidad Atraccion (líneas 45-48)
         });
     }
 }

@@ -1,15 +1,21 @@
 <div class="eventos-wrapper">
   <div class="header d-flex align-items-center justify-content-between">
-    <h2 class="m-0">Eventos especiales</h2>
+    <div class="d-flex align-items-center gap-2">
+      <h2 class="m-0">Eventos especiales</h2>
+      <button class="btn-add" title="Agregar evento" routerLink="/agregar-evento">
+        <i class="bi bi-plus-lg"></i>
+      </button>
+    </div>
     <span class="count text-muted">{{ items.length }} en total</span>
   </div>
 
   <ng-container *ngIf="items.length; else empty">
     <div class="eventos-grid">
       <app-eventos-card
-        *ngFor="let ev of items; trackBy: trackByTitulo"
-        [evento]="ev">
-      </app-eventos-card>
+        *ngFor="let evento of items"
+        [evento]="evento"
+        (delete)="eliminarEvento($event)"
+      ></app-eventos-card>
     </div>
   </ng-container>
 

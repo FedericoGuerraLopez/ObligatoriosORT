@@ -1,6 +1,6 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter  } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { EventoEspecial } from '../../models/eventos-especiales.models';
+import { EventoTematicoResponse } from '../../../../../shared/eventoTematico/models/eventoTematico.models';
 
 @Component({
   selector: 'app-eventos-card',
@@ -10,20 +10,35 @@ import { EventoEspecial } from '../../models/eventos-especiales.models';
   styleUrls: ['./eventos-card.component.css']
 })
 
-
 export class EventosCardComponent {
-  @Input({ required: true }) evento!: EventoEspecial;
+  @Input({ required: true }) evento!: EventoTematicoResponse;
+  @Output() delete = new EventEmitter<EventoTematicoResponse>();
 
   expanded = false;
 
-  toggle(): void { this.expanded = !this.expanded; }
+  toggle(): void { 
+    this.expanded = !this.expanded; 
+  }
 
   get atraccionesVisibles(): string[] {
-    if (this.expanded) return this.evento.atraccionesIncluidas;
-    return this.evento.atraccionesIncluidas.slice(0, 6);
+    if (this.expanded) return this.evento.atracciones.map(a => a.nombre);
+    return this.evento.atracciones.slice(0, 6).map(a => a.nombre);
   }
 
   get hayMas(): boolean {
-    return this.evento?.atraccionesIncluidas?.length > 6;
+    return this.evento?.atracciones?.length > 6;
+  }
+
+  get fechaFormateada(): Date {
+    return new Date(this.evento.fechaHora);
+  }
+
+  get horaFormateada(): string {
+    const fecha = new Date(this.evento.fechaHora);
+    return fecha.toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  onDelete(): void {
+    this.delete.emit(this.evento);
   }
 }

@@ -338,7 +338,6 @@ button[type="submit"].btn-primary {
   }
 }
 
-/* ---- Responsive ---- */
 @media (max-width: 576px) {
   .logo-icon {
     width: 60px;

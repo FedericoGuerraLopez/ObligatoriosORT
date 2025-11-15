@@ -1,0 +1,102 @@
+<app-navbar></app-navbar>
+
+<main class="main-content">
+  <div class="container py-4">
+    <section class="page-header mb-3">
+      <h1 class="page-title">Visitas activas</h1>
+      <p class="page-subtitle">
+        Seleccioná un usuario para ver las visitas que aún no marcaron salida y registrarlas.
+      </p>
+    </section>
+
+    <section class="filtro-section mb-3">
+      <form class="row g-2 align-items-end" [formGroup]="filtroForm" (ngSubmit)="buscarVisitas()">
+        <div class="col-12 col-md-6">
+          <label class="form-label">Usuario</label>
+          <select class="form-select" formControlName="usuarioId">
+            <option value="">Seleccionar usuario</option>
+            <option *ngFor="let u of usuarios" [value]="u.id">
+              {{ u.nombre }} {{ u.apellido }} ({{ u.email }})
+            </option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-3">
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-search me-1"></i>
+            Buscar visitas
+          </button>
+        </div>
+      </form>
+
+      <div *ngIf="error" class="alert alert-danger mt-3" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        {{ error }}
+      </div>
+
+      <div *ngIf="mensajeExito" class="alert alert-success mt-3 text-center fw-semibold" role="alert">
+        {{ mensajeExito }}
+      </div>
+
+      <div *ngIf="mensajeError" class="alert alert-danger mt-3 text-center fw-semibold" role="alert">
+        {{ mensajeError }}
+      </div>
+    </section>
+
+    <section class="visitas-section mt-3">
+      <div *ngIf="isLoading" class="loading-state text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mt-3 mb-0">Cargando visitas activas...</p>
+      </div>
+
+      <ng-container *ngIf="!isLoading && !error">
+        <ng-container *ngIf="visitas.length; else empty">
+          <div class="visitas-header d-flex justify-content-between align-items-center mb-2">
+            <span class="count text-muted">
+              {{ visitas.length }} visita(s) activa(s) para este usuario
+            </span>
+          </div>
+
+          <div class="visitas-grid">
+            <div class="visita-card" *ngFor="let v of visitas">
+              <div class="visita-header d-flex justify-content-between align-items-center">
+                <div class="visita-info">
+                  <div class="visita-titulo">
+                    Atracción: <span class="fw-semibold">{{ v.atraccionId }}</span>
+                  </div>
+                  <div class="visita-fecha text-muted">
+                    Ingreso: {{ v.fechaVisita | date:'short' }}
+                  </div>
+                </div>
+                <div class="visita-estado badge bg-warning text-dark">
+                  Dentro de la atracción
+                </div>
+              </div>
+
+              <div class="visita-actions mt-3 d-flex justify-content-end">
+                <button
+                  type="button"
+                  class="btn btn-success btn-sm"
+                  (click)="marcarSalida(v)">
+                  <i class="bi bi-door-open me-1"></i>
+                  Marcar salida
+                </button>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-template #empty>
+          <div class="empty-state text-center mt-4">
+            <i class="bi bi-stars fs-1 d-block mb-2"></i>
+            <p class="mb-0">
+              No hay visitas activas para el usuario seleccionado.
+            </p>
+          </div>
+        </ng-template>
+      </ng-container>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,145 @@
+:root{
+  --color-primary:#0077B6;
+  --color-danger:#dc3545;
+  --color-surface:#fff;
+  --color-text:#222;
+}
+
+.incidencia-card{
+  border: none;
+  border-radius: 18px;
+  background: var(--color-surface);
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
+  min-height: 200px;
+}
+
+.incidencia-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(220,53,69,.18);
+}
+
+.card-title{
+  color: var(--color-primary);
+}
+
+.meta{
+  font-size: .9rem;
+}
+
+.badge{
+  font-size: 0.8rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 12px;
+}
+
+.descripcion{
+  padding: 0.75rem;
+  background: rgba(0,0,0,.02);
+  border-radius: 10px;
+  border-left: 3px solid var(--color-danger);
+}
+
+.dato{
+  display:flex;
+  gap:.6rem;
+  align-items:center;
+  padding:.6rem .8rem;
+  border:1px solid rgba(0,0,0,.06);
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(220,53,69,.05), transparent);
+}
+
+.dato i{ color: var(--color-danger); font-size:1.2rem; }
+.dato .label{ font-size:.8rem; color:#6c757d; line-height:1; }
+.dato .value{ font-weight:700; color:var(--color-text); }
+
+/* Botón de eliminar */
+.btn-delete {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.btn-delete:hover:not(:disabled) {
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+.btn-delete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Modal de confirmación */
+.confirmation-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(2px);
+}
+
+.confirmation-dialog {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  max-width: 450px;
+  width: 90%;
+}
+
+.confirmation-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.confirmation-header i {
+  font-size: 1.5rem;
+}
+
+.confirmation-header h5 {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.confirmation-body {
+  padding: 1.5rem;
+}
+
+.confirmation-body p {
+  line-height: 1.6;
+}
+
+.confirmation-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  padding: 1rem 1.5rem 1.5rem;
+  border-top: 1px solid #dee2e6;
+}
+
+.confirmation-actions .btn {
+  border-radius: 10px;
+  padding: 0.5rem 1.25rem;
+  font-weight: 600;
+}
+
+.spinner-border-sm {
+  width: 1rem;
+  height: 1rem;
+  border-width: 0.15em;
+}

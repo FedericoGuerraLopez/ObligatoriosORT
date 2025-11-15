@@ -1,0 +1,68 @@
+
+<app-navbar></app-navbar>
+
+<div class="visit-page d-flex align-items-center justify-content-center">
+  <div class="card visit-card shadow">
+    <div class="card-body p-4 p-md-5">
+
+      <div class="text-center mb-4">
+        <div class="visit-title-container">
+          <h1 class="visit-title">
+            <span class="visit-primary">Crear visita</span>
+          </h1>
+          <div class="visit-underline"></div>
+          <p class="visit-subtitle mt-2">
+            Seleccioná el visitante y la atracción para registrar una nueva visita.
+          </p>
+          <p class="visit-date" *ngIf="fechaActual">
+            Fecha actual del sistema: <strong>{{ fechaActual }}</strong>
+          </p>
+        </div>
+      </div>
+
+      <div *ngIf="mensajeExito" class="alert alert-success fw-semibold text-center" role="alert">
+        {{ mensajeExito }}
+      </div>
+
+      <div *ngIf="mensajeError" class="alert alert-danger fw-semibold text-center" role="alert">
+        {{ mensajeError }}
+      </div>
+
+      <form class="row g-3" [formGroup]="form" (ngSubmit)="crear()">
+        <div class="col-12">
+          <label class="form-label">Usuario</label>
+          <select class="form-select" formControlName="usuarioId">
+            <option value="">Seleccionar usuario</option>
+            <option *ngFor="let u of usuarios" [value]="u.id">
+              {{ u.nombre }} {{ u.apellido }} ({{ u.email }})
+            </option>
+          </select>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Atracción</label>
+          <select class="form-select" formControlName="atraccionId">
+            <option value="">Seleccionar atracción</option>
+            <option *ngFor="let a of atracciones" [value]="a.id">
+              {{ a.nombre }} — Edad mínima: {{ a.edadMinima }}
+            </option>
+          </select>
+        </div>
+
+        <div class="col-12">
+          <button class="btn btn-primary w-100 visit-btn mb-3" type="submit">
+            <i class="bi bi-qr-code-scan me-2"></i>
+            Ingresar mediante escaneo QR
+          </button>
+        </div>
+
+        <div class="col-12">
+          <button class="btn btn-primary w-100 visit-btn" type="submit">
+            <i class="bi bi-credit-card-2-front me-2"></i>
+            Ingresar mediante pulsera NFC
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

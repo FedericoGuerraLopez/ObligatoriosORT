@@ -1,0 +1,75 @@
+<app-navbar></app-navbar>
+
+<div class="reporte-wrapper">
+  <div class="header d-flex align-items-center justify-content-between flex-wrap gap-3">
+    <div class="d-flex align-items-center gap-2">
+      <h2 class="m-0">Uso de atracciones</h2>
+    </div>
+
+    <form class="filtro-form d-flex flex-wrap align-items-end gap-2" [formGroup]="filtroForm" (ngSubmit)="buscar()">
+      <div class="filtro-field">
+        <label class="form-label">Desde</label>
+        <input type="date" class="form-control" formControlName="desde">
+      </div>
+
+      <div class="filtro-field">
+        <label class="form-label">Hasta</label>
+        <input type="date" class="form-control" formControlName="hasta">
+      </div>
+
+      <button class="btn btn-primary btn-filtrar" type="submit">
+        <i class="bi bi-search me-1"></i>
+        Filtrar
+      </button>
+    </form>
+  </div>
+
+  <div *ngIf="errorFechas" class="alert alert-warning mt-3" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    {{ errorFechas }}
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p class="mt-3 mb-0">Obteniendo reporte de uso de atracciones...</p>
+  </div>
+
+  <div *ngIf="error && !isLoading" class="alert alert-danger mt-3" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    {{ error }}
+  </div>
+
+  <ng-container *ngIf="!isLoading && !error">
+    <ng-container *ngIf="items.length; else empty">
+      <div class="reporte-resumen d-flex justify-content-between align-items-center mt-3">
+        <span class="count text-muted">
+          {{ items.length }} atracciones con visitas en el período
+        </span>
+      </div>
+
+      <div class="reporte-grid mt-3">
+        <div class="reporte-card" *ngFor="let r of items">
+          <div class="reporte-header d-flex justify-content-between align-items-center">
+            <div class="reporte-nombre">
+              <div class="reporte-titulo">{{ r.nombreAtraccion }}</div>
+              <div class="reporte-id text-muted">ID: {{ r.atraccionId }}</div>
+            </div>
+            <div class="reporte-visitas">
+              <span class="reporte-visitas-num">{{ r.cantidadVisitas }}</span>
+              <span class="reporte-visitas-label">visitas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #empty>
+      <div class="empty-state text-center mt-4">
+        <i class="bi bi-stars fs-1 d-block mb-2"></i>
+        <p class="mb-0">No se registraron visitas a atracciones en el rango de fechas seleccionado.</p>
+      </div>
+    </ng-template>
+  </ng-container>
+</div>
