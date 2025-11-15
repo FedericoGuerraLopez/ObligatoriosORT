@@ -451,7 +451,7 @@ public class UsuarioServicioTest
         _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
     }
 
-        [TestMethod]
+    [TestMethod]
     public void ModificarUsuario_CuandoAmbosTienenRolVisitante_ActualizaFechaNacimiento()
     {
         var idUsuario = Guid.NewGuid();
@@ -489,10 +489,7 @@ public class UsuarioServicioTest
         };
 
         var rolVisitanteNuevo = new RolVisitante(new DateTime(2000, 1, 1), "VIP");
-        var usuarioNuevo = new Usuario("Maxi", "Gomez", "maxi@test.com", "Pass123!")
-        {
-            Roles = [rolVisitanteNuevo]
-        };
+        var usuarioNuevo = new Usuario("Maxi", "Gomez", "maxi@test.com", "Pass123!") { Roles = [rolVisitanteNuevo] };
 
         _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(idUsuario)).Returns(true);
         _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(idUsuario)).Returns(usuarioExistente);
