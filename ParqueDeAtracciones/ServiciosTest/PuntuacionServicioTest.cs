@@ -1,7 +1,6 @@
 ﻿using DataAccess;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
-using EstrategiaPorAtraccion;
 using Moq;
 using Servicios;
 using Servicios.Interfaces;
