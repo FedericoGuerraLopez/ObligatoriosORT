@@ -1,5 +1,4 @@
 using Dominio;
-using EstrategiaPorAtraccion;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using Modelos.Response;

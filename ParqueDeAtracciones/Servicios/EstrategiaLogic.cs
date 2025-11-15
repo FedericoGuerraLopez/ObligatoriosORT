@@ -3,10 +3,8 @@ using System.Reflection;
 using Dominio;
 using Servicios.Interfaces;
 
-[assembly: ExcludeFromCodeCoverage]
-
 namespace Servicios;
-
+[ExcludeFromCodeCoverage]
 public class EstrategiaLogic(IFechaHoraServicio fechaHoraServicio) : IEstrategiaLogic
 {
     public List<EstrategiaPuntuacion> GetAllEstrategias()

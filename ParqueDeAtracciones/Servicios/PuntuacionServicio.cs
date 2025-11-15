@@ -2,7 +2,6 @@
 using DataAccess;
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
-using EstrategiaPorAtraccion;
 using Servicios.Interfaces;
 
 namespace Servicios;
@@ -62,7 +61,8 @@ public class PuntuacionServicio(
             config.IdentificadorEstrategia = "PorCombo";
             config.ConfiguracionJson = JsonSerializer.Serialize(new
             {
-                PuntosBonificacion = combo.PuntosBonificacion, VentanaMinutos = combo.VentanaMinutos
+                PuntosBonificacion = combo.PuntosBonificacion,
+                VentanaMinutos = combo.VentanaMinutos
             });
         }
         else if(tipoEstrategia == "PuntuacionPorAtraccion")
