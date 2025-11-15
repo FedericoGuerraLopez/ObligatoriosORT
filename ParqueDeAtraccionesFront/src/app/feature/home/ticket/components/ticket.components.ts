@@ -56,7 +56,6 @@ export class TicketComponent implements OnInit {
       if (tipo === 'Evento Especial') {
         eventoCtrl.enable({ emitEvent: false });
         eventoCtrl.setValidators([Validators.required]);
-        // Deshabilitar el campo de fecha cuando se selecciona Evento Especial
         fechaCtrl.clearValidators();
         fechaCtrl.disable({ emitEvent: false });
         fechaCtrl.updateValueAndValidity({ emitEvent: false });
@@ -65,7 +64,6 @@ export class TicketComponent implements OnInit {
         eventoCtrl.clearValidators();
         eventoCtrl.disable({ emitEvent: false });
         this.selectedEvento.set(null);
-        // Habilitar el campo de fecha para entrada general
         fechaCtrl.enable({ emitEvent: false });
         fechaCtrl.setValidators([Validators.required]);
         fechaCtrl.updateValueAndValidity({ emitEvent: false });
@@ -90,7 +88,6 @@ export class TicketComponent implements OnInit {
 
     const tipo = this.form.controls.tipo.value;
 
-    // Validación especial dependiendo del tipo
     if (tipo === 'Evento Especial') {
       if (!this.form.controls.eventoId.value) {
         this.errorMsg.set('Por favor, selecciona un evento.');
@@ -117,9 +114,7 @@ export class TicketComponent implements OnInit {
         return;
       }
 
-      // Usar la fecha del evento automáticamente
-      // Extraer solo la parte de fecha (YYYY-MM-DD) y convertir a ISO sin afectar la zona horaria
-      const fechaEventoStr = evento.fechaHora.split('T')[0]; // Obtiene solo "YYYY-MM-DD"
+      const fechaEventoStr = evento.fechaHora.split('T')[0];
       const fechaEvento = new Date(fechaEventoStr + 'T12:00:00').toISOString();
 
       ticketRequest = {

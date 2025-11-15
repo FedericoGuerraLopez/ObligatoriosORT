@@ -14,7 +14,8 @@ import { EstrategiaComponent } from './feature/estrategia/components/estrategia.
 import { CrearRecompensaPageComponent } from './feature/recompensas/pages/crear-recompensa/crear-recompensa-page.component';
 import { CrearVisitaPageComponent } from './feature/visita/components/crear-visita.components';
 import { ConfigurarFechaHoraPageComponent } from './feature/fecha-hora/pages/configurar-fecha-hora-page/configurar-fecha-hora-page.component';
-
+import { MiActividadComponent } from './feature/miActividad/components/miActividad.component';
+import { RankingComponent } from './feature/rankingDiario/components/ranking.component';
 import { Pagina404Component } from './feature/pagina404/pagina404.component';
 
 export const routes: Routes = [
@@ -34,7 +35,9 @@ export const routes: Routes = [
   { path: 'historial', component: HomeComponent, canActivate: [authGuard] },
   { path: 'perfil', component: PerfilComponent, canActivate: [authGuard] },
   { path: 'estrategia', component: EstrategiaComponent, canActivate: [authGuard] },
+  { path: 'mi-actividad', component: MiActividadComponent, canActivate: [authGuard] },
   { path: 'recompensas', component: RecompensasPageComponent, canActivate: [authGuard]},
+  { path: 'ranking', component: RankingComponent, canActivate: [authGuard]},
   { path: 'recompensas/canjear', redirectTo: 'recompensas', pathMatch: 'full' },
   { path: 'recompensas/crear', component: CrearRecompensaPageComponent },
   { path: 'visitas/crear', component: CrearVisitaPageComponent },
