@@ -82,10 +82,14 @@ export class CrearVisitaPageComponent implements OnInit {
         this.form.reset();
       },
       error: (err: HttpErrorResponse) => {
-        const msg = typeof err.error === 'string' && err.error
-          ? err.error
-          : 'No se pudo crear la visita. Verificá usuario, atracción, edad, tickets y rol del operador.';
-        this.mensajeError = msg;
+        if (err.status === 403) {
+          this.mensajeError = 'No tenés permiso para crear una visita. Solo los usuarios con rol de Operador pueden realizar esta acción.';
+        } else {
+          const msg = typeof err.error === 'string' && err.error
+            ? err.error
+            : 'No se pudo crear la visita. Verificá usuario, atracción, edad, tickets y rol del operador.';
+          this.mensajeError = msg;
+        }
       }
     });
   }

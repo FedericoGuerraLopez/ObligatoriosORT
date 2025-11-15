@@ -1,7 +1,7 @@
 export interface RolRequest {
-  nombre: string;
-  fecha: string | null;
-  nivelMembresia: string | null;
+  Nombre: string;
+  Fecha: string | null;
+  NivelMembresia: string | null;
 }
 
 export interface UsuarioRequest {

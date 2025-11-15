@@ -80,9 +80,9 @@ export class RegisterComponent {
       contrasena: formData.password,
       roles: [
         {
-          nombre: 'RolVisitante',
-          fecha: formData.birthDate || null,
-          nivelMembresia: formData.nivelMembresia
+          Nombre: 'RolVisitante',
+          Fecha: formData.birthDate || null,
+          NivelMembresia: formData.nivelMembresia
         }
       ],
       ticketsIds: null

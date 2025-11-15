@@ -27,6 +27,7 @@ export const routes: Routes = [
   { path: 'atracciones', component: HomeComponent, canActivate: [authGuard] },
   { path: 'usuarios', component: UsuariosListComponent, canActivate: [authGuard] },
   { path: 'crear-usuario', component: CrearUsuarioComponent, canActivate: [authGuard] },
+  { path: 'modificar-usuario', component: CrearUsuarioComponent, canActivate: [authGuard] },
   { path: 'agregar-atraccion', component: AgregarAtraccionComponent, canActivate: [authGuard] },
   { path: 'agregar-evento', component: AgregarEventoComponent, canActivate: [authGuard] },
   { path: 'crear-incidencia', component: IncidenciaFormComponent, canActivate: [authGuard] },
