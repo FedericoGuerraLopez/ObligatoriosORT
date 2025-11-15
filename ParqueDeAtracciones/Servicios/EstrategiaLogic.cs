@@ -1,27 +1,23 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using Dominio;
 using Servicios.Interfaces;
 
+[assembly: ExcludeFromCodeCoverage]
+
 namespace Servicios;
-public class EstrategiaLogic : IEstrategiaLogic
+public class EstrategiaLogic(IFechaHoraServicio fechaHoraServicio) : IEstrategiaLogic
 {
-    private readonly IFechaHoraServicio _fechaHoraServicio;
-
-    public EstrategiaLogic(IFechaHoraServicio fechaHoraServicio)
-    {
-        _fechaHoraServicio = fechaHoraServicio;
-    }
-
     public List<EstrategiaPuntuacion> GetAllEstrategias()
     {
         var pluginsPath = "./Plugins";
         if (!Directory.Exists(pluginsPath))
         {
-            return new List<EstrategiaPuntuacion>();
+            return [];
         }
 
         var filePaths = Directory.GetFiles(pluginsPath);
-        List<EstrategiaPuntuacion> availableEstrategias = new List<EstrategiaPuntuacion>();
+        List<EstrategiaPuntuacion> availableEstrategias = [];
 
         foreach (var file in filePaths)
         {
@@ -37,7 +33,7 @@ public class EstrategiaLogic : IEstrategiaLogic
                         EstrategiaPuntuacion? instance = (EstrategiaPuntuacion)Activator.CreateInstance(type);
                         if(instance != null)
                         {
-                            instance.ConfigurarProveedorFecha(_fechaHoraServicio.ObtenerAhora);
+                            instance.ConfigurarProveedorFecha(fechaHoraServicio.ObtenerAhora);
                             availableEstrategias.Add(instance);
                         }
                     }

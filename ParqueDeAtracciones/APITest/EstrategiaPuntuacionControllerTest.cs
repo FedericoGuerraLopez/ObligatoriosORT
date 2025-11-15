@@ -148,7 +148,7 @@ public class EstrategiaPuntuacionControllerTest
         };
 
         _estrategiaMock.Setup(l => l.GetAllEstrategias())
-            .Returns(new List<EstrategiaPuntuacion> { plugin });
+            .Returns([plugin]);
 
         _puntuacionMock.Setup(s => s.CambiarEstrategiaActiva(plugin));
 
@@ -168,7 +168,7 @@ public class EstrategiaPuntuacionControllerTest
         };
 
         _estrategiaMock.Setup(l => l.GetAllEstrategias())
-            .Returns(new List<EstrategiaPuntuacion>()); // vacío
+            .Returns([]); // vacío
 
         IActionResult controllerResponde = _controller.CambiarEstrategiaActiva(req);
 

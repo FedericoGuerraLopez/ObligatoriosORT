@@ -1,6 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
 using Dominio;
-using EstrategiaPorAtraccion;
 using Microsoft.EntityFrameworkCore;
 using Ticket = Dominio.Ticket;
 

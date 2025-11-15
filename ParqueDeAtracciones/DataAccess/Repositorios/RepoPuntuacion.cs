@@ -19,7 +19,7 @@ public class RepoPuntuacion(ContextoSQL context) : IRepoPuntuacion
 
         var existente = context.EstrategiaActivaConfigs.FirstOrDefault();
 
-        if (existente == null)
+        if(existente == null)
         {
             // Primera vez: crear registro
             config.Id = 1; // Siempre usa Id = 1

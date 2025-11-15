@@ -1,9 +1,5 @@
 namespace DataAccess;
 
-/// <summary>
-/// Configuración de la estrategia activa.
-/// No persiste la estrategia completa, solo su identificador.
-/// </summary>
 public class EstrategiaActivaConfig
 {
     public int Id { get; set; } = 1;

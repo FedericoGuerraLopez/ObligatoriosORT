@@ -56,10 +56,6 @@ public class PuntuacionServicioTest
         _usuario = new Usuario();
     }
 
-    // ========================================
-    // TESTS ORIGINALES ACTUALIZADOS
-    // ========================================
-
     [TestMethod]
     public void CambiarEstrategiaActiva_CuandoEstrategiaEsNull_TiraExcepcion()
     {
@@ -213,10 +209,6 @@ public class PuntuacionServicioTest
         Assert.IsTrue(puntos > 0);
     }
 
-    // ========================================
-    // NUEVOS TESTS - PLUGINS
-    // ========================================
-
     [TestMethod]
     public void CambiarEstrategiaActiva_Plugin_GuardaConfigConTypeFullName()
     {
@@ -257,7 +249,7 @@ public class PuntuacionServicioTest
         _puntuacionRepositorio.Setup(r => r.ObtenerConfigEstrategiaActiva()).Returns(config);
         _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
         _estrategiaLogic.Setup(e => e.GetAllEstrategias())
-            .Returns(new List<EstrategiaPuntuacion> { pluginInstance });
+            .Returns([pluginInstance]);
 
         // Act
         var resultado = _puntuacionServicio.ObtenerEstrategiaActiva();
@@ -281,7 +273,7 @@ public class PuntuacionServicioTest
         _puntuacionRepositorio.Setup(r => r.ObtenerConfigEstrategiaActiva()).Returns(config);
         _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
         _estrategiaLogic.Setup(e => e.GetAllEstrategias())
-            .Returns(new List<EstrategiaPuntuacion>());
+            .Returns([]);
 
         // Act
         _puntuacionServicio.ObtenerEstrategiaActiva();
@@ -326,16 +318,15 @@ public class PuntuacionServicioTest
         // Arrange
         var config = new EstrategiaActivaConfig
         {
-            TipoEstrategia = "PorCombo", IdentificadorEstrategia = "PorCombo", ConfiguracionJson = null
+            TipoEstrategia = "PorCombo",
+            IdentificadorEstrategia = "PorCombo",
+            ConfiguracionJson = null
         };
 
         _puntuacionRepositorio.Setup(r => r.ObtenerConfigEstrategiaActiva()).Returns(config);
         _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
 
-        // Act
         _puntuacionServicio.ObtenerEstrategiaActiva();
-
-        // Assert - excepción esperada
     }
 
     [TestMethod]
@@ -354,10 +345,6 @@ public class PuntuacionServicioTest
         // Assert
         mockEstrategia.Verify(e => e.ConfigurarProveedorFecha(It.IsAny<Func<DateTime>>()), Times.Once);
     }
-
-    // ========================================
-    // TESTS EXISTENTES - SIN CAMBIOS
-    // ========================================
 
     [TestMethod]
     [ExpectedException(typeof(InvalidOperationException))]

@@ -14,7 +14,7 @@ public class EstrategiaPuntuacionController(
     IAtraccionServicio atraccionServicio,
     IUsuarioServicio usuarioServicio,
     IEstrategiaLogic loader
-    ) : Controller
+) : Controller
 {
     [HttpGet("activa")]
     [FiltroAutenticacion]
@@ -28,8 +28,7 @@ public class EstrategiaPuntuacionController(
     [HttpPut("activa")]
     public IActionResult CambiarEstrategiaActiva([FromBody] EstrategiaPuntuacionRequest req)
     {
-        // 1) Estrategia PorCombo (interna, con configuración especial)
-        if (req.TipoEstrategia == "PorCombo")
+        if(req.TipoEstrategia == "PorCombo")
         {
             var atracciones = req.AtraccionesIds!
                 .Select(atraccionServicio.ObtenerAtraccion)
@@ -42,14 +41,14 @@ public class EstrategiaPuntuacionController(
             var estrategia = new PuntuacionPorCombo(puntos, ventana, atracciones);
             puntuacionServicio.CambiarEstrategiaActiva(estrategia);
         }
-        else if (!string.IsNullOrEmpty(req.PluginTypeFullName))
+        else if(!string.IsNullOrEmpty(req.PluginTypeFullName))
         {
             var estrategias = loader.GetAllEstrategias();
 
             var estrategiaPlugin = estrategias
                 .FirstOrDefault(e => e.GetType().FullName == req.PluginTypeFullName);
 
-            if (estrategiaPlugin == null)
+            if(estrategiaPlugin == null)
             {
                 return BadRequest($"No se encontró el plugin {req.PluginTypeFullName}");
             }
@@ -80,11 +79,7 @@ public class EstrategiaPuntuacionController(
     public IActionResult ListarPlugins()
     {
         var estrategias = loader.GetAllEstrategias()
-            .Select(e => new
-            {
-                e.Nombre,
-                TypeFullName = e.GetType().FullName
-            })
+            .Select(e => new { e.Nombre, TypeFullName = e.GetType().FullName })
             .ToList();
 
         return Ok(estrategias);
