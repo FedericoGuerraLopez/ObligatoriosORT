@@ -11,7 +11,7 @@ public class RepoFechaHora(ContextoSQL db) : IRepoFechaHora
             .AsNoTracking()
             .FirstOrDefault(x => x.Id == 1);
 
-        if (configuracion == null)
+        if(configuracion == null)
         {
             return null;
         }
