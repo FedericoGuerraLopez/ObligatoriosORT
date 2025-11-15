@@ -27,91 +27,6 @@ public class RepoPuntuacionTest
     }
 
     [TestMethod]
-    public void ObtenerEstrategiaActiva_CuandoNoHayEstrategiaActiva_RetornaNull()
-    {
-        EstrategiaPuntuacion? respuesta = _repoPuntuacion!.ObtenerEstrategiaActiva();
-        Assert.IsNull(respuesta);
-    }
-
-    [TestMethod]
-    public void ObtenerEstrategiaACtiva_CuandoHayEstrategiaActiva_RetornaLaEstrategia()
-    {
-        var estrategia = new PuntuacionPorAtraccion();
-        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia);
-
-        EstrategiaPuntuacion? result = _repoPuntuacion!.ObtenerEstrategiaActiva();
-
-        Assert.IsNotNull(result);
-        Assert.AreEqual(estrategia.Id, result.Id);
-        Assert.IsInstanceOfType(result, typeof(PuntuacionPorAtraccion));
-    }
-
-    [TestMethod]
-    public void ObtenerEstrategiaACtiva_CuandoSeCambioMuchasVEcesLaEstrategia_RetornaLaEstrategiaCorrecta()
-    {
-        var estrategia = new PuntuacionPorAtraccion();
-        var estrategia2 = new PuntuacionPorEvento();
-        var estrategia3 = new PuntuacionPorAtraccion();
-        var estrategia4 = new PuntuacionPorEvento(30, 4.0);
-        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia);
-        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia2);
-        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia3);
-        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia4);
-
-        EstrategiaPuntuacion? result = _repoPuntuacion!.ObtenerEstrategiaActiva();
-
-        Assert.IsNotNull(result);
-        Assert.AreEqual(estrategia4.Id, result.Id);
-        Assert.IsInstanceOfType(result, typeof(PuntuacionPorEvento));
-        var ev = (PuntuacionPorEvento)result;
-        Assert.AreEqual(30, ev.PuntosBase);
-        Assert.AreEqual(4.0, ev.Multiplicador);
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void CambiarEstrategiaActiva_SiEstrategiaEsNull_TiraExcepticon()
-    {
-        _repoPuntuacion!.CambiarEstrategiaActiva(null!);
-    }
-
-    [TestMethod]
-    public void CambiarEstrategiaActiva_SiEstrategiaEsValida_CambiaEstrategia()
-    {
-        var estrategia = new PuntuacionPorAtraccion();
-        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia);
-        var result = _repoPuntuacion.ObtenerEstrategiaActiva();
-        Assert.IsNotNull(result);
-        Assert.AreEqual(estrategia.Id, result.Id);
-        Assert.IsInstanceOfType(result, typeof(PuntuacionPorAtraccion));
-    }
-
-    [TestMethod]
-    public void CambiarEstrategiaActiva_SoloPuedeHaberComoMaximoUnaEstrategiaActiva()
-    {
-        var estrategia1 = new PuntuacionPorAtraccion();
-        var estrategia2 = new PuntuacionPorEvento();
-        var estrategia3 = new PuntuacionPorAtraccion();
-        var estrategia4 = new PuntuacionPorEvento(30, 4.0);
-
-        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia1);
-        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia2);
-        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia3);
-        _repoPuntuacion!.CambiarEstrategiaActiva(estrategia4);
-
-        EstrategiaPuntuacion? result = _repoPuntuacion!.ObtenerEstrategiaActiva();
-
-        var total = _contexto!.EstrategiaActiva.Count();
-        Assert.AreEqual(1, total);
-
-        Assert.IsNotNull(result);
-        Assert.IsInstanceOfType(result, typeof(PuntuacionPorEvento));
-        var ev = (PuntuacionPorEvento)result;
-        Assert.AreEqual(30, ev.PuntosBase);
-        Assert.AreEqual(4.0, ev.Multiplicador);
-    }
-
-    [TestMethod]
     public void ObtenerSaldo_CuandoNoHayRegistro_RetornaCero()
     {
         var usuarioId = Guid.NewGuid();
@@ -269,5 +184,71 @@ public class RepoPuntuacionTest
         Assert.AreEqual(1, hist.Count);
         Assert.AreEqual(-15, hist[0].Puntos);
         Assert.AreEqual("Canje", hist[0].Origen);
+    }
+
+    [TestMethod]
+    public void ObtenerConfigEstrategiaActiva_CuandoNoHayConfig_RetornaNull()
+    {
+        var config = _repoPuntuacion!.ObtenerConfigEstrategiaActiva();
+
+        Assert.IsNull(config);
+    }
+
+    [TestMethod]
+    public void GuardarConfigEstrategiaActiva_PrimeraVez_CreaRegistroConIdUno()
+    {
+        var config = new EstrategiaActivaConfig
+        {
+            TipoEstrategia = "PorAtraccion",
+            IdentificadorEstrategia = "default",
+            ConfiguracionJson = "{ \"minPuntos\": 10 }",
+            ActualizadoEn = DateTime.Now
+        };
+
+        _repoPuntuacion!.GuardarConfigEstrategiaActiva(config);
+
+        var guardada = _contexto!.EstrategiaActivaConfigs.AsNoTracking().FirstOrDefault();
+
+        Assert.IsNotNull(guardada);
+        Assert.AreEqual(1, guardada!.Id);
+        Assert.AreEqual("PorAtraccion", guardada.TipoEstrategia);
+        Assert.AreEqual("default", guardada.IdentificadorEstrategia);
+        Assert.AreEqual("{ \"minPuntos\": 10 }", guardada.ConfiguracionJson);
+    }
+
+    [TestMethod]
+    public void GuardarConfigEstrategiaActiva_SegundaVez_ActualizaRegistroExistente()
+    {
+        var original = new EstrategiaActivaConfig
+        {
+            Id = 1,
+            TipoEstrategia = "PorAtraccion",
+            IdentificadorEstrategia = "default",
+            ConfiguracionJson = "{ \"minPuntos\": 10 }",
+            ActualizadoEn = new DateTime(2025, 10, 20)
+        };
+        _contexto!.EstrategiaActivaConfigs.Add(original);
+        _contexto.SaveChanges();
+
+        var nueva = new EstrategiaActivaConfig
+        {
+            TipoEstrategia = "PorEvento",
+            IdentificadorEstrategia = "especial",
+            ConfiguracionJson = "{ \"bonus\": 50 }",
+            ActualizadoEn = DateTime.Now
+        };
+
+        _repoPuntuacion!.GuardarConfigEstrategiaActiva(nueva);
+
+        var guardada = _contexto.EstrategiaActivaConfigs.AsNoTracking().First();
+
+        Assert.AreEqual(1, guardada.Id);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void GuardarConfigEstrategiaActiva_CuandoConfigEsNull_LanzaArgumentNullException()
+    {
+        _repoPuntuacion!.GuardarConfigEstrategiaActiva(null!);
     }
 }

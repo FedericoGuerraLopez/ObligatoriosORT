@@ -450,4 +450,84 @@ public class UsuarioServicioTest
         Assert.IsFalse(resultado);
         _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
     }
+
+    [TestMethod]
+    public void ModificarUsuario_CuandoAmbosTienenRolVisitante_ActualizaFechaNacimiento()
+    {
+        var idUsuario = Guid.NewGuid();
+        var fechaOriginal = new DateTime(2010, 1, 1);
+        var fechaNueva = new DateTime(2000, 5, 10);
+
+        var rolVisitanteExistente = new RolVisitante(fechaOriginal, "VIP");
+        var usuarioExistente = new Usuario("Juan", "Perez", "juan@test.com", "Pass123!");
+        usuarioExistente.AgregarRol(rolVisitanteExistente);
+
+        var rolVisitanteNuevo = new RolVisitante(fechaNueva, "VIP");
+        var usuarioNuevo = new Usuario("Juan", "Perez", "juan@test.com", "Pass123!");
+        usuarioNuevo.Roles = [rolVisitanteNuevo];
+
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(idUsuario)).Returns(true);
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(idUsuario)).Returns(usuarioExistente);
+        _usuarioRepositorioMock.Setup(r => r.ModificarUsuario(idUsuario, usuarioExistente));
+
+        _usuarioServicio.ModificarUsuario(idUsuario, usuarioNuevo);
+
+        Assert.AreEqual(fechaNueva, rolVisitanteExistente.FechaNacimiento);
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(idUsuario), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(idUsuario), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ModificarUsuario(idUsuario, usuarioExistente), Times.Once);
+    }
+
+    [TestMethod]
+    public void ModificarUsuario_CuandoSoloNuevoTieneRolVisitante_NoModificaRolesExistentes()
+    {
+        var idUsuario = Guid.NewGuid();
+
+        var usuarioExistente = new Usuario("Maxi", "Gomez", "maxi@test.com", "Pass123!")
+        {
+            Roles = [new RolAdministrador()]
+        };
+
+        var rolVisitanteNuevo = new RolVisitante(new DateTime(2000, 1, 1), "VIP");
+        var usuarioNuevo = new Usuario("Maxi", "Gomez", "maxi@test.com", "Pass123!") { Roles = [rolVisitanteNuevo] };
+
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(idUsuario)).Returns(true);
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(idUsuario)).Returns(usuarioExistente);
+        _usuarioRepositorioMock.Setup(r => r.ModificarUsuario(idUsuario, usuarioExistente));
+
+        _usuarioServicio.ModificarUsuario(idUsuario, usuarioNuevo);
+
+        Assert.AreEqual(1, usuarioExistente.Roles.Count);
+        Assert.IsInstanceOfType(usuarioExistente.Roles[0], typeof(RolAdministrador));
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(idUsuario), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(idUsuario), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ModificarUsuario(idUsuario, usuarioExistente), Times.Once);
+    }
+
+    [TestMethod]
+    public void ModificarUsuario_CuandoSoloExistenteTieneRolVisitante_NoCambiaFechaNacimiento()
+    {
+        var idUsuario = Guid.NewGuid();
+        var fechaOriginal = new DateTime(2010, 1, 1);
+
+        var rolVisitanteExistente = new RolVisitante(fechaOriginal, "VIP");
+        var usuarioExistente = new Usuario("Juan", "Perez", "juan@test.com", "Pass123!");
+        usuarioExistente.AgregarRol(rolVisitanteExistente);
+
+        var usuarioNuevo = new Usuario("Juan", "Perez", "juan@test.com", "Pass123!")
+        {
+            Roles = [new RolAdministrador()]
+        };
+
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(idUsuario)).Returns(true);
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(idUsuario)).Returns(usuarioExistente);
+        _usuarioRepositorioMock.Setup(r => r.ModificarUsuario(idUsuario, usuarioExistente));
+
+        _usuarioServicio.ModificarUsuario(idUsuario, usuarioNuevo);
+
+        Assert.AreEqual(fechaOriginal, rolVisitanteExistente.FechaNacimiento);
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(idUsuario), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(idUsuario), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ModificarUsuario(idUsuario, usuarioExistente), Times.Once);
+    }
 }

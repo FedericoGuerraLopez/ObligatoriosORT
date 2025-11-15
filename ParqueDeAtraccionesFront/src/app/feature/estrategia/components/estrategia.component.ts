@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { NavbarComponent } from '../../../feature/home/navegador/Navbar.component';
 import { EstrategiaService } from '../services/estrategia.servicio';
 import { AtraccionService } from '../../../feature/home/atracciones/services/atraccion.service';
-import { EstrategiaResponse, EstrategiaTipo, EstrategiaRequest } from '../models/estrategia';
+import { EstrategiaResponse, EstrategiaTipo, EstrategiaRequest, PluginInfo } from '../models/estrategia';
 import { Atraccion } from '../../../shared/atraccion/models/atraccion.models';
 
 @Component({
@@ -27,28 +27,51 @@ export class EstrategiaComponent implements OnInit {
   ventanaMinutos = signal(15);
   cargando = signal(false);
   error = signal('');
+  
 
-  estrategiasTipos: EstrategiaTipo[] = [
+  pluginsDisponibles = signal<PluginInfo[]>([]);
+  cargandoPlugins = signal(false);
+
+
+  estrategiasBase: EstrategiaTipo[] = [
     {
       tipo: 'PorAtraccion',
       nombre: 'Por Atracción',
-      descripcion: 'Otorga puntos fijos al visitar cada atracción'
+      descripcion: 'Otorga puntos fijos al visitar cada atracción',
+      esPlugin: false
     },
     {
       tipo: 'PorCombo',
       nombre: 'Por Combo',
-      descripcion: 'Otorga puntos extra al visitar un conjunto específico atracciones en un tiempo determinado'
+      descripcion: 'Otorga puntos extra al visitar un conjunto específico atracciones en un tiempo determinado',
+      esPlugin: false
     },
     {
       tipo: 'PorEvento',
       nombre: 'Por Evento',
-      descripcion: 'Otorga puntos extra al visitar atracciones que pertenecen a un evento temático (se requiere utilizar un ticket del evento, el general no da la bonificación)'
+      descripcion: 'Otorga puntos extra al visitar atracciones que pertenecen a un evento temático',
+      esPlugin: false
     }
   ];
+
+
+  get estrategiasTipos(): EstrategiaTipo[] {
+    const plugins = this.pluginsDisponibles();
+    const estrategiasPlugins: EstrategiaTipo[] = plugins.map(plugin => ({
+      tipo: plugin.typeFullName,
+      nombre: plugin.nombre,
+      descripcion: `Plugin personalizado: ${plugin.nombre}`,
+      esPlugin: true,
+      typeFullName: plugin.typeFullName
+    }));
+
+    return [...this.estrategiasBase, ...estrategiasPlugins];
+  }
 
   ngOnInit(): void {
     this.cargarEstrategiaActiva();
     this.cargarAtracciones();
+    this.cargarPlugins(); 
   }
 
   cargarEstrategiaActiva(): void {
@@ -74,6 +97,23 @@ export class EstrategiaComponent implements OnInit {
       },
       error: (err) => {
         console.error('Error al cargar atracciones:', err);
+      }
+    });
+  }
+
+  
+  cargarPlugins(): void {
+    this.cargandoPlugins.set(true);
+    
+    this.estrategiaService.obtenerPlugins().subscribe({
+      next: (plugins) => {
+        this.pluginsDisponibles.set(plugins);
+        this.cargandoPlugins.set(false);
+      },
+      error: (err) => {
+        console.error('Error al cargar plugins:', err);
+        this.pluginsDisponibles.set([]);
+        this.cargandoPlugins.set(false);
       }
     });
   }
@@ -111,6 +151,7 @@ export class EstrategiaComponent implements OnInit {
       return;
     }
 
+  
     if (tipo === 'PorCombo' && this.atraccionesSeleccionadas().length < 2) {
       this.error.set('Debes seleccionar al menos 2 atracciones para el combo');
       return;
@@ -119,9 +160,18 @@ export class EstrategiaComponent implements OnInit {
     this.cargando.set(true);
     this.error.set('');
 
+  
+    const estrategiaSeleccionada = this.estrategiasTipos.find(e => e.tipo === tipo);
+    
     const request: EstrategiaRequest = {
-      tipoEstrategia: tipo
+      tipoEstrategia: estrategiaSeleccionada?.esPlugin ? '' : tipo
     };
+
+  
+    if (estrategiaSeleccionada?.esPlugin) {
+      request.pluginTypeFullName = estrategiaSeleccionada.typeFullName;
+    }
+
 
     if (tipo === 'PorCombo') {
       request.atraccionesIds = this.atraccionesSeleccionadas();
@@ -139,15 +189,13 @@ export class EstrategiaComponent implements OnInit {
         let mensajeError = 'Error desconocido al cambiar la estrategia.';
         
         if (err.status === 403) {
-          mensajeError = `Error 403: No tienes permisos de administrador. 
-            Sin embargo, tu sesión SÍ tiene el rol. 
-            Detalles: ${JSON.stringify(err.error)}`;
+          mensajeError = 'No tienes permisos de administrador para cambiar la estrategia.';
         } else if (err.status === 401) {
-          mensajeError = 'Error 401: Tu sesión ha expirado. Por favor, vuelve a iniciar sesión.';
+          mensajeError = 'Tu sesión ha expirado. Por favor, vuelve a iniciar sesión.';
         } else if (err.status === 400) {
-          mensajeError = `Error 400: Datos inválidos. ${err.error || err.message}`;
+          mensajeError = `Datos inválidos. ${err.error || err.message}`;
         } else if (err.status === 500) {
-          mensajeError = `Error 500: Error en el servidor. ${err.error || err.message}`;
+          mensajeError = `Error en el servidor. ${err.error || err.message}`;
         } else if (err.error && typeof err.error === 'string') {
           mensajeError = `Error ${err.status}: ${err.error}`;
         } else if (err.message) {
@@ -161,7 +209,31 @@ export class EstrategiaComponent implements OnInit {
   }
 
   getNombreEstrategia(nombre: string): string {
-    const estrategia = this.estrategiasTipos.find(e => nombre.includes(e.tipo));
-    return estrategia ? estrategia.nombre : nombre;
+
+    const estrategiaBase = this.estrategiasBase.find(e => nombre.includes(e.tipo));
+    if (estrategiaBase) {
+      return estrategiaBase.nombre;
+    }
+    
+ 
+    const plugin = this.pluginsDisponibles().find(p => nombre.includes(p.nombre));
+    if (plugin) {
+      return plugin.nombre;
+    }
+    
+    return nombre;
+  }
+
+  getIconoEstrategia(tipo: string, esPlugin: boolean): string {
+    if (esPlugin) {
+      return 'bi-plugin';
+    }
+    
+    switch(tipo) {
+      case 'PorAtraccion': return 'bi-star-fill';
+      case 'PorCombo': return 'bi-diagram-3-fill';
+      case 'PorEvento': return 'bi-calendar-event-fill';
+      default: return 'bi-lightning-charge-fill';
+    }
   }
 }

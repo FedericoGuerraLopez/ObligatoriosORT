@@ -40,13 +40,20 @@
     <div class="info-section">
       <h3>Tipos de Estrategias Disponibles</h3>
       <div class="estrategias-grid">
-        @for (estrategia of estrategiasTipos; track estrategia.tipo) {
-          <div class="estrategia-tipo-card">
+        @for (estrategia of estrategiasTipos; track $index) {
+          <div class="estrategia-tipo-card" [class.plugin-card]="estrategia.esPlugin">
+            @if (estrategia.esPlugin) {
+              <div class="plugin-badge">
+                <i class="bi bi-puzzle"></i>
+                <span>Plugin</span>
+              </div>
+            }
             <div class="tipo-header">
               <i class="bi" 
                  [class.bi-star-fill]="estrategia.tipo === 'PorAtraccion'"
                  [class.bi-diagram-3-fill]="estrategia.tipo === 'PorCombo'"
-                 [class.bi-calendar-event-fill]="estrategia.tipo === 'PorEvento'"></i>
+                 [class.bi-calendar-event-fill]="estrategia.tipo === 'PorEvento'"
+                 [class.bi-puzzle-fill]="estrategia.esPlugin"></i>
               <h4>{{ estrategia.nombre }}</h4>
             </div>
             <p class="tipo-descripcion">{{ estrategia.descripcion }}</p>
@@ -88,13 +95,20 @@
     <div class="info-section">
       <h3>Tipos de Estrategias Disponibles</h3>
       <div class="estrategias-grid">
-        @for (estrategia of estrategiasTipos; track estrategia.tipo) {
-          <div class="estrategia-tipo-card">
+        @for (estrategia of estrategiasTipos; track $index) {
+          <div class="estrategia-tipo-card" [class.plugin-card]="estrategia.esPlugin">
+            @if (estrategia.esPlugin) {
+              <div class="plugin-badge">
+                <i class="bi bi-puzzle"></i>
+                <span>Plugin</span>
+              </div>
+            }
             <div class="tipo-header">
               <i class="bi" 
                  [class.bi-star-fill]="estrategia.tipo === 'PorAtraccion'"
                  [class.bi-diagram-3-fill]="estrategia.tipo === 'PorCombo'"
-                 [class.bi-calendar-event-fill]="estrategia.tipo === 'PorEvento'"></i>
+                 [class.bi-calendar-event-fill]="estrategia.tipo === 'PorEvento'"
+                 [class.bi-puzzle-fill]="estrategia.esPlugin"></i>
               <h4>{{ estrategia.nombre }}</h4>
             </div>
             <p class="tipo-descripcion">{{ estrategia.descripcion }}</p>
@@ -126,15 +140,23 @@
         <div class="form-group">
           <label class="form-label">Selecciona el tipo de estrategia:</label>
           <div class="estrategias-select">
-            @for (estrategia of estrategiasTipos; track estrategia.tipo) {
+            @for (estrategia of estrategiasTipos; track $index) {
               <div class="estrategia-option" 
                    [class.selected]="tipoSeleccionado() === estrategia.tipo"
+                   [class.plugin-option]="estrategia.esPlugin"
                    (click)="tipoSeleccionado.set(estrategia.tipo)">
+                @if (estrategia.esPlugin) {
+                  <div class="plugin-badge-small">
+                    <i class="bi bi-puzzle"></i>
+                    Plugin
+                  </div>
+                }
                 <div class="option-header">
                   <i class="bi" 
                      [class.bi-star-fill]="estrategia.tipo === 'PorAtraccion'"
                      [class.bi-diagram-3-fill]="estrategia.tipo === 'PorCombo'"
-                     [class.bi-calendar-event-fill]="estrategia.tipo === 'PorEvento'"></i>
+                     [class.bi-calendar-event-fill]="estrategia.tipo === 'PorEvento'"
+                     [class.bi-puzzle-fill]="estrategia.esPlugin"></i>
                   <h4>{{ estrategia.nombre }}</h4>
                   @if (tipoSeleccionado() === estrategia.tipo) {
                     <i class="bi bi-check-circle-fill check-icon"></i>

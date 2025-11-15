@@ -27,6 +27,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\PuntuacionPorHora\PuntuacionPorHora.csproj" />
         <ProjectReference Include="..\Modelos\Modelos.csproj"/>
     </ItemGroup>
 

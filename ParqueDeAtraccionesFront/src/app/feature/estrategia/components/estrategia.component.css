@@ -219,12 +219,38 @@
   border-radius: 12px;
   padding: 1.5rem;
   transition: all 0.3s;
+  position: relative;
 }
 
 .estrategia-tipo-card:hover {
   border-color: #0077B6;
   transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(0, 119, 182, 0.15);
+}
+
+/* ⭐ NUEVO: Estilos para plugin cards */
+.plugin-card {
+  border-color: #9D4EDD;
+}
+
+.plugin-card:hover {
+  border-color: #7209B7;
+  box-shadow: 0 8px 20px rgba(157, 78, 221, 0.15);
+}
+
+.plugin-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #9D4EDD 0%, #7209B7 100%);
+  color: white;
+  padding: 0.3rem 0.7rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .tipo-header {
@@ -237,6 +263,11 @@
 .tipo-header i {
   font-size: 1.8rem;
   color: #0077B6;
+}
+
+/* ⭐ NUEVO: Color morado para iconos de plugins */
+.plugin-card .tipo-header i {
+  color: #9D4EDD;
 }
 
 .tipo-header h4 {
@@ -354,6 +385,7 @@
   padding: 1.2rem;
   cursor: pointer;
   transition: all 0.3s;
+  position: relative;
 }
 
 .estrategia-option:hover {
@@ -364,6 +396,36 @@
 .estrategia-option.selected {
   border-color: #0077B6;
   background-color: #e7f5ff;
+}
+
+/* ⭐ NUEVO: Estilos para opciones de plugins en el modal */
+.plugin-option {
+  border-color: #9D4EDD;
+}
+
+.plugin-option:hover {
+  border-color: #7209B7;
+  background-color: #f8f3ff;
+}
+
+.plugin-option.selected {
+  border-color: #7209B7;
+  background-color: #f0e7ff;
+}
+
+.plugin-badge-small {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: linear-gradient(135deg, #9D4EDD 0%, #7209B7 100%);
+  color: white;
+  padding: 0.25rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .option-header {
@@ -378,6 +440,11 @@
   color: #0077B6;
 }
 
+/* ⭐ NUEVO: Color morado para iconos de plugins en modal */
+.plugin-option .option-header i {
+  color: #9D4EDD;
+}
+
 .option-header h4 {
   margin: 0;
   flex: 1;
@@ -387,6 +454,11 @@
 .check-icon {
   color: #0077B6;
   font-size: 1.3rem;
+}
+
+/* ⭐ NUEVO: Check icon morado para plugins */
+.plugin-option .check-icon {
+  color: #7209B7;
 }
 
 .option-descripcion {
@@ -533,5 +605,11 @@
   .btn-primary {
     width: 100%;
     justify-content: center;
+  }
+  
+  .plugin-badge,
+  .plugin-badge-small {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.5rem;
   }
 }

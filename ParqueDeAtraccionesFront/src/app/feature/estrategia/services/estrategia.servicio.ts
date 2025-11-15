@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../shared/enviroment';
-import { EstrategiaResponse, EstrategiaRequest } from '../models/estrategia';
+import { EstrategiaResponse, EstrategiaRequest, PluginInfo } from '../models/estrategia';
 
 @Injectable({
   providedIn: 'root'
@@ -17,5 +17,9 @@ export class EstrategiaService {
 
   cambiarEstrategiaActiva(request: EstrategiaRequest): Observable<void> {
     return this.http.put<void>(`${this.apiUrl}/activa`, request);
+  }
+
+  obtenerPlugins(): Observable<PluginInfo[]> {
+    return this.http.get<PluginInfo[]>(`${this.apiUrl}/plugins`);
   }
 }
