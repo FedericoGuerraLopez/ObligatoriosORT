@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, signal, OnInit, inject } from '@angular/core';
+import { Component, Input, Output, EventEmitter, signal, OnInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Incidencia } from '../../models/incidencia.models';
 import { IncidenciaService } from '../../services/incidencia.service';
@@ -11,7 +11,7 @@ import { FechaHoraService } from '../../../fecha-hora/services/fecha-hora.servic
   templateUrl: './incidencia-card.component.html',
   styleUrls: ['./incidencia-card.component.css']
 })
-export class IncidenciaCardComponent implements OnInit {
+export class IncidenciaCardComponent implements OnInit, OnDestroy {
   @Input({ required: true }) incidencia!: Incidencia;
   @Output() incidenciaEliminada = new EventEmitter<void>();
 
@@ -20,9 +20,20 @@ export class IncidenciaCardComponent implements OnInit {
 
   private incidenciaService = inject(IncidenciaService);
   private fechaHoraService = inject(FechaHoraService);
+  private intervalo: any;
 
   ngOnInit(): void {
     this.cargarFechaSistema();
+    // Actualizar la fecha cada 1 segundo
+    this.intervalo = setInterval(() => {
+      this.cargarFechaSistema();
+    }, 1000);
+  }
+
+  ngOnDestroy(): void {
+    if (this.intervalo) {
+      clearInterval(this.intervalo);
+    }
   }
 
   private cargarFechaSistema(): void {

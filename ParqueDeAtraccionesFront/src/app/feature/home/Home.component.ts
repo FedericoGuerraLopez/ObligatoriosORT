@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NavbarComponent } from './navegador/Navbar.component';
 import { AtraccionesListComponent } from './atracciones/components/atracciones-list/atracciones-list.component';
@@ -20,12 +20,27 @@ import { FechaHoraResponse } from '../fecha-hora/models/fecha-hora.models';
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css']
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
 
   private fechaSvc = inject(FechaHoraService);
   horaActual: FechaHoraResponse | null = null;
+  private intervalo: any;
 
   ngOnInit(): void {
+    this.cargarFecha();
+    // Actualizar la fecha cada 1 segundo para ver el reloj avanzar
+    this.intervalo = setInterval(() => {
+      this.cargarFecha();
+    }, 1000);
+  }
+
+  ngOnDestroy(): void {
+    if (this.intervalo) {
+      clearInterval(this.intervalo);
+    }
+  }
+
+  private cargarFecha(): void {
     this.fechaSvc.obtener().subscribe({
       next: res => this.horaActual = res
     });
