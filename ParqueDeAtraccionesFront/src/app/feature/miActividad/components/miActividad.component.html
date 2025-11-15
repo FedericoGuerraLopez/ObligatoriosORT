@@ -1,0 +1,182 @@
+<app-navbar></app-navbar>
+
+<div class="actividad-page">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10">
+        
+        <div class="page-header mb-4">
+          <h1 class="display-5 fw-bold text-primary">
+            <i class="bi bi-activity me-2"></i>
+            Mi Actividad
+          </h1>
+          <p class="text-muted">Revisa tu historial de tickets, atracciones visitadas y eventos</p>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+          <div class="card-body p-2">
+            <div class="btn-group w-100" role="group">
+              <button
+                type="button"
+                class="btn"
+                [class.btn-primary]="seccionActiva() === 'tickets'"
+                [class.btn-outline-primary]="seccionActiva() !== 'tickets'"
+                (click)="cambiarSeccion('tickets')">
+                <i class="bi bi-ticket-perforated me-2"></i>
+                Mis Tickets
+              </button>
+              <button
+                type="button"
+                class="btn"
+                [class.btn-primary]="seccionActiva() === 'atracciones'"
+                [class.btn-outline-primary]="seccionActiva() !== 'atracciones'"
+                (click)="cambiarSeccion('atracciones')">
+                <i class="bi bi-star me-2"></i>
+                Atracciones Visitadas
+              </button>
+              <button
+                type="button"
+                class="btn"
+                [class.btn-primary]="seccionActiva() === 'eventos'"
+                [class.btn-outline-primary]="seccionActiva() !== 'eventos'"
+                (click)="cambiarSeccion('eventos')">
+                <i class="bi bi-calendar-event me-2"></i>
+                Eventos Asistidos
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="isLoading()" class="text-center py-5">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Cargando...</span>
+          </div>
+          <p class="mt-3">Cargando información...</p>
+        </div>
+
+        <div *ngIf="error() && !isLoading()" class="alert alert-danger" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          {{ error() }}
+        </div>
+
+        <div *ngIf="!isLoading() && !error() && seccionActiva() === 'tickets'" class="content-section">
+          <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+              <h5 class="mb-0">
+                <i class="bi bi-ticket-perforated me-2"></i>
+                Mis Tickets ({{ tickets().length }})
+              </h5>
+            </div>
+            <div class="card-body">
+              <div *ngIf="tickets().length === 0" class="text-center py-5 text-muted">
+                <i class="bi bi-inbox display-1"></i>
+                <p class="mt-3">No tienes tickets registrados</p>
+              </div>
+
+              <div *ngIf="tickets().length > 0" class="row g-3">
+                <div *ngFor="let ticket of tickets()" class="col-12 col-md-6">
+                  <div class="ticket-card">
+                    <div class="ticket-header">
+                      <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                          <span class="badge bg-primary mb-2">{{ ticket.tipo }}</span>
+                          <h6 class="mb-0">{{ ticket.codigoQR }}</h6>
+                        </div>
+                        <i class="bi bi-qr-code display-4 text-primary opacity-25"></i>
+                      </div>
+                    </div>
+                    <div class="ticket-body">
+                      <div class="ticket-info">
+                        <i class="bi bi-calendar3 me-2 text-primary"></i>
+                        <span>{{ formatearFecha(ticket.fechaVisita) }}</span>
+                      </div>
+                      <div *ngIf="ticket.eventoNombre" class="ticket-info">
+                        <i class="bi bi-star-fill me-2 text-warning"></i>
+                        <span>{{ ticket.eventoNombre }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="!isLoading() && !error() && seccionActiva() === 'atracciones'" class="content-section">
+          <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+              <h5 class="mb-0">
+                <i class="bi bi-star me-2"></i>
+                Atracciones Visitadas ({{ atracciones().length }})
+              </h5>
+            </div>
+            <div class="card-body">
+              <div *ngIf="atracciones().length === 0" class="text-center py-5 text-muted">
+                <i class="bi bi-compass display-1"></i>
+                <p class="mt-3">No has visitado atracciones aún</p>
+              </div>
+
+              <div *ngIf="atracciones().length > 0" class="list-group">
+                <div *ngFor="let atraccion of atracciones()" class="list-group-item list-group-item-action">
+                  <div class="d-flex w-100 justify-content-between align-items-start">
+                    <div class="flex-grow-1">
+                      <div class="d-flex align-items-center mb-2">
+                        <i class="bi bi-star-fill text-warning me-2"></i>
+                        <h6 class="mb-0">{{ atraccion.nombre }}</h6>
+                      </div>
+                      <p *ngIf="atraccion.descripcion" class="mb-2 text-muted small">
+                        {{ atraccion.descripcion }}
+                      </p>
+                      <small class="text-muted">
+                        <i class="bi bi-calendar-check me-1"></i>
+                        Visitada el {{ formatearFecha(atraccion.fechaVisita) }}
+                      </small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="!isLoading() && !error() && seccionActiva() === 'eventos'" class="content-section">
+          <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+              <h5 class="mb-0">
+                <i class="bi bi-calendar-event me-2"></i>
+                Eventos Asistidos ({{ eventos().length }})
+              </h5>
+            </div>
+            <div class="card-body">
+              <div *ngIf="eventos().length === 0" class="text-center py-5 text-muted">
+                <i class="bi bi-calendar-x display-1"></i>
+                <p class="mt-3">No has asistido a eventos aún</p>
+              </div>
+
+              <div *ngIf="eventos().length > 0" class="row g-3">
+                <div *ngFor="let evento of eventos()" class="col-12 col-md-6">
+                  <div class="evento-card">
+                    <div class="evento-header">
+                      <i class="bi bi-calendar-event-fill text-info"></i>
+                      <h6 class="mb-0">{{ evento.nombre }}</h6>
+                    </div>
+                    <div class="evento-body">
+                      <p *ngIf="evento.descripcion" class="text-muted mb-2">
+                        {{ evento.descripcion }}
+                      </p>
+                      <div class="evento-info">
+                        <i class="bi bi-clock me-2 text-info"></i>
+                        <span>{{ formatearFechaHora(evento.fechaHora) }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

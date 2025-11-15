@@ -18,7 +18,6 @@
 
     <div class="collapse navbar-collapse" [class.show]="menuOpen" id="mainNav">
       <ul class="navbar-nav mx-auto">
-
         <li class="nav-item">
           <a
             class="nav-link px-4"
@@ -26,7 +25,8 @@
             routerLinkActive="active"
             [routerLinkActiveOptions]="{ exact: true }"
             (click)="closeMenu()"
-          >Home</a>
+            >Home</a
+          >
         </li>
 
         <li class="nav-item">
@@ -35,7 +35,8 @@
             routerLink="/recompensas"
             routerLinkActive="active"
             (click)="closeMenu()"
-          >Recompensas</a>
+            >Recompensas</a
+          >
         </li>
 
         <li class="nav-item">
@@ -44,7 +45,8 @@
             routerLink="/visitas/crear"
             routerLinkActive="active"
             (click)="closeMenu()"
-          >Crear visita</a>
+            >Crear visita</a
+          >
         </li>
 
         <li class="nav-item">
@@ -53,17 +55,19 @@
             routerLink="/historial"
             routerLinkActive="active"
             (click)="closeMenu()"
-          >Historial</a>
+            >Historial</a
+          >
         </li>
 
         <li class="nav-item">
-  <a
-    class="nav-link px-4"
-    routerLink="/fecha-hora"
-    routerLinkActive="active"
-    (click)="closeMenu()"
-  >Fecha/Hora</a>
-</li>
+          <a
+            class="nav-link px-4"
+            routerLink="/fecha-hora"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+            >Fecha/Hora</a
+          >
+        </li>
 
         <li class="nav-item">
           <a
@@ -83,9 +87,17 @@
             >Usuarios</a
           >
         </li>
-      </ul>
 
-      
+        <li class="nav-item">
+          <a
+            class="nav-link px-4"
+            routerLink="/mi-actividad"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+            >Mi Actividad</a
+          >
+        </li>
+      </ul>
 
       <a
         routerLink="/perfil"
