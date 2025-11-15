@@ -192,14 +192,13 @@ public class EstrategiaPuntuacionControllerTest
 
         IActionResult controllerResponde = _controller.ListarPlugins();
         var result = controllerResponde as OkObjectResult;
+        var lista = result!.Value as IEnumerable<object>;
 
         Assert.IsNotNull(result);
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
-        Assert.IsNotNull(result!.Value);
-
-        var lista = result.Value as IEnumerable<object>;
+        Assert.IsNotNull(result.Value);
         Assert.IsNotNull(lista);
-        Assert.AreEqual(2, lista!.Count());
+        Assert.AreEqual(2, lista.Count());
 
         _estrategiaMock.Verify(l => l.GetAllEstrategias(), Times.Once);
     }
@@ -233,12 +232,12 @@ public class EstrategiaPuntuacionControllerTest
         _puntuacionMock.Setup(s => s.OtorgarPuntos(_atraccion, _usuario))
             .Returns(150);
 
-        IActionResult? controllerResponde = _controller.OtorgarPuntos(_request);
+        IActionResult controllerResponde = _controller.OtorgarPuntos(_request);
         var result = controllerResponde as OkObjectResult;
 
         Assert.IsNotNull(result);
-        var response = result!.Value as EstrategiaPuntuacionResponse;
+        var response = result.Value as EstrategiaPuntuacionResponse;
         Assert.IsNotNull(response);
-        Assert.AreEqual(150, response!.Puntos);
+        Assert.AreEqual(150, response.Puntos);
     }
 }
