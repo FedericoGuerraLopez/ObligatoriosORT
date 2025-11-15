@@ -20,7 +20,7 @@ export class IncidenciaCardComponent implements OnInit, OnDestroy {
 
   private incidenciaService = inject(IncidenciaService);
   private fechaHoraService = inject(FechaHoraService);
-  private intervalo: any;
+  private intervalo?: ReturnType<typeof setInterval>;
 
   ngOnInit(): void {
     this.cargarFechaSistema();

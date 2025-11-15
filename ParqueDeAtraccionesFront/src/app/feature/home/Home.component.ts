@@ -24,7 +24,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   private fechaSvc = inject(FechaHoraService);
   horaActual: FechaHoraResponse | null = null;
-  private intervalo: any;
+  private intervalo?: ReturnType<typeof setInterval>;
 
   ngOnInit(): void {
     this.cargarFecha();
