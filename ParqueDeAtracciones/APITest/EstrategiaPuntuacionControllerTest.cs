@@ -137,7 +137,6 @@ public class EstrategiaPuntuacionControllerTest
     [TestMethod]
     public void CambiarEstrategiaActiva_ConPlugin_UsaLoaderYServicioCorrectamente()
     {
-        // Usamos una estrategia conocida como si fuera "plugin"
         var plugin = new PuntuacionPorAtraccion();
         var pluginTypeFullName = plugin.GetType().FullName;
 
@@ -167,7 +166,7 @@ public class EstrategiaPuntuacionControllerTest
         };
 
         _estrategiaMock.Setup(l => l.GetAllEstrategias())
-            .Returns([]); // vacío
+            .Returns([]);
 
         IActionResult controllerResponde = _controller.CambiarEstrategiaActiva(req);
 
@@ -198,7 +197,6 @@ public class EstrategiaPuntuacionControllerTest
         Assert.IsInstanceOfType(result, typeof(OkObjectResult));
         Assert.IsNotNull(result!.Value);
 
-        // Como es un tipo anónimo, lo tratamos como IEnumerable<object>
         var lista = result.Value as IEnumerable<object>;
         Assert.IsNotNull(lista);
         Assert.AreEqual(2, lista!.Count());
