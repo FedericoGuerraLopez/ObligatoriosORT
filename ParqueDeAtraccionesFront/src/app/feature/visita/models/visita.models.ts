@@ -1,3 +1,5 @@
+// src/app/feature/visitas/models/visita.models.ts
+
 export interface CrearVisitaRequest {
   usuarioId: string;
   atraccionId: string;
@@ -15,4 +17,12 @@ export interface Atraccion {
   nombre: string;
   descripcion: string;
   edadMinima: number;
+}
+
+export interface Visita {
+  visitaId: string;
+  usuarioId: string;
+  atraccionId: string;
+  fechaVisita: string;
+  salio: boolean;
 }
