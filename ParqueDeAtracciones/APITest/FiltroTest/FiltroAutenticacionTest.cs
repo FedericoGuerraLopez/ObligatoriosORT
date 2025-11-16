@@ -15,6 +15,8 @@ public class FiltroAutenticacionTest
     private AuthorizationFilterContext _context = null!;
     private FiltroAutenticacion _filtro = null!;
     private Mock<HttpContext> _httpContextMock = null!;
+    private Mock<IServiceProvider> _servicioProviderMock = null!;
+    private Mock<ISesionServicio> _sesionServicioMock = null!;
 
     [TestInitialize]
     public void Init()
@@ -28,6 +30,10 @@ public class FiltroAutenticacionTest
                 new RouteData(),
                 new ActionDescriptor()),
             new List<IFilterMetadata> { Capacity = 0 });
+
+        _servicioProviderMock = new Mock<IServiceProvider>(MockBehavior.Strict);
+
+        _sesionServicioMock = new Mock<ISesionServicio>(MockBehavior.Strict);
     }
 
     [TestMethod]
@@ -38,8 +44,8 @@ public class FiltroAutenticacionTest
         _filtro.OnAuthorization(_context);
 
         Assert.IsInstanceOfType(_context.Result, typeof(UnauthorizedObjectResult));
-        var res = (UnauthorizedObjectResult)_context.Result!;
-        Assert.AreEqual("Se necesita el encabezado Authorization", res.Value);
+        var resultado = (UnauthorizedObjectResult)_context.Result!;
+        Assert.AreEqual("Se necesita el encabezado Authorization", resultado.Value);
     }
 
     [TestMethod]
@@ -51,8 +57,8 @@ public class FiltroAutenticacionTest
         _filtro.OnAuthorization(_context);
 
         Assert.IsInstanceOfType(_context.Result, typeof(BadRequestObjectResult));
-        var res = (BadRequestObjectResult)_context.Result!;
-        Assert.AreEqual("Formato de token inválido", res.Value);
+        var respuesta = (BadRequestObjectResult)_context.Result!;
+        Assert.AreEqual("Formato de token inválido", respuesta.Value);
     }
 
     [TestMethod]
@@ -60,10 +66,8 @@ public class FiltroAutenticacionTest
     {
         var headers = new HeaderDictionary { ["Authorization"] = Guid.NewGuid().ToString() };
         _httpContextMock.Setup(h => h.Request.Headers).Returns(headers);
-
-        var sp = new Mock<IServiceProvider>(MockBehavior.Strict);
-        sp.Setup(s => s.GetService(typeof(ISesionServicio))).Returns(null);
-        _httpContextMock.SetupGet(h => h.RequestServices).Returns(sp.Object);
+        _servicioProviderMock.Setup(s => s.GetService(typeof(ISesionServicio))).Returns(null!);
+        _httpContextMock.SetupGet(h => h.RequestServices).Returns(_servicioProviderMock.Object);
 
         Assert.ThrowsException<InvalidOperationException>(() =>
             _filtro.OnAuthorization(_context));
@@ -75,19 +79,15 @@ public class FiltroAutenticacionTest
         var token = Guid.NewGuid().ToString();
         var headers = new HeaderDictionary { ["Authorization"] = token };
         _httpContextMock.Setup(h => h.Request.Headers).Returns(headers);
-
-        var sesionMock = new Mock<ISesionServicio>(MockBehavior.Strict);
-        sesionMock.Setup(s => s.EsValida(It.IsAny<Guid>())).Returns(false);
-
-        var sp = new Mock<IServiceProvider>(MockBehavior.Strict);
-        sp.Setup(s => s.GetService(typeof(ISesionServicio))).Returns(sesionMock.Object);
-        _httpContextMock.SetupGet(h => h.RequestServices).Returns(sp.Object);
+        _sesionServicioMock.Setup(s => s.EsValida(It.IsAny<Guid>())).Returns(false);
+        _servicioProviderMock.Setup(s => s.GetService(typeof(ISesionServicio))).Returns(_sesionServicioMock.Object);
+        _httpContextMock.SetupGet(h => h.RequestServices).Returns(_servicioProviderMock.Object);
 
         _filtro.OnAuthorization(_context);
 
         Assert.IsInstanceOfType(_context.Result, typeof(UnauthorizedObjectResult));
-        var res = (UnauthorizedObjectResult)_context.Result!;
-        Assert.AreEqual("El token no corresponde a un usuario válido", res.Value);
+        var respuesta = (UnauthorizedObjectResult)_context.Result!;
+        Assert.AreEqual("El token no corresponde a un usuario válido", respuesta.Value);
     }
 
     [TestMethod]
@@ -96,17 +96,13 @@ public class FiltroAutenticacionTest
         var guid = Guid.NewGuid();
         var headers = new HeaderDictionary { ["Authorization"] = guid.ToString() };
         _httpContextMock.Setup(h => h.Request.Headers).Returns(headers);
-
-        var sesionMock = new Mock<ISesionServicio>(MockBehavior.Strict);
-        sesionMock.Setup(s => s.EsValida(guid)).Returns(true);
-
-        var sp = new Mock<IServiceProvider>(MockBehavior.Strict);
-        sp.Setup(s => s.GetService(typeof(ISesionServicio))).Returns(sesionMock.Object);
-        _httpContextMock.SetupGet(h => h.RequestServices).Returns(sp.Object);
+        _sesionServicioMock.Setup(s => s.EsValida(guid)).Returns(true);
+        _servicioProviderMock.Setup(s => s.GetService(typeof(ISesionServicio))).Returns(_sesionServicioMock.Object);
+        _httpContextMock.SetupGet(h => h.RequestServices).Returns(_servicioProviderMock.Object);
 
         _filtro.OnAuthorization(_context);
 
         Assert.IsNull(_context.Result, "Si la sesión es válida no debe setearse un resultado.");
-        sesionMock.Verify(s => s.EsValida(guid), Times.Once);
+        _sesionServicioMock.Verify(s => s.EsValida(guid), Times.Once);
     }
 }
