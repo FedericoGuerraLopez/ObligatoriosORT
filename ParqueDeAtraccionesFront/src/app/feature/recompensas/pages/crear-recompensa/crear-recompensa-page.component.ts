@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, FormGroup, FormControl } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -17,8 +17,9 @@ type CrearForm = FormGroup<{
 @Component({
   selector: 'app-crear-recompensa-page',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, NavbarComponent],
-  templateUrl: './crear-recompensa-page.component.html'
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, NavbarComponent],
+  templateUrl: './crear-recompensa-page.component.html',
+  styleUrls: ['./crear-recompensa-page.component.css']
 })
 export class CrearRecompensaPageComponent {
 
@@ -28,6 +29,8 @@ export class CrearRecompensaPageComponent {
 
   niveles: ReadonlyArray<NivelMembresia | 'Ninguno'> = ['Ninguno', 'Estándar', 'Premium', 'VIP'];
   mensajeExito = '';
+  mensajeError = '';
+  loading = signal(false);
 
   form: CrearForm = this.fb.nonNullable.group({
     nombre: this.fb.nonNullable.control('', [Validators.required, Validators.maxLength(80)]),
@@ -40,8 +43,16 @@ export class CrearRecompensaPageComponent {
   crear(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      this.mensajeError = 'Por favor, completá todos los campos correctamente.';
+      setTimeout(() => {
+        this.mensajeError = '';
+      }, 3000);
       return;
     }
+
+    this.loading.set(true);
+    this.mensajeExito = '';
+    this.mensajeError = '';
 
     const v = this.form.getRawValue();
 
@@ -55,6 +66,7 @@ export class CrearRecompensaPageComponent {
 
     this.svc.crear(req).subscribe({
       next: () => {
+        this.loading.set(false);
         this.mensajeExito = '✅ Recompensa creada con éxito';
         this.form.reset({
           nombre: '',
@@ -63,11 +75,24 @@ export class CrearRecompensaPageComponent {
           cantidadDisponible: 1,
           nivelMembresiaRequerido: 'Ninguno'
         });
+        
         setTimeout(() => {
-          this.mensajeExito = '';
-        }, 1000);
+          this.router.navigate(['/recompensas']);
+        }, 1500);
       },
-      error: () => alert('Error al crear recompensa')
+      error: (err) => {
+        this.loading.set(false);
+        this.mensajeError = 'Error al crear la recompensa. Intentá nuevamente.';
+        console.error('Error al crear recompensa:', err);
+        setTimeout(() => {
+          this.mensajeError = '';
+        }, 5000);
+      }
     });
+  }
+
+  isInvalid(controlName: keyof CrearForm['controls']): boolean {
+    const control = this.form.controls[controlName];
+    return control.invalid && (control.dirty || control.touched);
   }
 }
