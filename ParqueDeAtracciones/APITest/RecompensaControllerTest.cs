@@ -11,7 +11,6 @@ namespace APITest;
 public class RecompensaControllerTest
 {
     private static Mock<IRecompensaServicio> _recompensaMock = new(MockBehavior.Strict);
-    private Recompensa _recompensa = null!;
     private RecompensaRequest _recompensaRequest = null!;
     private RecompensaController _controllerRecompensa = null!;
 
@@ -30,7 +29,6 @@ public class RecompensaControllerTest
         };
 
         _controllerRecompensa = new RecompensaController(_recompensaMock.Object);
-        _recompensa = new Recompensa();
     }
 
     [TestMethod]
@@ -41,7 +39,7 @@ public class RecompensaControllerTest
             .Setup(s => s.CrearRecompensa(It.IsAny<Recompensa>()))
             .Returns(ret);
 
-        IActionResult? response = _controllerRecompensa.AgregarRecompensa(_recompensaRequest);
+        IActionResult response = _controllerRecompensa.AgregarRecompensa(_recompensaRequest);
 
         Assert.IsInstanceOfType(response, typeof(CreatedResult));
         _recompensaMock.Verify(s => s.CrearRecompensa(It.IsAny<Recompensa>()), Times.Once);
@@ -59,7 +57,7 @@ public class RecompensaControllerTest
             .Setup(s => s.CanjearRecompensa(usuarioId, recompensaId))
             .Returns(canjeId);
 
-        IActionResult? response = _controllerRecompensa.CanjearRecompensa(recompensaId, req);
+        IActionResult response = _controllerRecompensa.CanjearRecompensa(recompensaId, req);
 
         Assert.IsInstanceOfType(response, typeof(CreatedResult));
         _recompensaMock.Verify(s => s.CanjearRecompensa(usuarioId, recompensaId), Times.Once);
@@ -91,15 +89,15 @@ public class RecompensaControllerTest
             .Setup(s => s.ObtenerRecompensas())
             .Returns([r1, r2]);
 
-        IActionResult? response = _controllerRecompensa.ObtenerRecompensas();
+        IActionResult response = _controllerRecompensa.ObtenerRecompensas();
 
         var ok = response as OkObjectResult;
         Assert.IsNotNull(ok);
-        Assert.AreEqual(200, ok!.StatusCode);
+        Assert.AreEqual(200, ok.StatusCode);
 
         var lista = ok.Value as IEnumerable<Recompensa>;
         Assert.IsNotNull(lista);
-        var arr = lista!.ToArray();
+        var arr = lista.ToArray();
         Assert.AreEqual(2, arr.Length);
         CollectionAssert.AreEquivalent(
             new[] { "FastPass", "Combo Snacks" },
