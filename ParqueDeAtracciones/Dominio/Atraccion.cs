@@ -105,7 +105,7 @@ public class Atraccion
 
             if(value > 100)
             {
-                throw new ArgumentException("La edad tiene que ser menor a 100");
+                throw new ArgumentException("La edad tiene que ser menor o igual a 100");
             }
 
             _edadMinima = value;
