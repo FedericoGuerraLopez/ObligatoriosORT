@@ -181,7 +181,6 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
         // ========================
         modelBuilder.Entity<Usuario>(entity =>
         {
-            // Ojo: tu modelo usa Nfc como PK
             entity.HasKey(u => u.Nfc);
             entity.Property(u => u.Nombre).HasMaxLength(10).IsRequired();
             entity.Property(u => u.Apellido).HasMaxLength(15).IsRequired();
@@ -276,13 +275,11 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 
             e.HasIndex(c => new { c.UsuarioId, c.Fecha });
 
-            // FK -> Usuario (no tenemos navegación explícita, pero creamos FK)
             e.HasOne<Usuario>()
                 .WithMany()
                 .HasForeignKey(c => c.UsuarioId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // FK -> Recompensa
             e.HasOne<Recompensa>()
                 .WithMany()
                 .HasForeignKey(c => c.RecompensaId)
@@ -327,8 +324,6 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 
             e.HasIndex(i => i.AtraccionId);
             e.HasIndex(i => new { i.AtraccionId, i.FechaHoraInicio });
-
-            // La relación con Atraccion ya está configurada en la entidad Atraccion (líneas 45-48)
         });
     }
 }
