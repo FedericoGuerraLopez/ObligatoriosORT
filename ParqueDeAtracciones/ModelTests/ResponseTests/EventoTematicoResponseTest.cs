@@ -16,7 +16,9 @@ public class EventoTematicoResponseTest
         var eventos = new EventoTematico(nombre, fechaHora, aforo, costoAdicional);
         var atraccion = new List<Atraccion>();
         eventos.Atracciones = atraccion;
+
         var resultado = new EventosTematicosResponse(eventos);
+
         resultado.Nombre = nombre;
         resultado.FechaHora = fechaHora;
         resultado.CostoAdicional = costoAdicional;
