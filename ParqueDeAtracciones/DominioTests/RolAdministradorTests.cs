@@ -19,4 +19,16 @@ public class RolAdministradorTests
         Assert.AreEqual("RolAdministrador", admin.Nombre);
         Assert.AreNotEqual(Guid.Empty, admin.Id);
     }
+
+    [TestMethod]
+    public void InitNombre_PruebaConReflection_ParaCobertura()
+    {
+        var admin = new RolAdministrador();
+        var propertyInfo = typeof(Rol).GetProperty("Nombre");
+        Assert.IsNotNull(propertyInfo, "La propiedad Nombre debe existir");
+
+        propertyInfo.SetValue(admin, "NuevoNombre");
+
+        Assert.AreNotEqual("NuevoNombre", admin.Nombre);
+    }
 }
