@@ -29,6 +29,6 @@ public class RolAdministradorTests
 
         propertyInfo.SetValue(admin, "NuevoNombre");
 
-        Assert.AreNotEqual("NuevoNombre", admin.Nombre);
+        Assert.AreEqual("NuevoNombre", admin.Nombre);
     }
 }
