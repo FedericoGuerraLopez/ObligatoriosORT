@@ -5,77 +5,83 @@ namespace DominioTests;
 [TestClass]
 public class CanjeTests
 {
+    private Canje _canjeGenerico = null!;
+
+    [TestInitialize]
+    public void OnInitialize()
+    {
+        _canjeGenerico = new Canje();
+    }
+
     [TestMethod]
     public void NuevoCanje_CuandoConstructorVacio_EntoncesSeCrea()
     {
-        var canje = new Canje();
-        Assert.IsNotNull(canje);
+        Assert.IsNotNull(_canjeGenerico);
     }
 
     [TestMethod]
     public void NuevoCanje_CuandoSeGeneraId_EntoncesNoEsVacio()
     {
-        var canje = new Canje();
-        Assert.AreNotEqual(Guid.Empty, canje.Id);
+        Assert.AreNotEqual(Guid.Empty, _canjeGenerico.Id);
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void Canje_CuandoUsuarioIdEsVacio_EntoncesLanzaExcepcion()
     {
-        var canje = new Canje();
-        canje.UsuarioId = Guid.Empty;
+        _canjeGenerico.UsuarioId = Guid.Empty;
     }
 
     [TestMethod]
     public void Canje_CuandoUsuarioIdEsValido_EntoncesAsignaCorrectamente()
     {
-        var canje = new Canje();
         var usuarioId = Guid.NewGuid();
-        canje.UsuarioId = usuarioId;
-        Assert.AreEqual(usuarioId, canje.UsuarioId);
+
+        _canjeGenerico.UsuarioId = usuarioId;
+
+        Assert.AreEqual(usuarioId, _canjeGenerico.UsuarioId);
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void Canje_CuandoRecompensaIdEsVacio_EntoncesLanzaExcepcion()
     {
-        var canje = new Canje();
-        canje.RecompensaId = Guid.Empty;
+        _canjeGenerico.RecompensaId = Guid.Empty;
     }
 
     [TestMethod]
     public void Canje_CuandoRecompensaIdEsValido_EntoncesAsignaCorrectamente()
     {
-        var canje = new Canje();
         var recompensaId = Guid.NewGuid();
-        canje.RecompensaId = recompensaId;
-        Assert.AreEqual(recompensaId, canje.RecompensaId);
+
+        _canjeGenerico.RecompensaId = recompensaId;
+
+        Assert.AreEqual(recompensaId, _canjeGenerico.RecompensaId);
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void Canje_CuandoPuntosDebitadosEsMenorOIgualACero_EntoncesLanzaExcepcion()
     {
-        var canje = new Canje();
-        canje.PuntosDebitados = 0;
+        _canjeGenerico.PuntosDebitados = 0;
     }
 
     [TestMethod]
     public void Canje_CuandoPuntosDebitadosEsValido_EntoncesAsignaCorrectamente()
     {
-        var canje = new Canje();
-        canje.PuntosDebitados = 150;
-        Assert.AreEqual(150, canje.PuntosDebitados);
+        _canjeGenerico.PuntosDebitados = 150;
+
+        Assert.AreEqual(150, _canjeGenerico.PuntosDebitados);
     }
 
     [TestMethod]
     public void Canje_CuandoFechaEsAsignada_EntoncesSeAsignaCorrectamente()
     {
-        var canje = new Canje();
         var fecha = new DateTime(2025, 10, 28, 12, 0, 0);
-        canje.Fecha = fecha;
-        Assert.AreEqual(fecha, canje.Fecha);
+
+        _canjeGenerico.Fecha = fecha;
+
+        Assert.AreEqual(fecha, _canjeGenerico.Fecha);
     }
 
     [TestMethod]
