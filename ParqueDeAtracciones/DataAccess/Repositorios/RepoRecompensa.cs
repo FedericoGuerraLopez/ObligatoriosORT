@@ -21,7 +21,7 @@ public class RepoRecompensa(ContextoSQL context) : IRepoRecompensa
             throw new ArgumentException("Ya existe una recompensa con ese Id.");
         }
 
-        if(NombreEnUso(rec.Nombre))
+        if(NombreEnUso(rec.Nombre!))
         {
             throw new ArgumentException("El nombre de la recompensa ya está en uso.");
         }
@@ -59,7 +59,7 @@ public class RepoRecompensa(ContextoSQL context) : IRepoRecompensa
         }
 
         if(!string.Equals(existe.Nombre, recompensa.Nombre, StringComparison.Ordinal) &&
-           NombreEnUso(recompensa.Nombre))
+           NombreEnUso(recompensa.Nombre!))
         {
             throw new ArgumentException("El nombre de la recompensa ya está en uso.");
         }

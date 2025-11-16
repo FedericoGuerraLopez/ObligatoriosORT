@@ -68,7 +68,7 @@ public class RecompensaServicioTest
     [ExpectedException(typeof(ArgumentException))]
     public void CrearRecompensa_CuandoNombreEnUso_TiraArgumentException()
     {
-        _recompensaRepo.Setup(r => r.NombreEnUso(_recompensa.Nombre)).Returns(true);
+        _recompensaRepo.Setup(r => r.NombreEnUso(_recompensa.Nombre!)).Returns(true);
         _svc.CrearRecompensa(_recompensa);
     }
 
@@ -76,14 +76,14 @@ public class RecompensaServicioTest
     public void CrearRecompensa_LlamaAlRepositorioCorrectamente_EntoncesRetornaId()
     {
         var expectedId = Guid.NewGuid();
-        _recompensaRepo.Setup(r => r.NombreEnUso(_recompensa.Nombre)).Returns(false);
+        _recompensaRepo.Setup(r => r.NombreEnUso(_recompensa.Nombre!)).Returns(false);
         _recompensaRepo.Setup(r => r.AgregarRecompensa(_recompensa)).Returns(expectedId);
 
         Guid id = _svc.CrearRecompensa(_recompensa);
 
         Assert.AreEqual(expectedId, id);
         _recompensaRepo.Verify(r => r.AgregarRecompensa(It.IsAny<Recompensa>()), Times.Once);
-        _recompensaRepo.Verify(r => r.NombreEnUso(_recompensa.Nombre), Times.Once);
+        _recompensaRepo.Verify(r => r.NombreEnUso(_recompensa.Nombre!), Times.Once);
         _recompensaRepo.VerifyNoOtherCalls();
     }
 

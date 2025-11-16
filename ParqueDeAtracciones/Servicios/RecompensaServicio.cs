@@ -16,7 +16,7 @@ public class RecompensaServicio(
     {
         ArgumentNullException.ThrowIfNull(r);
 
-        if(recompensaRepo.NombreEnUso(r.Nombre))
+        if(recompensaRepo.NombreEnUso(r.Nombre!))
         {
             throw new ArgumentException("El nombre ya está en uso");
         }
