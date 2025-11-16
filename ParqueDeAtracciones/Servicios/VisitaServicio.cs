@@ -89,7 +89,6 @@ public class VisitaServicio(
         }
         catch
         {
-            // ignored
         }
 
         return visitaId;
