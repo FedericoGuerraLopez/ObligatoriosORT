@@ -14,21 +14,18 @@ public class SesionControllerTest
     [TestMethod]
     public void Login_DevuelveOkConLoginResponse()
     {
-        var req = new UsuarioLoginRequest { Correo = "ana@x.com", Contrasena = "Passw0rd!" };
-
+        var request = new UsuarioLoginRequest { Correo = "ana@x.com", Contrasena = "Passw0rd!" };
         var sesion = new Sesion
         {
             UsuarioId = Guid.NewGuid(),
             Token = Guid.NewGuid(),
             Roles = [new RolAdministrador(), new RolVisitante()]
         };
+        var servicio = new Mock<ISesionServicio>(MockBehavior.Strict);
+        servicio.Setup(s => s.Autenticar(request.Correo, request.Contrasena)).Returns(sesion);
+        var controller = new SesionController(servicio.Object);
 
-        var svc = new Mock<ISesionServicio>(MockBehavior.Strict);
-        svc.Setup(s => s.Autenticar(req.Correo, req.Contrasena)).Returns(sesion);
-
-        var controller = new SesionController(svc.Object);
-
-        var result = controller.Login(req) as OkObjectResult;
+        var result = controller.Login(request) as OkObjectResult;
 
         Assert.IsNotNull(result);
         var body = result.Value as LoginResponse;
@@ -39,21 +36,20 @@ public class SesionControllerTest
         Assert.AreEqual(2, body.Roles.Count);
         CollectionAssert.Contains(body.Roles, "RolAdministrador");
         CollectionAssert.Contains(body.Roles, "RolVisitante");
-        svc.VerifyAll();
+        servicio.VerifyAll();
     }
 
     [TestMethod]
     public void Logout_DevuelveNoContent()
     {
-        var svc = new Mock<ISesionServicio>(MockBehavior.Strict);
-        var controller = new SesionController(svc.Object);
+        var servicio = new Mock<ISesionServicio>(MockBehavior.Strict);
+        var controller = new SesionController(servicio.Object);
+        var sesionId = Guid.NewGuid();
+        servicio.Setup(s => s.Logout(sesionId));
 
-        var sesionid = Guid.NewGuid();
-        svc.Setup(s => s.Logout(sesionid));
-
-        var result = controller.Logout(sesionid) as NoContentResult;
+        var result = controller.Logout(sesionId) as NoContentResult;
 
         Assert.IsNotNull(result);
-        svc.VerifyAll();
+        servicio.VerifyAll();
     }
 }
