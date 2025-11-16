@@ -7,7 +7,6 @@ namespace EstrategiaPorAtraccion;
 public class PuntuacionHora : EstrategiaPuntuacion
 {
     public override string Nombre => "PorHora";
-
     public int HoraInicio { get; set; } = 11;
     public int HoraFin { get; set; } = 20;
     public int PuntosBase { get; set; } = 500;
