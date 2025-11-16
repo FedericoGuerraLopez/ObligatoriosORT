@@ -36,7 +36,7 @@ public class Recompensa
         set => _id = value;
     }
 
-    public string Nombre
+    public string? Nombre
     {
         get => _nombre!;
         set
@@ -50,7 +50,7 @@ public class Recompensa
         }
     }
 
-    public string Descripcion
+    public string? Descripcion
     {
         get => _descripcion!;
         set
