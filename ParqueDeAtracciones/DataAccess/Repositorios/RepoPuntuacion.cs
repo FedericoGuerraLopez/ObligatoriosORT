@@ -21,13 +21,11 @@ public class RepoPuntuacion(ContextoSQL context) : IRepoPuntuacion
 
         if(existente == null)
         {
-            // Primera vez: crear registro
-            config.Id = 1; // Siempre usa Id = 1
+            config.Id = 1;
             context.EstrategiaActivaConfigs.Add(config);
         }
         else
         {
-            // Actualizar existente
             existente.TipoEstrategia = config.TipoEstrategia;
             existente.IdentificadorEstrategia = config.IdentificadorEstrategia;
             existente.ConfiguracionJson = config.ConfiguracionJson;
