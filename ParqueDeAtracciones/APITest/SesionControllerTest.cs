@@ -11,45 +11,52 @@ namespace APITest;
 [TestClass]
 public class SesionControllerTest
 {
-    [TestMethod]
-    public void Login_DevuelveOkConLoginResponse()
+    private SesionController _controller = null!;
+    private Mock<ISesionServicio> _servicio = null!;
+    private Sesion _sesion = null!;
+    [TestInitialize]
+    public void OnInitialized()
     {
-        var request = new UsuarioLoginRequest { Correo = "ana@x.com", Contrasena = "Passw0rd!" };
-        var sesion = new Sesion
+        _servicio = new Mock<ISesionServicio>(MockBehavior.Strict);
+        _controller = new SesionController(_servicio.Object);
+
+        _sesion = new Sesion
         {
             UsuarioId = Guid.NewGuid(),
             Token = Guid.NewGuid(),
             Roles = [new RolAdministrador(), new RolVisitante()]
         };
-        var servicio = new Mock<ISesionServicio>(MockBehavior.Strict);
-        servicio.Setup(s => s.Autenticar(request.Correo, request.Contrasena)).Returns(sesion);
-        var controller = new SesionController(servicio.Object);
+    }
 
-        var result = controller.Login(request) as OkObjectResult;
+    [TestMethod]
+    public void Login_DevuelveOkConLoginResponse()
+    {
+        var request = new UsuarioLoginRequest { Correo = "ana@x.com", Contrasena = "Passw0rd!" };
+        _servicio.Setup(s => s.Autenticar(request.Correo, request.Contrasena)).Returns(_sesion);
+
+        var result = _controller.Login(request) as OkObjectResult;
 
         Assert.IsNotNull(result);
         var body = result.Value as LoginResponse;
         Assert.IsNotNull(body);
-        Assert.AreEqual(sesion.UsuarioId, body!.UsuarioId);
-        Assert.AreEqual(sesion.Token, body.SessionString);
+        Assert.AreEqual(_sesion.UsuarioId, body.UsuarioId);
+        Assert.AreEqual(_sesion.Token, body.SessionString);
         Assert.IsNotNull(body.Roles);
         Assert.AreEqual(2, body.Roles.Count);
         CollectionAssert.Contains(body.Roles, "RolAdministrador");
         CollectionAssert.Contains(body.Roles, "RolVisitante");
-        servicio.VerifyAll();
+        _servicio.VerifyAll();
     }
 
     [TestMethod]
     public void Logout_DevuelveNoContent()
     {
-        var servicio = new Mock<ISesionServicio>(MockBehavior.Strict);
-        var controller = new SesionController(servicio.Object);
         var sesionId = Guid.NewGuid();
-        servicio.Setup(s => s.Logout(sesionId));
+        _servicio.Setup(s => s.Logout(sesionId));
 
-        var result = controller.Logout(sesionId) as NoContentResult;
+        var result = _controller.Logout(sesionId) as NoContentResult;
 
         Assert.IsNotNull(result);
-        servicio.VerifyAll();
+        _servicio.VerifyAll();
     }
 }
