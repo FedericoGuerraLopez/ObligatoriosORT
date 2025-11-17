@@ -27,11 +27,11 @@ public class UsuarioRequestTest
         contrasena = "CafeCafe76!";
         membresia = "Estándar";
         fechaNacimiento = new DateTime(1976, 04, 14);
-        _rolRequests = [];
+        _rolRequests = new List<RolRequest>();
         _rolRequestVisitante = new RolRequest("RolVisitante", fechaNacimiento, membresia);
         _rolRequestOperador = new RolRequest("RolOperadorDeAtracciones", null, null);
         _rolRequestAdmin = new RolRequest("RolAdministrador", null, null);
-        ticketsIds = [ Guid.NewGuid()];
+        ticketsIds = new List<Guid> { Guid.NewGuid() };
     }
 
     [TestMethod]
