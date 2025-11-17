@@ -92,7 +92,7 @@ public class UsuarioRequestTest
     {
         _rolRequests.Add(_rolRequestAdmin);
 
-        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, _rolRequests, []);
+        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, _rolRequests, new List<Guid>());
 
         Assert.IsNotNull(usuarioRequest.TicketsIds);
         Assert.AreEqual(0, usuarioRequest.TicketsIds.Count);
@@ -101,14 +101,14 @@ public class UsuarioRequestTest
     [TestMethod]
     public void UsuarioRequest_CuandoUsoSetters_EntoncesAsignaCorrectamente()
     {
-        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, _rolRequests, []);
+        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, _rolRequests, new List<Guid>());
 
         usuarioRequest.Nombre = "Juan";
         usuarioRequest.Apellido = "Perez";
         usuarioRequest.Email = "juan@mail.com";
         usuarioRequest.Contrasena = "Juan123!";
-        usuarioRequest.Roles = [new RolRequest("RolAdministrador", null, null)];
-        usuarioRequest.TicketsIds = [Guid.NewGuid()];
+        usuarioRequest.Roles = new List<RolRequest> { new RolRequest("RolAdministrador", null, null) };
+        usuarioRequest.TicketsIds = new List<Guid> { Guid.NewGuid() };
 
         Assert.AreEqual("Juan", usuarioRequest.Nombre);
         Assert.AreEqual("Perez", usuarioRequest.Apellido);
