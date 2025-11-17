@@ -1,8 +1,10 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NavbarComponent } from '../../home/navegador/Navbar.component';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../shared/enviroment';
+import { UsuarioResponse } from '../../../shared/usuario/models/usuario.models';
+import { UsuarioService } from '../../../shared/usuario/servicios/usuario.servicio';
 
 type SeccionActividad = 'tickets' | 'atracciones' | 'eventos';
 
@@ -12,6 +14,13 @@ interface EventoInfo {
   fechaHora: string;
   aforo: number;
   costoAdicional: number;
+}
+
+interface Ticket {
+  codigoQR: string;
+  tipo: string;
+  fechaVisita: string;
+  eventoNombre?: string;
 }
 
 interface TicketDetallado {
@@ -97,6 +106,7 @@ export class MiActividadComponent implements OnInit {
   eventos = signal<Evento[]>([]);
 
   constructor(private http: HttpClient) {}
+  private usuarioService = inject(UsuarioService);
 
   ngOnInit(): void {
     this.cargarDatos();
@@ -106,7 +116,7 @@ export class MiActividadComponent implements OnInit {
     this.seccionActiva.set(seccion);
   }
 
-  cargarDatos(): void {
+cargarDatos(): void {
     this.isLoading.set(true);
     this.error.set(null);
 
@@ -118,83 +128,85 @@ export class MiActividadComponent implements OnInit {
       return;
     }
 
-    const apiUrl = `${environment.apiUrl}/usuarios/${usuarioId}`;
+    const apiUrlUsuario = `${environment.apiUrl}/usuarios/${usuarioId}`;
     
-    this.http.get<UsuarioResponseBackend>(apiUrl).subscribe({
+    this.http.get<UsuarioResponse>(apiUrlUsuario).subscribe({
       next: (usuarioResponse) => {
-        console.log('UsuarioResponse completo:', usuarioResponse);
+        console.log('UsuarioResponse completo (RAW):', usuarioResponse);
         
         if (usuarioResponse.tickets && Array.isArray(usuarioResponse.tickets)) {
-          const ticketsDetallados: TicketDetallado[] = usuarioResponse.tickets.map((ticketBackend) => {
-            console.log('Ticket del backend - tipo:', ticketBackend.tipo, 'evento:', ticketBackend.evento);
-            
-            const ticket: TicketDetallado = {
-              codigoQR: ticketBackend.codigoQR || 'Sin código QR',
-              tipo: ticketBackend.tipo || 'General',
-              fechaVisita: ticketBackend.fecha || new Date().toISOString(),
-            };
-
-            if (ticketBackend.evento) {
-              ticket.evento = {
-                id: ticketBackend.evento.id,
-                nombre: ticketBackend.evento.nombre,
-                fechaHora: ticketBackend.evento.fechaHora,
-                aforo: ticketBackend.evento.aforo,
-                costoAdicional: ticketBackend.evento.costoAdicional
-              };
-            }
-
-            return ticket;
-          });
-
-          this.tickets.set(ticketsDetallados);
-          console.log('Tickets procesados:', ticketsDetallados);
+          const ticketsProcesados: Ticket[] = usuarioResponse.tickets.map((ticket) => ({
+            codigoQR: ticket.codigoQR || 'Sin código QR',
+            tipo: 'General',
+            fechaVisita: new Date().toISOString(),
+          }));
+          this.tickets.set(ticketsProcesados);
+          console.log('Tickets procesados:', ticketsProcesados);
         } else {
           this.tickets.set([]);
         }
 
-        const atraccionesVisitadas: Atraccion[] = [];
-        if (usuarioResponse.roles && Array.isArray(usuarioResponse.roles)) {
-          usuarioResponse.roles.forEach((rol: RolData) => {
-            if (rol.visita && Array.isArray(rol.visita)) {
-              rol.visita.forEach((visita: VisitaData) => {
-                if (visita && typeof visita === 'object') {
-                  atraccionesVisitadas.push({
-                    nombre: visita.atraccionNombre || visita.nombre || 'Atracción sin nombre',
-                    descripcion: visita.descripcion || undefined,
-                    fechaVisita: visita.fechaHora || visita.fecha || new Date().toISOString()
-                  });
-                }
-              });
-            }
-          });
-        }
-        this.atracciones.set(atraccionesVisitadas);
-        console.log('Atracciones procesadas:', atraccionesVisitadas);
-
-        const eventosAsistidos: Evento[] = [];
-        if (usuarioResponse.tickets && Array.isArray(usuarioResponse.tickets)) {
-          usuarioResponse.tickets.forEach(ticket => {
-            const tipoNormalizado = ticket.tipo?.toLowerCase().trim() || '';
-            const esEvento = tipoNormalizado === 'evento' || tipoNormalizado.includes('evento');
-            
-            if (esEvento && ticket.evento) {
-              eventosAsistidos.push({
-                nombre: ticket.evento.nombre,
-                descripcion: `Aforo: ${ticket.evento.aforo} personas - Costo adicional: $${ticket.evento.costoAdicional}`,
-                fechaHora: ticket.evento.fechaHora
-              });
-            }
-          });
-        }
-        this.eventos.set(eventosAsistidos);
-        console.log('Eventos procesados:', eventosAsistidos);
-
-        this.isLoading.set(false);
+        this.eventos.set([]);
+        this.cargarVisitas(usuarioId);
       },
       error: (err) => {
-        console.error('Error al cargar datos de actividad:', err);
-        this.error.set('Error al cargar la información de actividad');
+        console.error('Error al cargar datos de usuario:', err);
+        this.error.set('Error al cargar la información del usuario');
+        this.isLoading.set(false);
+      }
+    });
+  }
+
+
+  private cargarVisitas(usuarioId: string): void {
+    const apiUrlVisitas = `${environment.apiUrl}/usuarios/${usuarioId}/visitas`;
+    
+    interface VisitaBackend {
+      visitaId: string;
+      usuarioId: string;
+      atraccionId: string;
+      fechaVisita: string;
+      salio: boolean;
+    }
+    
+    this.http.get<VisitaBackend[]>(apiUrlVisitas).subscribe({
+      next: (visitas) => {
+        console.log('Visitas recibidas del backend:', visitas);
+        
+        if (!visitas || visitas.length === 0) {
+          this.atracciones.set([]);
+          this.isLoading.set(false);
+          return;
+        }
+
+        const atraccionesPromises = visitas.map(visita => {
+          const apiUrlAtraccion = `${environment.apiUrl}/atracciones/${visita.atraccionId}`;
+          return this.http.get<{ nombre: string; descripcion: string }>(apiUrlAtraccion).toPromise();
+        });
+
+        Promise.all(atraccionesPromises).then(atracciones => {
+          const atraccionesVisitadas: Atraccion[] = visitas.map((visita, index) => ({
+            nombre: atracciones[index]?.nombre || 'Atracción desconocida',
+            descripcion: atracciones[index]?.descripcion,
+            fechaVisita: visita.fechaVisita
+          }));
+          
+          this.atracciones.set(atraccionesVisitadas);
+          console.log('Atracciones visitadas procesadas:', atraccionesVisitadas);
+          this.isLoading.set(false);
+        }).catch(err => {
+          console.error('Error al obtener detalles de atracciones:', err);
+          const atraccionesVisitadas: Atraccion[] = visitas.map(visita => ({
+            nombre: 'Atracción desconocida',
+            fechaVisita: visita.fechaVisita
+          }));
+          this.atracciones.set(atraccionesVisitadas);
+          this.isLoading.set(false);
+        });
+      },
+      error: (err) => {
+        console.error('Error al cargar visitas:', err);
+        this.atracciones.set([]);
         this.isLoading.set(false);
       }
     });
