@@ -16,6 +16,7 @@ public class UsuarioRequestTest
     private RolRequest _rolRequestOperador = null!;
     private RolRequest _rolRequestAdmin = null!;
     private List<Guid> ticketsIds = null!;
+    private List<RolRequest> roles = null!;
 
     [TestInitialize]
     public void OnInitialized()
@@ -35,7 +36,7 @@ public class UsuarioRequestTest
     [TestMethod]
     public void NuevoUsuarioRequest_CuandoConstructorNoEsVacio_EntoncesCreaUsuarioRequestCorrectamente()
     {
-        var roles = new List<RolRequest> { _rolRequestAdmin };
+        roles = new List<RolRequest> { _rolRequestAdmin };
 
         var usuario = new UsuarioRequest(nombre, apellido, email, contrasena, roles, ticketsIds);
 
@@ -48,7 +49,7 @@ public class UsuarioRequestTest
     [TestMethod]
     public void UsuarioRequest_CuandoLlamoAToEntity_EntoncesConvierteAUsuarioSinTickets()
     {
-        var roles = new List<RolRequest>
+        roles = new List<RolRequest>
         {
             _rolRequestAdmin,
             _rolRequestVisitante,
@@ -80,7 +81,7 @@ public class UsuarioRequestTest
         var rolRequestVisitanteSinMembresia =
             new RolRequest("RolVisitante", fechaNacimiento, membresiaNula);
 
-        var roles = new List<RolRequest>
+        roles = new List<RolRequest>
         {
             _rolRequestAdmin,
             _rolRequestOperador,
@@ -96,7 +97,7 @@ public class UsuarioRequestTest
     [TestMethod]
     public void UsuarioRequest_ConListaTicketsVacia_CreaCorrectamente()
     {
-        var roles = new List<RolRequest> { _rolRequestAdmin };
+        roles = new List<RolRequest> { _rolRequestAdmin };
 
         var usuarioRequest = new UsuarioRequest(
             nombre,
