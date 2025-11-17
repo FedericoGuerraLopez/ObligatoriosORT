@@ -74,25 +74,104 @@
               </div>
 
               <div *ngIf="tickets().length > 0" class="row g-3">
-                <div *ngFor="let ticket of tickets()" class="col-12 col-md-6">
-                  <div class="ticket-card">
+                <div *ngFor="let ticket of tickets(); let i = index" class="col-12 col-md-6">
+                  <div class="ticket-card" [class.ticket-evento]="getTipoLabel(ticket.tipo) === 'Evento Especial'">
                     <div class="ticket-header">
-                      <div class="d-flex justify-content-between align-items-start">
-                        <div>
-                          <span class="badge bg-primary mb-2">{{ ticket.tipo }}</span>
-                          <h6 class="mb-0">{{ ticket.codigoQR }}</h6>
+                      <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="flex-grow-1">
+                          <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="badge" [ngClass]="getTipoBadgeClass(ticket.tipo)">
+                              {{ getTipoLabel(ticket.tipo) }}
+                            </span>
+                            <span class="ticket-number">#{{ i + 1 }}</span>
+                          </div>
+                          <h6 class="ticket-qr mb-0">
+                            <i class="bi bi-qr-code me-2"></i>
+                            <span class="text-truncate">{{ ticket.codigoQR }}</span>
+                          </h6>
                         </div>
-                        <i class="bi bi-qr-code display-4 text-primary opacity-25"></i>
+                        <i class="bi bi-ticket-perforated-fill ticket-icon"></i>
                       </div>
                     </div>
+
                     <div class="ticket-body">
-                      <div class="ticket-info">
-                        <i class="bi bi-calendar3 me-2 text-primary"></i>
-                        <span>{{ formatearFecha(ticket.fechaVisita) }}</span>
+                      <div class="ticket-info-item">
+                        <div class="info-label">
+                          <i class="bi bi-calendar3 me-2"></i>
+                          Fecha de visita
+                        </div>
+                        <div class="info-value">
+                          {{ formatearFecha(ticket.fechaVisita) }}
+                        </div>
                       </div>
-                      <div *ngIf="ticket.eventoNombre" class="ticket-info">
-                        <i class="bi bi-star-fill me-2 text-warning"></i>
-                        <span>{{ ticket.eventoNombre }}</span>
+
+                      <div class="ticket-info-item">
+                        <div class="info-label">
+                          <i class="bi bi-tag me-2"></i>
+                          Tipo de ticket
+                        </div>
+                        <div class="info-value">
+                          {{ getTipoLabel(ticket.tipo) === 'Evento Especial' ? 'Acceso a evento especial' : 'Acceso general al parque' }}
+                        </div>
+                      </div>
+
+                      <div *ngIf="ticket.evento" class="evento-details">
+                        <div class="evento-separator"></div>
+                        
+                        <div class="evento-header-info">
+                          <i class="bi bi-star-fill text-warning me-2"></i>
+                          <strong>Detalles del Evento</strong>
+                        </div>
+
+                        <div class="ticket-info-item">
+                          <div class="info-label">
+                            <i class="bi bi-megaphone me-2"></i>
+                            Nombre del evento
+                          </div>
+                          <div class="info-value fw-semibold">
+                            {{ ticket.evento.nombre }}
+                          </div>
+                        </div>
+
+                        <div class="ticket-info-item">
+                          <div class="info-label">
+                            <i class="bi bi-clock me-2"></i>
+                            Horario del evento
+                          </div>
+                          <div class="info-value">
+                            {{ formatearFechaHora(ticket.evento.fechaHora) }}
+                          </div>
+                        </div>
+
+                        <div class="row g-2">
+                          <div class="col-6">
+                            <div class="ticket-info-item">
+                              <div class="info-label">
+                                <i class="bi bi-people me-2"></i>
+                                Aforo
+                              </div>
+                              <div class="info-value">
+                                {{ ticket.evento.aforo }} personas
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="ticket-info-item">
+                              <div class="info-label">
+                                <i class="bi bi-currency-dollar me-2"></i>
+                                Costo adicional
+                              </div>
+                              <div class="info-value">
+                                ${{ ticket.evento.costoAdicional }}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="ticket-status">
+                        <i class="bi bi-check-circle-fill me-2 text-success"></i>
+                        <span class="text-success fw-semibold">Activo y válido</span>
                       </div>
                     </div>
                   </div>
@@ -161,7 +240,7 @@
                       <h6 class="mb-0">{{ evento.nombre }}</h6>
                     </div>
                     <div class="evento-body">
-                      <p *ngIf="evento.descripcion" class="text-muted mb-2">
+                      <p *ngIf="evento.descripcion" class="text-muted mb-2 small">
                         {{ evento.descripcion }}
                       </p>
                       <div class="evento-info">
