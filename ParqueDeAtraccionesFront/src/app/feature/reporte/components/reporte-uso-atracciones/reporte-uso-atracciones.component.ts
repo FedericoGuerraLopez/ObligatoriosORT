@@ -34,8 +34,6 @@ export class ReporteUsoAtraccionesComponent implements OnInit {
   errorFechas: string | null = null;
 
   ngOnInit(): void {
-    // Arranca vacío: no seteamos fechas ni llamamos a buscar().
-    // El usuario debe elegir rango y tocar "Filtrar".
   }
 
   buscar(): void {
