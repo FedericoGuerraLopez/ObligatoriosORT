@@ -1,9 +1,7 @@
-using System.Diagnostics.CodeAnalysis;
 using Dominio;
 
 namespace EstrategiaPorAtraccion;
 
-[ExcludeFromCodeCoverage]
 public class PuntuacionHora : EstrategiaPuntuacion
 {
     public override string Nombre => "PorHora";
