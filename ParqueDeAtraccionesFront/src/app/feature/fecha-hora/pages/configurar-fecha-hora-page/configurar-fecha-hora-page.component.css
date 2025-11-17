@@ -140,7 +140,6 @@
   gap: 0.5rem;
 }
 
-/* Botón primario con estilos consistentes */
 .btn.btn-primary.fh-btn,
 button[type="submit"].btn.btn-primary.fh-btn {
   background: linear-gradient(135deg, #0077B6, #005a8d) !important;
@@ -170,7 +169,6 @@ button[type="submit"].btn.btn-primary.fh-btn:disabled {
   transform: none;
 }
 
-/* Asegurar que los íconos y spinner sean blancos */
 .btn.btn-primary.fh-btn i,
 button[type="submit"].btn.btn-primary.fh-btn i,
 .btn.btn-primary.fh-btn .spinner-border,
@@ -179,7 +177,6 @@ button[type="submit"].btn.btn-primary.fh-btn .spinner-border {
   border-color: white white transparent transparent !important;
 }
 
-/* Alertas */
 .alert {
   border-radius: 12px;
   border: none;
