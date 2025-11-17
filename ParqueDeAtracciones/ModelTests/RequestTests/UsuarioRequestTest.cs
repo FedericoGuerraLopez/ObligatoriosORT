@@ -30,13 +30,13 @@ public class UsuarioRequestTest
         _rolRequestVisitante = new RolRequest("RolVisitante", fechaNacimiento, membresia);
         _rolRequestOperador = new RolRequest("RolOperadorDeAtracciones", null, null);
         _rolRequestAdmin = new RolRequest("RolAdministrador", null, null);
-        ticketsIds = new() { Guid.NewGuid() };
+        ticketsIds = new List<Guid> { Guid.NewGuid() };
     }
 
     [TestMethod]
     public void NuevoUsuarioRequest_CuandoConstructorNoEsVacio_EntoncesCreaUsuarioRequestCorrectamente()
     {
-        roles = new() { _rolRequestAdmin };
+        roles = new List<RolRequest> { _rolRequestAdmin };
 
         var usuario = new UsuarioRequest(nombre, apellido, email, contrasena, roles, ticketsIds);
 
@@ -49,12 +49,7 @@ public class UsuarioRequestTest
     [TestMethod]
     public void UsuarioRequest_CuandoLlamoAToEntity_EntoncesConvierteAUsuarioSinTickets()
     {
-        roles = new()
-        {
-            _rolRequestAdmin,
-            _rolRequestVisitante,
-            _rolRequestOperador
-        };
+        roles = new List<RolRequest> { _rolRequestAdmin, _rolRequestVisitante, _rolRequestOperador };
 
         var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, roles, ticketsIds);
         Usuario usuario = usuarioRequest.ToEntity();
@@ -97,15 +92,9 @@ public class UsuarioRequestTest
     [TestMethod]
     public void UsuarioRequest_ConListaTicketsVacia_CreaCorrectamente()
     {
-        roles = new() { _rolRequestAdmin };
+        roles = new List<RolRequest> { _rolRequestAdmin };
 
-        var usuarioRequest = new UsuarioRequest(
-            nombre,
-            apellido,
-            email,
-            contrasena,
-            roles,
-            new());
+        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, roles, new List<Guid>());
 
         Assert.IsNotNull(usuarioRequest.TicketsIds);
         Assert.AreEqual(0, usuarioRequest.TicketsIds.Count);
@@ -114,13 +103,7 @@ public class UsuarioRequestTest
     [TestMethod]
     public void UsuarioRequest_CuandoUsoSetters_EntoncesAsignaCorrectamente()
     {
-        var usuarioRequest = new UsuarioRequest(
-            nombre,
-            apellido,
-            email,
-            contrasena,
-            new(),
-            new());
+        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, new List<RolRequest>(), new List<Guid>());
 
         usuarioRequest.Nombre = "Juan";
         usuarioRequest.Apellido = "Perez";
