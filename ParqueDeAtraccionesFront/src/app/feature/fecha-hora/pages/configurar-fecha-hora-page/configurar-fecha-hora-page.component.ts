@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, FormGroup, FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -23,9 +23,12 @@ export class ConfigurarFechaHoraPageComponent implements OnInit {
   private fb = inject(FormBuilder);
   private svc = inject(FechaHoraService);
   private router = inject(Router);
+  
 
   horaActual: FechaHoraResponse | null = null;
   mensajeExito = '';
+  mensajeError = '';
+  loading = signal(false);
 
   form: FechaHoraForm = this.fb.nonNullable.group({
     fecha: this.fb.nonNullable.control('', Validators.required)
@@ -56,8 +59,15 @@ export class ConfigurarFechaHoraPageComponent implements OnInit {
           this.router.navigate(['/home']);
         }, 1000);
       },
-      error: () => alert('Error al configurar la hora')
+      error: (err) => {
+        this.loading.set(false);
+        this.mensajeError = 'Error al configurar la fecha/hora. Intentá nuevamente.';
+        console.error('Error al configurar fecha/hora:', err);
+        
+        setTimeout(() => {
+          this.mensajeError = '';
+        }, 5000);
+      }
     });
   }
-
 }
