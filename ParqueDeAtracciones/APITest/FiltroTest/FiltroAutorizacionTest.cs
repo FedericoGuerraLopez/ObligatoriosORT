@@ -13,7 +13,7 @@ namespace APITest.FiltroTest;
 [TestClass]
 public class FiltroAutorizacionTest
 {
-    private FiltroAutorizacion _attribute = null!;
+    private FiltroAutorizacion _attribute;
     private AuthorizationFilterContext _context = null!;
     private Mock<HttpContext> _httpContextMock = null!;
     private Mock<IServiceProvider> _servicioProviderMock = null!;
@@ -30,7 +30,7 @@ public class FiltroAutorizacionTest
     public void Initialize()
     {
         _usuarioEsperado = new Usuario();
-        _items = new Dictionary<object, object?>();
+        _items = [];
         _httpContextMock = new Mock<HttpContext>(MockBehavior.Strict);
         _sesionServicioMock = new Mock<ISesionServicio>(MockBehavior.Strict);
         _servicioProviderMock = new Mock<IServiceProvider>(MockBehavior.Strict);

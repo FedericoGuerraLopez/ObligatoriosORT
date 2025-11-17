@@ -43,7 +43,7 @@ public class RepoVisita(ContextoSQL ctx) : IRepoVisita
     {
         ArgumentNullException.ThrowIfNull(visita);
         var local = ctx.Visitas.Local.FirstOrDefault(v => v.Id == visita.Id);
-        if (local != null)
+        if(local != null)
         {
             ctx.Entry(local).State = EntityState.Detached;
         }

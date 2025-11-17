@@ -23,7 +23,7 @@ public class AtraccionTests
     [ExpectedException(typeof(ArgumentNullException))]
     public void NuevaAtraccion_CuandoNombreEsNulo_EntoncesLanzaExcepcion()
     {
-         _atraccionGenerica.Nombre = null!;
+        _atraccionGenerica.Nombre = null!;
     }
 
     [TestMethod]
@@ -31,7 +31,7 @@ public class AtraccionTests
     {
         var nombreEsperado = "KekeAlmeida";
 
-         _atraccionGenerica.Nombre = "KekeAlmeida";
+        _atraccionGenerica.Nombre = "KekeAlmeida";
 
         Assert.AreEqual(_atraccionGenerica.Nombre, nombreEsperado);
     }
@@ -40,7 +40,7 @@ public class AtraccionTests
     [ExpectedException(typeof(ArgumentException))]
     public void NuevaAtraccion_CuandoEdadMinimaEsMenorOIgualACero_EntoncesLanzaExcepcion()
     {
-         _atraccionGenerica.EdadMinima = 0;
+        _atraccionGenerica.EdadMinima = 0;
     }
 
     [TestMethod]
@@ -48,7 +48,7 @@ public class AtraccionTests
     {
         var edadEsperada = 76;
 
-         _atraccionGenerica.EdadMinima = edadEsperada;
+        _atraccionGenerica.EdadMinima = edadEsperada;
 
         Assert.AreEqual(_atraccionGenerica.EdadMinima, edadEsperada);
     }
@@ -59,14 +59,14 @@ public class AtraccionTests
     {
         var edadEsperada = 101;
 
-         _atraccionGenerica.EdadMinima = edadEsperada;
+        _atraccionGenerica.EdadMinima = edadEsperada;
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void NuevaAtraccion_CuandoCapacidadMaximaEsMenorAUno_EntoncesLanzaExcepcion()
     {
-         _atraccionGenerica.CapacidadMaxima = 0;
+        _atraccionGenerica.CapacidadMaxima = 0;
     }
 
     [TestMethod]
@@ -74,7 +74,7 @@ public class AtraccionTests
     {
         var capacidadMaximaEsperada = 99;
 
-         _atraccionGenerica.CapacidadMaxima = capacidadMaximaEsperada;
+        _atraccionGenerica.CapacidadMaxima = capacidadMaximaEsperada;
 
         Assert.AreEqual(_atraccionGenerica.CapacidadMaxima, capacidadMaximaEsperada);
     }
@@ -83,7 +83,7 @@ public class AtraccionTests
     [ExpectedException(typeof(ArgumentNullException))]
     public void NuevaAtraccion_CuandoDescripcionEsNula_EntoncesLanzaExcepcion()
     {
-         _atraccionGenerica.Descripcion = null!;
+        _atraccionGenerica.Descripcion = null!;
     }
 
     [TestMethod]
@@ -91,7 +91,7 @@ public class AtraccionTests
     {
         var descripcionEsperada = "CopaLibertadores";
 
-         _atraccionGenerica.Descripcion = descripcionEsperada;
+        _atraccionGenerica.Descripcion = descripcionEsperada;
 
         Assert.AreEqual(_atraccionGenerica.Descripcion, descripcionEsperada);
     }
@@ -100,7 +100,7 @@ public class AtraccionTests
     [ExpectedException(typeof(ArgumentNullException))]
     public void NuevaAtraccion_CuandoElTipoEsNulo_EntoncesLanzaExcepcion()
     {
-         _atraccionGenerica.Tipo = null!;
+        _atraccionGenerica.Tipo = null!;
     }
 
     [TestMethod]
@@ -109,7 +109,7 @@ public class AtraccionTests
     {
         var tipoAAsignar = "bmw";
 
-         _atraccionGenerica.Tipo = tipoAAsignar;
+        _atraccionGenerica.Tipo = tipoAAsignar;
     }
 
     [TestMethod]
@@ -117,7 +117,7 @@ public class AtraccionTests
     {
         var tipoEsperado = "Montaña rusa";
 
-         _atraccionGenerica.Tipo = tipoEsperado;
+        _atraccionGenerica.Tipo = tipoEsperado;
 
         Assert.AreEqual(_atraccionGenerica.Tipo, tipoEsperado);
     }
@@ -153,7 +153,7 @@ public class AtraccionTests
     [ExpectedException(typeof(ArgumentException))]
     public void NuevaAtraccion_CuandoSeAsignaAforoActualMenorACero_EntoncesLanzaExcepcion()
     {
-         _atraccionGenerica.AforoActual = -1;
+        _atraccionGenerica.AforoActual = -1;
     }
 
     [TestMethod]
@@ -162,9 +162,9 @@ public class AtraccionTests
     {
         var cantMaxima = 10;
         var aforo = 11;
-         _atraccionGenerica.CapacidadMaxima = cantMaxima;
+        _atraccionGenerica.CapacidadMaxima = cantMaxima;
 
-         _atraccionGenerica.AforoActual = aforo;
+        _atraccionGenerica.AforoActual = aforo;
     }
 
     [TestMethod]
@@ -172,9 +172,9 @@ public class AtraccionTests
     {
         var aforo = 11;
 
-         _atraccionGenerica.AforoActual = aforo;
+        _atraccionGenerica.AforoActual = aforo;
 
-        Assert.AreEqual(aforo,  _atraccionGenerica.AforoActual);
+        Assert.AreEqual(aforo, _atraccionGenerica.AforoActual);
     }
 
     [TestMethod]
@@ -182,9 +182,9 @@ public class AtraccionTests
     {
         var incidencia = new Incidencia();
 
-         _atraccionGenerica.AgregarIncidencia(incidencia);
+        _atraccionGenerica.AgregarIncidencia(incidencia);
 
-        Assert.AreEqual(1,  _atraccionGenerica.Incidencias.Count);
+        Assert.AreEqual(1, _atraccionGenerica.Incidencias.Count);
     }
 
     [TestMethod]
@@ -192,8 +192,8 @@ public class AtraccionTests
     {
         var fechaHoraActual = new DateTime(2025, 11, 5, 10, 30, 0);
         var incidenciaActiva = new Incidencia("Mantenimiento", "Revisión de seguridad", 60,
-            new DateTime(2025, 11, 5, 10, 0, 0),  _atraccionGenerica.Id);
-         _atraccionGenerica.AgregarIncidencia(incidenciaActiva);
+            new DateTime(2025, 11, 5, 10, 0, 0), _atraccionGenerica.Id);
+        _atraccionGenerica.AgregarIncidencia(incidenciaActiva);
 
         var resultado = _atraccionGenerica.TieneIncidenciaActiva(fechaHoraActual);
 
@@ -205,8 +205,8 @@ public class AtraccionTests
     {
         var fechaHoraActual = new DateTime(2025, 11, 5, 10, 0, 0);
         var incidenciaInactiva = new Incidencia("Mantenimiento", "Revisión de seguridad", 60,
-            new DateTime(2025, 11, 4, 10, 0, 0),  _atraccionGenerica.Id);
-         _atraccionGenerica.AgregarIncidencia(incidenciaInactiva);
+            new DateTime(2025, 11, 4, 10, 0, 0), _atraccionGenerica.Id);
+        _atraccionGenerica.AgregarIncidencia(incidenciaInactiva);
 
         var resultado = _atraccionGenerica.TieneIncidenciaActiva(fechaHoraActual);
 
@@ -228,14 +228,14 @@ public class AtraccionTests
     {
         var fechaHoraActual = new DateTime(2025, 11, 5, 10, 30, 0);
         var incidenciaActiva1 = new Incidencia("Mantenimiento 1", "Revisión de seguridad", 60,
-            new DateTime(2025, 11, 5, 10, 0, 0),  _atraccionGenerica.Id);
+            new DateTime(2025, 11, 5, 10, 0, 0), _atraccionGenerica.Id);
         var incidenciaActiva2 = new Incidencia("Mantenimiento 2", "Revisión eléctrica", 45,
-            new DateTime(2025, 11, 5, 10, 15, 0),  _atraccionGenerica.Id);
+            new DateTime(2025, 11, 5, 10, 15, 0), _atraccionGenerica.Id);
         var incidenciaInactiva = new Incidencia("Mantenimiento 3", "Pasado", 60,
-            new DateTime(2025, 11, 4, 10, 0, 0),  _atraccionGenerica.Id);
-         _atraccionGenerica.AgregarIncidencia(incidenciaActiva1);
-         _atraccionGenerica.AgregarIncidencia(incidenciaActiva2);
-         _atraccionGenerica.AgregarIncidencia(incidenciaInactiva);
+            new DateTime(2025, 11, 4, 10, 0, 0), _atraccionGenerica.Id);
+        _atraccionGenerica.AgregarIncidencia(incidenciaActiva1);
+        _atraccionGenerica.AgregarIncidencia(incidenciaActiva2);
+        _atraccionGenerica.AgregarIncidencia(incidenciaInactiva);
 
         List<Incidencia> resultado = _atraccionGenerica.ObtenerIncidenciasActivas(fechaHoraActual);
 
@@ -250,8 +250,8 @@ public class AtraccionTests
     {
         var fechaHoraActual = new DateTime(2025, 11, 5, 10, 0, 0);
         var incidenciaInactiva = new Incidencia("Mantenimiento", "Pasado", 60,
-            new DateTime(2025, 11, 4, 10, 0, 0),  _atraccionGenerica.Id);
-         _atraccionGenerica.AgregarIncidencia(incidenciaInactiva);
+            new DateTime(2025, 11, 4, 10, 0, 0), _atraccionGenerica.Id);
+        _atraccionGenerica.AgregarIncidencia(incidenciaInactiva);
 
         List<Incidencia> resultado = _atraccionGenerica.ObtenerIncidenciasActivas(fechaHoraActual);
 
