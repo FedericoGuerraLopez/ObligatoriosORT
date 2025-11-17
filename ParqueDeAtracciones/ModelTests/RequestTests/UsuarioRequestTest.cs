@@ -12,7 +12,6 @@ public class UsuarioRequestTest
     private string email = null!;
     private string membresia = null!;
     private DateTime fechaNacimiento = DateTime.MinValue;
-    private List<RolRequest> _rolRequests = null!;
     private RolRequest _rolRequestVisitante = null!;
     private RolRequest _rolRequestOperador = null!;
     private RolRequest _rolRequestAdmin = null!;
@@ -27,7 +26,6 @@ public class UsuarioRequestTest
         contrasena = "CafeCafe76!";
         membresia = "Estándar";
         fechaNacimiento = new DateTime(1976, 04, 14);
-        _rolRequests = new List<RolRequest>();
         _rolRequestVisitante = new RolRequest("RolVisitante", fechaNacimiento, membresia);
         _rolRequestOperador = new RolRequest("RolOperadorDeAtracciones", null, null);
         _rolRequestAdmin = new RolRequest("RolAdministrador", null, null);
@@ -37,9 +35,9 @@ public class UsuarioRequestTest
     [TestMethod]
     public void NuevoUsuarioRequest_CuandoConstructorNoEsVacio_EntoncesCreaUsuarioRequestCorrectamente()
     {
-        _rolRequests.Add(_rolRequestAdmin);
+        var roles = new List<RolRequest> { _rolRequestAdmin };
 
-        var usuario = new UsuarioRequest(nombre, apellido, email, contrasena, _rolRequests, ticketsIds);
+        var usuario = new UsuarioRequest(nombre, apellido, email, contrasena, roles, ticketsIds);
 
         Assert.IsNotNull(usuario);
         Assert.IsInstanceOfType(usuario, typeof(UsuarioRequest));
@@ -50,11 +48,14 @@ public class UsuarioRequestTest
     [TestMethod]
     public void UsuarioRequest_CuandoLlamoAToEntity_EntoncesConvierteAUsuarioSinTickets()
     {
-        _rolRequests.Add(_rolRequestAdmin);
-        _rolRequests.Add(_rolRequestVisitante);
-        _rolRequests.Add(_rolRequestOperador);
+        var roles = new List<RolRequest>
+        {
+            _rolRequestAdmin,
+            _rolRequestVisitante,
+            _rolRequestOperador
+        };
 
-        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, _rolRequests, ticketsIds);
+        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, roles, ticketsIds);
         Usuario usuario = usuarioRequest.ToEntity();
 
         Assert.IsNotNull(usuario);
@@ -77,11 +78,14 @@ public class UsuarioRequestTest
     {
         string? membresiaNula = null;
         var rolRequestVisitanteSinMembresia = new RolRequest("RolVisitante", fechaNacimiento, membresiaNula);
-        _rolRequests.Add(_rolRequestAdmin);
-        _rolRequests.Add(_rolRequestOperador);
-        _rolRequests.Add(rolRequestVisitanteSinMembresia);
+        var roles = new List<RolRequest>
+        {
+            _rolRequestAdmin,
+            _rolRequestOperador,
+            rolRequestVisitanteSinMembresia
+        };
 
-        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, _rolRequests, ticketsIds);
+        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, roles, ticketsIds);
         Usuario usuario = usuarioRequest.ToEntity();
 
         Assert.IsNotNull(usuario);
@@ -90,9 +94,15 @@ public class UsuarioRequestTest
     [TestMethod]
     public void UsuarioRequest_ConListaTicketsVacia_CreaCorrectamente()
     {
-        _rolRequests.Add(_rolRequestAdmin);
+        var roles = new List<RolRequest> { _rolRequestAdmin };
 
-        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, _rolRequests, new List<Guid>());
+        var usuarioRequest = new UsuarioRequest(
+            nombre,
+            apellido,
+            email,
+            contrasena,
+            roles,
+            new List<Guid>());
 
         Assert.IsNotNull(usuarioRequest.TicketsIds);
         Assert.AreEqual(0, usuarioRequest.TicketsIds.Count);
@@ -101,7 +111,13 @@ public class UsuarioRequestTest
     [TestMethod]
     public void UsuarioRequest_CuandoUsoSetters_EntoncesAsignaCorrectamente()
     {
-        var usuarioRequest = new UsuarioRequest(nombre, apellido, email, contrasena, _rolRequests, new List<Guid>());
+        var usuarioRequest = new UsuarioRequest(
+            nombre,
+            apellido,
+            email,
+            contrasena,
+            new List<RolRequest>(),
+            new List<Guid>());
 
         usuarioRequest.Nombre = "Juan";
         usuarioRequest.Apellido = "Perez";
