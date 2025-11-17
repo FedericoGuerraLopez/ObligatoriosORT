@@ -36,7 +36,7 @@ public class UsuarioRequestTest
     [TestMethod]
     public void NuevoUsuarioRequest_CuandoConstructorNoEsVacio_EntoncesCreaUsuarioRequestCorrectamente()
     {
-        roles = new List<RolRequest> { _rolRequestAdmin };
+        roles = new() { _rolRequestAdmin };
 
         var usuario = new UsuarioRequest(nombre, apellido, email, contrasena, roles, ticketsIds);
 
@@ -49,7 +49,7 @@ public class UsuarioRequestTest
     [TestMethod]
     public void UsuarioRequest_CuandoLlamoAToEntity_EntoncesConvierteAUsuarioSinTickets()
     {
-        roles = new List<RolRequest>
+        roles = new()
         {
             _rolRequestAdmin,
             _rolRequestVisitante,
@@ -81,7 +81,7 @@ public class UsuarioRequestTest
         var rolRequestVisitanteSinMembresia =
             new RolRequest("RolVisitante", fechaNacimiento, membresiaNula);
 
-        roles = new List<RolRequest>
+        roles = new()
         {
             _rolRequestAdmin,
             _rolRequestOperador,
@@ -97,7 +97,7 @@ public class UsuarioRequestTest
     [TestMethod]
     public void UsuarioRequest_ConListaTicketsVacia_CreaCorrectamente()
     {
-        roles = new List<RolRequest> { _rolRequestAdmin };
+        roles = new() { _rolRequestAdmin };
 
         var usuarioRequest = new UsuarioRequest(
             nombre,
@@ -105,7 +105,7 @@ public class UsuarioRequestTest
             email,
             contrasena,
             roles,
-            new List<Guid>());
+            new());
 
         Assert.IsNotNull(usuarioRequest.TicketsIds);
         Assert.AreEqual(0, usuarioRequest.TicketsIds.Count);
@@ -119,15 +119,15 @@ public class UsuarioRequestTest
             apellido,
             email,
             contrasena,
-            new List<RolRequest>(),
-            new List<Guid>());
+            new(),
+            new());
 
         usuarioRequest.Nombre = "Juan";
         usuarioRequest.Apellido = "Perez";
         usuarioRequest.Email = "juan@mail.com";
         usuarioRequest.Contrasena = "Juan123!";
-        usuarioRequest.Roles = new List<RolRequest> { new RolRequest("RolAdministrador", null, null) };
-        usuarioRequest.TicketsIds = new List<Guid> { Guid.NewGuid() };
+        usuarioRequest.Roles = new() { new RolRequest("RolAdministrador", null, null) };
+        usuarioRequest.TicketsIds = new() { Guid.NewGuid() };
 
         Assert.AreEqual("Juan", usuarioRequest.Nombre);
         Assert.AreEqual("Perez", usuarioRequest.Apellido);
