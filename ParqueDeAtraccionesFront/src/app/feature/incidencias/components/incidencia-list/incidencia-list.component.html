@@ -4,7 +4,6 @@
     <span class="count text-muted">{{ incidencias.length }} en total</span>
   </div>
 
-  <!-- Estado de carga -->
   <ng-container *ngIf="isLoading()">
     <div class="loading-state text-center py-5">
       <div class="spinner-border text-primary" role="status">
@@ -14,7 +13,6 @@
     </div>
   </ng-container>
 
-  <!-- Estado de error -->
   <ng-container *ngIf="error() && !isLoading()">
     <div class="alert alert-danger mt-3" role="alert">
       <i class="bi bi-exclamation-triangle-fill me-2"></i>
@@ -22,7 +20,6 @@
     </div>
   </ng-container>
 
-  <!-- Lista de incidencias -->
   <ng-container *ngIf="!isLoading() && !error()">
     <ng-container *ngIf="incidencias.length; else empty">
       <div class="incidencias-grid">
@@ -35,7 +32,6 @@
     </ng-container>
   </ng-container>
 
-  <!-- Estado vacío -->
   <ng-template #empty>
     <div class="empty-state text-center">
       <i class="bi bi-exclamation-circle fs-1 d-block mb-2"></i>

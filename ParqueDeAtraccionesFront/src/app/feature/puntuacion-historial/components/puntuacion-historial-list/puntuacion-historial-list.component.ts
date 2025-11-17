@@ -27,7 +27,7 @@ export class PuntuacionHistorialListComponent implements OnInit {
   cargarSaldo(): void {
     this.svc.obtenerSaldo().subscribe({
       next: s => this.saldoTotal = s.total,
-      error: () => { /* si falla el saldo, no rompemos la pantalla */ }
+      error: () => {}
     });
   }
 

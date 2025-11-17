@@ -1,4 +1,3 @@
-// src/app/feature/reportes/components/reporte-uso-atracciones/reporte-uso-atracciones.component.ts
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';

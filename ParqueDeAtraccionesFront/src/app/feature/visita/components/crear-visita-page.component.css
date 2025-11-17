@@ -131,7 +131,6 @@ select.form-select:focus {
   gap: 0.5rem;
 }
 
-/* Botones primarios con gradiente */
 .btn.btn-primary.visit-btn,
 button[type="submit"].btn.btn-primary.visit-btn {
   background: linear-gradient(135deg, #0077B6, #005a8d) !important;
@@ -161,7 +160,6 @@ button[type="submit"].btn.btn-primary.visit-btn:disabled {
   transform: none;
 }
 
-/* Asegurar que los íconos sean blancos */
 .btn.btn-primary.visit-btn i,
 button[type="submit"].btn.btn-primary.visit-btn i {
   color: white !important;

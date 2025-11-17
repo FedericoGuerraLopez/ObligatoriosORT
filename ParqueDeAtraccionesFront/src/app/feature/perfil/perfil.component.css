@@ -39,7 +39,6 @@
   border-bottom: 4px solid var(--color-accent);
 }
 
-/* CORREGIDO: Texto completamente visible */
 .perfil-titulo {
   font-size: 1.75rem;
   font-weight: 800;
@@ -54,7 +53,6 @@
   font-weight: 400;
 }
 
-/* CORREGIDO: Avatar con icono visible y centrado */
 .avatar-circle {
   width: 80px;
   height: 80px;
@@ -201,9 +199,6 @@
   border-top: 2px dashed rgba(0, 0, 0, 0.08);
 }
 
-/* BOTONES CORREGIDOS - Con mayor especificidad */
-
-/* Botón "Volver al inicio" - outline sin efecto hover */
 .perfil-card .btn-outline-primary,
 .actions-section .btn-outline-primary,
 button.btn-outline-primary {
@@ -230,7 +225,6 @@ button.btn-outline-primary:focus {
   box-shadow: 0 4px 12px rgba(0, 119, 182, 0.2) !important;
 }
 
-/* Botón "Modificar Usuario" - primario azul */
 .perfil-card .btn-primary,
 .actions-section .btn-primary,
 button.btn-primary[routerLink="/modificar-usuario"] {
@@ -264,7 +258,6 @@ button.btn-primary[routerLink="/modificar-usuario"]:hover {
   transform: translateY(0) !important;
 }
 
-/* Botón "Cerrar Sesión" - rojo peligro */
 .perfil-card .btn-danger,
 .actions-section .btn-danger,
 button.btn-danger {

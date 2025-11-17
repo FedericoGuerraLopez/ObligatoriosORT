@@ -1,12 +1,18 @@
-import { Component, computed, effect, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { EventosService } from '../../EventosEspeciales/services/eventosTematicos.service';
 import { TicketService } from '../services/ticket.service';
 import { EventoTematicoResponse } from '../../../../shared/eventoTematico/models/eventoTematico.models';
 import { TicketRequest } from '../models/ticket.model';
 
 type TipoEntrada = 'General' | 'Evento Especial';
+
+interface TicketFormControls {
+  fecha: FormControl<string>;
+  tipo: FormControl<TipoEntrada>;
+  eventoId: FormControl<string>;
+}
 
 @Component({
   selector: 'app-ticket',
@@ -28,11 +34,7 @@ export class TicketComponent implements OnInit {
   errorMsg = signal<string | null>(null);
   comprando = signal<boolean>(false);
 
-  form: FormGroup<{
-    fecha: any;
-    tipo: any;
-    eventoId: any;
-  }>;
+  form: FormGroup<TicketFormControls>;
 
   restantes = computed(() => {
     const id = this.form?.controls.eventoId.value;

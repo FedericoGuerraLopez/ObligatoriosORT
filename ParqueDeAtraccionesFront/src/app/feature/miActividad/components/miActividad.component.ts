@@ -33,25 +33,51 @@ interface Evento {
   fechaHora: string;
 }
 
+interface AtraccionEvento {
+  id: string;
+  nombre: string;
+  descripcion: string;
+  tipoAtraccion: string;
+  capacidadMax: number;
+  edadMinima: number;
+  alturaMinima: number;
+  duracionMinutos: number;
+  mantenimientoActivo: boolean;
+}
+
+interface VisitaData {
+  atraccionNombre?: string;
+  nombre?: string;
+  descripcion?: string;
+  fechaHora?: string;
+  fecha?: string;
+}
+
+interface RolData {
+  visita?: VisitaData[];
+}
+
+interface EventoBackend {
+  id: string;
+  nombre: string;
+  fechaHora: string;
+  aforo: number;
+  costoAdicional: number;
+  atracciones: AtraccionEvento[];
+}
+
 interface TicketResponseBackend {
   codigoQR?: string;
   tipo: string;
   fecha: string;
-  evento: {
-    id: string;
-    nombre: string;
-    fechaHora: string;
-    aforo: number;
-    costoAdicional: number;
-    atracciones: any[];
-  } | null;
+  evento: EventoBackend | null;
 }
 
 interface UsuarioResponseBackend {
   nombre: string;
   apellido: string;
   email: string;
-  roles: any[];
+  roles: RolData[];
   tickets: TicketResponseBackend[];
 }
 
@@ -129,9 +155,9 @@ export class MiActividadComponent implements OnInit {
 
         const atraccionesVisitadas: Atraccion[] = [];
         if (usuarioResponse.roles && Array.isArray(usuarioResponse.roles)) {
-          usuarioResponse.roles.forEach(rol => {
+          usuarioResponse.roles.forEach((rol: RolData) => {
             if (rol.visita && Array.isArray(rol.visita)) {
-              rol.visita.forEach((visita: any) => {
+              rol.visita.forEach((visita: VisitaData) => {
                 if (visita && typeof visita === 'object') {
                   atraccionesVisitadas.push({
                     nombre: visita.atraccionNombre || visita.nombre || 'Atracción sin nombre',
