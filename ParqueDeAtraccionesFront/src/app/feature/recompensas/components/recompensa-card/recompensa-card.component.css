@@ -85,12 +85,16 @@ li i {
   left: 0.75rem;
   right: 4rem;
   color: #fff;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  background: linear-gradient(135deg, #0077B6, #005a8d);
   box-shadow: 0 2px 8px rgba(0, 119, 182, 0.3);
 }
 
+.btn-canjear i {
+  color: #fff !important;
+}
+
 .btn-canjear:hover:not(:disabled) {
-  background: linear-gradient(135deg, #005a8d, #6bc9e8);
+  background: linear-gradient(135deg, #005a8d, #004466);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 119, 182, 0.4);
 }

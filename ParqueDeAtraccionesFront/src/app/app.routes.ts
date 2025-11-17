@@ -19,6 +19,7 @@ import { MiActividadComponent } from './feature/miActividad/components/miActivid
 import { RankingComponent } from './feature/rankingDiario/components/ranking.component';
 import { Pagina404Component } from './feature/pagina404/pagina404.component';
 import { VisitasActivasPageComponent } from './feature/visita/pages/visitas-activas-page.component';
+import { PuntuacionHistorialListComponent } from './feature/puntuacion-historial/components/puntuacion-historial-list/puntuacion-historial-list.component';
 
 
 export const routes: Routes = [
@@ -35,7 +36,7 @@ export const routes: Routes = [
   { path: 'agregar-evento', component: AgregarEventoComponent, canActivate: [authGuard] },
   { path: 'crear-incidencia', component: IncidenciaFormComponent, canActivate: [authGuard] },
   { path: 'reclamar-recompensa', component: HomeComponent, canActivate: [authGuard] },
-  { path: 'historial', component: HomeComponent, canActivate: [authGuard] },
+  { path: 'historial', component: PuntuacionHistorialListComponent, canActivate: [authGuard] },
   { path: 'perfil', component: PerfilComponent, canActivate: [authGuard] },
   { path: 'estrategia', component: EstrategiaComponent, canActivate: [authGuard] },
   { path: 'mi-actividad', component: MiActividadComponent, canActivate: [authGuard] },

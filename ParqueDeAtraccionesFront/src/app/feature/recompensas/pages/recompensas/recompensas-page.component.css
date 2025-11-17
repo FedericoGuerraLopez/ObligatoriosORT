@@ -24,8 +24,8 @@
 }
 
 .btn-add {
-  background: var(--color-primary);
-  color: white;
+  background: var(--color-primary) !important;
+  color: white !important;
   border: none;
   width: 36px;
   height: 36px;
@@ -39,9 +39,29 @@
 }
 
 .btn-add:hover {
-  background: #005a8d;
+  background: #005a8d !important;
   transform: scale(1.1);
   box-shadow: 0 4px 12px rgba(0, 119, 182, 0.5);
+}
+
+.btn-add i {
+  color: white !important;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.btn-add:active {
+  transform: scale(0.95);
+}
+
+button.btn-add,
+button[class*="btn-add"] {
+  background-color: #0077B6 !important;
+}
+
+button.btn-add i,
+button[class*="btn-add"] i {
+  color: #ffffff !important;
 }
 
 .btn-add:active {

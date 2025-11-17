@@ -1,4 +1,3 @@
-// src/app/feature/puntuacion-historial/components/puntuacion-historial-list/puntuacion-historial-list.component.ts
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PuntuacionHistorial } from '../../models/puntuacion-historial.models';
