@@ -42,6 +42,12 @@ public class RepoVisita(ContextoSQL ctx) : IRepoVisita
     public void Actualizar(Visita visita)
     {
         ArgumentNullException.ThrowIfNull(visita);
+        var local = ctx.Visitas.Local.FirstOrDefault(v => v.Id == visita.Id);
+        if (local != null)
+        {
+            ctx.Entry(local).State = EntityState.Detached;
+        }
+
         ctx.Visitas.Update(visita);
         ctx.SaveChanges();
     }
