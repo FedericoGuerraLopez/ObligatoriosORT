@@ -3,70 +3,104 @@
   --color-accent: #90E0EF;
   --color-surface: #fff;
   --color-text: #222;
+  --color-success: #10b981;
+  --color-danger: #ef4444;
 }
 
 .puntos-wrapper {
-  padding: 1rem 0;
+  padding: 1.5rem 0;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header {
+  background: linear-gradient(135deg, rgba(0, 119, 182, 0.03), rgba(144, 224, 239, 0.08));
+  border-radius: 20px;
+  padding: 1.75rem 2rem;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(0, 119, 182, 0.1);
 }
 
 .header h2 {
   font-weight: 800;
   color: var(--color-primary);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  font-size: 1.75rem;
+  margin: 0;
 }
 
 .count {
-  font-size: .95rem;
+  font-size: .9rem;
+  color: #64748b;
+  font-weight: 500;
 }
 
 .saldo {
-  font-size: .9rem;
-  color: #495057;
+  font-size: 1rem;
+  color: #334155;
+  background: white;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  margin-top: 0.5rem;
+  border: 1px solid rgba(0,0,0,.05);
+}
+
+.saldo strong {
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 1.1rem;
 }
 
 .puntos-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
 }
 
 .punto-card {
   background: var(--color-surface);
-  border-radius: 16px;
-  padding: 1rem 1.1rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,.06);
-  border: 1px solid rgba(0,0,0,.04);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,.04);
+  border: 1px solid rgba(0,0,0,.06);
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-}
-
-.punto-header {
   gap: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
 }
 
-.punto-origen {
-  max-width: 70%;
+.punto-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
-.badge-origen {
-  display: inline-block;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background: rgba(0, 119, 182, 0.08);
-  color: var(--color-primary);
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+.punto-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+  border-color: rgba(0, 119, 182, 0.2);
 }
 
-.punto-detalle {
-  margin-top: 0.25rem;
-  font-size: 0.92rem;
-  color: #343a40;
-  font-weight: 500;
+.punto-card:hover::before {
+  opacity: 1;
+}
+
+.puntos-negativos {
+  color: #dc3545;
+}
+
+.puntos-positivos {
+  color: #198754;
 }
 
 .punto-puntos {
@@ -74,49 +108,4 @@
   font-weight: 800;
   min-width: 60px;
   text-align: right;
-}
-
-.puntos-positivos {
-  color: #198754;
-}
-
-.puntos-negativos {
-  color: #dc3545;
-}
-
-.puntos-neutros {
-  color: #6c757d;
-}
-
-.punto-footer {
-  font-size: 0.8rem;
-}
-
-.punto-estrategia {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  color: #6c757d;
-}
-
-.punto-fecha {
-  font-size: 0.8rem;
-}
-
-.empty-state {
-  padding: 2.5rem 1rem;
-  color: #6c757d;
-  border: 2px dashed rgba(0,0,0,.08);
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(144,224,239,.08), transparent);
-}
-
-.loading-state p {
-  color: #6c757d;
-}
-
-@media (min-width: 1200px) {
-  .puntos-grid {
-    gap: 1.25rem;
-  }
 }

@@ -2,11 +2,12 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PuntuacionHistorial } from '../../models/puntuacion-historial.models';
 import { PuntuacionHistorialService } from '../../services/puntuacion-historial.service';
+import { NavbarComponent } from '../../../home/navegador/Navbar.component';
 
 @Component({
   selector: 'app-puntuacion-historial-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,NavbarComponent],
   templateUrl: './puntuacion-historial-list.component.html',
   styleUrls: ['./puntuacion-historial-list.component.css']
 })
