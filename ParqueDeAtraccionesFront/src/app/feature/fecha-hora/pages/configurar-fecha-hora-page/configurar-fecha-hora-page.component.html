@@ -16,30 +16,57 @@
 
       <div *ngIf="horaActual" class="mb-4 text-center">
         <p class="fh-current fw-semibold">
+          <i class="bi bi-clock-history me-2"></i>
           {{ horaActual.fechaHora }}
         </p>
-        <p class="text-muted">
+        <p class="text-muted small">
+          <i class="bi {{ horaActual.esConfigurada ? 'bi-pencil-square' : 'bi-arrow-clockwise' }} me-1"></i>
           {{ horaActual.esConfigurada ? 'Fijada manualmente' : 'Usando reloj del sistema' }}
         </p>
       </div>
 
-      <div *ngIf="mensajeExito" class="alert alert-success text-center fw-semibold" role="alert">
+      <div *ngIf="mensajeExito" class="alert alert-success alert-dismissible fade show text-center" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>
         {{ mensajeExito }}
+        <button type="button" class="btn-close" (click)="mensajeExito = ''" aria-label="Cerrar"></button>
+      </div>
+
+      <div *ngIf="mensajeError" class="alert alert-danger alert-dismissible fade show text-center" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        {{ mensajeError }}
+        <button type="button" class="btn-close" (click)="mensajeError = ''" aria-label="Cerrar"></button>
       </div>
 
       <form class="row g-3" [formGroup]="form" (ngSubmit)="configurar()">
         <div class="col-12">
-          <label class="form-label">Nueva fecha/hora</label>
-          <input
-            type="datetime-local"
-            class="form-control fh-input"
-            formControlName="fecha"
-          />
+          <label class="form-label fw-semibold">
+            <i class="bi bi-calendar-event me-1"></i>
+            Nueva fecha y hora
+            <span class="text-danger">*</span>
+          </label>
+          <input type="datetime-local" class="form-control fh-input"
+            [class.is-invalid]="form.controls.fecha.invalid && form.controls.fecha.touched" formControlName="fecha"
+            required [min]="minFecha" />
+
+          <div class="invalid-feedback" *ngIf="form.controls.fecha.hasError('required') && form.controls.fecha.touched">
+            Por favor, seleccioná una fecha y hora
+          </div>
+
+          <div class="invalid-feedback"
+            *ngIf="form.controls.fecha.hasError('fechaPasada') && form.controls.fecha.touched">
+            La fecha y hora deben ser futuras
+          </div>
+          <div class="invalid-feedback" *ngIf="form.controls.fecha.invalid && form.controls.fecha.touched">
+            Por favor, seleccioná una fecha y hora
+          </div>
         </div>
 
         <div class="col-12">
-          <button class="btn btn-primary w-100 fh-btn" type="submit">
-            Guardar nueva hora
+          <button class="btn btn-primary w-100 fh-btn" type="submit" [disabled]="form.invalid || loading()">
+            <span class="spinner-border spinner-border-sm me-2" *ngIf="loading()" role="status" aria-hidden="true">
+            </span>
+            <i class="bi bi-check-circle me-2" *ngIf="!loading()"></i>
+            {{ loading() ? 'Guardando...' : 'Guardar nueva hora' }}
           </button>
         </div>
       </form>

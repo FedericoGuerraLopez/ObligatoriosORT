@@ -8,8 +8,6 @@ WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ContextoSQL>(opts =>
     opts.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Add services to the container.
-
 builder.Services.AddControllers(options => options.Filters.Add<FiltroExcepcion>());
 
 builder.Services.AddEndpointsApiExplorer();
@@ -18,7 +16,7 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddServices(builder.Configuration);
 
-// CORS configuration
+// CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngular", policy =>
@@ -30,8 +28,6 @@ builder.Services.AddCors(options =>
 });
 
 WebApplication app = builder.Build();
-
-// Configure the HTTP request pipeline.
 
 if(app.Environment.IsDevelopment())
 {

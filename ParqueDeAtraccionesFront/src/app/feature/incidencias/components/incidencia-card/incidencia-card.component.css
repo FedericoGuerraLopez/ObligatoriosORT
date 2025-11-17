@@ -54,7 +54,6 @@
 .dato .label{ font-size:.8rem; color:#6c757d; line-height:1; }
 .dato .value{ font-weight:700; color:var(--color-text); }
 
-/* Botón de eliminar */
 .btn-delete {
   width: 36px;
   height: 36px;
@@ -76,7 +75,6 @@
   cursor: not-allowed;
 }
 
-/* Modal de confirmación */
 .confirmation-overlay {
   position: fixed;
   top: 0;

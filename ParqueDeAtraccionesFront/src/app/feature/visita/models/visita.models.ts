@@ -1,5 +1,3 @@
-// src/app/feature/visitas/models/visita.models.ts
-
 export interface CrearVisitaRequest {
   usuarioId: string;
   atraccionId: string;

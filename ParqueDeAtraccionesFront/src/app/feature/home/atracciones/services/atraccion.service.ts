@@ -58,6 +58,6 @@ export class AtraccionService {
   }
 
   obtenerCapacidadRestante(id: string): Observable<number> {
-    return this.http.get<number>(`${this.apiUrl}/${id}/capacidad-restante`);
+    return this.http.get<number>(`${this.apiUrl}/${id}/capacidadRestante-actual`);
   }
 }

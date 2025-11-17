@@ -228,7 +228,6 @@
   box-shadow: 0 8px 20px rgba(0, 119, 182, 0.15);
 }
 
-/* ⭐ NUEVO: Estilos para plugin cards */
 .plugin-card {
   border-color: #9D4EDD;
 }
@@ -265,7 +264,6 @@
   color: #0077B6;
 }
 
-/* ⭐ NUEVO: Color morado para iconos de plugins */
 .plugin-card .tipo-header i {
   color: #9D4EDD;
 }
@@ -398,7 +396,6 @@
   background-color: #e7f5ff;
 }
 
-/* ⭐ NUEVO: Estilos para opciones de plugins en el modal */
 .plugin-option {
   border-color: #9D4EDD;
 }
@@ -440,7 +437,6 @@
   color: #0077B6;
 }
 
-/* ⭐ NUEVO: Color morado para iconos de plugins en modal */
 .plugin-option .option-header i {
   color: #9D4EDD;
 }
@@ -456,7 +452,6 @@
   font-size: 1.3rem;
 }
 
-/* ⭐ NUEVO: Check icon morado para plugins */
 .plugin-option .check-icon {
   color: #7209B7;
 }

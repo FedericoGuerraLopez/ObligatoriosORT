@@ -13,7 +13,6 @@ public class FechaHoraControllerTest
     private static Mock<IFechaHoraServicio> _fechaMock = new(MockBehavior.Strict);
     private FechaHoraController _controllerFecha = new(_fechaMock.Object);
     private FechaHoraRequest _request = null!;
-    private FechaHoraResponse _response = null!;
 
     [TestInitialize]
     public void OnInitialized()
@@ -21,19 +20,18 @@ public class FechaHoraControllerTest
         _fechaMock = new Mock<IFechaHoraServicio>(MockBehavior.Strict);
         _controllerFecha = new FechaHoraController(_fechaMock.Object);
         _request = new FechaHoraRequest { Fecha = "2025-09-02T14:45" };
-        _response = new FechaHoraResponse { FechaHora = "2025-09-02T14:45", EsConfigurada = true };
     }
 
     [TestMethod]
     public void ObtenerFechaHoraActual_LlamaCorrectamenteAlServicio_EntoncesRetornaOkConResponse()
     {
-        var now = new DateTime(2025, 9, 2, 14, 45, 0);
-        _fechaMock.Setup(s => s.ObtenerAhora()).Returns(now);
+        var fechaActual = new DateTime(2025, 9, 2, 14, 45, 0);
+        _fechaMock.Setup(s => s.ObtenerAhora()).Returns(fechaActual);
         _fechaMock.Setup(s => s.LaHoraEsConfigurada()).Returns(true);
 
-        IActionResult resp = _controllerFecha.ObtenerFechaHoraActual();
+        IActionResult respuesta = _controllerFecha.ObtenerFechaHoraActual();
 
-        var ok = resp as OkObjectResult;
+        var ok = respuesta as OkObjectResult;
         Assert.IsNotNull(ok);
         Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
         var dto = ok.Value as FechaHoraResponse;

@@ -1,5 +1,4 @@
 <div class="incidencia-form-wrapper">
-  <!-- Formulario colapsable -->
   <div class="form-container" *ngIf="showForm()">
     <div class="card shadow-sm">
       <div class="card-body p-4">
@@ -8,7 +7,6 @@
           Registrar Nueva Incidencia
         </h3>
 
-        <!-- Mensajes de éxito/error -->
         <div class="alert alert-success d-flex align-items-center" *ngIf="successMessage()" role="alert">
           <i class="bi bi-check-circle-fill me-2"></i>
           {{ successMessage() }}
@@ -19,10 +17,8 @@
           {{ errorMessage() }}
         </div>
 
-        <!-- Formulario -->
         <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
           <div class="row g-3">
-            <!-- Nombre -->
             <div class="col-md-6">
               <label for="nombre" class="form-label">
                 Nombre de la incidencia
@@ -43,7 +39,6 @@
               </div>
             </div>
 
-            <!-- Duración -->
             <div class="col-md-6">
               <label for="duracionMinutos" class="form-label">
                 Duración (minutos)
@@ -68,7 +63,6 @@
               </small>
             </div>
 
-            <!-- Descripción -->
             <div class="col-12">
               <label for="descripcion" class="form-label">
                 Descripción
@@ -88,7 +82,6 @@
               </div>
             </div>
 
-            <!-- Fecha y hora de inicio -->
             <div class="col-md-6">
               <label for="fechaHoraInicio" class="form-label">
                 Fecha y hora de inicio
@@ -107,7 +100,6 @@
               </div>
             </div>
 
-            <!-- ID de Atracción -->
             <div class="col-md-6">
               <label for="atraccionId" class="form-label">
                 <span *ngIf="!atraccionNombre()">ID de Atracción</span>
@@ -148,7 +140,6 @@
             </div>
           </div>
 
-          <!-- Botones de acción -->
           <div class="d-flex gap-2 justify-content-end mt-4">
             <button
               type="button"

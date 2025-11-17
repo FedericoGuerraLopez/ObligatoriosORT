@@ -80,7 +80,7 @@ li i {
 
 .btn-delete {
   right: 0.75rem;
-  color: var(--color-danger);
+  color: #dc3545;
 }
 
 .btn-edit {

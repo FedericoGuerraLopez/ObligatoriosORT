@@ -28,7 +28,6 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.cargarFecha();
-    // Actualizar la fecha cada 1 segundo para ver el reloj avanzar
     this.intervalo = setInterval(() => {
       this.cargarFecha();
     }, 1000);

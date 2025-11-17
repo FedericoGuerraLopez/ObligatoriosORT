@@ -33,7 +33,9 @@ public class IncidenciaControllerTest
     {
         var idEsperado = Guid.NewGuid();
         _incidenciaServicioMock.Setup(s => s.CrearIncidencia(It.IsAny<Incidencia>())).Returns(idEsperado);
+
         IActionResult resultado = _incidenciaController.CrearIncidencia(_incidenciaRequest);
+
         Assert.IsInstanceOfType(resultado, typeof(CreatedResult));
         Assert.AreEqual(idEsperado, ((CreatedResult)resultado).Value);
         _incidenciaServicioMock.Verify(s => s.CrearIncidencia(It.IsAny<Incidencia>()), Times.Once);
@@ -44,7 +46,9 @@ public class IncidenciaControllerTest
     {
         var idIncidencia = Guid.NewGuid();
         _incidenciaServicioMock.Setup(s => s.EliminarIncidencia(idIncidencia));
+
         IActionResult resultado = _incidenciaController.EliminarIncidencia(idIncidencia);
+
         Assert.IsInstanceOfType(resultado, typeof(NoContentResult));
         _incidenciaServicioMock.Verify(s => s.EliminarIncidencia(idIncidencia), Times.Once);
     }
@@ -54,9 +58,11 @@ public class IncidenciaControllerTest
     {
         var idIncidencia = Guid.NewGuid();
         _incidenciaServicioMock.Setup(s => s.ObtenerIncidencia(idIncidencia)).Returns(_incidencia);
+
         IActionResult resultado = _incidenciaController.ObtenerIncidencia(idIncidencia);
-        Assert.IsInstanceOfType(resultado, typeof(OkObjectResult));
         var okResult = (OkObjectResult)resultado;
+
+        Assert.IsInstanceOfType(resultado, typeof(OkObjectResult));
         Assert.IsNotNull(okResult.Value);
         _incidenciaServicioMock.Verify(s => s.ObtenerIncidencia(idIncidencia), Times.Once);
     }
@@ -66,9 +72,11 @@ public class IncidenciaControllerTest
     {
         var listaIncidencias = new List<Incidencia> { _incidencia };
         _incidenciaServicioMock.Setup(s => s.ObtenerIncidencias()).Returns(listaIncidencias);
+
         IActionResult resultado = _incidenciaController.ObtenerIncidencias();
-        Assert.IsInstanceOfType(resultado, typeof(OkObjectResult));
         var okResult = (OkObjectResult)resultado;
+
+        Assert.IsInstanceOfType(resultado, typeof(OkObjectResult));
         Assert.IsNotNull(okResult.Value);
         _incidenciaServicioMock.Verify(s => s.ObtenerIncidencias(), Times.Once);
     }
@@ -77,10 +85,12 @@ public class IncidenciaControllerTest
     public void ObtenerIncidencias_CuandoNoHayIncidencias_EntoncesRetornaListaVacia()
     {
         _incidenciaServicioMock.Setup(s => s.ObtenerIncidencias()).Returns([]);
+
         IActionResult resultado = _incidenciaController.ObtenerIncidencias();
-        Assert.IsInstanceOfType(resultado, typeof(OkObjectResult));
         var okResult = (OkObjectResult)resultado;
         var lista = okResult.Value as List<IncidenciaResponse>;
+
+        Assert.IsInstanceOfType(resultado, typeof(OkObjectResult));
         Assert.IsNotNull(lista);
         Assert.AreEqual(0, lista.Count);
         _incidenciaServicioMock.Verify(s => s.ObtenerIncidencias(), Times.Once);

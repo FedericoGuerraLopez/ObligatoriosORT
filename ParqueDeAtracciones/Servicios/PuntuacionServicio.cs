@@ -77,7 +77,6 @@ public class PuntuacionServicio(
         }
         else if(estrategiaNueva.GetType().Assembly != typeof(EstrategiaPuntuacion).Assembly)
         {
-            // Es un plugin (viene de otro ensamblado)
             config.TipoEstrategia = "Plugin";
             config.IdentificadorEstrategia = estrategiaNueva.GetType().FullName!;
         }

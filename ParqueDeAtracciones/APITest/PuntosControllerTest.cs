@@ -26,13 +26,12 @@ public class PuntosControllerTest
         var usuarioId = Guid.NewGuid();
         DateTime? desde = new DateTime(2025, 10, 1);
         DateTime? hasta = new DateTime(2025, 10, 31);
-
         _puntuacionMock.Setup(s => s.ObtenerHistorial(usuarioId, desde, hasta))
             .Returns(_historial);
 
-        IActionResult? resp = _controller.ObtenerHistorial(usuarioId, desde, hasta);
+        IActionResult respuesta = _controller.ObtenerHistorial(usuarioId, desde, hasta);
 
-        Assert.IsInstanceOfType(resp, typeof(OkObjectResult));
+        Assert.IsInstanceOfType(respuesta, typeof(OkObjectResult));
         _puntuacionMock.Verify(s => s.ObtenerHistorial(usuarioId, desde, hasta), Times.Once);
         _puntuacionMock.VerifyNoOtherCalls();
     }
@@ -43,9 +42,9 @@ public class PuntosControllerTest
         var usuarioId = Guid.NewGuid();
         _puntuacionMock.Setup(s => s.ObtenerSaldo(usuarioId)).Returns(120);
 
-        IActionResult? response = _controller.ObtenerSaldo(usuarioId);
+        IActionResult respuesta = _controller.ObtenerSaldo(usuarioId);
 
-        var ok = response as OkObjectResult;
+        var ok = respuesta as OkObjectResult;
         Assert.IsNotNull(ok);
         Assert.IsInstanceOfType(ok, typeof(OkObjectResult));
         _puntuacionMock.Verify(s => s.ObtenerSaldo(usuarioId), Times.Once);

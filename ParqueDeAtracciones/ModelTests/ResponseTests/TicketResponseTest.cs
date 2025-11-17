@@ -12,7 +12,9 @@ public class TicketResponseTest
         var tipo = "General";
         DateTime fecha = DateTime.Now;
         var ticket = new Ticket(tipo, fecha, null);
+
         var ticketResponse = new TicketResponse(ticket);
+
         ticketResponse.Tipo = tipo;
         ticketResponse.Fecha = fecha;
         ticket.EventoTematico = null;
@@ -30,7 +32,9 @@ public class TicketResponseTest
         DateTime fecha = DateTime.Now;
         var eventoTematico = new EventoTematico("Halloween", DateTime.Now, 100, 50);
         var ticket = new Ticket(tipo, fecha, eventoTematico);
+
         var ticketResponse = new TicketResponse(ticket);
+
         Assert.AreEqual(tipo, ticketResponse.Tipo);
         Assert.AreEqual(fecha, ticketResponse.Fecha);
         Assert.IsNotNull(ticketResponse.Evento);

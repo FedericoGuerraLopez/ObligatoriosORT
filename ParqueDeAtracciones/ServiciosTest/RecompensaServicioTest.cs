@@ -68,7 +68,7 @@ public class RecompensaServicioTest
     [ExpectedException(typeof(ArgumentException))]
     public void CrearRecompensa_CuandoNombreEnUso_TiraArgumentException()
     {
-        _recompensaRepo.Setup(r => r.NombreEnUso(_recompensa.Nombre)).Returns(true);
+        _recompensaRepo.Setup(r => r.NombreEnUso(_recompensa.Nombre!)).Returns(true);
         _svc.CrearRecompensa(_recompensa);
     }
 
@@ -76,14 +76,14 @@ public class RecompensaServicioTest
     public void CrearRecompensa_LlamaAlRepositorioCorrectamente_EntoncesRetornaId()
     {
         var expectedId = Guid.NewGuid();
-        _recompensaRepo.Setup(r => r.NombreEnUso(_recompensa.Nombre)).Returns(false);
+        _recompensaRepo.Setup(r => r.NombreEnUso(_recompensa.Nombre!)).Returns(false);
         _recompensaRepo.Setup(r => r.AgregarRecompensa(_recompensa)).Returns(expectedId);
 
         Guid id = _svc.CrearRecompensa(_recompensa);
 
         Assert.AreEqual(expectedId, id);
         _recompensaRepo.Verify(r => r.AgregarRecompensa(It.IsAny<Recompensa>()), Times.Once);
-        _recompensaRepo.Verify(r => r.NombreEnUso(_recompensa.Nombre), Times.Once);
+        _recompensaRepo.Verify(r => r.NombreEnUso(_recompensa.Nombre!), Times.Once);
         _recompensaRepo.VerifyNoOtherCalls();
     }
 
@@ -153,7 +153,7 @@ public class RecompensaServicioTest
     public void CanjearRecompensa_NivelInsuficiente_TiraInvalidOperation()
     {
         var usuarioId = Guid.NewGuid();
-        _recompensa.NivelMembresiaRequerido = "Premium"; // usuario es Estandar
+        _recompensa.NivelMembresiaRequerido = "Premium";
 
         _usuarioServicio.Setup(s => s.ObtenerUsuarioPorID(usuarioId)).Returns(_usuario);
         _recompensaRepo.Setup(r => r.ObtenerRecompensa(_recompensa.Id)).Returns(_recompensa);
@@ -215,13 +215,10 @@ public class RecompensaServicioTest
     [TestMethod]
     public void ObtenerRecompensas_SinDatos_RetornaListaVacia()
     {
-        // Arrange
         _recompensaRepo.Setup(r => r.ObtenerRecompensas()).Returns([]);
 
-        // Act
         var lista = _svc.ObtenerRecompensas();
 
-        // Assert
         Assert.IsNotNull(lista);
         Assert.AreEqual(0, lista.Count);
 
@@ -236,7 +233,6 @@ public class RecompensaServicioTest
     [TestMethod]
     public void ObtenerRecompensas_ConDatos_RetornaListaDelRepo()
     {
-        // Arrange
         var r1 = new Recompensa
         {
             Id = Guid.NewGuid(),
@@ -258,10 +254,8 @@ public class RecompensaServicioTest
 
         _recompensaRepo.Setup(r => r.ObtenerRecompensas()).Returns([r1, r2]);
 
-        // Act
         var lista = _svc.ObtenerRecompensas();
 
-        // Assert
         Assert.IsNotNull(lista);
         Assert.AreEqual(2, lista.Count);
         CollectionAssert.AreEquivalent(

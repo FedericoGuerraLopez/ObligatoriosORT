@@ -17,7 +17,9 @@ public class IncidenciaResponseTest
         var atraccionIdEsperada = Guid.NewGuid();
         var fechaHoraFinEsperada = new DateTime(2025, 11, 10, 13, 0, 0);
         var incidencia = new Incidencia(nombreEsperado, descripcionEsperada, duracionMinutosEsperada, fechaHoraInicioEsperada, atraccionIdEsperada);
+
         var response = new IncidenciaResponse(incidencia);
+
         response.Id = idEsperado;
         response.Nombre = nombreEsperado;
         response.Descripcion = descripcionEsperada;
@@ -47,7 +49,9 @@ public class IncidenciaResponseTest
             duracionMinutos,
             fechaHoraInicio,
             atraccionId);
+
         var response = new IncidenciaResponse(incidencia);
+
         Assert.AreEqual(incidencia.Id, response.Id);
         Assert.AreEqual(incidencia.Nombre, response.Nombre);
         Assert.AreEqual(incidencia.Descripcion, response.Descripcion);

@@ -1,13 +1,13 @@
-// src/app/feature/puntuacion-historial/components/puntuacion-historial-list/puntuacion-historial-list.component.ts
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PuntuacionHistorial } from '../../models/puntuacion-historial.models';
 import { PuntuacionHistorialService } from '../../services/puntuacion-historial.service';
+import { NavbarComponent } from '../../../home/navegador/Navbar.component';
 
 @Component({
   selector: 'app-puntuacion-historial-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,NavbarComponent],
   templateUrl: './puntuacion-historial-list.component.html',
   styleUrls: ['./puntuacion-historial-list.component.css']
 })
@@ -28,7 +28,7 @@ export class PuntuacionHistorialListComponent implements OnInit {
   cargarSaldo(): void {
     this.svc.obtenerSaldo().subscribe({
       next: s => this.saldoTotal = s.total,
-      error: () => { /* si falla el saldo, no rompemos la pantalla */ }
+      error: () => {}
     });
   }
 

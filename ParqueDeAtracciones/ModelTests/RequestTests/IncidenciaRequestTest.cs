@@ -15,11 +15,13 @@ public class IncidenciaRequestTest
         var atraccionIdEsperada = Guid.NewGuid();
         var request = new IncidenciaRequest(nombreEsperado, descripcionEsperada, duracionMinutosEsperada,
             fechaHoraInicioEsperada, atraccionIdEsperada);
+
         request.Nombre = nombreEsperado;
         request.Descripcion = descripcionEsperada;
         request.FechaHoraInicio = fechaHoraInicioEsperada;
         request.DuracionMinutos = duracionMinutosEsperada;
         request.AtraccionId = atraccionIdEsperada;
+
         Assert.AreEqual(nombreEsperado, request.Nombre);
         Assert.AreEqual(descripcionEsperada, request.Descripcion);
         Assert.AreEqual(fechaHoraInicioEsperada, request.FechaHoraInicio);
@@ -35,8 +37,10 @@ public class IncidenciaRequestTest
         var fechaHoraInicio = new DateTime(2025, 11, 5, 10, 30, 0);
         var duracionMinutos = 120;
         var atraccionId = Guid.NewGuid();
+
         var request = new IncidenciaRequest(nombre, descripcion, duracionMinutos,
             fechaHoraInicio, atraccionId);
+
         var nombreObtenido = request.Nombre;
         var descripcionObtenida = request.Descripcion;
         var fechaHoraInicioObtenida = request.FechaHoraInicio;
@@ -59,7 +63,9 @@ public class IncidenciaRequestTest
         var atraccionId = Guid.NewGuid();
         var request = new IncidenciaRequest(nombre, descripcion, duracionMinutos,
             fechaHoraInicio, atraccionId);
+
         var incidencia = request.ToEntity();
+
         Assert.IsNotNull(incidencia);
         Assert.AreEqual(nombre, incidencia.Nombre);
         Assert.AreEqual(descripcion, incidencia.Descripcion);

@@ -12,7 +12,9 @@ public class AtraccionRequestTest
         var nombre = "nombre de la atraccion request";
         var tipo = "tipo";
         var descripcion = "descripcion";
+
         var result = new AtraccionRequest(nombre, tipo, descripcion, 5, 4, 3);
+
         Assert.AreEqual(nombre, result.Nombre);
         Assert.AreEqual(tipo, result.Tipo);
         Assert.AreEqual(descripcion, result.Descripcion);
@@ -29,7 +31,9 @@ public class AtraccionRequestTest
         var tipo = "Simulador";
         var descripcion = "descripcion";
         var atrReq = new AtraccionRequest(nombre, tipo, descripcion, 5, 4, 3);
+
         Atraccion result = atrReq.ToEntity();
+
         Assert.AreEqual(nombre, result.Nombre);
         Assert.AreEqual(tipo, result.Tipo);
         Assert.AreEqual(descripcion, result.Descripcion);

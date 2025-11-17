@@ -30,11 +30,23 @@ export interface LoginResponse {
 
 export type NivelMembresia = 'Basica' | 'Premium' | 'VIP';
 
+export interface VisitaUsuario {
+  visitaId: string;
+  usuarioId: string;
+  atraccionId: string;
+  atraccionNombre?: string;
+  fechaVisita: string;
+  fechaHora?: string;
+  salio: boolean;
+  descripcion?: string;
+  nombre?: string;
+}
+
 export interface RolResponse {
   nombre: string;
   fechaNacimiento?: string;
   membresia?: string;
-  visita?: any[];
+  visita?: VisitaUsuario[];
   puntuacion?: number;
   Puntuacion?: number;
 }

@@ -62,7 +62,6 @@ export class AgregarAtraccionComponent implements OnInit {
           capacidadMaxima: atraccion.capacidadMaxima,
           edadMinima: atraccion.edadMinima
         });
-        // Deshabilitar el campo nombre en modo edición
         this.atraccionForm.get('nombre')?.disable();
       },
       error: (error) => {
@@ -94,7 +93,6 @@ export class AgregarAtraccionComponent implements OnInit {
     };
 
     if (this.modoEdicion() && this.atraccionId()) {
-      // Modo edición - actualizar
       console.log('Actualizando atracción:', atraccionData);
       this.atraccionService.actualizarAtraccion(this.atraccionId()!, atraccionData).subscribe({
         next: (response) => {
@@ -116,7 +114,6 @@ export class AgregarAtraccionComponent implements OnInit {
         }
       });
     } else {
-      // Modo creación - agregar nueva
       console.log('Enviando atracción:', atraccionData);
       this.agregarAtraccionService.agregarAtraccion(atraccionData).subscribe({
         next: (response) => {

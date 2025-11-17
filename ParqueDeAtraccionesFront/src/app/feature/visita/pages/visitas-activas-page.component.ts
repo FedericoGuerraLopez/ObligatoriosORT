@@ -64,7 +64,6 @@ export class VisitasActivasPageComponent implements OnInit {
 
     this.svc.obtenerVisitasPorUsuario(usuarioId).subscribe({
       next: (list) => {
-        // Solo visitas que aún no salieron
         this.visitas = list.filter(v => !v.salio);
         this.isLoading = false;
       },
@@ -82,7 +81,6 @@ export class VisitasActivasPageComponent implements OnInit {
     this.svc.marcarSalida(visita.visitaId).subscribe({
       next: () => {
         this.mensajeExito = 'Salida registrada correctamente.';
-        // Volvemos a cargar las visitas activas del usuario
         this.buscarVisitas();
       },
       error: () => {

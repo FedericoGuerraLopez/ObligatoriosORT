@@ -1,6 +1,14 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, Validators, FormGroup, FormControl } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  Validators,
+  FormGroup,
+  FormControl,
+  AbstractControl,
+  ValidationErrors
+} from '@angular/forms';
 import { Router } from '@angular/router';
 
 import { NavbarComponent } from '../../../home/navegador/Navbar.component';
@@ -26,13 +34,45 @@ export class ConfigurarFechaHoraPageComponent implements OnInit {
 
   horaActual: FechaHoraResponse | null = null;
   mensajeExito = '';
+  mensajeError = '';
+  loading = signal(false);
+
+  minFecha = '';
 
   form: FechaHoraForm = this.fb.nonNullable.group({
-    fecha: this.fb.nonNullable.control('', Validators.required)
+    fecha: this.fb.nonNullable.control('', {
+      validators: [Validators.required, this.fechaFuturaValidator]
+    })
   });
 
   ngOnInit(): void {
+    this.setMinFecha();
     this.cargarHora();
+  }
+
+  private setMinFecha(): void {
+    const now = new Date();
+
+    const year = now.getFullYear();
+    const month = (now.getMonth() + 1).toString().padStart(2, '0');
+    const day = now.getDate().toString().padStart(2, '0');
+    const hours = now.getHours().toString().padStart(2, '0');
+    const minutes = now.getMinutes().toString().padStart(2, '0');
+
+    this.minFecha = `${year}-${month}-${day}T${hours}:${minutes}`;
+  }
+
+  private fechaFuturaValidator(control: AbstractControl): ValidationErrors | null {
+    const value = control.value as string | null;
+    if (!value) {
+      return null;
+    }
+
+    const seleccionada = new Date(value);
+    const ahora = new Date();
+
+  
+    return seleccionada > ahora ? null : { fechaPasada: true };
   }
 
   cargarHora(): void {
@@ -47,17 +87,27 @@ export class ConfigurarFechaHoraPageComponent implements OnInit {
       return;
     }
 
+    this.loading.set(true);
+
     const value = this.form.getRawValue();
 
     this.svc.configurar({ fecha: value.fecha }).subscribe({
       next: () => {
         this.mensajeExito = 'Fecha/hora configurada correctamente';
+        this.loading.set(false);
         setTimeout(() => {
           this.router.navigate(['/home']);
         }, 1000);
       },
-      error: () => alert('Error al configurar la hora')
+      error: (err) => {
+        this.loading.set(false);
+        this.mensajeError = 'Error al configurar la fecha/hora. Intentá nuevamente.';
+        console.error('Error al configurar fecha/hora:', err);
+
+        setTimeout(() => {
+          this.mensajeError = '';
+        }, 5000);
+      }
     });
   }
-
 }

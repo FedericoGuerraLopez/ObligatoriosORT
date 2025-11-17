@@ -160,7 +160,7 @@ public class RepoRecompensaTest
         var id2 = _repo!.AgregarRecompensa(_r2);
         var mod = new Recompensa
         {
-            Nombre = _r1.Nombre, // colisiona con r1
+            Nombre = _r1.Nombre,
             Descripcion = _r2.Descripcion,
             CostoPuntos = _r2.CostoPuntos,
             CantidadDisponible = _r2.CantidadDisponible,
@@ -188,7 +188,6 @@ public class RepoRecompensaTest
     {
         var lista = _repo!.ObtenerRecompensas();
 
-        // Assert
         Assert.IsNotNull(lista);
         Assert.AreEqual(0, lista.Count);
     }

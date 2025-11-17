@@ -53,7 +53,6 @@ export class IncidenciaFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // Leer los query params de la URL
     this.route.queryParams.subscribe(params => {
       const atraccionId = params['atraccionId'];
       const nombre = params['nombre'];
@@ -80,10 +79,6 @@ export class IncidenciaFormComponent implements OnInit {
 
     try {
       const formData = this.form.getRawValue();
-
-      // Convertir la fecha/hora del input datetime-local sin cambiar la zona horaria
-      // El input datetime-local devuelve un string en formato "YYYY-MM-DDTHH:mm"
-      // Agregamos ":00Z" para tratarlo como UTC y evitar conversión de timezone
       const fechaISO = formData.fechaHoraInicio + ':00.000Z';
 
       const incidenciaData: IncidenciaRequest = {

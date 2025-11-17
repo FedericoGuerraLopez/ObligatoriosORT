@@ -1,75 +1,140 @@
 <app-navbar></app-navbar>
 
 <div class="reporte-wrapper">
-  <div class="header d-flex align-items-center justify-content-between flex-wrap gap-3">
-    <div class="d-flex align-items-center gap-2">
-      <h2 class="m-0">Uso de atracciones</h2>
+  <div class="container">
+    <div class="header mb-4">
+      <h2 class="page-title">
+        <i class="bi bi-graph-up-arrow me-2"></i>
+        Uso de Atracciones
+      </h2>
+      <p class="page-subtitle text-muted">
+        Consultá las estadísticas de visitas por atracción en un rango de fechas
+      </p>
     </div>
 
-    <form class="filtro-form d-flex flex-wrap align-items-end gap-2" [formGroup]="filtroForm" (ngSubmit)="buscar()">
-      <div class="filtro-field">
-        <label class="form-label">Desde</label>
-        <input type="date" class="form-control" formControlName="desde">
-      </div>
+    <div class="card filtro-card shadow-sm mb-4">
+      <div class="card-body p-4">
+        <h5 class="filtro-titulo mb-3">
+          <i class="bi bi-calendar-range me-2"></i>
+          Seleccionar rango de fechas
+        </h5>
 
-      <div class="filtro-field">
-        <label class="form-label">Hasta</label>
-        <input type="date" class="form-control" formControlName="hasta">
-      </div>
-
-      <button class="btn btn-primary btn-filtrar" type="submit">
-        <i class="bi bi-search me-1"></i>
-        Filtrar
-      </button>
-    </form>
-  </div>
-
-  <div *ngIf="errorFechas" class="alert alert-warning mt-3" role="alert">
-    <i class="bi bi-exclamation-triangle-fill me-2"></i>
-    {{ errorFechas }}
-  </div>
-
-  <div *ngIf="isLoading" class="loading-state text-center py-5">
-    <div class="spinner-border text-primary" role="status">
-      <span class="visually-hidden">Cargando...</span>
-    </div>
-    <p class="mt-3 mb-0">Obteniendo reporte de uso de atracciones...</p>
-  </div>
-
-  <div *ngIf="error && !isLoading" class="alert alert-danger mt-3" role="alert">
-    <i class="bi bi-exclamation-triangle-fill me-2"></i>
-    {{ error }}
-  </div>
-
-  <ng-container *ngIf="!isLoading && !error">
-    <ng-container *ngIf="items.length; else empty">
-      <div class="reporte-resumen d-flex justify-content-between align-items-center mt-3">
-        <span class="count text-muted">
-          {{ items.length }} atracciones con visitas en el período
-        </span>
-      </div>
-
-      <div class="reporte-grid mt-3">
-        <div class="reporte-card" *ngFor="let r of items">
-          <div class="reporte-header d-flex justify-content-between align-items-center">
-            <div class="reporte-nombre">
-              <div class="reporte-titulo">{{ r.nombreAtraccion }}</div>
-              <div class="reporte-id text-muted">ID: {{ r.atraccionId }}</div>
+        <form [formGroup]="filtroForm" (ngSubmit)="buscar()" novalidate>
+          <div class="row g-3">
+            <div class="col-md-5">
+              <label for="desde" class="form-label">
+                Fecha desde
+                <span class="text-danger">*</span>
+              </label>
+              <input
+                id="desde"
+                type="date"
+                class="form-control"
+                formControlName="desde"
+                required
+              />
             </div>
-            <div class="reporte-visitas">
-              <span class="reporte-visitas-num">{{ r.cantidadVisitas }}</span>
-              <span class="reporte-visitas-label">visitas</span>
+
+            <div class="col-md-5">
+              <label for="hasta" class="form-label">
+                Fecha hasta
+                <span class="text-danger">*</span>
+              </label>
+              <input
+                id="hasta"
+                type="date"
+                class="form-control"
+                formControlName="hasta"
+                required
+              />
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+              <button
+                type="submit"
+                class="btn btn-primary w-100"
+                [disabled]="filtroForm.invalid || isLoading">
+                <span
+                  class="spinner-border spinner-border-sm me-2"
+                  *ngIf="isLoading"
+                  role="status"
+                  aria-hidden="true">
+                </span>
+                <i class="bi bi-search me-1" *ngIf="!isLoading"></i>
+                {{ isLoading ? 'Buscando...' : 'Filtrar' }}
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div *ngIf="errorFechas" class="alert alert-warning alert-dismissible fade show mt-3" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          {{ errorFechas }}
+          <button type="button" class="btn-close" (click)="errorFechas = null" aria-label="Cerrar"></button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-state text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <p class="mt-3 mb-0">Obteniendo reporte de uso de atracciones...</p>
+    </div>
+
+    <div *ngIf="error && !isLoading" class="alert alert-danger alert-dismissible fade show" role="alert">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      {{ error }}
+      <button type="button" class="btn-close" (click)="error = null" aria-label="Cerrar"></button>
+    </div>
+
+    <ng-container *ngIf="!isLoading && !error">
+      <ng-container *ngIf="items.length; else empty">
+        <div class="resultados-header mb-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="count-badge">
+              <i class="bi bi-bar-chart-fill me-2"></i>
+              {{ items.length }} {{ items.length === 1 ? 'atracción' : 'atracciones' }} con visitas
+            </span>
+          </div>
+        </div>
+
+        <div class="reporte-grid">
+          <div class="reporte-card" *ngFor="let r of items">
+            <div class="card-icon">
+              <i class="bi bi-stars"></i>
+            </div>
+            
+            <div class="card-content">
+              <h5 class="atraccion-nombre">{{ r.nombreAtraccion }}</h5>
+              <p class="atraccion-id text-muted mb-0">
+                <i class="bi bi-hash"></i>
+                {{ r.atraccionId }}
+              </p>
+            </div>
+
+            <div class="card-stats">
+              <div class="stats-number">{{ r.cantidadVisitas }}</div>
+              <div class="stats-label">
+                <i class="bi bi-people-fill me-1"></i>
+                {{ r.cantidadVisitas === 1 ? 'visita' : 'visitas' }}
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </ng-container>
+      </ng-container>
 
-    <ng-template #empty>
-      <div class="empty-state text-center mt-4">
-        <i class="bi bi-stars fs-1 d-block mb-2"></i>
-        <p class="mb-0">No se registraron visitas a atracciones en el rango de fechas seleccionado.</p>
-      </div>
-    </ng-template>
-  </ng-container>
+      <ng-template #empty>
+        <div class="empty-state text-center">
+          <i class="bi bi-inbox fs-1 d-block mb-3"></i>
+          <h5 class="mb-2">No hay datos para mostrar</h5>
+          <p class="text-muted mb-0">
+            No se registraron visitas a atracciones en el rango de fechas seleccionado.
+            <br>
+            Intentá con otro rango de fechas.
+          </p>
+        </div>
+      </ng-template>
+    </ng-container>
+  </div>
 </div>

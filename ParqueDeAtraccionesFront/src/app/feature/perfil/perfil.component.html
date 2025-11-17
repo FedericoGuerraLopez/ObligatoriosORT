@@ -16,18 +16,6 @@
         </div>
 
         <div *ngIf="usuario() && !isLoading()" class="card perfil-card shadow-lg">
-          <div class="card-header-custom">
-            <div class="d-flex align-items-center gap-3">
-              <div class="avatar-circle">
-                {{ getInitials() }}
-              </div>
-              <div>
-                <h1 class="perfil-titulo mb-1">Mi Perfil</h1>
-                <p class="perfil-subtitulo mb-0">Información de tu cuenta</p>
-              </div>
-            </div>
-          </div>
-
           <div class="card-body p-4 p-md-5">
             
             <div class="info-section">
@@ -144,15 +132,7 @@
               </div>
             </div>
 
-            <div class="info-section mt-4">
-              <div class="section-header mb-4">
-                <i class="bi bi-trophy-fill me-2"></i>
-                <h5 class="mb-0">Historial de puntos</h5>
-              </div>
-
-              <app-puntuacion-historial-list></app-puntuacion-historial-list>
-            </div>
-
+        
             <div class="actions-section mt-5">
               <div class="d-flex flex-column flex-md-row gap-3">
                 <button

@@ -16,10 +16,7 @@ public class RepoFechaHora(ContextoSQL db) : IRepoFechaHora
             return null;
         }
 
-        // Calcular el tiempo transcurrido desde que se configuró
         TimeSpan tiempoTranscurrido = DateTime.UtcNow - configuracion.ActualizadoEn;
-
-        // Sumar el tiempo transcurrido a la fecha configurada
         return configuracion.FechaHora.Add(tiempoTranscurrido);
     }
 

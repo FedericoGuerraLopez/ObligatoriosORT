@@ -13,7 +13,9 @@ public class AtraccionResponseTest
         var tipo = "Simulador";
         var descripcion = "descripcion";
         var atraccion = new Atraccion(nombre, tipo, 4, 3, 5, descripcion);
+
         var resultado = new AtraccionResponse(atraccion);
+
         Assert.AreEqual(nombre, resultado.Nombre);
         Assert.AreEqual(tipo, resultado.Tipo);
         Assert.AreEqual(descripcion, resultado.Descripcion);
@@ -28,12 +30,14 @@ public class AtraccionResponseTest
     {
         var atraccion = new Atraccion();
         var response = new AtraccionResponse(atraccion);
+
         response.Nombre = "Nuevo Nombre";
         response.Tipo = "Espectaculo";
         response.Descripcion = "Nueva descripción";
         response.CapacidadMaxima = 100;
         response.EdadMinima = 18;
         response.AforoActual = 50;
+
         Assert.AreEqual("Nuevo Nombre", response.Nombre);
         Assert.AreEqual("Espectaculo", response.Tipo);
         Assert.AreEqual("Nueva descripción", response.Descripcion);

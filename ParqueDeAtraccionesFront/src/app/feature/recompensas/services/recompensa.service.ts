@@ -24,4 +24,8 @@ export class RecompensasService {
       .post(`${BASE_URL}/recompensas/${recompensaId}/canjes`, req, { responseType: 'text' })
       .pipe(map(id => id.replace(/"/g, '')));
   }
+
+  eliminar(recompensaId: string): Observable<void> {
+    return this.http.delete<void>(`${BASE_URL}/recompensas/${recompensaId}`);
+  }
 }

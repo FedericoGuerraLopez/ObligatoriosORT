@@ -75,7 +75,10 @@ export class RecompensasPageComponent implements OnInit {
     const req: CanjeRequest = { usuarioId };
     this.svc.canjear(rec.id, req).subscribe({
       next: (id) => {
-        this.mensajeExito = `Canje realizado correctamente.`;
+        this.mensajeExito = `¡Canje realizado correctamente! ${rec.nombre} canjeada.`;
+        setTimeout(() => {
+          this.mensajeExito = null;
+        }, 3000);
         this.cargar();
       },
       error: (err) => {
@@ -84,6 +87,32 @@ export class RecompensasPageComponent implements OnInit {
             ? err.error
             : 'No se pudo realizar el canje. Verificá que tengas puntos suficientes y que la recompensa esté disponible.';
         this.mensajeError = msg;
+        setTimeout(() => {
+          this.mensajeError = null;
+        }, 5000);
+      }
+    });
+  }
+
+  onEliminar(rec: Recompensa): void {
+    if (!confirm(`¿Estás seguro de que querés eliminar la recompensa "${rec.nombre}"?`)) {
+      return;
+    }
+
+    this.svc.eliminar(rec.id).subscribe({
+      next: () => {
+        this.mensajeExito = `Recompensa "${rec.nombre}" eliminada correctamente.`;
+        setTimeout(() => {
+          this.mensajeExito = null;
+        }, 3000);
+        this.cargar();
+      },
+      error: (err) => {
+        this.mensajeError = 'No se pudo eliminar la recompensa. Intentá nuevamente.';
+        setTimeout(() => {
+          this.mensajeError = null;
+        }, 5000);
+        console.error('Error al eliminar recompensa:', err);
       }
     });
   }

@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DataAccess.Migrations
 {
     [DbContext(typeof(ContextoSQL))]
-    [Migration("20251115193242_Initial")]
+    [Migration("20251116235746_Initial")]
     partial class Initial
     {
         /// <inheritdoc />

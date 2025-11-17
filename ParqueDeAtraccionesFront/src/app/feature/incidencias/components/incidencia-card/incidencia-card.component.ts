@@ -24,7 +24,6 @@ export class IncidenciaCardComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.cargarFechaSistema();
-    // Actualizar la fecha cada 1 segundo
     this.intervalo = setInterval(() => {
       this.cargarFechaSistema();
     }, 1000);
@@ -76,11 +75,11 @@ export class IncidenciaCardComponent implements OnInit, OnDestroy {
 
   get estadoClase(): string {
     if (this.estaActiva) {
-      return 'bg-danger';  // Rojo para activa
+      return 'bg-danger';
     } else if (this.estaPendiente) {
-      return 'bg-warning';  // Amarillo para pendiente
+      return 'bg-warning';
     } else {
-      return 'bg-secondary';  // Gris para finalizada
+      return 'bg-secondary';
     }
   }
 

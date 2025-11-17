@@ -29,7 +29,7 @@ public class Incidencia
 
     public Guid Id
     {
-        get => (Guid)_id!;
+        get => _id;
         set => _id = value;
     }
 

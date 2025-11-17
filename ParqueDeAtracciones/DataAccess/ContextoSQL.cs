@@ -13,17 +13,13 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
     public DbSet<Ticket> Tickets { get; set; }
     public DbSet<FechaHoraConfigurada> FechasHoraConfiguradas { get; set; } = default!;
     public DbSet<EstrategiaActivaConfig> EstrategiaActivaConfigs { get; set; } = default!;
-
-    public DbSet<EstrategiaPuntuacion> EstrategiaActiva { get; set; } = default!;
     public DbSet<Sesion>? Sesiones { get; set; }
     public DbSet<Rol> Roles { get; set; } = default!;
     public DbSet<Usuario> Usuarios { get; set; } = default!;
     public DbSet<Visita> Visitas { get; set; } = default!;
     public DbSet<PuntuacionHistorial> PuntuacionHistorial { get; set; } = null!;
     public DbSet<Recompensa> Recompensas { get; set; } = null!;
-
     public DbSet<Canje> Canjes { get; set; } = null!;
-
     public DbSet<Incidencia> Incidencias { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -111,10 +107,10 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
         {
             entity.ToTable("EstrategiaActivaConfig");
             entity.HasKey(x => x.Id);
-            entity.Property(x => x.Id).ValueGeneratedNever(); // Siempre usa Id = 1
+            entity.Property(x => x.Id).ValueGeneratedNever();
             entity.Property(x => x.TipoEstrategia).HasMaxLength(20).IsRequired();
             entity.Property(x => x.IdentificadorEstrategia).HasMaxLength(500).IsRequired();
-            entity.Property(x => x.ConfiguracionJson).HasMaxLength(4000); // Opcional
+            entity.Property(x => x.ConfiguracionJson).HasMaxLength(4000);
             entity.Property(x => x.ActualizadoEn).IsRequired();
         });
 
@@ -181,7 +177,6 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
         // ========================
         modelBuilder.Entity<Usuario>(entity =>
         {
-            // Ojo: tu modelo usa Nfc como PK
             entity.HasKey(u => u.Nfc);
             entity.Property(u => u.Nombre).HasMaxLength(10).IsRequired();
             entity.Property(u => u.Apellido).HasMaxLength(15).IsRequired();
@@ -276,13 +271,11 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 
             e.HasIndex(c => new { c.UsuarioId, c.Fecha });
 
-            // FK -> Usuario (no tenemos navegación explícita, pero creamos FK)
             e.HasOne<Usuario>()
                 .WithMany()
                 .HasForeignKey(c => c.UsuarioId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // FK -> Recompensa
             e.HasOne<Recompensa>()
                 .WithMany()
                 .HasForeignKey(c => c.RecompensaId)
@@ -327,8 +320,6 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 
             e.HasIndex(i => i.AtraccionId);
             e.HasIndex(i => new { i.AtraccionId, i.FechaHoraInicio });
-
-            // La relación con Atraccion ya está configurada en la entidad Atraccion (líneas 45-48)
         });
     }
 }

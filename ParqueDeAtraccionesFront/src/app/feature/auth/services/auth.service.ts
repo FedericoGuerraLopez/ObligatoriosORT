@@ -26,18 +26,18 @@ export class AuthService {
       catchError((error: HttpErrorResponse) => {
         this.isLoading.set(false);
         
-        let errorMessage = 'Ocurrió un error iniciar sesión';
+        let errorMessage = 'OcurriÃ³ un error iniciar sesiÃ³n';
         
         const backendError = this.extractErrorMessage(error);
         
         if (error.status === 400) {
-          errorMessage = backendError || 'Datos inválidos. Verifica la información ingresada.';
+          errorMessage = backendError || 'Datos invÃ¡lidos. Verifica la informaciÃ³n ingresada.';
         } else if (error.status === 409) {
           errorMessage = backendError || '';
         } else if (error.status === 500) {
-          errorMessage = backendError || 'Error en el servidor. Inténtalo más tarde.';
+          errorMessage = backendError || 'Error en el servidor. IntÃ©ntalo mÃ¡s tarde.';
         } else if (error.status === 0) {
-          errorMessage = 'No se pudo conectar con el servidor. Verifica tu conexión.';
+          errorMessage = 'No se pudo conectar con el servidor. Verifica tu conexiÃ³n.';
         } else if (backendError) {
           errorMessage = backendError;
         }
@@ -60,6 +60,7 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem('sessionString');
     localStorage.removeItem('usuarioId');
+    localStorage.removeItem('userRoles');
   }
 
   private extractErrorMessage(error: HttpErrorResponse): string | null {

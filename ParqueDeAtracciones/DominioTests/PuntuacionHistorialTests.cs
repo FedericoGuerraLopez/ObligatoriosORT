@@ -100,7 +100,7 @@ public class PuntuacionHistorialTests
     public void PuntuacionHistorial_CuandoPuntosSonNegativos_AsignaCorrectamente()
     {
         var p = new PuntuacionHistorial();
-        p.Puntos = -20; // válido para canje
+        p.Puntos = -20;
         Assert.AreEqual(-20, p.Puntos);
     }
 

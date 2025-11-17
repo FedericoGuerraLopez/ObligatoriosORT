@@ -1,4 +1,3 @@
-// src/app/feature/reportes/components/reporte-uso-atracciones/reporte-uso-atracciones.component.ts
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
@@ -34,8 +33,6 @@ export class ReporteUsoAtraccionesComponent implements OnInit {
   errorFechas: string | null = null;
 
   ngOnInit(): void {
-    // Arranca vacío: no seteamos fechas ni llamamos a buscar().
-    // El usuario debe elegir rango y tocar "Filtrar".
   }
 
   buscar(): void {
