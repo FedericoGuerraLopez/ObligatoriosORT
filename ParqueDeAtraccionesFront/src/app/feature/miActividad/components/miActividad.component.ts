@@ -4,7 +4,13 @@ import { NavbarComponent } from '../../home/navegador/Navbar.component';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../shared/enviroment';
 import { UsuarioResponse } from '../../../shared/usuario/models/usuario.models';
-
+import { 
+  TicketDetallado, 
+  Atraccion, 
+  Evento, 
+  Ticket,
+  VisitaBackend 
+} from '../models/miActividad.model';
 type SeccionActividad = 'tickets' | 'atracciones' | 'eventos';
 
 @Component({
@@ -48,6 +54,7 @@ export class MiActividadComponent implements OnInit {
 
     this.http.get<UsuarioResponse>(apiUrlUsuario).subscribe({
       next: (usuarioResponse) => {
+
         if (usuarioResponse.tickets && Array.isArray(usuarioResponse.tickets)) {
           const ticketsProcesados: Ticket[] = usuarioResponse.tickets.map(
             (ticket) => ({
@@ -76,6 +83,7 @@ export class MiActividadComponent implements OnInit {
 
     this.http.get<VisitaBackend[]>(apiUrlVisitas).subscribe({
       next: (visitas) => {
+
         if (!visitas || visitas.length === 0) {
           this.atracciones.set([]);
           this.isLoading.set(false);

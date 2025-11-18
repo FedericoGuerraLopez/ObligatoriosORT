@@ -44,9 +44,9 @@ export const routes: Routes = [
   { path: 'mi-actividad', component: MiActividadComponent, canActivate: [visitanteGuard] },
 
   { path: 'visitas/activas', component: VisitasActivasPageComponent, canActivate: [operadorGuard] },
-  { path: 'recompensas/crear', component: CrearRecompensaPageComponent, canActivate: [operadorGuard] },
   { path: 'visitas/crear', component: CrearVisitaPageComponent, canActivate: [operadorGuard] },
-
+  
+  { path: 'recompensas/crear', component: CrearRecompensaPageComponent, canActivate: [operadorOAdminGuard] },
   { path: 'crear-incidencia', component: IncidenciaFormComponent, canActivate: [operadorOAdminGuard] },
 
   { path: 'usuarios', component: UsuariosListComponent, canActivate: [administradorGuard] },

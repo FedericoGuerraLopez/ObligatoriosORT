@@ -1,4 +1,4 @@
-interface EventoInfo {
+export interface EventoInfo {
   id: string;
   nombre: string;
   fechaHora: string;
@@ -6,33 +6,33 @@ interface EventoInfo {
   costoAdicional: number;
 }
 
-interface Ticket {
+export interface Ticket {
   codigoQR: string;
   tipo: string;
   fechaVisita: string;
   eventoNombre?: string;
 }
 
-interface TicketDetallado {
+export interface TicketDetallado {
   codigoQR: string;
   tipo: string;
   fechaVisita: string;
   evento?: EventoInfo;
 }
 
-interface Atraccion {
+export interface Atraccion {
   nombre: string;
   descripcion?: string;
   fechaVisita: string;
 }
 
-interface Evento {
+export interface Evento {
   nombre: string;
   descripcion?: string;
   fechaHora: string;
 }
 
-interface AtraccionEvento {
+export interface AtraccionEvento {
   id: string;
   nombre: string;
   descripcion: string;
@@ -44,7 +44,7 @@ interface AtraccionEvento {
   mantenimientoActivo: boolean;
 }
 
-interface VisitaData {
+export interface VisitaData {
   atraccionNombre?: string;
   nombre?: string;
   descripcion?: string;
@@ -52,11 +52,11 @@ interface VisitaData {
   fecha?: string;
 }
 
-interface RolData {
+export interface RolData {
   visita?: VisitaData[];
 }
 
-interface EventoBackend {
+export interface EventoBackend {
   id: string;
   nombre: string;
   fechaHora: string;
@@ -65,14 +65,14 @@ interface EventoBackend {
   atracciones: AtraccionEvento[];
 }
 
-interface TicketResponseBackend {
+export interface TicketResponseBackend {
   codigoQR?: string;
   tipo: string;
   fecha: string;
   evento: EventoBackend | null;
 }
 
-interface UsuarioResponseBackend {
+export interface UsuarioResponseBackend {
   nombre: string;
   apellido: string;
   email: string;
@@ -80,7 +80,7 @@ interface UsuarioResponseBackend {
   tickets: TicketResponseBackend[];
 }
 
-interface VisitaBackend {
+export interface VisitaBackend {
   visitaId: string;
   usuarioId: string;
   atraccionId: string;
