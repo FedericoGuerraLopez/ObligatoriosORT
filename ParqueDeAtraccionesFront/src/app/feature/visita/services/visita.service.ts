@@ -7,19 +7,19 @@ import {
   Usuario,
   Visita,
 } from '../models/visita.models';
-
-const BASE_URL = 'http://localhost:5082';
+import { environment } from '../../../shared/enviroment';
 
 @Injectable({ providedIn: 'root' })
 export class VisitaService {
+  private readonly API_URL = `${environment.apiUrl}`;
   private http = inject(HttpClient);
 
   obtenerUsuarios(): Observable<Usuario[]> {
-    return this.http.get<Usuario[]>(`${BASE_URL}/usuarios`);
+    return this.http.get<Usuario[]>(`${this.API_URL}/usuarios`);
   }
 
   obtenerAtracciones(): Observable<Atraccion[]> {
-    return this.http.get<Atraccion[]>(`${BASE_URL}/atracciones`);
+    return this.http.get<Atraccion[]>(`${this.API_URL}/atracciones`);
   }
 
   crear(req: CrearVisitaRequest): Observable<string> {
@@ -29,17 +29,17 @@ export class VisitaService {
     };
 
     return this.http
-      .post(`${BASE_URL}/visitas`, payload, { responseType: 'text' })
+      .post(`${this.API_URL}/visitas`, payload, { responseType: 'text' })
       .pipe(map((text) => text.replace(/"/g, '')));
   }
 
   obtenerVisitasPorUsuario(usuarioId: string): Observable<Visita[]> {
-    return this.http.get<Visita[]>(`${BASE_URL}/usuarios/${usuarioId}/visitas`);
+    return this.http.get<Visita[]>(`${this.API_URL}/usuarios/${usuarioId}/visitas`);
   }
 
   marcarSalida(visitaId: string): Observable<void> {
     return this.http.patch<void>(
-      `${BASE_URL}/visitas/${visitaId}/salida`,
+      `${this.API_URL}/visitas/${visitaId}/salida`,
       null,
     );
   }

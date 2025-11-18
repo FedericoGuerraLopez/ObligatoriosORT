@@ -147,7 +147,6 @@ export class UsuarioService {
       cantidadAtracciones: 0,
     };
 
-    // Procesar tickets
     if (usuarioResponse.tickets && Array.isArray(usuarioResponse.tickets)) {
       usuario.cantidadTickets = usuarioResponse.tickets.length;
     }
@@ -164,7 +163,6 @@ export class UsuarioService {
           usuario.membership = rolResponse.membresia;
           usuario.puntuacion = rolResponse.puntuacion;
 
-          // Procesar visitas si existen
           if (rolResponse.visita && Array.isArray(rolResponse.visita)) {
             usuario.cantidadAtracciones = rolResponse.visita.length;
           }
