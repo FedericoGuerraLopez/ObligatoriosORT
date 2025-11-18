@@ -1,6 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
+import {
+  FormBuilder,
+  ReactiveFormsModule,
+  Validators,
+  AbstractControl,
+  ValidationErrors,
+} from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { UsuarioService } from '../../../../shared/usuario/servicios/usuario.servicio';
 import { UsuarioRequest } from '../../../../shared/usuario/models/usuario.models';
@@ -10,7 +16,7 @@ import { UsuarioRequest } from '../../../../shared/usuario/models/usuario.models
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './register.component.html',
-  styleUrls: ['./register.component.css']
+  styleUrls: ['./register.component.css'],
 })
 export class RegisterComponent {
   loading = signal(false);
@@ -23,19 +29,22 @@ export class RegisterComponent {
   constructor(
     private fb: FormBuilder,
     private usuarioService: UsuarioService,
-    private router: Router
+    private router: Router,
   ) {
-    this.form = this.fb.nonNullable.group({
-      fullName: ['', [Validators.required, Validators.minLength(3)]],
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
-      confirmPassword: ['', [Validators.required]],
-      birthDate: [''],
-      nivelMembresia: ['Estándar', [Validators.required]],
-      acceptTerms: [false, [Validators.requiredTrue]]
-    }, {
-      validators: this.passwordMatchValidator
-    });
+    this.form = this.fb.nonNullable.group(
+      {
+        fullName: ['', [Validators.required, Validators.minLength(3)]],
+        email: ['', [Validators.required, Validators.email]],
+        password: ['', [Validators.required, Validators.minLength(6)]],
+        confirmPassword: ['', [Validators.required]],
+        birthDate: [''],
+        nivelMembresia: ['Estándar', [Validators.required]],
+        acceptTerms: [false, [Validators.requiredTrue]],
+      },
+      {
+        validators: this.passwordMatchValidator,
+      },
+    );
   }
 
   passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
@@ -46,7 +55,9 @@ export class RegisterComponent {
       return null;
     }
 
-    return password.value === confirmPassword.value ? null : { passwordMismatch: true };
+    return password.value === confirmPassword.value
+      ? null
+      : { passwordMismatch: true };
   }
 
   togglePassword(): void {
@@ -68,7 +79,7 @@ export class RegisterComponent {
     this.loading.set(true);
 
     const formData = this.form.getRawValue();
-    
+
     const nameParts = formData.fullName.trim().split(' ');
     const nombre = nameParts[0];
     const apellido = nameParts.slice(1).join(' ') || nombre;
@@ -82,43 +93,53 @@ export class RegisterComponent {
         {
           Nombre: 'RolVisitante',
           Fecha: formData.birthDate || null,
-          NivelMembresia: formData.nivelMembresia
-        }
+          NivelMembresia: formData.nivelMembresia,
+        },
       ],
-      ticketsIds: null
+      ticketsIds: null,
     };
 
     this.usuarioService.registrarVisitante(usuarioData).subscribe({
       next: (response) => {
         this.loading.set(false);
-        this.successMessage.set('¡Registro exitoso! Redirigiendo al inicio de sesión...');
+        this.successMessage.set(
+          '¡Registro exitoso! Redirigiendo al inicio de sesión...',
+        );
         this.form.reset();
-        
+
         setTimeout(() => {
           this.router.navigate(['/login']);
         }, 2000);
-        
-        console.log('Usuario registrado con ID:', response.id);
       },
       error: (error: Error) => {
         this.loading.set(false);
         this.errorMessage.set(error.message);
-        console.error('Error en el registro:', error);
-      }
+      },
     });
   }
 
-  get f() { 
-    return this.form.controls; 
+  get f() {
+    return this.form.controls;
   }
-  
-  isInvalid(ctrlName: 'fullName' | 'email' | 'password' | 'confirmPassword' | 'birthDate' | 'nivelMembresia'): boolean {
+
+  isInvalid(
+    ctrlName:
+      | 'fullName'
+      | 'email'
+      | 'password'
+      | 'confirmPassword'
+      | 'birthDate'
+      | 'nivelMembresia',
+  ): boolean {
     const c = this.form.controls[ctrlName];
     return c.invalid && (c.dirty || c.touched);
   }
 
   get passwordsDoNotMatch(): boolean {
-    return this.form.hasError('passwordMismatch') && 
-           (this.form.controls.confirmPassword.dirty || this.form.controls.confirmPassword.touched);
+    return (
+      this.form.hasError('passwordMismatch') &&
+      (this.form.controls.confirmPassword.dirty ||
+        this.form.controls.confirmPassword.touched)
+    );
   }
 }

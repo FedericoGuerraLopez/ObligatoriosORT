@@ -12,7 +12,7 @@ import { AtraccionResponse } from '../../../shared/atraccion/models/atraccion.mo
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './agregarEvento.component.html',
-  styleUrl: './agregarEvento.component.css'
+  styleUrl: './agregarEvento.component.css',
 })
 export class AgregarEventoComponent implements OnInit {
   private fb = inject(FormBuilder);
@@ -32,7 +32,7 @@ export class AgregarEventoComponent implements OnInit {
       nombre: ['', [Validators.required, Validators.minLength(3)]],
       fechaHora: ['', Validators.required],
       aforo: [1, [Validators.required, Validators.min(1)]],
-      costoAdicional: [1, [Validators.required, Validators.min(1)]]
+      costoAdicional: [1, [Validators.required, Validators.min(1)]],
     });
 
     this.cargarAtracciones();
@@ -44,19 +44,18 @@ export class AgregarEventoComponent implements OnInit {
         this.atracciones.set(atracciones);
       },
       error: (err) => {
-        console.error('Error al cargar atracciones:', err);
         this.errorMessage.set('Error al cargar las atracciones disponibles');
-      }
+      },
     });
   }
 
   toggleAtraccion(atraccionId: string): void {
     const seleccionadas = this.atraccionesSeleccionadas();
     const index = seleccionadas.indexOf(atraccionId);
-    
+
     if (index > -1) {
       this.atraccionesSeleccionadas.set(
-        seleccionadas.filter(id => id !== atraccionId)
+        seleccionadas.filter((id) => id !== atraccionId),
       );
     } else {
       this.atraccionesSeleccionadas.set([...seleccionadas, atraccionId]);
@@ -69,7 +68,9 @@ export class AgregarEventoComponent implements OnInit {
 
   onSubmit(): void {
     if (this.eventoForm.invalid) {
-      this.errorMessage.set('Por favor, completa todos los campos requeridos correctamente');
+      this.errorMessage.set(
+        'Por favor, completa todos los campos requeridos correctamente',
+      );
       return;
     }
 
@@ -89,26 +90,24 @@ export class AgregarEventoComponent implements OnInit {
       fechaHora: fechaHoraISO,
       aforo: Number(formValue.aforo),
       costoAdicional: Number(formValue.costoAdicional),
-      atraccionesIds: this.atraccionesSeleccionadas()
+      atraccionesIds: this.atraccionesSeleccionadas(),
     };
-
-    console.log('Enviando evento:', eventoRequest);
 
     this.eventosService.crearEvento(eventoRequest).subscribe({
       next: (response) => {
-        console.log('Evento creado exitosamente:', response);
         this.successMessage.set('¡Evento temático creado exitosamente!');
         this.isSubmitting.set(false);
-        
+
         setTimeout(() => {
           this.router.navigate(['/home']);
         }, 2000);
       },
       error: (err) => {
-        console.error('Error al crear evento:', err);
-        this.errorMessage.set(err.error?.message || 'Error al crear el evento temático');
+        this.errorMessage.set(
+          err.error?.message || 'Error al crear el evento temático',
+        );
         this.isSubmitting.set(false);
-      }
+      },
     });
   }
 

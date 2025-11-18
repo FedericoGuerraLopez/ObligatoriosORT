@@ -1,39 +1,46 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
-import { CrearVisitaRequest, Atraccion, Usuario, Visita } from '../models/visita.models';
-
-const BASE_URL = 'http://localhost:5082';
+import {
+  CrearVisitaRequest,
+  Atraccion,
+  Usuario,
+  Visita,
+} from '../models/visita.models';
+import { environment } from '../../../shared/enviroment';
 
 @Injectable({ providedIn: 'root' })
 export class VisitaService {
-
+  private readonly API_URL = `${environment.apiUrl}`;
   private http = inject(HttpClient);
 
   obtenerUsuarios(): Observable<Usuario[]> {
-    return this.http.get<Usuario[]>(`${BASE_URL}/usuarios`);
+    return this.http.get<Usuario[]>(`${this.API_URL}/usuarios`);
   }
 
   obtenerAtracciones(): Observable<Atraccion[]> {
-    return this.http.get<Atraccion[]>(`${BASE_URL}/atracciones`);
+    return this.http.get<Atraccion[]>(`${this.API_URL}/atracciones`);
   }
 
   crear(req: CrearVisitaRequest): Observable<string> {
     const payload = {
       UsuarioId: req.usuarioId,
-      AtraccionId: req.atraccionId
+      AtraccionId: req.atraccionId,
     };
 
     return this.http
-      .post(`${BASE_URL}/visitas`, payload, { responseType: 'text' })
-      .pipe(map(text => text.replace(/"/g, '')));
+      .post(`${this.API_URL}/visitas`, payload, { responseType: 'text' })
+      .pipe(map((text) => text.replace(/"/g, '')));
   }
 
-   obtenerVisitasPorUsuario(usuarioId: string): Observable<Visita[]> {
-    return this.http.get<Visita[]>(`${BASE_URL}/usuarios/${usuarioId}/visitas`);
+  obtenerVisitasPorUsuario(usuarioId: string): Observable<Visita[]> {
+    return this.http.get<Visita[]>(`${this.API_URL}/usuarios/${usuarioId}/visitas`);
   }
 
   marcarSalida(visitaId: string): Observable<void> {
-    return this.http.patch<void>(`${BASE_URL}/visitas/${visitaId}/salida`, null);
+    return this.http.patch<void>(
+      `${this.API_URL}/visitas/${visitaId}/salida`,
+      null,
+    );
   }
 }

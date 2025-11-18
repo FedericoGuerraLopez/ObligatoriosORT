@@ -2,7 +2,12 @@
   <div class="header d-flex align-items-center justify-content-between">
     <div class="d-flex align-items-center gap-2">
       <h2 class="m-0">Eventos Temáticos</h2>
-      <button class="btn-add" title="Agregar evento" routerLink="/agregar-evento">
+      <button
+        *ngIf="esAdministrador()"
+        class="btn-add"
+        title="Agregar evento"
+        routerLink="/agregar-evento"
+      >
         <i class="bi bi-plus-lg"></i>
       </button>
     </div>

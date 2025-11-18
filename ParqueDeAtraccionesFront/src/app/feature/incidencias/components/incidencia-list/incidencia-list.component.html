@@ -26,7 +26,8 @@
         <app-incidencia-card
           *ngFor="let incidencia of incidencias; trackBy: trackById"
           [incidencia]="incidencia"
-          (incidenciaEliminada)="cargarIncidencias()">
+          (incidenciaEliminada)="cargarIncidencias()"
+        >
         </app-incidencia-card>
       </div>
     </ng-container>

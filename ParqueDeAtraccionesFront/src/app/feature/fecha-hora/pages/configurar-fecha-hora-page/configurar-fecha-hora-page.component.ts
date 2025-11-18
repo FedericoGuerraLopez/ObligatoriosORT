@@ -7,7 +7,7 @@ import {
   FormGroup,
   FormControl,
   AbstractControl,
-  ValidationErrors
+  ValidationErrors,
 } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -24,10 +24,9 @@ type FechaHoraForm = FormGroup<{
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, NavbarComponent],
   templateUrl: './configurar-fecha-hora-page.component.html',
-  styleUrls: ['./configurar-fecha-hora-page.component.css']
+  styleUrls: ['./configurar-fecha-hora-page.component.css'],
 })
 export class ConfigurarFechaHoraPageComponent implements OnInit {
-
   private fb = inject(FormBuilder);
   private svc = inject(FechaHoraService);
   private router = inject(Router);
@@ -41,8 +40,8 @@ export class ConfigurarFechaHoraPageComponent implements OnInit {
 
   form: FechaHoraForm = this.fb.nonNullable.group({
     fecha: this.fb.nonNullable.control('', {
-      validators: [Validators.required, this.fechaFuturaValidator]
-    })
+      validators: [Validators.required, this.fechaFuturaValidator],
+    }),
   });
 
   ngOnInit(): void {
@@ -62,7 +61,9 @@ export class ConfigurarFechaHoraPageComponent implements OnInit {
     this.minFecha = `${year}-${month}-${day}T${hours}:${minutes}`;
   }
 
-  private fechaFuturaValidator(control: AbstractControl): ValidationErrors | null {
+  private fechaFuturaValidator(
+    control: AbstractControl,
+  ): ValidationErrors | null {
     const value = control.value as string | null;
     if (!value) {
       return null;
@@ -71,13 +72,12 @@ export class ConfigurarFechaHoraPageComponent implements OnInit {
     const seleccionada = new Date(value);
     const ahora = new Date();
 
-  
     return seleccionada > ahora ? null : { fechaPasada: true };
   }
 
   cargarHora(): void {
     this.svc.obtener().subscribe({
-      next: (res) => this.horaActual = res
+      next: (res) => (this.horaActual = res),
     });
   }
 
@@ -101,13 +101,13 @@ export class ConfigurarFechaHoraPageComponent implements OnInit {
       },
       error: (err) => {
         this.loading.set(false);
-        this.mensajeError = 'Error al configurar la fecha/hora. Intentá nuevamente.';
-        console.error('Error al configurar fecha/hora:', err);
+        this.mensajeError =
+          'Error al configurar la fecha/hora. Intentá nuevamente.';
 
         setTimeout(() => {
           this.mensajeError = '';
         }, 5000);
-      }
+      },
     });
   }
 }

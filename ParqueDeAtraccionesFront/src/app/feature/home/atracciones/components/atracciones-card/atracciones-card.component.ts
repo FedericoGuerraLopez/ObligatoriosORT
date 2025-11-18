@@ -1,6 +1,15 @@
-import { Component, Input, Output, EventEmitter, OnInit, signal, inject } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  OnInit,
+  signal,
+  inject,
+} from '@angular/core';
 import { Atraccion } from '../../../../../shared/atraccion/models/atraccion.models';
 import { AtraccionService } from '../../services/atraccion.service';
+import { RoleService } from '../../../../../shared/Rol/Rol.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -8,7 +17,7 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './atracciones-card.component.html',
-  styleUrls: ['./atracciones-card.component.css']
+  styleUrls: ['./atracciones-card.component.css'],
 })
 export class AtraccionCardComponent implements OnInit {
   @Input() atraccion!: Atraccion;
@@ -17,13 +26,26 @@ export class AtraccionCardComponent implements OnInit {
   @Output() modify = new EventEmitter<Atraccion>();
 
   private atraccionService = inject(AtraccionService);
+  private roleService = inject(RoleService);
 
   aforoActual = signal<number | null>(null);
   capacidadRestante = signal<number | null>(null);
   cargandoAforo = signal<boolean>(false);
+  esAdministrador = signal<boolean>(false);
+  esOperador = signal<boolean>(false);
 
   ngOnInit(): void {
+    this.verificarRolAdministrador();
+    this.verificarRolOperador();
     this.cargarDatosAforo();
+  }
+
+  private verificarRolOperador(): void {
+    this.esOperador.set(this.roleService.esOperador());
+  }
+
+  private verificarRolAdministrador(): void {
+    this.esAdministrador.set(this.roleService.esAdministrador());
   }
 
   private cargarDatosAforo(): void {
@@ -36,22 +58,22 @@ export class AtraccionCardComponent implements OnInit {
         this.aforoActual.set(aforo);
       },
       error: (error) => {
-        console.error('Error al obtener aforo actual:', error);
         this.aforoActual.set(0);
-      }
+      },
     });
 
-    this.atraccionService.obtenerCapacidadRestante(this.atraccion.id).subscribe({
-      next: (capacidad) => {
-        this.capacidadRestante.set(capacidad);
-        this.cargandoAforo.set(false);
-      },
-      error: (error) => {
-        console.error('Error al obtener capacidad restante:', error);
-        this.capacidadRestante.set(0);
-        this.cargandoAforo.set(false);
-      }
-    });
+    this.atraccionService
+      .obtenerCapacidadRestante(this.atraccion.id)
+      .subscribe({
+        next: (capacidad) => {
+          this.capacidadRestante.set(capacidad);
+          this.cargandoAforo.set(false);
+        },
+        error: (error) => {
+          this.capacidadRestante.set(0);
+          this.cargandoAforo.set(false);
+        },
+      });
   }
 
   onDelete(): void {

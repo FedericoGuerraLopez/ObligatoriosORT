@@ -1,17 +1,25 @@
 import { Component, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { NavbarComponent } from '../../home/navegador/Navbar.component';
 import { UsuarioService } from '../../../shared/usuario/servicios/usuario.servicio';
-import { UsuarioRequest, RolRequest } from '../../../shared/usuario/models/usuario.models';
+import {
+  UsuarioRequest,
+  RolRequest,
+} from '../../../shared/usuario/models/usuario.models';
 
 @Component({
   selector: 'app-crear-usuario',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterModule, NavbarComponent],
   templateUrl: './crearUsuario.component.html',
-  styleUrl: './crearUsuario.component.css'
+  styleUrl: './crearUsuario.component.css',
 })
 export class CrearUsuarioComponent implements OnInit {
   form: FormGroup;
@@ -29,7 +37,7 @@ export class CrearUsuarioComponent implements OnInit {
   }>({
     visitante: false,
     administrador: false,
-    operador: false
+    operador: false,
   });
 
   private usuarioService = UsuarioService.inject();
@@ -37,16 +45,18 @@ export class CrearUsuarioComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private router: Router,
-    private route: ActivatedRoute
   ) {
-    this.form = this.fb.group({
-      nombre: ['', [Validators.required]],
-      apellido: ['', [Validators.required]],
-      email: ['', [Validators.required, Validators.email]],
-      contrasena: ['', [Validators.required, Validators.minLength(6)]],
-      fechaNacimiento: [''],
-      nivelMembresia: ['']
-    }, { validators: this.alMenosUnRolValidator.bind(this) });
+    this.form = this.fb.group(
+      {
+        nombre: ['', [Validators.required]],
+        apellido: ['', [Validators.required]],
+        email: ['', [Validators.required, Validators.email]],
+        contrasena: ['', [Validators.required, Validators.minLength(6)]],
+        fechaNacimiento: [''],
+        nivelMembresia: [''],
+      },
+      { validators: this.alMenosUnRolValidator.bind(this) },
+    );
   }
 
   ngOnInit(): void {
@@ -60,7 +70,6 @@ export class CrearUsuarioComponent implements OnInit {
     const usuarioId = localStorage.getItem('usuarioId');
 
     if (!usuarioId) {
-      console.error('No se encontró el ID del usuario en localStorage');
       this.errorMessage.set('No se pudo cargar la información del usuario');
       this.router.navigate(['/perfil']);
       return;
@@ -68,23 +77,26 @@ export class CrearUsuarioComponent implements OnInit {
 
     this.usuarioService.obtenerUsuarioPorId(usuarioId).subscribe({
       next: (usuario) => {
-        console.log('Datos del usuario obtenidos para edición:', usuario);
         this.usuarioId.set(usuarioId);
 
         this.form.patchValue({
           nombre: usuario.nombre,
           apellido: usuario.apellido,
           email: usuario.email,
-          contrasena: ''
+          contrasena: '',
         });
 
         this.form.get('email')?.disable();
 
         if (usuario.roles && usuario.roles.length > 0) {
           const rolesActuales = {
-            visitante: usuario.roles.some(r => r.toLowerCase() === 'visitante'),
-            administrador: usuario.roles.some(r => r.toLowerCase() === 'administrador'),
-            operador: usuario.roles.some(r => r.toLowerCase() === 'operador')
+            visitante: usuario.roles.some(
+              (r) => r.toLowerCase() === 'visitante',
+            ),
+            administrador: usuario.roles.some(
+              (r) => r.toLowerCase() === 'administrador',
+            ),
+            operador: usuario.roles.some((r) => r.toLowerCase() === 'operador'),
           };
 
           this.rolesSeleccionados.set(rolesActuales);
@@ -94,14 +106,16 @@ export class CrearUsuarioComponent implements OnInit {
               const fecha = new Date(usuario.fechaNacimiento);
               const fechaStr = fecha.toISOString().split('T')[0];
               this.form.patchValue({
-                fechaNacimiento: fechaStr
+                fechaNacimiento: fechaStr,
               });
-              this.form.get('fechaNacimiento')?.setValidators([Validators.required]);
+              this.form
+                .get('fechaNacimiento')
+                ?.setValidators([Validators.required]);
             }
 
             if (usuario.membership) {
               this.form.patchValue({
-                nivelMembresia: usuario.membership
+                nivelMembresia: usuario.membership,
               });
               this.form.get('nivelMembresia')?.disable();
             }
@@ -109,15 +123,14 @@ export class CrearUsuarioComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar datos del usuario:', err);
         this.errorMessage.set('Error al cargar los datos del usuario');
         this.router.navigate(['/perfil']);
-      }
+      },
     });
   }
 
   togglePassword(): void {
-    this.showPassword.update(value => !value);
+    this.showPassword.update((value) => !value);
   }
 
   toggleRol(rol: 'visitante' | 'administrador' | 'operador'): void {
@@ -128,15 +141,15 @@ export class CrearUsuarioComponent implements OnInit {
       return;
     }
 
-    this.rolesSeleccionados.update(roles => ({
+    this.rolesSeleccionados.update((roles) => ({
       ...roles,
-      [rol]: !roles[rol]
+      [rol]: !roles[rol],
     }));
 
     if (rol === 'visitante' && !this.rolesSeleccionados().visitante) {
       this.form.patchValue({
         fechaNacimiento: '',
-        nivelMembresia: ''
+        nivelMembresia: '',
       });
       this.form.get('fechaNacimiento')?.clearValidators();
       this.form.get('nivelMembresia')?.clearValidators();
@@ -154,7 +167,8 @@ export class CrearUsuarioComponent implements OnInit {
 
   alMenosUnRolValidator(group: FormGroup): { alMenosUnRol: boolean } | null {
     const roles = this.rolesSeleccionados();
-    const tieneAlMenosUnRol = roles.visitante || roles.administrador || roles.operador;
+    const tieneAlMenosUnRol =
+      roles.visitante || roles.administrador || roles.operador;
     return tieneAlMenosUnRol ? null : { alMenosUnRol: true };
   }
 
@@ -165,7 +179,7 @@ export class CrearUsuarioComponent implements OnInit {
 
   onSubmit(): void {
     if (this.form.invalid) {
-      Object.keys(this.form.controls).forEach(key => {
+      Object.keys(this.form.controls).forEach((key) => {
         this.form.get(key)?.markAsTouched();
       });
       return;
@@ -182,7 +196,7 @@ export class CrearUsuarioComponent implements OnInit {
       roles.push({
         Nombre: 'RolVisitante',
         Fecha: formData.fechaNacimiento,
-        NivelMembresia: formData.nivelMembresia
+        NivelMembresia: formData.nivelMembresia,
       });
     }
 
@@ -190,7 +204,7 @@ export class CrearUsuarioComponent implements OnInit {
       roles.push({
         Nombre: 'RolAdministrador',
         Fecha: null,
-        NivelMembresia: null
+        NivelMembresia: null,
       });
     }
 
@@ -198,7 +212,7 @@ export class CrearUsuarioComponent implements OnInit {
       roles.push({
         Nombre: 'RolOperadorDeAtracciones',
         Fecha: null,
-        NivelMembresia: null
+        NivelMembresia: null,
       });
     }
 
@@ -208,34 +222,32 @@ export class CrearUsuarioComponent implements OnInit {
       email: formData.email,
       contrasena: formData.contrasena,
       roles: roles,
-      ticketsIds: null
+      ticketsIds: null,
     };
 
     if (this.modoEdicion()) {
-      console.log('Actualizando usuario:', usuarioRequest);
+      this.usuarioService
+        .actualizarUsuario(this.usuarioId()!, usuarioRequest)
+        .subscribe({
+          next: (response) => {
+            this.loading.set(false);
+            this.successMessage.set('Usuario actualizado exitosamente');
 
-      this.usuarioService.actualizarUsuario(this.usuarioId()!, usuarioRequest).subscribe({
-        next: (response) => {
-          console.log('Usuario actualizado exitosamente:', response);
-          this.loading.set(false);
-          this.successMessage.set('Usuario actualizado exitosamente');
-
-          setTimeout(() => {
-            this.router.navigate(['/perfil']);
-          }, 2000);
-        },
-        error: (err) => {
-          console.error('Error al actualizar usuario:', err);
-          this.loading.set(false);
-          this.errorMessage.set(err.message || 'Error al actualizar el usuario. Por favor, intenta de nuevo.');
-        }
-      });
+            setTimeout(() => {
+              this.router.navigate(['/perfil']);
+            }, 2000);
+          },
+          error: (err) => {
+            this.loading.set(false);
+            this.errorMessage.set(
+              err.message ||
+                'Error al actualizar el usuario. Por favor, intenta de nuevo.',
+            );
+          },
+        });
     } else {
-      console.log('Enviando solicitud de creación de usuario:', usuarioRequest);
-
       this.usuarioService.crearUsuario(usuarioRequest).subscribe({
         next: (response) => {
-          console.log('Usuario creado exitosamente:', response);
           this.loading.set(false);
           this.successMessage.set('Usuario creado exitosamente');
 
@@ -244,10 +256,12 @@ export class CrearUsuarioComponent implements OnInit {
           }, 2000);
         },
         error: (err) => {
-          console.error('Error al crear usuario:', err);
           this.loading.set(false);
-          this.errorMessage.set(err.message || 'Error al crear el usuario. Por favor, intenta de nuevo.');
-        }
+          this.errorMessage.set(
+            err.message ||
+              'Error al crear el usuario. Por favor, intente de nuevo.',
+          );
+        },
       });
     }
   }

@@ -1,6 +1,6 @@
 :root {
-  --color-primary: #0077B6;
-  --color-accent: #90E0EF;
+  --color-primary: #0077b6;
+  --color-accent: #90e0ef;
   --color-surface: #ffffff;
   --color-text: #222;
 }
@@ -8,7 +8,11 @@
 .reporte-wrapper {
   padding: 2rem 1rem;
   min-height: calc(100vh - 80px);
-  background: linear-gradient(135deg, rgba(144, 224, 239, 0.05), rgba(0, 119, 182, 0.05));
+  background: linear-gradient(
+    135deg,
+    rgba(144, 224, 239, 0.05),
+    rgba(0, 119, 182, 0.05)
+  );
 }
 
 .container {
@@ -78,7 +82,7 @@
 
 .btn.btn-primary,
 button[type="submit"].btn.btn-primary {
-  background: linear-gradient(135deg, #0077B6, #005a8d) !important;
+  background: linear-gradient(135deg, #0077b6, #005a8d) !important;
   border: none !important;
   color: white !important;
   padding: 0.6rem 1.5rem;
@@ -140,7 +144,11 @@ button[type="submit"].btn.btn-primary .spinner-border {
 .count-badge {
   display: inline-flex;
   align-items: center;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-accent)
+  );
   color: white;
   padding: 0.5rem 1.25rem;
   border-radius: 50px;
@@ -171,13 +179,17 @@ button[type="submit"].btn.btn-primary .spinner-border {
 }
 
 .reporte-card::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   width: 4px;
   height: 100%;
-  background: linear-gradient(180deg, var(--color-primary), var(--color-accent));
+  background: linear-gradient(
+    180deg,
+    var(--color-primary),
+    var(--color-accent)
+  );
 }
 
 .reporte-card:hover {
@@ -189,7 +201,11 @@ button[type="submit"].btn.btn-primary .spinner-border {
   width: 50px;
   height: 50px;
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(0, 119, 182, 0.1), rgba(144, 224, 239, 0.2));
+  background: linear-gradient(
+    135deg,
+    rgba(0, 119, 182, 0.1),
+    rgba(144, 224, 239, 0.2)
+  );
   display: flex;
   align-items: center;
   justify-content: center;

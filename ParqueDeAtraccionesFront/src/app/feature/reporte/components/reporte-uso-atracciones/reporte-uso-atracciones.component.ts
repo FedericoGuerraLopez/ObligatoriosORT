@@ -1,6 +1,12 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  FormControl,
+  Validators,
+} from '@angular/forms';
 import { ReporteUsoAtraccionesService } from '../../services/reporte-uso-atracciones.service';
 import { ReporteUsoAtraccion } from '../../models/reporte-uso-atracciones.models';
 import { NavbarComponent } from '../../../home/navegador/Navbar.component';
@@ -15,16 +21,15 @@ type RangoForm = FormGroup<{
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, NavbarComponent],
   templateUrl: './reporte-uso-atracciones.component.html',
-  styleUrls: ['./reporte-uso-atracciones.component.css']
+  styleUrls: ['./reporte-uso-atracciones.component.css'],
 })
 export class ReporteUsoAtraccionesComponent implements OnInit {
-
   private fb = inject(FormBuilder);
   private svc = inject(ReporteUsoAtraccionesService);
 
   filtroForm: RangoForm = this.fb.nonNullable.group({
     desde: this.fb.nonNullable.control('', Validators.required),
-    hasta: this.fb.nonNullable.control('', Validators.required)
+    hasta: this.fb.nonNullable.control('', Validators.required),
   });
 
   items: ReporteUsoAtraccion[] = [];
@@ -32,8 +37,7 @@ export class ReporteUsoAtraccionesComponent implements OnInit {
   error: string | null = null;
   errorFechas: string | null = null;
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   buscar(): void {
     this.error = null;
@@ -50,7 +54,8 @@ export class ReporteUsoAtraccionesComponent implements OnInit {
     const dHasta = new Date(hasta);
 
     if (dHasta < dDesde) {
-      this.errorFechas = 'La fecha "hasta" no puede ser menor que la fecha "desde".';
+      this.errorFechas =
+        'La fecha "hasta" no puede ser menor que la fecha "desde".';
       return;
     }
 
@@ -65,7 +70,7 @@ export class ReporteUsoAtraccionesComponent implements OnInit {
       error: () => {
         this.error = 'No se pudo obtener el reporte de uso de atracciones.';
         this.isLoading = false;
-      }
+      },
     });
   }
 }

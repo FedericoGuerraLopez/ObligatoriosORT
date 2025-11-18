@@ -5,7 +5,7 @@ import { environment } from '../../../shared/enviroment';
 import { AtraccionRequest } from '../../../shared/atraccion/models/atraccion.models';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AgregarAtraccionService {
   private http = inject(HttpClient);

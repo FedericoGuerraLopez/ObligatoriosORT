@@ -1,16 +1,18 @@
 :root {
-  --color-primary: #0077B6;
-  --color-accent: #90E0EF;
+  --color-primary: #0077b6;
+  --color-accent: #90e0ef;
   --color-surface: #ffffff;
   --color-text: #222;
-  --color-gold: #FFD700;
+  --color-gold: #ffd700;
 }
 
 .recompensa-card {
   border: none;
   border-radius: 16px;
   background: var(--color-surface);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
   overflow: hidden;
   position: relative;
 }
@@ -30,7 +32,7 @@
 }
 
 .puntos-badge {
-  background: linear-gradient(135deg, #FFD700, #FFA500);
+  background: linear-gradient(135deg, #ffd700, #ffa500);
   color: #fff;
   font-weight: 600;
   border-radius: 8px;
@@ -85,7 +87,7 @@ li i {
   left: 0.75rem;
   right: 4rem;
   color: #fff;
-  background: linear-gradient(135deg, #0077B6, #005a8d);
+  background: linear-gradient(135deg, #0077b6, #005a8d);
   box-shadow: 0 2px 8px rgba(0, 119, 182, 0.3);
 }
 

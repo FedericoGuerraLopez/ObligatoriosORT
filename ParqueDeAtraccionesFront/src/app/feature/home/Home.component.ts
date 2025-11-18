@@ -15,13 +15,12 @@ import { FechaHoraResponse } from '../fecha-hora/models/fecha-hora.models';
     NavbarComponent,
     AtraccionesListComponent,
     EventosListComponent,
-    TicketComponent
+    TicketComponent,
   ],
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.css']
+  styleUrls: ['./home.component.css'],
 })
 export class HomeComponent implements OnInit, OnDestroy {
-
   private fechaSvc = inject(FechaHoraService);
   horaActual: FechaHoraResponse | null = null;
   private intervalo?: ReturnType<typeof setInterval>;
@@ -41,7 +40,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   private cargarFecha(): void {
     this.fechaSvc.obtener().subscribe({
-      next: res => this.horaActual = res
+      next: (res) => (this.horaActual = res),
     });
   }
 }

@@ -1,10 +1,12 @@
-<div class="card compra-card shadow-sm">
+<div *ngIf="esVisitante()" class="card compra-card shadow-sm">
   <div class="card-body">
     <h4 class="mb-3 title">
       <i class="bi bi-qr-code me-2"></i> Comprar ticket
     </h4>
 
-    <div *ngIf="errorMsg()" class="alert alert-danger py-2 mb-3">{{ errorMsg() }}</div>
+    <div *ngIf="errorMsg()" class="alert alert-danger py-2 mb-3">
+      {{ errorMsg() }}
+    </div>
     <div *ngIf="compraOk()" class="alert alert-success py-2 mb-3">
       {{ compraOk() }}
     </div>
@@ -15,12 +17,26 @@
           <label class="form-label">Tipo de entrada</label>
           <div class="d-flex gap-3 pt-2">
             <div class="form-check">
-              <input class="form-check-input" type="radio" id="t-general" value="General" formControlName="tipo">
+              <input
+                class="form-check-input"
+                type="radio"
+                id="t-general"
+                value="General"
+                formControlName="tipo"
+              />
               <label class="form-check-label" for="t-general">General</label>
             </div>
             <div class="form-check">
-              <input class="form-check-input" type="radio" id="t-evento" value="Evento Especial" formControlName="tipo">
-              <label class="form-check-label" for="t-evento">Evento especial</label>
+              <input
+                class="form-check-input"
+                type="radio"
+                id="t-evento"
+                value="Evento Especial"
+                formControlName="tipo"
+              />
+              <label class="form-check-label" for="t-evento"
+                >Evento especial</label
+              >
             </div>
           </div>
         </div>
@@ -28,7 +44,12 @@
         <div class="col-12 col-md-6">
           <div *ngIf="form.get('tipo')?.value === 'General'">
             <label class="form-label">Fecha de visita</label>
-            <input type="date" class="form-control" formControlName="fecha" [min]="hoy">
+            <input
+              type="date"
+              class="form-control"
+              formControlName="fecha"
+              [min]="hoy"
+            />
           </div>
 
           <div *ngIf="form.get('tipo')?.value === 'Evento Especial'">
@@ -40,7 +61,8 @@
               </option>
             </select>
             <div class="form-text" *ngIf="selectedEvento() as ev">
-              Aforo: <strong>{{ ev.aforo }}</strong> personas | Fecha: <strong>{{ ev.fechaHora | date:'dd/MM/yyyy HH:mm' }}</strong>
+              Aforo: <strong>{{ ev.aforo }}</strong> personas | Fecha:
+              <strong>{{ ev.fechaHora | date:'dd/MM/yyyy HH:mm' }}</strong>
             </div>
           </div>
         </div>
@@ -52,11 +74,17 @@
             <i class="bi bi-bag-check me-1"></i> Comprar
           </span>
           <span *ngIf="comprando()">
-            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            <span
+              class="spinner-border spinner-border-sm me-2"
+              role="status"
+              aria-hidden="true"
+            ></span>
             Comprando...
           </span>
         </button>
-        <span class="text-muted small">El código QR se genera automáticamente.</span>
+        <span class="text-muted small"
+          >El código QR se genera automáticamente.</span
+        >
       </div>
     </form>
   </div>

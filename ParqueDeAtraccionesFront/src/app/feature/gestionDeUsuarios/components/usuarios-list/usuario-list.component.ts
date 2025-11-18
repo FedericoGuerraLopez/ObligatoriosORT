@@ -11,7 +11,7 @@ import { NavbarComponent } from '../../../home/navegador/Navbar.component';
   standalone: true,
   imports: [CommonModule, RouterModule, NavbarComponent, UsuarioCardComponent],
   templateUrl: './usuario-list.component.html',
-  styleUrl: './usuario-list.component.css'
+  styleUrl: './usuario-list.component.css',
 })
 export class UsuariosListComponent implements OnInit {
   usuarios = signal<Usuario[]>([]);
@@ -32,32 +32,31 @@ export class UsuariosListComponent implements OnInit {
       next: (usuarios) => {
         this.usuarios.set(usuarios);
         this.loading.set(false);
-        console.log('Usuarios cargados:', usuarios);
       },
       error: (err) => {
-        console.error('Error al cargar usuarios:', err);
-        this.error.set('No se pudieron cargar los usuarios. Por favor, intenta de nuevo.');
+        this.error.set(
+          'No se pudieron cargar los usuarios. Por favor, intenta de nuevo.',
+        );
         this.loading.set(false);
-        
-      }
+      },
     });
   }
 
   contarVisitantes(): number {
-    return this.usuarios().filter(u => 
-      u.rol && u.rol.toLowerCase().includes('visitante')
+    return this.usuarios().filter(
+      (u) => u.rol && u.rol.toLowerCase().includes('visitante'),
     ).length;
   }
 
   contarAdministradores(): number {
-    return this.usuarios().filter(u => 
-      u.rol && u.rol.toLowerCase().includes('administrador')
+    return this.usuarios().filter(
+      (u) => u.rol && u.rol.toLowerCase().includes('administrador'),
     ).length;
   }
 
   contarOperadores(): number {
-    return this.usuarios().filter(u => 
-      u.rol && u.rol.toLowerCase().includes('operador')
+    return this.usuarios().filter(
+      (u) => u.rol && u.rol.toLowerCase().includes('operador'),
     ).length;
   }
 }

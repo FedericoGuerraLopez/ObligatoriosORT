@@ -10,7 +10,7 @@ import { IncidenciaRequest } from '../../models/incidencia.models';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './incidencia-form.component.html',
-  styleUrls: ['./incidencia-form.component.css']
+  styleUrls: ['./incidencia-form.component.css'],
 })
 export class IncidenciaFormComponent implements OnInit {
   @Output() incidenciaCreada = new EventEmitter<void>();
@@ -26,40 +26,43 @@ export class IncidenciaFormComponent implements OnInit {
     private fb: FormBuilder,
     public incidenciaService: IncidenciaService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
   ) {
     this.form = this.fb.group({
       nombre: this.fb.control('', {
         validators: [Validators.required, Validators.minLength(3)],
-        nonNullable: true
+        nonNullable: true,
       }),
       descripcion: this.fb.control('', {
         validators: [Validators.required, Validators.minLength(10)],
-        nonNullable: true
+        nonNullable: true,
       }),
       duracionMinutos: this.fb.control(30, {
-        validators: [Validators.required, Validators.min(1), Validators.max(1440)],
-        nonNullable: true
+        validators: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(1440),
+        ],
+        nonNullable: true,
       }),
       fechaHoraInicio: this.fb.control('', {
         validators: [Validators.required],
-        nonNullable: true
+        nonNullable: true,
       }),
       atraccionId: this.fb.control('', {
         validators: [Validators.required],
-        nonNullable: true
-      })
+        nonNullable: true,
+      }),
     });
   }
 
   ngOnInit(): void {
-    this.route.queryParams.subscribe(params => {
+    this.route.queryParams.subscribe((params) => {
       const atraccionId = params['atraccionId'];
       const nombre = params['nombre'];
 
       if (atraccionId) {
         this.form.patchValue({ atraccionId });
-        console.log('AtraccionId recibido de queryParams:', atraccionId);
       }
 
       if (nombre) {
@@ -86,31 +89,45 @@ export class IncidenciaFormComponent implements OnInit {
         descripcion: formData.descripcion,
         duracionMinutos: formData.duracionMinutos,
         fechaHoraInicio: fechaISO,
-        atraccionId: formData.atraccionId
+        atraccionId: formData.atraccionId,
       };
 
       this.incidenciaService.crearIncidencia(incidenciaData).subscribe({
         next: (id) => {
-          console.log('Incidencia creada con ID:', id);
           this.incidenciaCreada.emit();
           this.router.navigate(['/home']);
         },
         error: (error: Error) => {
           this.errorMessage.set(error.message);
-        }
+        },
       });
     } catch (ex) {
-      console.error('Error al crear incidencia:', ex);
-      this.errorMessage.set('Ocurrió un error inesperado al crear la incidencia');
+      this.errorMessage.set(
+        'Ocurrió un error inesperado al crear la incidencia',
+      );
     }
   }
 
-  isInvalid(control: 'nombre' | 'descripcion' | 'duracionMinutos' | 'fechaHoraInicio' | 'atraccionId'): boolean {
+  isInvalid(
+    control:
+      | 'nombre'
+      | 'descripcion'
+      | 'duracionMinutos'
+      | 'fechaHoraInicio'
+      | 'atraccionId',
+  ): boolean {
     const c = this.form.controls[control];
     return c.invalid && (c.touched || c.dirty);
   }
 
-  getErrorMessage(control: 'nombre' | 'descripcion' | 'duracionMinutos' | 'fechaHoraInicio' | 'atraccionId'): string {
+  getErrorMessage(
+    control:
+      | 'nombre'
+      | 'descripcion'
+      | 'duracionMinutos'
+      | 'fechaHoraInicio'
+      | 'atraccionId',
+  ): string {
     const c = this.form.controls[control];
 
     if (c.hasError('required')) {

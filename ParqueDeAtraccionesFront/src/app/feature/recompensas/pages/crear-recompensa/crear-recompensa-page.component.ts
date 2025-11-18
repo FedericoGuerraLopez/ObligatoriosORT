@@ -1,8 +1,17 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, Validators, FormGroup, FormControl } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  Validators,
+  FormGroup,
+  FormControl,
+} from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { CrearRecompensaRequest, NivelMembresia } from '../../models/recompensa.models';
+import {
+  CrearRecompensaRequest,
+  NivelMembresia,
+} from '../../models/recompensa.models';
 import { RecompensasService } from '../../services/recompensa.service';
 import { NavbarComponent } from '../../../home/navegador/Navbar.component';
 
@@ -19,25 +28,43 @@ type CrearForm = FormGroup<{
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink, NavbarComponent],
   templateUrl: './crear-recompensa-page.component.html',
-  styleUrls: ['./crear-recompensa-page.component.css']
+  styleUrls: ['./crear-recompensa-page.component.css'],
 })
 export class CrearRecompensaPageComponent {
-
   private readonly fb = inject(FormBuilder);
   private readonly svc = inject(RecompensasService);
   private readonly router = inject(Router);
 
-  niveles: ReadonlyArray<NivelMembresia | 'Ninguno'> = ['Ninguno', 'Estándar', 'Premium', 'VIP'];
+  niveles: ReadonlyArray<NivelMembresia | 'Ninguno'> = [
+    'Ninguno',
+    'Estándar',
+    'Premium',
+    'VIP',
+  ];
   mensajeExito = '';
   mensajeError = '';
   loading = signal(false);
 
   form: CrearForm = this.fb.nonNullable.group({
-    nombre: this.fb.nonNullable.control('', [Validators.required, Validators.maxLength(80)]),
-    descripcion: this.fb.nonNullable.control('', [Validators.required, Validators.maxLength(500)]),
-    costoPuntos: this.fb.nonNullable.control(0, [Validators.required, Validators.min(0)]),
-    cantidadDisponible: this.fb.nonNullable.control(1, [Validators.required, Validators.min(1)]),
-    nivelMembresiaRequerido: this.fb.nonNullable.control<'Ninguno' | NivelMembresia>('Ninguno', [Validators.required])
+    nombre: this.fb.nonNullable.control('', [
+      Validators.required,
+      Validators.maxLength(80),
+    ]),
+    descripcion: this.fb.nonNullable.control('', [
+      Validators.required,
+      Validators.maxLength(500),
+    ]),
+    costoPuntos: this.fb.nonNullable.control(0, [
+      Validators.required,
+      Validators.min(0),
+    ]),
+    cantidadDisponible: this.fb.nonNullable.control(1, [
+      Validators.required,
+      Validators.min(1),
+    ]),
+    nivelMembresiaRequerido: this.fb.nonNullable.control<
+      'Ninguno' | NivelMembresia
+    >('Ninguno', [Validators.required]),
   });
 
   crear(): void {
@@ -61,7 +88,10 @@ export class CrearRecompensaPageComponent {
       descripcion: v.descripcion,
       costoPuntos: v.costoPuntos,
       cantidadDisponible: v.cantidadDisponible,
-      nivelMembresiaRequerido: v.nivelMembresiaRequerido === 'Ninguno' ? null : v.nivelMembresiaRequerido
+      nivelMembresiaRequerido:
+        v.nivelMembresiaRequerido === 'Ninguno'
+          ? null
+          : v.nivelMembresiaRequerido,
     };
 
     this.svc.crear(req).subscribe({
@@ -73,9 +103,9 @@ export class CrearRecompensaPageComponent {
           descripcion: '',
           costoPuntos: 0,
           cantidadDisponible: 1,
-          nivelMembresiaRequerido: 'Ninguno'
+          nivelMembresiaRequerido: 'Ninguno',
         });
-        
+
         setTimeout(() => {
           this.router.navigate(['/recompensas']);
         }, 1500);
@@ -83,11 +113,10 @@ export class CrearRecompensaPageComponent {
       error: (err) => {
         this.loading.set(false);
         this.mensajeError = 'Error al crear la recompensa. Intentá nuevamente.';
-        console.error('Error al crear recompensa:', err);
         setTimeout(() => {
           this.mensajeError = '';
         }, 5000);
-      }
+      },
     });
   }
 

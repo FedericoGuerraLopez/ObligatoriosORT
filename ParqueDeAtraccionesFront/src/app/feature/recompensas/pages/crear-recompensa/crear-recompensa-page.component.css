@@ -1,6 +1,6 @@
 :root {
-  --color-primary: #0077B6;
-  --color-accent: #90E0EF;
+  --color-primary: #0077b6;
+  --color-accent: #90e0ef;
   --color-surface: #ffffff;
   --color-text: #222;
 }
@@ -8,7 +8,11 @@
 .crear-recompensa-wrapper {
   padding: 2rem 1rem;
   min-height: calc(100vh - 80px);
-  background: linear-gradient(135deg, rgba(144, 224, 239, 0.05), rgba(0, 119, 182, 0.05));
+  background: linear-gradient(
+    135deg,
+    rgba(144, 224, 239, 0.05),
+    rgba(0, 119, 182, 0.05)
+  );
 }
 
 .container {
@@ -121,7 +125,7 @@ textarea.form-control {
 }
 
 .btn.btn-primary {
-  background: linear-gradient(135deg, #0077B6, #005a8d) !important;
+  background: linear-gradient(135deg, #0077b6, #005a8d) !important;
   border: none !important;
   color: white !important;
   box-shadow: 0 2px 8px rgba(0, 119, 182, 0.3);
@@ -151,7 +155,7 @@ textarea.form-control {
 
 button[type="submit"].btn.btn-primary,
 button.btn.btn-primary {
-  background: linear-gradient(135deg, #0077B6, #005a8d) !important;
+  background: linear-gradient(135deg, #0077b6, #005a8d) !important;
   color: #ffffff !important;
 }
 

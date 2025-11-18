@@ -1,15 +1,20 @@
 :root {
-  --color-primary: #0077B6;
-  --color-accent: #90E0EF;
-  --color-surface: #F6F6F6;
+  --color-primary: #0077b6;
+  --color-accent: #90e0ef;
+  --color-surface: #f6f6f6;
   --color-text: #222222;
-  --color-warn: #F6CCA0;
+  --color-warn: #f6cca0;
   --radius: 16px;
 }
 
 .perfil-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #CAF0F8 0%, #ADE8F4 20%, var(--color-surface) 60%);
+  background: linear-gradient(
+    135deg,
+    #caf0f8 0%,
+    #ade8f4 20%,
+    var(--color-surface) 60%
+  );
   padding: 2rem 0;
 }
 
@@ -43,13 +48,13 @@
   font-size: 1.75rem;
   font-weight: 800;
   margin: 0;
-  color: #FFFFFF !important;
+  color: #ffffff !important;
   letter-spacing: -0.02em;
 }
 
 .perfil-subtitulo {
   font-size: 0.95rem;
-  color: #FFFFFF !important;
+  color: #ffffff !important;
   font-weight: 400;
 }
 
@@ -57,7 +62,7 @@
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: #FFFFFF;
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,7 +103,11 @@
 }
 
 .info-item {
-  background: linear-gradient(135deg, rgba(144, 224, 239, 0.08) 0%, transparent 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(144, 224, 239, 0.08) 0%,
+    transparent 100%
+  );
   border: 1px solid rgba(0, 119, 182, 0.1);
   border-radius: 12px;
   padding: 1.25rem;
@@ -143,7 +152,11 @@
 }
 
 .stat-card {
-  background: linear-gradient(135deg, rgba(0, 119, 182, 0.05) 0%, transparent 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(0, 119, 182, 0.05) 0%,
+    transparent 100%
+  );
   border: 2px solid rgba(0, 119, 182, 0.1);
   border-radius: 12px;
   padding: 1.5rem;
@@ -293,7 +306,11 @@ button.btn-danger:focus {
 }
 
 .info-alert {
-  background: linear-gradient(135deg, rgba(144, 224, 239, 0.15) 0%, rgba(144, 224, 239, 0.05) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(144, 224, 239, 0.15) 0%,
+    rgba(144, 224, 239, 0.05) 100%
+  );
   border: 1px solid var(--color-accent);
   border-radius: 12px;
   padding: 1rem 1.25rem;

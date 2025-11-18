@@ -22,16 +22,34 @@
           Accedé para gestionar tus entradas y atracciones.
         </p>
 
-        <div class="alert alert-success alert-dismissible fade show" role="alert" *ngIf="successMessage()">
+        <div
+          class="alert alert-success alert-dismissible fade show"
+          role="alert"
+          *ngIf="successMessage()"
+        >
           <i class="bi bi-check-circle-fill me-2"></i>
           {{ successMessage() }}
-          <button type="button" class="btn-close" (click)="successMessage.set(null)" aria-label="Cerrar"></button>
+          <button
+            type="button"
+            class="btn-close"
+            (click)="successMessage.set(null)"
+            aria-label="Cerrar"
+          ></button>
         </div>
 
-        <div class="alert alert-danger alert-dismissible fade show" role="alert" *ngIf="errorMessage()">
+        <div
+          class="alert alert-danger alert-dismissible fade show"
+          role="alert"
+          *ngIf="errorMessage()"
+        >
           <i class="bi bi-exclamation-triangle-fill me-2"></i>
           {{ errorMessage() }}
-          <button type="button" class="btn-close" (click)="errorMessage.set(null)" aria-label="Cerrar"></button>
+          <button
+            type="button"
+            class="btn-close"
+            (click)="errorMessage.set(null)"
+            aria-label="Cerrar"
+          ></button>
         </div>
 
         <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
@@ -119,23 +137,28 @@
           <div class="time-modal shadow">
             <h3 class="modal-title">Configurar fecha</h3>
 
-            <input 
-              type="datetime-local" 
+            <input
+              type="datetime-local"
               class="form-control modal-input"
               [(ngModel)]="nuevaFecha"
             />
 
             <div class="modal-actions mt-3">
-              <button class="btn btn-primary w-100 mb-2" (click)="guardarFecha()">
+              <button
+                class="btn btn-primary w-100 mb-2"
+                (click)="guardarFecha()"
+              >
                 Guardar
               </button>
-              <button class="btn btn-outline-primary w-100" (click)="cerrarConfig()">
+              <button
+                class="btn btn-outline-primary w-100"
+                (click)="cerrarConfig()"
+              >
                 Cerrar
               </button>
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </div>

@@ -4,7 +4,12 @@
   <div class="header d-flex align-items-center justify-content-between">
     <div class="d-flex align-items-center gap-2">
       <h2 class="m-0">Recompensas</h2>
-      <button class="btn-add" title="Agregar recompensa" routerLink="/recompensas/crear">
+      <button
+        *ngIf="esOperador()"
+        class="btn-add"
+        title="Agregar recompensa"
+        routerLink="/recompensas/crear"
+      >
         <i class="bi bi-plus-lg"></i>
       </button>
     </div>
@@ -13,16 +18,34 @@
     >
   </div>
 
-  <div *ngIf="mensajeExito" class="alert alert-success alert-dismissible fade show" role="alert">
+  <div
+    *ngIf="mensajeExito"
+    class="alert alert-success alert-dismissible fade show"
+    role="alert"
+  >
     <i class="bi bi-check-circle-fill me-2"></i>
     {{ mensajeExito }}
-    <button type="button" class="btn-close" (click)="mensajeExito = null" aria-label="Cerrar"></button>
+    <button
+      type="button"
+      class="btn-close"
+      (click)="mensajeExito = null"
+      aria-label="Cerrar"
+    ></button>
   </div>
 
-  <div *ngIf="mensajeError" class="alert alert-danger alert-dismissible fade show" role="alert">
+  <div
+    *ngIf="mensajeError"
+    class="alert alert-danger alert-dismissible fade show"
+    role="alert"
+  >
     <i class="bi bi-exclamation-triangle-fill me-2"></i>
     {{ mensajeError }}
-    <button type="button" class="btn-close" (click)="mensajeError = null" aria-label="Cerrar"></button>
+    <button
+      type="button"
+      class="btn-close"
+      (click)="mensajeError = null"
+      aria-label="Cerrar"
+    ></button>
   </div>
 
   <div *ngIf="cargando" class="loading-state text-center py-5">
@@ -44,7 +67,8 @@
           *ngFor="let r of recompensas"
           [recompensa]="r"
           (canjear)="onCanjear($event)"
-          (eliminar)="onEliminar($event)">
+          (eliminar)="onEliminar($event)"
+        >
         </app-recompensa-card>
       </div>
     </ng-container>

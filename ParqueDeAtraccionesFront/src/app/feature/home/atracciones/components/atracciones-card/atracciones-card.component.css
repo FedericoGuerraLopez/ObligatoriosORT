@@ -1,6 +1,6 @@
 :root {
-  --color-primary: #0077B6;
-  --color-accent: #90E0EF;
+  --color-primary: #0077b6;
+  --color-accent: #90e0ef;
   --color-surface: #ffffff;
   --color-text: #222;
 }
@@ -9,7 +9,9 @@
   border: none;
   border-radius: 16px;
   background: var(--color-surface);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
   overflow: hidden;
   position: relative;
 }
@@ -85,7 +87,7 @@ li i {
 
 .btn-edit {
   right: 3.5rem;
-  color: #0077B6;
+  color: #0077b6;
 }
 
 .btn-modify {

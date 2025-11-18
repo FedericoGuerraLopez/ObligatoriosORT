@@ -9,25 +9,29 @@ export const operadorGuard: CanActivateFn = (route, state) => {
   const rolesString = localStorage.getItem('userRoles');
 
   if (!token || !rolesString) {
-    console.log('Guard Operador: No hay sesión activa, redirigiendo a /login');
     router.navigate(['/login']);
     return false;
   }
 
   try {
     const roles: string[] = JSON.parse(rolesString);
-    const tieneRolOperador = roles.some(rol => rol.toLowerCase() === 'operadordeatracciones');
+    const tieneRolOperador = roles.some((rol) => {
+      const rolNormalizado = rol.toLowerCase().trim();
+      return (
+        rolNormalizado === 'operador' ||
+        rolNormalizado === 'operadordeatracciones' ||
+        rolNormalizado === 'roloperadordeatracciones' ||
+        rolNormalizado.includes('operador')
+      );
+    });
 
     if (tieneRolOperador) {
-      console.log('Guard Operador: Usuario tiene rol de Operador de Atracciones, permitiendo acceso a:', state.url);
       return true;
     } else {
-      console.log('Guard Operador: Usuario no tiene rol de Operador de Atracciones, redirigiendo a /home');
       router.navigate(['/home']);
       return false;
     }
   } catch (error) {
-    console.error('Guard Operador: Error al parsear roles:', error);
     router.navigate(['/login']);
     return false;
   }

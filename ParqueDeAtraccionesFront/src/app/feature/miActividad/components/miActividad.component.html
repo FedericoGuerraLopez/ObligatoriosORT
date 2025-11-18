@@ -4,13 +4,14 @@
   <div class="container py-5">
     <div class="row justify-content-center">
       <div class="col-12 col-lg-10">
-        
         <div class="page-header mb-4">
           <h1 class="display-5 fw-bold text-primary">
             <i class="bi bi-activity me-2"></i>
             Mi Actividad
           </h1>
-          <p class="text-muted">Revisa tu historial de tickets, atracciones visitadas y eventos</p>
+          <p class="text-muted">
+            Revisa tu historial de tickets, atracciones visitadas y eventos
+          </p>
         </div>
 
         <div class="card shadow-sm mb-4">
@@ -21,7 +22,8 @@
                 class="btn"
                 [class.btn-primary]="seccionActiva() === 'tickets'"
                 [class.btn-outline-primary]="seccionActiva() !== 'tickets'"
-                (click)="cambiarSeccion('tickets')">
+                (click)="cambiarSeccion('tickets')"
+              >
                 <i class="bi bi-ticket-perforated me-2"></i>
                 Mis Tickets
               </button>
@@ -30,7 +32,8 @@
                 class="btn"
                 [class.btn-primary]="seccionActiva() === 'atracciones'"
                 [class.btn-outline-primary]="seccionActiva() !== 'atracciones'"
-                (click)="cambiarSeccion('atracciones')">
+                (click)="cambiarSeccion('atracciones')"
+              >
                 <i class="bi bi-star me-2"></i>
                 Atracciones Visitadas
               </button>
@@ -39,7 +42,8 @@
                 class="btn"
                 [class.btn-primary]="seccionActiva() === 'eventos'"
                 [class.btn-outline-primary]="seccionActiva() !== 'eventos'"
-                (click)="cambiarSeccion('eventos')">
+                (click)="cambiarSeccion('eventos')"
+              >
                 <i class="bi bi-calendar-event me-2"></i>
                 Eventos Asistidos
               </button>
@@ -54,12 +58,19 @@
           <p class="mt-3">Cargando información...</p>
         </div>
 
-        <div *ngIf="error() && !isLoading()" class="alert alert-danger" role="alert">
+        <div
+          *ngIf="error() && !isLoading()"
+          class="alert alert-danger"
+          role="alert"
+        >
           <i class="bi bi-exclamation-triangle-fill me-2"></i>
           {{ error() }}
         </div>
 
-        <div *ngIf="!isLoading() && !error() && seccionActiva() === 'tickets'" class="content-section">
+        <div
+          *ngIf="!isLoading() && !error() && seccionActiva() === 'tickets'"
+          class="content-section"
+        >
           <div class="card shadow-sm">
             <div class="card-header bg-primary text-white">
               <h5 class="mb-0">
@@ -68,26 +79,44 @@
               </h5>
             </div>
             <div class="card-body">
-              <div *ngIf="tickets().length === 0" class="text-center py-5 text-muted">
+              <div
+                *ngIf="tickets().length === 0"
+                class="text-center py-5 text-muted"
+              >
                 <i class="bi bi-inbox display-1"></i>
                 <p class="mt-3">No tienes tickets registrados</p>
               </div>
 
               <div *ngIf="tickets().length > 0" class="row g-3">
-                <div *ngFor="let ticket of tickets(); let i = index" class="col-12 col-md-6">
-                  <div class="ticket-card" [class.ticket-evento]="getTipoLabel(ticket.tipo) === 'Evento Especial'">
+                <div
+                  *ngFor="let ticket of tickets(); let i = index"
+                  class="col-12 col-md-6"
+                >
+                  <div
+                    class="ticket-card"
+                    [class.ticket-evento]="
+                      getTipoLabel(ticket.tipo) === 'Evento Especial'
+                    "
+                  >
                     <div class="ticket-header">
-                      <div class="d-flex justify-content-between align-items-start mb-3">
+                      <div
+                        class="d-flex justify-content-between align-items-start mb-3"
+                      >
                         <div class="flex-grow-1">
                           <div class="d-flex align-items-center gap-2 mb-2">
-                            <span class="badge" [ngClass]="getTipoBadgeClass(ticket.tipo)">
+                            <span
+                              class="badge"
+                              [ngClass]="getTipoBadgeClass(ticket.tipo)"
+                            >
                               {{ getTipoLabel(ticket.tipo) }}
                             </span>
                             <span class="ticket-number">#{{ i + 1 }}</span>
                           </div>
                           <h6 class="ticket-qr mb-0">
                             <i class="bi bi-qr-code me-2"></i>
-                            <span class="text-truncate">{{ ticket.codigoQR }}</span>
+                            <span class="text-truncate">{{
+                              ticket.codigoQR
+                            }}</span>
                           </h6>
                         </div>
                         <i class="bi bi-ticket-perforated-fill ticket-icon"></i>
@@ -111,13 +140,17 @@
                           Tipo de ticket
                         </div>
                         <div class="info-value">
-                          {{ getTipoLabel(ticket.tipo) === 'Evento Especial' ? 'Acceso a evento especial' : 'Acceso general al parque' }}
+                          {{
+                            getTipoLabel(ticket.tipo) === "Evento Especial"
+                              ? "Acceso a evento especial"
+                              : "Acceso general al parque"
+                          }}
                         </div>
                       </div>
 
                       <div *ngIf="ticket.evento" class="evento-details">
                         <div class="evento-separator"></div>
-                        
+
                         <div class="evento-header-info">
                           <i class="bi bi-star-fill text-warning me-2"></i>
                           <strong>Detalles del Evento</strong>
@@ -170,8 +203,12 @@
                       </div>
 
                       <div class="ticket-status">
-                        <i class="bi bi-check-circle-fill me-2 text-success"></i>
-                        <span class="text-success fw-semibold">Activo y válido</span>
+                        <i
+                          class="bi bi-check-circle-fill me-2 text-success"
+                        ></i>
+                        <span class="text-success fw-semibold"
+                          >Activo y válido</span
+                        >
                       </div>
                     </div>
                   </div>
@@ -181,7 +218,10 @@
           </div>
         </div>
 
-        <div *ngIf="!isLoading() && !error() && seccionActiva() === 'atracciones'" class="content-section">
+        <div
+          *ngIf="!isLoading() && !error() && seccionActiva() === 'atracciones'"
+          class="content-section"
+        >
           <div class="card shadow-sm">
             <div class="card-header bg-success text-white">
               <h5 class="mb-0">
@@ -190,20 +230,31 @@
               </h5>
             </div>
             <div class="card-body">
-              <div *ngIf="atracciones().length === 0" class="text-center py-5 text-muted">
+              <div
+                *ngIf="atracciones().length === 0"
+                class="text-center py-5 text-muted"
+              >
                 <i class="bi bi-compass display-1"></i>
                 <p class="mt-3">No has visitado atracciones aún</p>
               </div>
 
               <div *ngIf="atracciones().length > 0" class="list-group">
-                <div *ngFor="let atraccion of atracciones()" class="list-group-item list-group-item-action">
-                  <div class="d-flex w-100 justify-content-between align-items-start">
+                <div
+                  *ngFor="let atraccion of atracciones()"
+                  class="list-group-item list-group-item-action"
+                >
+                  <div
+                    class="d-flex w-100 justify-content-between align-items-start"
+                  >
                     <div class="flex-grow-1">
                       <div class="d-flex align-items-center mb-2">
                         <i class="bi bi-star-fill text-warning me-2"></i>
                         <h6 class="mb-0">{{ atraccion.nombre }}</h6>
                       </div>
-                      <p *ngIf="atraccion.descripcion" class="mb-2 text-muted small">
+                      <p
+                        *ngIf="atraccion.descripcion"
+                        class="mb-2 text-muted small"
+                      >
                         {{ atraccion.descripcion }}
                       </p>
                       <small class="text-muted">
@@ -218,7 +269,10 @@
           </div>
         </div>
 
-        <div *ngIf="!isLoading() && !error() && seccionActiva() === 'eventos'" class="content-section">
+        <div
+          *ngIf="!isLoading() && !error() && seccionActiva() === 'eventos'"
+          class="content-section"
+        >
           <div class="card shadow-sm">
             <div class="card-header bg-info text-white">
               <h5 class="mb-0">
@@ -227,7 +281,10 @@
               </h5>
             </div>
             <div class="card-body">
-              <div *ngIf="eventos().length === 0" class="text-center py-5 text-muted">
+              <div
+                *ngIf="eventos().length === 0"
+                class="text-center py-5 text-muted"
+              >
                 <i class="bi bi-calendar-x display-1"></i>
                 <p class="mt-3">No has asistido a eventos aún</p>
               </div>
@@ -240,7 +297,10 @@
                       <h6 class="mb-0">{{ evento.nombre }}</h6>
                     </div>
                     <div class="evento-body">
-                      <p *ngIf="evento.descripcion" class="text-muted mb-2 small">
+                      <p
+                        *ngIf="evento.descripcion"
+                        class="text-muted mb-2 small"
+                      >
                         {{ evento.descripcion }}
                       </p>
                       <div class="evento-info">
@@ -254,7 +314,6 @@
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </div>
