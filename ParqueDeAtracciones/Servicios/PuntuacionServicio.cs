@@ -62,7 +62,8 @@ public class PuntuacionServicio(
             config.ConfiguracionJson = JsonSerializer.Serialize(new
             {
                 PuntosBonificacion = combo.PuntosBonificacion,
-                VentanaMinutos = combo.VentanaMinutos
+                VentanaMinutos = combo.VentanaMinutos,
+                AtraccionesIds = combo.Atracciones?.Select(a => a.Id).ToList() ?? new List<Guid>()
             });
         }
         else if(tipoEstrategia == "PuntuacionPorAtraccion")
@@ -169,6 +170,7 @@ public class PuntuacionServicio(
         var atracciones = config.AtraccionesIds
             .Select(atraccionServicio.ObtenerAtraccion)
             .Where(a => a != null)
+            .Cast<Atraccion>()
             .ToList();
 
         return new PuntuacionPorCombo(
