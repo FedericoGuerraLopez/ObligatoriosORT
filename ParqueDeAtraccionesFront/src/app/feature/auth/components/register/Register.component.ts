@@ -33,7 +33,8 @@ export class RegisterComponent {
   ) {
     this.form = this.fb.nonNullable.group(
       {
-        fullName: ['', [Validators.required, Validators.minLength(3)]],
+        nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(10)]],
+        apellido: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(15)]],
         email: ['', [Validators.required, Validators.email]],
         password: ['', [Validators.required, Validators.minLength(6)]],
         confirmPassword: ['', [Validators.required]],
@@ -79,9 +80,8 @@ export class RegisterComponent {
 
     const formData = this.form.getRawValue();
 
-    const nameParts = formData.fullName.trim().split(' ');
-    const nombre = nameParts[0];
-    const apellido = nameParts.slice(1).join(' ') || nombre;
+    const nombre = formData.nombre.trim();
+    const apellido = formData.apellido.trim();
 
     const usuarioData: UsuarioRequest = {
       nombre: nombre,
@@ -123,7 +123,8 @@ export class RegisterComponent {
 
   isInvalid(
     ctrlName:
-      | 'fullName'
+      | 'nombre'
+      | 'apellido'
       | 'email'
       | 'password'
       | 'confirmPassword'
