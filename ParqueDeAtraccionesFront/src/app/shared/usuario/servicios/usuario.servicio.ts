@@ -283,6 +283,9 @@ export class UsuarioService {
             errorMessage =
               backendError ||
               'Datos inválidos. Verifica la información ingresada.';
+          } else if (error.status === 403) {
+            errorMessage =
+              'No puede modificar su perfil debido a que no tienes rol de Visitante.';
           } else if (error.status === 404) {
             errorMessage = backendError || 'Usuario no encontrado.';
           } else if (error.status === 500) {
