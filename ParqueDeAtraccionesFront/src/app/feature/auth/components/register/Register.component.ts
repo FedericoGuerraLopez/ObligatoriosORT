@@ -39,7 +39,6 @@ export class RegisterComponent {
         confirmPassword: ['', [Validators.required]],
         birthDate: [''],
         nivelMembresia: ['Estándar', [Validators.required]],
-        acceptTerms: [false, [Validators.requiredTrue]],
       },
       {
         validators: this.passwordMatchValidator,
