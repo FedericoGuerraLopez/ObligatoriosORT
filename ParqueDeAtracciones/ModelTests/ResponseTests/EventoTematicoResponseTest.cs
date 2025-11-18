@@ -25,7 +25,7 @@ public class EventoTematicoResponseTest
             FechaHora = fecha,
             Aforo = aforo,
             CostoAdicional = costo,
-            Atracciones = new List<Atraccion> { atraccion1, atraccion2 }
+            Atracciones = [atraccion1, atraccion2]
         };
 
         var response = new EventosTematicosResponse(evento);
@@ -43,7 +43,7 @@ public class EventoTematicoResponseTest
     [TestMethod]
     public void Setters_PermiteModificarPropiedades()
     {
-        var evento = new EventoTematico { Atracciones = new List<Atraccion>() };
+        var evento = new EventoTematico { Atracciones = [] };
 
         var response = new EventosTematicosResponse(evento);
 
