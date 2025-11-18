@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   ReactiveFormsModule,
@@ -41,7 +41,7 @@ export class RecompensasPageComponent implements OnInit {
   mensajeError: string | null = null;
   esOperador = signal<boolean>(false);
   esAdmin = signal<boolean>(false);
-  esOperadorOAdmin = this.esAdmin || this.esOperador
+  esOperadorOAdmin = computed(() => this.esAdmin() || this.esOperador());
 
   formCanje: CanjeForm = this.fb.nonNullable.group({
     usuarioId: this.fb.nonNullable.control('', {
