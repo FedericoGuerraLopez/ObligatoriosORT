@@ -8,26 +8,41 @@
         Nueva Recompensa
       </h2>
       <p class="page-subtitle text-muted">
-        Creá una nueva recompensa para que los visitantes puedan canjear con sus puntos
+        Creá una nueva recompensa para que los visitantes puedan canjear con sus
+        puntos
       </p>
     </div>
 
     <div class="card shadow-sm">
       <div class="card-body p-4">
-        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center" 
-             *ngIf="mensajeExito" 
-             role="alert">
+        <div
+          class="alert alert-success alert-dismissible fade show d-flex align-items-center"
+          *ngIf="mensajeExito"
+          role="alert"
+        >
           <i class="bi bi-check-circle-fill me-2"></i>
           {{ mensajeExito }}
-          <button type="button" class="btn-close" (click)="mensajeExito = ''" aria-label="Cerrar"></button>
+          <button
+            type="button"
+            class="btn-close"
+            (click)="mensajeExito = ''"
+            aria-label="Cerrar"
+          ></button>
         </div>
 
-        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center" 
-             *ngIf="mensajeError" 
-             role="alert">
+        <div
+          class="alert alert-danger alert-dismissible fade show d-flex align-items-center"
+          *ngIf="mensajeError"
+          role="alert"
+        >
           <i class="bi bi-exclamation-triangle-fill me-2"></i>
           {{ mensajeError }}
-          <button type="button" class="btn-close" (click)="mensajeError = ''" aria-label="Cerrar"></button>
+          <button
+            type="button"
+            class="btn-close"
+            (click)="mensajeError = ''"
+            aria-label="Cerrar"
+          ></button>
         </div>
 
         <form [formGroup]="form" (ngSubmit)="crear()" novalidate>
@@ -112,7 +127,10 @@
                 min="1"
                 required
               />
-              <div class="invalid-feedback" *ngIf="isInvalid('cantidadDisponible')">
+              <div
+                class="invalid-feedback"
+                *ngIf="isInvalid('cantidadDisponible')"
+              >
                 Debe haber al menos 1 unidad disponible
               </div>
               <small class="form-text text-muted">
@@ -135,7 +153,10 @@
               >
                 <option *ngFor="let n of niveles" [value]="n">{{ n }}</option>
               </select>
-              <div class="invalid-feedback" *ngIf="isInvalid('nivelMembresiaRequerido')">
+              <div
+                class="invalid-feedback"
+                *ngIf="isInvalid('nivelMembresiaRequerido')"
+              >
                 Seleccioná un nivel de membresía
               </div>
               <small class="form-text text-muted">
@@ -150,22 +171,25 @@
               type="button"
               class="btn btn-outline-secondary"
               routerLink="/recompensas"
-              [disabled]="loading()">
+              [disabled]="loading()"
+            >
               <i class="bi bi-x-lg me-1"></i>
               Cancelar
             </button>
             <button
               type="submit"
               class="btn btn-primary d-flex align-items-center"
-              [disabled]="form.invalid || loading()">
+              [disabled]="form.invalid || loading()"
+            >
               <span
                 class="spinner-border spinner-border-sm me-2"
                 *ngIf="loading()"
                 role="status"
-                aria-hidden="true">
+                aria-hidden="true"
+              >
               </span>
               <i class="bi bi-check-lg me-1" *ngIf="!loading()"></i>
-              {{ loading() ? 'Creando...' : 'Crear Recompensa' }}
+              {{ loading() ? "Creando..." : "Crear Recompensa" }}
             </button>
           </div>
         </form>

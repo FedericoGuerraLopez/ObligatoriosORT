@@ -7,12 +7,20 @@
           Registrar Nueva Incidencia
         </h3>
 
-        <div class="alert alert-success d-flex align-items-center" *ngIf="successMessage()" role="alert">
+        <div
+          class="alert alert-success d-flex align-items-center"
+          *ngIf="successMessage()"
+          role="alert"
+        >
           <i class="bi bi-check-circle-fill me-2"></i>
           {{ successMessage() }}
         </div>
 
-        <div class="alert alert-danger d-flex align-items-center" *ngIf="errorMessage()" role="alert">
+        <div
+          class="alert alert-danger d-flex align-items-center"
+          *ngIf="errorMessage()"
+          role="alert"
+        >
           <i class="bi bi-exclamation-triangle-fill me-2"></i>
           {{ errorMessage() }}
         </div>
@@ -35,7 +43,7 @@
                 required
               />
               <div class="invalid-feedback" *ngIf="isInvalid('nombre')">
-                {{ getErrorMessage('nombre') }}
+                {{ getErrorMessage("nombre") }}
               </div>
             </div>
 
@@ -55,8 +63,11 @@
                 max="1440"
                 required
               />
-              <div class="invalid-feedback" *ngIf="isInvalid('duracionMinutos')">
-                {{ getErrorMessage('duracionMinutos') }}
+              <div
+                class="invalid-feedback"
+                *ngIf="isInvalid('duracionMinutos')"
+              >
+                {{ getErrorMessage("duracionMinutos") }}
               </div>
               <small class="form-text text-muted">
                 Máximo 1440 minutos (24 horas)
@@ -78,7 +89,7 @@
                 required
               ></textarea>
               <div class="invalid-feedback" *ngIf="isInvalid('descripcion')">
-                {{ getErrorMessage('descripcion') }}
+                {{ getErrorMessage("descripcion") }}
               </div>
             </div>
 
@@ -95,8 +106,11 @@
                 formControlName="fechaHoraInicio"
                 required
               />
-              <div class="invalid-feedback" *ngIf="isInvalid('fechaHoraInicio')">
-                {{ getErrorMessage('fechaHoraInicio') }}
+              <div
+                class="invalid-feedback"
+                *ngIf="isInvalid('fechaHoraInicio')"
+              >
+                {{ getErrorMessage("fechaHoraInicio") }}
               </div>
             </div>
 
@@ -131,8 +145,11 @@
                 type="hidden"
                 formControlName="atraccionId"
               />
-              <div class="invalid-feedback" *ngIf="isInvalid('atraccionId') && !atraccionNombre()">
-                {{ getErrorMessage('atraccionId') }}
+              <div
+                class="invalid-feedback"
+                *ngIf="isInvalid('atraccionId') && !atraccionNombre()"
+              >
+                {{ getErrorMessage("atraccionId") }}
               </div>
               <small class="form-text text-muted" *ngIf="!atraccionNombre()">
                 Ingresa el GUID de la atracción afectada
@@ -145,21 +162,31 @@
               type="button"
               class="btn btn-outline-secondary"
               (click)="toggleForm()"
-              [disabled]="incidenciaService.isLoading()">
+              [disabled]="incidenciaService.isLoading()"
+            >
               Cancelar
             </button>
             <button
               type="submit"
               class="btn btn-primary d-flex align-items-center"
-              [disabled]="form.invalid || incidenciaService.isLoading()">
+              [disabled]="form.invalid || incidenciaService.isLoading()"
+            >
               <span
                 class="spinner-border spinner-border-sm me-2"
                 *ngIf="incidenciaService.isLoading()"
                 role="status"
-                aria-hidden="true">
+                aria-hidden="true"
+              >
               </span>
-              <i class="bi bi-check-lg me-1" *ngIf="!incidenciaService.isLoading()"></i>
-              {{ incidenciaService.isLoading() ? 'Creando...' : 'Crear Incidencia' }}
+              <i
+                class="bi bi-check-lg me-1"
+                *ngIf="!incidenciaService.isLoading()"
+              ></i>
+              {{
+                incidenciaService.isLoading()
+                  ? "Creando..."
+                  : "Crear Incidencia"
+              }}
             </button>
           </div>
         </form>

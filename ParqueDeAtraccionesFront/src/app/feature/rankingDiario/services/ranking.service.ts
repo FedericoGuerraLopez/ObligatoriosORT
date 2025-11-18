@@ -5,7 +5,7 @@ import { RankingUsuario } from '../models/ranking';
 import { environment } from '../../../shared/enviroment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class RankingService {
   private http = inject(HttpClient);

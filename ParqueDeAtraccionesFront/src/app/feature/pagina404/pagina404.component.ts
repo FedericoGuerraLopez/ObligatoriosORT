@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './pagina404.component.html',
-  styleUrls: ['./pagina404.component.css']
+  styleUrls: ['./pagina404.component.css'],
 })
 export class Pagina404Component {
   constructor(private router: Router) {}

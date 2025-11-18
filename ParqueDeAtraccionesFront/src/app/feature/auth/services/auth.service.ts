@@ -5,17 +5,17 @@ import { LoginResponse, UsuarioLoginRequest } from '../../../shared/usuario/mode
 import { environment } from '../../../shared/enviroment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AuthService {
   private readonly API_URL = `${environment.apiUrl}/sesiones`;
-  
+
   isLoading = signal(false);
   error = signal<string | null>(null);
 
   constructor(private http: HttpClient) {}
 
-  login(data : UsuarioLoginRequest): Observable<LoginResponse>{
+  login(data: UsuarioLoginRequest): Observable<LoginResponse> {
     this.isLoading.set(true);
     this.error.set(null);
 
@@ -25,26 +25,30 @@ export class AuthService {
       }),
       catchError((error: HttpErrorResponse) => {
         this.isLoading.set(false);
-        
+
         let errorMessage = 'OcurriÃ³ un error iniciar sesiÃ³n';
-        
+
         const backendError = this.extractErrorMessage(error);
-        
+
         if (error.status === 400) {
-          errorMessage = backendError || 'Datos invÃ¡lidos. Verifica la informaciÃ³n ingresada.';
+          errorMessage =
+            backendError ||
+            'Datos invÃ¡lidos. Verifica la informaciÃ³n ingresada.';
         } else if (error.status === 409) {
           errorMessage = backendError || '';
         } else if (error.status === 500) {
-          errorMessage = backendError || 'Error en el servidor. IntÃ©ntalo mÃ¡s tarde.';
+          errorMessage =
+            backendError || 'Error en el servidor. IntÃ©ntalo mÃ¡s tarde.';
         } else if (error.status === 0) {
-          errorMessage = 'No se pudo conectar con el servidor. Verifica tu conexiÃ³n.';
+          errorMessage =
+            'No se pudo conectar con el servidor. Verifica tu conexiÃ³n.';
         } else if (backendError) {
           errorMessage = backendError;
         }
-        
+
         this.error.set(errorMessage);
         return throwError(() => new Error(errorMessage));
-      })
+      }),
     );
   }
 
@@ -67,21 +71,21 @@ export class AuthService {
     if (typeof error.error === 'string') {
       return error.error;
     }
-    
+
     if (error.error && typeof error.error === 'object') {
       if ('message' in error.error && typeof error.error.message === 'string') {
         return error.error.message;
       }
-      
+
       if ('error' in error.error && typeof error.error.error === 'string') {
         return error.error.error;
       }
-      
+
       if ('title' in error.error && typeof error.error.title === 'string') {
         return error.error.title;
       }
     }
-    
+
     return null;
   }
 }

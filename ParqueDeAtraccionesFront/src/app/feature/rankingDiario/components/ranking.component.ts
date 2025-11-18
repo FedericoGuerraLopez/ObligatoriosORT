@@ -3,21 +3,32 @@ import { CommonModule } from '@angular/common';
 import { RankingService } from '../services/ranking.service';
 import { RankingUsuario } from '../models/ranking';
 import { NavbarComponent } from '../../home/navegador/Navbar.component';
+import { RoleService } from '../../../shared/Rol/Rol.service';
 
 @Component({
   selector: 'app-ranking',
   standalone: true,
   imports: [CommonModule, NavbarComponent],
   templateUrl: './ranking.component.html',
-  styleUrls: ['./ranking.component.css']
+  styleUrls: ['./ranking.component.css'],
 })
 export class RankingComponent {
   private rankingService = inject(RankingService);
+  private roleService = inject(RoleService);
   usuarios = signal<RankingUsuario[]>([]);
   fechaRanking = signal<Date | null>(null);
   isLoading = signal(false);
   error = signal<string | null>(null);
   rankingGenerado = signal(false);
+  esAdministrador = signal<boolean>(false);
+
+  ngOnInit(): void {
+    this.verificarRolAdministrador();
+  }
+
+  private verificarRolAdministrador(): void {
+    this.esAdministrador.set(this.roleService.esAdministrador());
+  }
 
   generarRanking(): void {
     this.isLoading.set(true);
@@ -32,10 +43,11 @@ export class RankingComponent {
         this.isLoading.set(false);
       },
       error: (err) => {
-        console.error('Error al obtener ranking:', err);
-        this.error.set('Error al cargar el ranking. Por favor, intenta nuevamente.');
+        this.error.set(
+          'Error al cargar el ranking. Por favor, intenta nuevamente.',
+        );
         this.isLoading.set(false);
-      }
+      },
     });
   }
 
@@ -44,7 +56,7 @@ export class RankingComponent {
       weekday: 'long',
       year: 'numeric',
       month: 'long',
-      day: 'numeric'
+      day: 'numeric',
     }).format(fecha);
   }
 

@@ -1,10 +1,17 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { EventosService } from '../../EventosEspeciales/services/eventosTematicos.service';
 import { TicketService } from '../services/ticket.service';
 import { EventoTematicoResponse } from '../../../../shared/eventoTematico/models/eventoTematico.models';
 import { TicketRequest } from '../models/ticket.model';
+import { RoleService } from '../../../../shared/Rol/Rol.service';
 
 type TipoEntrada = 'General' | 'Evento Especial';
 
@@ -19,12 +26,13 @@ interface TicketFormControls {
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './ticket.components.html',
-  styleUrls: ['./ticket.components.css']
+  styleUrls: ['./ticket.components.css'],
 })
 export class TicketComponent implements OnInit {
   private eventosService = inject(EventosService);
   private ticketService = inject(TicketService);
   private fb = inject(FormBuilder);
+  private roleService = inject(RoleService);
 
   hoy = new Date().toISOString().slice(0, 10);
 
@@ -33,12 +41,13 @@ export class TicketComponent implements OnInit {
   compraOk = signal<string | null>(null);
   errorMsg = signal<string | null>(null);
   comprando = signal<boolean>(false);
+  esVisitante = signal<boolean>(false);
 
   form: FormGroup<TicketFormControls>;
 
   restantes = computed(() => {
     const id = this.form?.controls.eventoId.value;
-    const ev = this.eventos().find(e => e.id === id);
+    const ev = this.eventos().find((e) => e.id === id);
     return ev ? Math.max(0, ev.aforo) : 0;
   });
 
@@ -46,7 +55,7 @@ export class TicketComponent implements OnInit {
     this.form = this.fb.nonNullable.group({
       fecha: ['', Validators.required],
       tipo: ['General' as TipoEntrada, Validators.required],
-      eventoId: ['']
+      eventoId: [''],
     });
 
     this.form.controls.eventoId.disable({ emitEvent: false });
@@ -74,14 +83,19 @@ export class TicketComponent implements OnInit {
     });
 
     this.form.controls.eventoId.valueChanges.subscribe((id: string) => {
-      const ev = this.eventos().find(e => e.id === id) ?? null;
+      const ev = this.eventos().find((e) => e.id === id) ?? null;
       this.selectedEvento.set(ev);
       this.errorMsg.set(null);
     });
   }
 
   ngOnInit(): void {
+    this.verificarRolVisitante();
     this.eventosService.cargarEventos();
+  }
+
+  private verificarRolVisitante(): void {
+    this.esVisitante.set(this.roleService.esVisitante());
   }
 
   comprar() {
@@ -108,7 +122,7 @@ export class TicketComponent implements OnInit {
 
     if (tipo === 'Evento Especial') {
       const eventoId = this.form.controls.eventoId.value;
-      const evento = this.eventos().find(e => e.id === eventoId);
+      const evento = this.eventos().find((e) => e.id === eventoId);
 
       if (!evento) {
         this.errorMsg.set('Evento no encontrado.');
@@ -122,7 +136,7 @@ export class TicketComponent implements OnInit {
       ticketRequest = {
         tipo: tipo,
         fechaVisita: fechaEvento,
-        eventoTematicoId: eventoId
+        eventoTematicoId: eventoId,
       };
     } else {
       const fechaValue = this.form.controls.fecha.value;
@@ -131,40 +145,40 @@ export class TicketComponent implements OnInit {
       ticketRequest = {
         tipo: tipo,
         fechaVisita: fechaISO,
-        eventoTematicoId: null
+        eventoTematicoId: null,
       };
     }
 
-    console.log('Enviando ticket request:', ticketRequest);
-
     this.ticketService.crearTicket(ticketRequest).subscribe({
       next: (qrCode) => {
-        console.log('Ticket creado exitosamente:', qrCode);
-        
+
         if (tipo === 'Evento Especial') {
-          const evento = this.eventos().find(e => e.id === this.form.controls.eventoId.value);
+          const evento = this.eventos().find(
+            (e) => e.id === this.form.controls.eventoId.value,
+          );
           this.compraOk.set(
-            `✅ Entrada comprada para "${evento?.nombre}" el ${new Date(evento!.fechaHora).toLocaleDateString()}. Código QR: ${qrCode}`
+            `✅ Entrada comprada para "${evento?.nombre}" el ${new Date(evento!.fechaHora).toLocaleDateString()}. Código QR: ${qrCode}`,
           );
         } else {
           const fecha = this.form.controls.fecha.value;
           this.compraOk.set(
-            `✅ Entrada general comprada para el ${fecha}. Código QR: ${qrCode}`
+            `✅ Entrada general comprada para el ${fecha}. Código QR: ${qrCode}`,
           );
         }
         this.form.reset({
           fecha: '',
           tipo: 'General' as TipoEntrada,
-          eventoId: ''
+          eventoId: '',
         });
-        
+
         this.comprando.set(false);
       },
       error: (err) => {
-        console.error('Error al crear ticket:', err);
-        this.errorMsg.set('Error al crear el ticket. Por favor, intenta nuevamente.');
+        this.errorMsg.set(
+          'Error al crear el ticket. Por favor, intenta nuevamente.',
+        );
         this.comprando.set(false);
-      }
+      },
     });
   }
 }

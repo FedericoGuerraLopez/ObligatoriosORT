@@ -2,11 +2,14 @@ import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../shared/enviroment';
-import { AtraccionResponse, AtraccionRequest } from '../../../../shared/atraccion/models/atraccion.models';
+import {
+  AtraccionResponse,
+  AtraccionRequest,
+} from '../../../../shared/atraccion/models/atraccion.models';
 import { Incidencia } from '../../../incidencias/models/incidencia.models';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AtraccionService {
   private apiUrl = `${environment.apiUrl}/atracciones`;
@@ -30,10 +33,9 @@ export class AtraccionService {
         this.isLoading.set(false);
       },
       error: (err) => {
-        console.error('Error al cargar atracciones:', err);
         this.error.set('Error al cargar las atracciones');
         this.isLoading.set(false);
-      }
+      },
     });
   }
 
@@ -45,12 +47,22 @@ export class AtraccionService {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
-  obtenerIncidenciasPorAtraccion(idAtraccion: string): Observable<Incidencia[]> {
-    return this.http.get<Incidencia[]>(`${this.apiUrl}/${idAtraccion}/incidencias`);
+  obtenerIncidenciasPorAtraccion(
+    idAtraccion: string,
+  ): Observable<Incidencia[]> {
+    return this.http.get<Incidencia[]>(
+      `${this.apiUrl}/${idAtraccion}/incidencias`,
+    );
   }
 
-  actualizarAtraccion(id: string, atraccionData: AtraccionRequest): Observable<AtraccionResponse> {
-    return this.http.put<AtraccionResponse>(`${this.apiUrl}/${id}`, atraccionData);
+  actualizarAtraccion(
+    id: string,
+    atraccionData: AtraccionRequest,
+  ): Observable<AtraccionResponse> {
+    return this.http.put<AtraccionResponse>(
+      `${this.apiUrl}/${id}`,
+      atraccionData,
+    );
   }
 
   obtenerAforoActual(id: string): Observable<number> {
@@ -58,6 +70,8 @@ export class AtraccionService {
   }
 
   obtenerCapacidadRestante(id: string): Observable<number> {
-    return this.http.get<number>(`${this.apiUrl}/${id}/capacidadRestante-actual`);
+    return this.http.get<number>(
+      `${this.apiUrl}/${id}/capacidadRestante-actual`,
+    );
   }
 }

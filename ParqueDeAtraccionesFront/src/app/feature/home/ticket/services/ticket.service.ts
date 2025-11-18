@@ -5,7 +5,7 @@ import { environment } from '../../../../shared/enviroment';
 import { TicketRequest, TicketResponse } from '../models/ticket.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class TicketService {
   private apiUrl = `${environment.apiUrl}/tickets`;
@@ -37,10 +37,9 @@ export class TicketService {
         this.isLoading.set(false);
       },
       error: (err) => {
-        console.error('Error al cargar tickets:', err);
         this.error.set('Error al cargar los tickets');
         this.isLoading.set(false);
-      }
+      },
     });
   }
 }

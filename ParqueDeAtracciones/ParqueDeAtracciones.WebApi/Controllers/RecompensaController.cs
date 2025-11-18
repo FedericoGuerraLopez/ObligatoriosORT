@@ -1,3 +1,4 @@
+using Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.Request;
 using ParqueDeAtracciones.WebApi.Filtros;
@@ -12,6 +13,7 @@ public class RecompensaController(IRecompensaServicio recompensaServicio) : Cont
     private readonly IRecompensaServicio _recompensaServicio = recompensaServicio;
 
     [HttpPost]
+    [FiltroAutorizacion(typeof(RolAdministrador), typeof(RolOperadorDeAtracciones))]
     public IActionResult AgregarRecompensa([FromBody] RecompensaRequest req)
     {
         Guid id = _recompensaServicio.CrearRecompensa(req.ToEntity());

@@ -20,16 +20,34 @@
         <h2 class="register-title">Crear cuenta</h2>
         <p class="register-subtitle">Completá los datos para registrarte.</p>
 
-        <div class="alert alert-success alert-dismissible fade show" role="alert" *ngIf="successMessage()">
+        <div
+          class="alert alert-success alert-dismissible fade show"
+          role="alert"
+          *ngIf="successMessage()"
+        >
           <i class="bi bi-check-circle-fill me-2"></i>
           {{ successMessage() }}
-          <button type="button" class="btn-close" (click)="successMessage.set(null)" aria-label="Cerrar"></button>
+          <button
+            type="button"
+            class="btn-close"
+            (click)="successMessage.set(null)"
+            aria-label="Cerrar"
+          ></button>
         </div>
 
-        <div class="alert alert-danger alert-dismissible fade show" role="alert" *ngIf="errorMessage()">
+        <div
+          class="alert alert-danger alert-dismissible fade show"
+          role="alert"
+          *ngIf="errorMessage()"
+        >
           <i class="bi bi-exclamation-triangle-fill me-2"></i>
           {{ errorMessage() }}
-          <button type="button" class="btn-close" (click)="errorMessage.set(null)" aria-label="Cerrar"></button>
+          <button
+            type="button"
+            class="btn-close"
+            (click)="errorMessage.set(null)"
+            aria-label="Cerrar"
+          ></button>
         </div>
 
         <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
@@ -82,7 +100,9 @@
           </div>
 
           <div class="mb-3">
-            <label for="nivelMembresia" class="form-label">Nivel de Membresía</label>
+            <label for="nivelMembresia" class="form-label"
+              >Nivel de Membresía</label
+            >
             <select
               id="nivelMembresia"
               class="form-select"
@@ -90,9 +110,15 @@
               [class.is-invalid]="isInvalid('nivelMembresia')"
               required
             >
-              <option value="Estándar">Estándar - Acceso estándar al parque</option>
-              <option value="Premium">Premium - Acceso prioritario + beneficios</option>
-              <option value="VIP">VIP - Acceso completo + experiencias exclusivas</option>
+              <option value="Estándar">
+                Estándar - Acceso estándar al parque
+              </option>
+              <option value="Premium">
+                Premium - Acceso prioritario + beneficios
+              </option>
+              <option value="VIP">
+                VIP - Acceso completo + experiencias exclusivas
+              </option>
             </select>
             <div class="invalid-feedback" *ngIf="isInvalid('nivelMembresia')">
               Seleccioná un nivel de membresía.
@@ -203,7 +229,7 @@
               role="status"
               aria-hidden="true"
             ></span>
-            {{ loading() ? 'Registrando...' : 'Crear cuenta' }}
+            {{ loading() ? "Registrando..." : "Crear cuenta" }}
           </button>
         </form>
 

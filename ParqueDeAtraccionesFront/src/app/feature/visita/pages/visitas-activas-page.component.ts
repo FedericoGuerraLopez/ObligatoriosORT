@@ -1,7 +1,12 @@
-
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  FormControl,
+  Validators,
+} from '@angular/forms';
 
 import { NavbarComponent } from '../../home/navegador/Navbar.component';
 import { VisitaService } from '../services/visita.service';
@@ -16,15 +21,14 @@ type FiltroForm = FormGroup<{
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, NavbarComponent],
   templateUrl: './visitas-activas-page.component.html',
-  styleUrls: ['./visitas-activas-page.component.css']
+  styleUrls: ['./visitas-activas-page.component.css'],
 })
 export class VisitasActivasPageComponent implements OnInit {
-
   private fb = inject(FormBuilder);
   private svc = inject(VisitaService);
 
   filtroForm: FiltroForm = this.fb.nonNullable.group({
-    usuarioId: this.fb.nonNullable.control('', Validators.required)
+    usuarioId: this.fb.nonNullable.control('', Validators.required),
   });
 
   usuarios: Usuario[] = [];
@@ -41,10 +45,10 @@ export class VisitasActivasPageComponent implements OnInit {
 
   cargarUsuarios(): void {
     this.svc.obtenerUsuarios().subscribe({
-      next: (list) => this.usuarios = list,
+      next: (list) => (this.usuarios = list),
       error: () => {
         this.error = 'No se pudieron cargar los usuarios.';
-      }
+      },
     });
   }
 
@@ -64,13 +68,13 @@ export class VisitasActivasPageComponent implements OnInit {
 
     this.svc.obtenerVisitasPorUsuario(usuarioId).subscribe({
       next: (list) => {
-        this.visitas = list.filter(v => !v.salio);
+        this.visitas = list.filter((v) => !v.salio);
         this.isLoading = false;
       },
       error: () => {
         this.error = 'No se pudieron cargar las visitas de este usuario.';
         this.isLoading = false;
-      }
+      },
     });
   }
 
@@ -85,7 +89,7 @@ export class VisitasActivasPageComponent implements OnInit {
       },
       error: () => {
         this.mensajeError = 'No se pudo marcar la salida de la visita.';
-      }
+      },
     });
   }
 }

@@ -5,7 +5,7 @@ import { Incidencia, IncidenciaRequest } from '../models/incidencia.models';
 import { environment } from '../../../shared/enviroment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class IncidenciaService {
   private readonly API_URL = `${environment.apiUrl}/incidencias`;
@@ -37,16 +37,18 @@ export class IncidenciaService {
         } else if (error.status === 403) {
           errorMessage = 'No tienes permisos para ver las incidencias.';
         } else if (error.status === 500) {
-          errorMessage = backendError || 'Error en el servidor. Inténtalo más tarde.';
+          errorMessage =
+            backendError || 'Error en el servidor. Inténtalo más tarde.';
         } else if (error.status === 0) {
-          errorMessage = 'No se pudo conectar con el servidor. Verifica tu conexión.';
+          errorMessage =
+            'No se pudo conectar con el servidor. Verifica tu conexión.';
         } else if (backendError) {
           errorMessage = backendError;
         }
 
         this.error.set(errorMessage);
         return throwError(() => new Error(errorMessage));
-      })
+      }),
     );
   }
 
@@ -70,16 +72,18 @@ export class IncidenciaService {
         } else if (error.status === 401) {
           errorMessage = 'No estás autenticado. Por favor inicia sesión.';
         } else if (error.status === 500) {
-          errorMessage = backendError || 'Error en el servidor. Inténtalo más tarde.';
+          errorMessage =
+            backendError || 'Error en el servidor. Inténtalo más tarde.';
         } else if (error.status === 0) {
-          errorMessage = 'No se pudo conectar con el servidor. Verifica tu conexión.';
+          errorMessage =
+            'No se pudo conectar con el servidor. Verifica tu conexión.';
         } else if (backendError) {
           errorMessage = backendError;
         }
 
         this.error.set(errorMessage);
         return throwError(() => new Error(errorMessage));
-      })
+      }),
     );
   }
 
@@ -99,22 +103,26 @@ export class IncidenciaService {
         const backendError = this.extractErrorMessage(error);
 
         if (error.status === 400) {
-          errorMessage = backendError || 'Datos inválidos. Verifica la información ingresada.';
+          errorMessage =
+            backendError ||
+            'Datos inválidos. Verifica la información ingresada.';
         } else if (error.status === 401) {
           errorMessage = 'No estás autenticado. Por favor inicia sesión.';
         } else if (error.status === 403) {
           errorMessage = 'No tienes permisos para crear incidencias.';
         } else if (error.status === 500) {
-          errorMessage = backendError || 'Error en el servidor. Inténtalo más tarde.';
+          errorMessage =
+            backendError || 'Error en el servidor. Inténtalo más tarde.';
         } else if (error.status === 0) {
-          errorMessage = 'No se pudo conectar con el servidor. Verifica tu conexión.';
+          errorMessage =
+            'No se pudo conectar con el servidor. Verifica tu conexión.';
         } else if (backendError) {
           errorMessage = backendError;
         }
 
         this.error.set(errorMessage);
         return throwError(() => new Error(errorMessage));
-      })
+      }),
     );
   }
 
@@ -140,16 +148,18 @@ export class IncidenciaService {
         } else if (error.status === 403) {
           errorMessage = 'No tienes permisos para eliminar incidencias.';
         } else if (error.status === 500) {
-          errorMessage = backendError || 'Error en el servidor. Inténtalo más tarde.';
+          errorMessage =
+            backendError || 'Error en el servidor. Inténtalo más tarde.';
         } else if (error.status === 0) {
-          errorMessage = 'No se pudo conectar con el servidor. Verifica tu conexión.';
+          errorMessage =
+            'No se pudo conectar con el servidor. Verifica tu conexión.';
         } else if (backendError) {
           errorMessage = backendError;
         }
 
         this.error.set(errorMessage);
         return throwError(() => new Error(errorMessage));
-      })
+      }),
     );
   }
 

@@ -1,27 +1,34 @@
 :root {
-  --color-primary: #0077B6;
-  --color-accent:  #90E0EF;
-  --color-warn:    #F6CCA0;
-  --color-surface: #F6F6F6;
-  --color-text:    #222222;
+  --color-primary: #0077b6;
+  --color-accent: #90e0ef;
+  --color-warn: #f6cca0;
+  --color-surface: #f6f6f6;
+  --color-text: #222222;
   --radius: 16px;
 }
 
 .login-page {
   min-height: 100dvh;
   padding: 24px;
-  background: linear-gradient(135deg, #CAF0F8 0%, #ADE8F4 20%, #F6F6F6 60%);
+  background: linear-gradient(135deg, #caf0f8 0%, #ade8f4 20%, #f6f6f6 60%);
   color: var(--color-text);
   position: relative;
 }
 
 .login-page::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
-  background-image: 
-    radial-gradient(circle at 20% 50%, rgba(0, 119, 182, 0.05) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(144, 224, 239, 0.05) 0%, transparent 50%);
+  background-image: radial-gradient(
+      circle at 20% 50%,
+      rgba(0, 119, 182, 0.05) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(144, 224, 239, 0.05) 0%,
+      transparent 50%
+    );
   pointer-events: none;
 }
 
@@ -31,23 +38,27 @@
   max-width: 440px;
   border: 0;
   border-radius: var(--radius);
-  box-shadow: 
-    0 2px 8px rgba(0,0,0,.04),
-    0 8px 24px rgba(0, 119, 182, .08),
-    0 16px 48px rgba(0,0,0,.06);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(0, 119, 182, 0.08),
+    0 16px 48px rgba(0, 0, 0, 0.06);
   background: #fff;
   z-index: 1;
   animation: fadeInUp 0.5s ease-out;
 }
 
 .login-card::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  background: linear-gradient(
+    90deg,
+    var(--color-primary) 0%,
+    var(--color-accent) 100%
+  );
   border-radius: var(--radius) var(--radius) 0 0;
 }
 
@@ -129,7 +140,7 @@
 }
 
 .form-control:focus {
-  box-shadow: 0 0 0 .25rem rgba(0, 119, 182, .15);
+  box-shadow: 0 0 0 0.25rem rgba(0, 119, 182, 0.15);
   border-color: var(--color-primary);
   outline: 0;
 }
@@ -232,7 +243,7 @@ button[type="submit"].btn-primary {
 .time-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.35);
+  background: rgba(0, 0, 0, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -274,35 +285,50 @@ button.btn.btn-outline-primary.w-100 {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes fadeInUp {
-  from { 
+  from {
     opacity: 0;
     transform: translateY(20px);
   }
-  to { 
+  to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
 @keyframes slideUp {
-  from { transform: translateY(20px); opacity: 0; }
-  to   { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .ticket-icon {
   font-size: 3.2rem;
-  color: #0077B6;
+  color: #0077b6;
   animation: float 3s ease-in-out infinite;
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 .is-invalid {
@@ -328,11 +354,8 @@ button.btn.btn-outline-primary.w-100 {
   .brand-name-part.accent {
     font-size: 1.625rem;
   }
-  
+
   .login-card {
     max-width: 100%;
   }
 }
-
-
-

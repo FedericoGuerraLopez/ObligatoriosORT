@@ -9,6 +9,9 @@ import { IncidenciaFormComponent } from './feature/incidencias/components/incide
 import { UsuariosListComponent } from './feature/gestionDeUsuarios/components/usuarios-list/usuario-list.component';
 import { CrearUsuarioComponent } from './feature/crearUsuario/components/crearUsuario.component';
 import { authGuard } from './core/guards/auth.guard';
+import { administradorGuard } from './core/guards/administrador.guard';
+import { operadorGuard } from './core/guards/operador.guard';
+import { visitanteGuard } from './core/guards/visitante.guard';
 import { RecompensasPageComponent } from './feature/recompensas/pages/recompensas/recompensas-page.component';
 import { EstrategiaComponent } from './feature/estrategia/components/estrategia.component';
 import { CrearRecompensaPageComponent } from './feature/recompensas/pages/crear-recompensa/crear-recompensa-page.component';
@@ -20,6 +23,7 @@ import { RankingComponent } from './feature/rankingDiario/components/ranking.com
 import { Pagina404Component } from './feature/pagina404/pagina404.component';
 import { VisitasActivasPageComponent } from './feature/visita/pages/visitas-activas-page.component';
 import { PuntuacionHistorialListComponent } from './feature/puntuacion-historial/components/puntuacion-historial-list/puntuacion-historial-list.component';
+import { operadorOAdminGuard } from './core/guards/operador-admin.guard';
 
 
 export const routes: Routes = [
@@ -28,27 +32,29 @@ export const routes: Routes = [
   { path: 'registro', component: RegisterComponent },
 
   { path: 'home', component: HomeComponent, canActivate: [authGuard] },
-  { path: 'atracciones', component: HomeComponent, canActivate: [authGuard] },
-  { path: 'usuarios', component: UsuariosListComponent, canActivate: [authGuard] },
-  { path: 'crear-usuario', component: CrearUsuarioComponent, canActivate: [authGuard] },
-  { path: 'modificar-usuario', component: CrearUsuarioComponent, canActivate: [authGuard] },
-  { path: 'agregar-atraccion', component: AgregarAtraccionComponent, canActivate: [authGuard] },
-  { path: 'agregar-evento', component: AgregarEventoComponent, canActivate: [authGuard] },
-  { path: 'crear-incidencia', component: IncidenciaFormComponent, canActivate: [authGuard] },
-  { path: 'reclamar-recompensa', component: HomeComponent, canActivate: [authGuard] },
-  { path: 'historial', component: PuntuacionHistorialListComponent, canActivate: [authGuard] },
   { path: 'perfil', component: PerfilComponent, canActivate: [authGuard] },
+  { path: 'modificar-usuario', component: CrearUsuarioComponent, canActivate: [authGuard] },
   { path: 'estrategia', component: EstrategiaComponent, canActivate: [authGuard] },
-  { path: 'mi-actividad', component: MiActividadComponent, canActivate: [authGuard] },
   { path: 'recompensas', component: RecompensasPageComponent, canActivate: [authGuard]},
   { path: 'ranking', component: RankingComponent, canActivate: [authGuard]},
-  { path: 'recompensas/canjear', redirectTo: 'recompensas', pathMatch: 'full' },
-  { path: 'recompensas/crear', component: CrearRecompensaPageComponent },
-  { path: 'visitas/crear', component: CrearVisitaPageComponent },
-  { path: 'fecha-hora', component: ConfigurarFechaHoraPageComponent },
-  { path: 'recompensas/crear', component: CrearRecompensaPageComponent, canActivate: [authGuard] },
-  {path: 'reporte-uso' , component : ReporteUsoAtraccionesComponent, canActivate: [authGuard]},
-  { path: 'visitas/activas', component: VisitasActivasPageComponent, canActivate: [authGuard] },
+  { path: 'fecha-hora', component: ConfigurarFechaHoraPageComponent, canActivate: [authGuard] },
+
+  { path: 'reclamar-recompensa', component: HomeComponent, canActivate: [visitanteGuard] },
+  { path: 'historial', component: PuntuacionHistorialListComponent, canActivate: [visitanteGuard] },
+  { path: 'mi-actividad', component: MiActividadComponent, canActivate: [visitanteGuard] },
+
+  { path: 'visitas/activas', component: VisitasActivasPageComponent, canActivate: [operadorGuard] },
+  { path: 'visitas/crear', component: CrearVisitaPageComponent, canActivate: [operadorGuard] },
+  
+  { path: 'recompensas/crear', component: CrearRecompensaPageComponent, canActivate: [operadorOAdminGuard] },
+  { path: 'crear-incidencia', component: IncidenciaFormComponent, canActivate: [operadorOAdminGuard] },
+
+  { path: 'usuarios', component: UsuariosListComponent, canActivate: [administradorGuard] },
+  { path: 'crear-usuario', component: CrearUsuarioComponent, canActivate: [administradorGuard] },
+  { path: 'agregar-atraccion', component: AgregarAtraccionComponent, canActivate: [administradorGuard] },
+  { path: 'agregar-evento', component: AgregarEventoComponent, canActivate: [administradorGuard] },
+  {path: 'reporte-uso' , component : ReporteUsoAtraccionesComponent, canActivate: [administradorGuard]},
+
   { path: '**', component: Pagina404Component }
   
 ];

@@ -1,9 +1,13 @@
-.bg-ort { background-color: #0077B6; }
+.bg-ort {
+  background-color: #0077b6;
+}
 
-.navbar.bg-ort .nav-link { color: #fff; }
+.navbar.bg-ort .nav-link {
+  color: #fff;
+}
 .navbar.bg-ort .nav-link:hover,
 .navbar.bg-ort .nav-link:focus,
 .navbar.bg-ort .nav-link.active {
   color: #fff;
-  border-bottom: 2px solid #90E0EF;
+  border-bottom: 2px solid #90e0ef;
 }

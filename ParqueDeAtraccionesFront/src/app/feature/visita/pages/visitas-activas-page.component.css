@@ -1,7 +1,7 @@
 :root {
-  --color-primary: #0077B6;
-  --color-secondary: #00B4D8;
-  --color-accent: #90E0EF;
+  --color-primary: #0077b6;
+  --color-secondary: #00b4d8;
+  --color-accent: #90e0ef;
   --color-success: #198754;
   --color-warning: #ffc107;
   --color-surface: #ffffff;
@@ -122,29 +122,49 @@ button[type="submit"].btn-primary {
 }
 
 .alert-success {
-  background: linear-gradient(135deg, rgba(25, 135, 84, 0.15) 0%, rgba(25, 135, 84, 0.05) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(25, 135, 84, 0.15) 0%,
+    rgba(25, 135, 84, 0.05) 100%
+  );
   color: #146c43;
 }
 
 .alert-danger {
-  background: linear-gradient(135deg, rgba(220, 53, 69, 0.15) 0%, rgba(220, 53, 69, 0.05) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(220, 53, 69, 0.15) 0%,
+    rgba(220, 53, 69, 0.05) 100%
+  );
   color: #842029;
 }
 
 .alert-warning {
-  background: linear-gradient(135deg, rgba(255, 193, 7, 0.15) 0%, rgba(255, 193, 7, 0.05) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 193, 7, 0.15) 0%,
+    rgba(255, 193, 7, 0.05) 100%
+  );
   color: #664d03;
 }
 
 .card-header {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-secondary) 100%
+  );
   color: white;
   padding: 1.25rem 1.5rem;
   border: none;
 }
 
 .card-header.bg-gradient {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-secondary) 100%
+  );
 }
 
 .card-header h5 {
@@ -173,13 +193,17 @@ button[type="submit"].btn-primary {
 }
 
 .visita-card::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  background: linear-gradient(
+    90deg,
+    var(--color-primary) 0%,
+    var(--color-accent) 100%
+  );
 }
 
 .visita-card:hover {
@@ -193,7 +217,11 @@ button[type="submit"].btn-primary {
 
 .visita-badge {
   display: inline-block;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-secondary) 100%
+  );
   color: white;
   padding: 0.4rem 0.9rem;
   border-radius: 20px;
@@ -231,7 +259,11 @@ button[type="submit"].btn-primary {
 .visita-estado-badge {
   display: inline-flex;
   align-items: center;
-  background: linear-gradient(135deg, rgba(255, 193, 7, 0.2) 0%, rgba(255, 193, 7, 0.1) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 193, 7, 0.2) 0%,
+    rgba(255, 193, 7, 0.1) 100%
+  );
   color: #664d03;
   padding: 0.5rem 1rem;
   border-radius: 20px;

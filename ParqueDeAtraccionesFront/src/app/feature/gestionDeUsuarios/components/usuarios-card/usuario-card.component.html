@@ -4,7 +4,9 @@
       <i class="bi bi-person-circle"></i>
     </div>
     <div class="usuario-info">
-      <h3 class="usuario-nombre">{{ usuario.nombre }} {{ usuario.apellido }}</h3>
+      <h3 class="usuario-nombre">
+        {{ usuario.nombre }} {{ usuario.apellido }}
+      </h3>
       <span class="usuario-email">
         <i class="bi bi-envelope me-1"></i>{{ usuario.email }}
       </span>
@@ -53,9 +55,7 @@
 
     @if (usuario.puntuacion !== undefined && usuario.puntuacion !== null) {
       <div class="info-row">
-        <span class="info-label">
-          <i class="bi bi-coin me-1"></i>Puntos:
-        </span>
+        <span class="info-label"> <i class="bi bi-coin me-1"></i>Puntos: </span>
         <span class="info-value puntos">{{ usuario.puntuacion }}</span>
       </div>
     }
