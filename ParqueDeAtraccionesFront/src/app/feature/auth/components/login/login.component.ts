@@ -12,7 +12,7 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink, FormsModule],
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
+  styleUrls: ['./login.component.css'],
 })
 export class LoginComponent {
   loading = signal(false);
@@ -26,11 +26,17 @@ export class LoginComponent {
   constructor(
     private fb: FormBuilder,
     private loginService: AuthService,
-    private router: Router
+    private router: Router,
   ) {
     this.form = this.fb.group({
-      Correo: this.fb.control('', { validators: [Validators.required, Validators.email], nonNullable: true }),
-      Contrasena: this.fb.control('', { validators: [Validators.required, Validators.minLength(6)], nonNullable: true }),
+      Correo: this.fb.control('', {
+        validators: [Validators.required, Validators.email],
+        nonNullable: true,
+      }),
+      Contrasena: this.fb.control('', {
+        validators: [Validators.required, Validators.minLength(6)],
+        nonNullable: true,
+      }),
     });
   }
 
@@ -64,10 +70,9 @@ export class LoginComponent {
         error: (error: Error) => {
           this.loading.set(false);
           this.errorMessage.set(error.message);
-        }
+        },
       });
-    }
-    catch {}
+    } catch {}
   }
 
   togglePassword(): void {
@@ -93,10 +98,12 @@ export class LoginComponent {
     fetch('http://localhost:5082/FechaHoras', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ fecha: this.nuevaFecha })
-    }).then(() => {
-      alert('Fecha configurada correctamente');
-      this.cerrarConfig();
-    }).catch(() => alert('Error configurando fecha'));
+      body: JSON.stringify({ fecha: this.nuevaFecha }),
+    })
+      .then(() => {
+        alert('Fecha configurada correctamente');
+        this.cerrarConfig();
+      })
+      .catch(() => alert('Error configurando fecha'));
   }
 }

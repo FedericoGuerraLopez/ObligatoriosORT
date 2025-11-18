@@ -67,11 +67,9 @@ export class UsuarioService {
 
     return this.http.get<UsuarioResponse[]>(this.API_URL).pipe(
       map((usuarios) => {
-        console.log('UsuarioResponse del backend (RAW):', usuarios);
         return usuarios.map((u) => this.procesarUsuario(u));
       }),
       tap((usuariosProcesados) => {
-        console.log('Usuarios procesados:', usuariosProcesados);
         this.isLoading.set(false);
       }),
       catchError((error: HttpErrorResponse) => {
@@ -99,17 +97,15 @@ export class UsuarioService {
     );
   }
 
-    obtenerUsuarioPorId(usuarioId: string): Observable<Usuario> {
+  obtenerUsuarioPorId(usuarioId: string): Observable<Usuario> {
     this.isLoading.set(true);
     this.error.set(null);
 
     return this.http.get<UsuarioResponse>(`${this.API_URL}/${usuarioId}`).pipe(
       map((usuarioResponse) => {
-        console.log('UsuarioResponse del backend (RAW):', usuarioResponse);
         return this.procesarUsuario(usuarioResponse);
       }),
       tap((usuarioProcesado) => {
-        console.log('Usuario procesado:', usuarioProcesado);
         this.isLoading.set(false);
       }),
       catchError((error: HttpErrorResponse) => {
@@ -167,7 +163,7 @@ export class UsuarioService {
           usuario.edad = this.calcularEdad(fechaNac);
           usuario.membership = rolResponse.membresia;
           usuario.puntuacion = rolResponse.puntuacion;
-          
+
           // Procesar visitas si existen
           if (rolResponse.visita && Array.isArray(rolResponse.visita)) {
             usuario.cantidadAtracciones = rolResponse.visita.length;
@@ -231,44 +227,44 @@ export class UsuarioService {
     this.isLoading.set(true);
     this.error.set(null);
 
-    return this.http
-      .post<RegistroResponse>(this.API_URL, data)
-      .pipe(
-        tap(() => {
-          this.isLoading.set(false);
-        }),
-        catchError((error: HttpErrorResponse) => {
-          this.isLoading.set(false);
+    return this.http.post<RegistroResponse>(this.API_URL, data).pipe(
+      tap(() => {
+        this.isLoading.set(false);
+      }),
+      catchError((error: HttpErrorResponse) => {
+        this.isLoading.set(false);
 
-          let errorMessage = 'Ocurrió un error al crear el usuario';
+        let errorMessage = 'Ocurrió un error al crear el usuario';
 
-          const backendError = this.extractErrorMessage(error);
+        const backendError = this.extractErrorMessage(error);
 
-          if (error.status === 400) {
-            errorMessage =
-              backendError ||
-              'Datos inválidos. Verifica la información ingresada.';
-          } else if (error.status === 409) {
-            errorMessage =
-              backendError ||
-              'El email ya está registrado. Por favor usa otro.';
-          } else if (error.status === 500) {
-            errorMessage =
-              backendError || 'Error en el servidor. Inténtalo más tarde.';
-          } else if (error.status === 0) {
-            errorMessage =
-              'No se pudo conectar con el servidor. Verifica tu conexión.';
-          } else if (backendError) {
-            errorMessage = backendError;
-          }
+        if (error.status === 400) {
+          errorMessage =
+            backendError ||
+            'Datos inválidos. Verifica la información ingresada.';
+        } else if (error.status === 409) {
+          errorMessage =
+            backendError || 'El email ya está registrado. Por favor usa otro.';
+        } else if (error.status === 500) {
+          errorMessage =
+            backendError || 'Error en el servidor. Inténtalo más tarde.';
+        } else if (error.status === 0) {
+          errorMessage =
+            'No se pudo conectar con el servidor. Verifica tu conexión.';
+        } else if (backendError) {
+          errorMessage = backendError;
+        }
 
-          this.error.set(errorMessage);
-          return throwError(() => new Error(errorMessage));
-        }),
-      );
+        this.error.set(errorMessage);
+        return throwError(() => new Error(errorMessage));
+      }),
+    );
   }
 
-  actualizarUsuario(usuarioId: string, data: UsuarioRequest): Observable<RegistroResponse> {
+  actualizarUsuario(
+    usuarioId: string,
+    data: UsuarioRequest,
+  ): Observable<RegistroResponse> {
     this.isLoading.set(true);
     this.error.set(null);
 
@@ -290,8 +286,7 @@ export class UsuarioService {
               backendError ||
               'Datos inválidos. Verifica la información ingresada.';
           } else if (error.status === 404) {
-            errorMessage =
-              backendError || 'Usuario no encontrado.';
+            errorMessage = backendError || 'Usuario no encontrado.';
           } else if (error.status === 500) {
             errorMessage =
               backendError || 'Error en el servidor. Inténtalo más tarde.';

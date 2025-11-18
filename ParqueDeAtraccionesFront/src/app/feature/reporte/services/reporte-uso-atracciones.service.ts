@@ -7,17 +7,17 @@ const BASE_URL = 'http://localhost:5082';
 
 @Injectable({ providedIn: 'root' })
 export class ReporteUsoAtraccionesService {
-
   private http = inject(HttpClient);
 
-  obtenerUsoAtracciones(desde: string, hasta: string): Observable<ReporteUsoAtraccion[]> {
-    let params = new HttpParams()
-      .set('desde', desde)
-      .set('hasta', hasta);
+  obtenerUsoAtracciones(
+    desde: string,
+    hasta: string,
+  ): Observable<ReporteUsoAtraccion[]> {
+    let params = new HttpParams().set('desde', desde).set('hasta', hasta);
 
     return this.http.get<ReporteUsoAtraccion[]>(
       `${BASE_URL}/Reportes/uso-atracciones`,
-      { params }
+      { params },
     );
   }
 }

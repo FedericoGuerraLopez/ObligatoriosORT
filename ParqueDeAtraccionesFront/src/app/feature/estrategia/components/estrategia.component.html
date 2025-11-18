@@ -29,7 +29,10 @@
         <i class="bi bi-lightning-charge"></i>
       </div>
       <h2>No hay estrategia configurada</h2>
-      <p>Actualmente no existe ninguna estrategia de puntuación activa en el sistema.</p>
+      <p>
+        Actualmente no existe ninguna estrategia de puntuación activa en el
+        sistema.
+      </p>
       <p>Haz clic en el botón para establecer la primera estrategia.</p>
       <button class="btn-establecer" (click)="abrirModal()">
         <i class="bi bi-plus-circle"></i>
@@ -41,7 +44,10 @@
       <h3>Tipos de Estrategias Disponibles</h3>
       <div class="estrategias-grid">
         @for (estrategia of estrategiasTipos; track $index) {
-          <div class="estrategia-tipo-card" [class.plugin-card]="estrategia.esPlugin">
+          <div
+            class="estrategia-tipo-card"
+            [class.plugin-card]="estrategia.esPlugin"
+          >
             @if (estrategia.esPlugin) {
               <div class="plugin-badge">
                 <i class="bi bi-puzzle"></i>
@@ -49,11 +55,13 @@
               </div>
             }
             <div class="tipo-header">
-              <i class="bi" 
-                 [class.bi-star-fill]="estrategia.tipo === 'PorAtraccion'"
-                 [class.bi-diagram-3-fill]="estrategia.tipo === 'PorCombo'"
-                 [class.bi-calendar-event-fill]="estrategia.tipo === 'PorEvento'"
-                 [class.bi-puzzle-fill]="estrategia.esPlugin"></i>
+              <i
+                class="bi"
+                [class.bi-star-fill]="estrategia.tipo === 'PorAtraccion'"
+                [class.bi-diagram-3-fill]="estrategia.tipo === 'PorCombo'"
+                [class.bi-calendar-event-fill]="estrategia.tipo === 'PorEvento'"
+                [class.bi-puzzle-fill]="estrategia.esPlugin"
+              ></i>
               <h4>{{ estrategia.nombre }}</h4>
             </div>
             <p class="tipo-descripcion">{{ estrategia.descripcion }}</p>
@@ -72,16 +80,22 @@
           Activa
         </span>
       </div>
-      
+
       <div class="card-body">
         <div class="estrategia-info">
           <div class="info-item">
             <span class="info-label">Tipo:</span>
-            <span class="info-value">{{ getNombreEstrategia(estrategiaActiva()!.nombre) }}</span>
+            <span class="info-value">{{
+              getNombreEstrategia(estrategiaActiva()!.nombre)
+            }}</span>
           </div>
         </div>
 
-        <button *ngIf="esAdministrador()" class="btn-cambiar" (click)="abrirModal()">
+        <button
+          *ngIf="esAdministrador()"
+          class="btn-cambiar"
+          (click)="abrirModal()"
+        >
           <i class="bi bi-arrow-repeat"></i>
           Cambiar Estrategia
         </button>
@@ -92,7 +106,10 @@
       <h3>Tipos de Estrategias Disponibles</h3>
       <div class="estrategias-grid">
         @for (estrategia of estrategiasTipos; track $index) {
-          <div class="estrategia-tipo-card" [class.plugin-card]="estrategia.esPlugin">
+          <div
+            class="estrategia-tipo-card"
+            [class.plugin-card]="estrategia.esPlugin"
+          >
             @if (estrategia.esPlugin) {
               <div class="plugin-badge">
                 <i class="bi bi-puzzle"></i>
@@ -100,11 +117,13 @@
               </div>
             }
             <div class="tipo-header">
-              <i class="bi" 
-                 [class.bi-star-fill]="estrategia.tipo === 'PorAtraccion'"
-                 [class.bi-diagram-3-fill]="estrategia.tipo === 'PorCombo'"
-                 [class.bi-calendar-event-fill]="estrategia.tipo === 'PorEvento'"
-                 [class.bi-puzzle-fill]="estrategia.esPlugin"></i>
+              <i
+                class="bi"
+                [class.bi-star-fill]="estrategia.tipo === 'PorAtraccion'"
+                [class.bi-diagram-3-fill]="estrategia.tipo === 'PorCombo'"
+                [class.bi-calendar-event-fill]="estrategia.tipo === 'PorEvento'"
+                [class.bi-puzzle-fill]="estrategia.esPlugin"
+              ></i>
               <h4>{{ estrategia.nombre }}</h4>
             </div>
             <p class="tipo-descripcion">{{ estrategia.descripcion }}</p>
@@ -119,7 +138,13 @@
   <div class="modal-overlay" (click)="cerrarModal()">
     <div class="modal-content" (click)="$event.stopPropagation()">
       <div class="modal-header">
-        <h2>{{ estrategiaActiva() ? 'Cambiar Estrategia de Puntuación' : 'Establecer Estrategia de Puntuación' }}</h2>
+        <h2>
+          {{
+            estrategiaActiva()
+              ? "Cambiar Estrategia de Puntuación"
+              : "Establecer Estrategia de Puntuación"
+          }}
+        </h2>
         <button class="btn-close" (click)="cerrarModal()">
           <i class="bi bi-x-lg"></i>
         </button>
@@ -137,10 +162,12 @@
           <label class="form-label">Selecciona el tipo de estrategia:</label>
           <div class="estrategias-select">
             @for (estrategia of estrategiasTipos; track $index) {
-              <div class="estrategia-option" 
-                   [class.selected]="tipoSeleccionado() === estrategia.tipo"
-                   [class.plugin-option]="estrategia.esPlugin"
-                   (click)="tipoSeleccionado.set(estrategia.tipo)">
+              <div
+                class="estrategia-option"
+                [class.selected]="tipoSeleccionado() === estrategia.tipo"
+                [class.plugin-option]="estrategia.esPlugin"
+                (click)="tipoSeleccionado.set(estrategia.tipo)"
+              >
                 @if (estrategia.esPlugin) {
                   <div class="plugin-badge-small">
                     <i class="bi bi-puzzle"></i>
@@ -148,11 +175,15 @@
                   </div>
                 }
                 <div class="option-header">
-                  <i class="bi" 
-                     [class.bi-star-fill]="estrategia.tipo === 'PorAtraccion'"
-                     [class.bi-diagram-3-fill]="estrategia.tipo === 'PorCombo'"
-                     [class.bi-calendar-event-fill]="estrategia.tipo === 'PorEvento'"
-                     [class.bi-puzzle-fill]="estrategia.esPlugin"></i>
+                  <i
+                    class="bi"
+                    [class.bi-star-fill]="estrategia.tipo === 'PorAtraccion'"
+                    [class.bi-diagram-3-fill]="estrategia.tipo === 'PorCombo'"
+                    [class.bi-calendar-event-fill]="
+                      estrategia.tipo === 'PorEvento'
+                    "
+                    [class.bi-puzzle-fill]="estrategia.esPlugin"
+                  ></i>
                   <h4>{{ estrategia.nombre }}</h4>
                   @if (tipoSeleccionado() === estrategia.tipo) {
                     <i class="bi bi-check-circle-fill check-icon"></i>
@@ -164,39 +195,47 @@
           </div>
         </div>
 
-        @if (tipoSeleccionado() === 'PorCombo') {
+        @if (tipoSeleccionado() === "PorCombo") {
           <div class="combo-config">
             <h4 class="config-title">Configuración del Combo</h4>
-            
+
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label">Puntos de bonificación:</label>
-                <input 
-                  type="number" 
+                <input
+                  type="number"
                   class="form-input"
                   [value]="puntosBonificacion()"
                   (input)="puntosBonificacion.set(+$any($event.target).value)"
-                  min="1">
+                  min="1"
+                />
               </div>
 
               <div class="form-group">
                 <label class="form-label">Ventana de tiempo (minutos):</label>
-                <input 
-                  type="number" 
+                <input
+                  type="number"
                   class="form-input"
                   [value]="ventanaMinutos()"
                   (input)="ventanaMinutos.set(+$any($event.target).value)"
-                  min="1">
+                  min="1"
+                />
               </div>
             </div>
 
             <div class="form-group">
-              <label class="form-label">Selecciona las atracciones del combo (mínimo 2):</label>
+              <label class="form-label"
+                >Selecciona las atracciones del combo (mínimo 2):</label
+              >
               <div class="atracciones-list">
                 @for (atraccion of atracciones(); track atraccion.id) {
-                  <div class="atraccion-checkbox" 
-                       (click)="toggleAtraccion(atraccion.id)"
-                       [class.selected]="atraccionesSeleccionadas().includes(atraccion.id)">
+                  <div
+                    class="atraccion-checkbox"
+                    (click)="toggleAtraccion(atraccion.id)"
+                    [class.selected]="
+                      atraccionesSeleccionadas().includes(atraccion.id)
+                    "
+                  >
                     <div class="checkbox-icon">
                       @if (atraccionesSeleccionadas().includes(atraccion.id)) {
                         <i class="bi bi-check-square-fill"></i>
@@ -214,16 +253,26 @@
       </div>
 
       <div class="modal-footer">
-        <button class="btn-secondary" (click)="cerrarModal()" [disabled]="cargando()">
+        <button
+          class="btn-secondary"
+          (click)="cerrarModal()"
+          [disabled]="cargando()"
+        >
           Cancelar
         </button>
-        <button class="btn-primary" (click)="cambiarEstrategia()" [disabled]="cargando()">
+        <button
+          class="btn-primary"
+          (click)="cambiarEstrategia()"
+          [disabled]="cargando()"
+        >
           @if (cargando()) {
             <span class="spinner-small"></span>
-            {{ estrategiaActiva() ? 'Cambiando...' : 'Estableciendo...' }}
+            {{ estrategiaActiva() ? "Cambiando..." : "Estableciendo..." }}
           } @else {
             <i class="bi bi-check-lg"></i>
-            {{ estrategiaActiva() ? 'Confirmar Cambio' : 'Establecer Estrategia' }}
+            {{
+              estrategiaActiva() ? "Confirmar Cambio" : "Establecer Estrategia"
+            }}
           }
         </button>
       </div>

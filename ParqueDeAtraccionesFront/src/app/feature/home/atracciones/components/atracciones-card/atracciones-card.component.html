@@ -20,13 +20,21 @@
         <i class="bi bi-person-check-fill"></i>
         Aforo actual:
         <strong *ngIf="!cargandoAforo()">{{ aforoActual() }}</strong>
-        <span *ngIf="cargandoAforo()" class="spinner-border spinner-border-sm" role="status"></span>
+        <span
+          *ngIf="cargandoAforo()"
+          class="spinner-border spinner-border-sm"
+          role="status"
+        ></span>
       </li>
       <li>
         <i class="bi bi-person-dash-fill"></i>
         Capacidad restante:
         <strong *ngIf="!cargandoAforo()">{{ capacidadRestante() }}</strong>
-        <span *ngIf="cargandoAforo()" class="spinner-border spinner-border-sm" role="status"></span>
+        <span
+          *ngIf="cargandoAforo()"
+          class="spinner-border spinner-border-sm"
+          role="status"
+        ></span>
       </li>
     </ul>
 
@@ -50,9 +58,9 @@
       <i class="bi bi-pencil"></i>
     </button>
 
-    <button 
+    <button
       *ngIf="esAdministrador()"
-      class="btn-delete" 
+      class="btn-delete"
       (click)="onDelete(); $event.stopPropagation()"
       title="Eliminar atracción"
       type="button"

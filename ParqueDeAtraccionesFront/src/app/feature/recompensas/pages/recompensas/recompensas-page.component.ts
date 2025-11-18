@@ -1,6 +1,12 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, Validators, FormGroup, FormControl } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  Validators,
+  FormGroup,
+  FormControl,
+} from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { RecompensasService } from '../../services/recompensa.service';
 import { Recompensa, CanjeRequest } from '../../models/recompensa.models';
@@ -8,14 +14,20 @@ import { RecompensaCardComponent } from '../../components/recompensa-card/recomp
 import { NavbarComponent } from '../../../home/navegador/Navbar.component';
 import { RoleService } from '../../../../shared/Rol/Rol.service';
 
-type CanjeForm = FormGroup<{ usuarioId: FormControl<string>; }>;
+type CanjeForm = FormGroup<{ usuarioId: FormControl<string> }>;
 
 @Component({
   selector: 'app-recompensas-page',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, NavbarComponent, RecompensaCardComponent],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    RouterLink,
+    NavbarComponent,
+    RecompensaCardComponent,
+  ],
   templateUrl: './recompensas-page.component.html',
-  styleUrls: ['./recompensas-page.component.css']
+  styleUrls: ['./recompensas-page.component.css'],
 })
 export class RecompensasPageComponent implements OnInit {
   private fb = inject(FormBuilder);
@@ -29,10 +41,10 @@ export class RecompensasPageComponent implements OnInit {
   mensajeError: string | null = null;
   esOperador = signal<boolean>(false);
 
-  
-
   formCanje: CanjeForm = this.fb.nonNullable.group({
-    usuarioId: this.fb.nonNullable.control('', { validators: [Validators.required] })
+    usuarioId: this.fb.nonNullable.control('', {
+      validators: [Validators.required],
+    }),
   });
 
   ngOnInit(): void {
@@ -41,7 +53,7 @@ export class RecompensasPageComponent implements OnInit {
     this.formCanje.controls.usuarioId.setValue(id);
     this.cargar();
   }
-  
+
   private verificarRolOperador(): void {
     this.esOperador.set(this.roleService.esOperador());
   }
@@ -66,7 +78,7 @@ export class RecompensasPageComponent implements OnInit {
       error: () => {
         this.error = 'No se pudieron cargar las recompensas';
         this.cargando = false;
-      }
+      },
     });
   }
 
@@ -76,7 +88,8 @@ export class RecompensasPageComponent implements OnInit {
 
     const usuarioId = this.formCanje.controls.usuarioId.value;
     if (!usuarioId) {
-      this.mensajeError = 'No se encontró el usuario logueado. Volvé a iniciar sesión.';
+      this.mensajeError =
+        'No se encontró el usuario logueado. Volvé a iniciar sesión.';
       return;
     }
 
@@ -98,12 +111,16 @@ export class RecompensasPageComponent implements OnInit {
         setTimeout(() => {
           this.mensajeError = null;
         }, 5000);
-      }
+      },
     });
   }
 
   onEliminar(rec: Recompensa): void {
-    if (!confirm(`¿Estás seguro de que querés eliminar la recompensa "${rec.nombre}"?`)) {
+    if (
+      !confirm(
+        `¿Estás seguro de que querés eliminar la recompensa "${rec.nombre}"?`,
+      )
+    ) {
       return;
     }
 
@@ -116,12 +133,12 @@ export class RecompensasPageComponent implements OnInit {
         this.cargar();
       },
       error: (err) => {
-        this.mensajeError = 'No se pudo eliminar la recompensa. Intentá nuevamente.';
+        this.mensajeError =
+          'No se pudo eliminar la recompensa. Intentá nuevamente.';
         setTimeout(() => {
           this.mensajeError = null;
         }, 5000);
-        console.error('Error al eliminar recompensa:', err);
-      }
+      },
     });
   }
 }

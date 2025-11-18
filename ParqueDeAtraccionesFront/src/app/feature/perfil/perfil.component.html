@@ -2,7 +2,6 @@
   <div class="container py-5">
     <div class="row justify-content-center">
       <div class="col-12 col-lg-8">
-      
         <div *ngIf="isLoading()" class="text-center py-5">
           <div class="spinner-border text-primary" role="status">
             <span class="visually-hidden">Cargando...</span>
@@ -10,14 +9,20 @@
           <p class="mt-3">Cargando información del perfil...</p>
         </div>
 
-        <div *ngIf="error() && !isLoading()" class="alert alert-danger" role="alert">
+        <div
+          *ngIf="error() && !isLoading()"
+          class="alert alert-danger"
+          role="alert"
+        >
           <i class="bi bi-exclamation-triangle-fill me-2"></i>
           {{ error() }}
         </div>
 
-        <div *ngIf="usuario() && !isLoading()" class="card perfil-card shadow-lg">
+        <div
+          *ngIf="usuario() && !isLoading()"
+          class="card perfil-card shadow-lg"
+        >
           <div class="card-body p-4 p-md-5">
-            
             <div class="info-section">
               <div class="section-header mb-4">
                 <i class="bi bi-person-fill me-2"></i>
@@ -83,12 +88,17 @@
                   <div class="info-value">{{ usuario()?.membership }}</div>
                 </div>
 
-                <div class="info-item" *ngIf="usuario()?.puntuacion !== undefined">
+                <div
+                  class="info-item"
+                  *ngIf="usuario()?.puntuacion !== undefined"
+                >
                   <div class="info-label">
                     <i class="bi bi-trophy-fill me-2"></i>
                     Puntuación
                   </div>
-                  <div class="info-value">{{ usuario()?.puntuacion }} puntos</div>
+                  <div class="info-value">
+                    {{ usuario()?.puntuacion }} puntos
+                  </div>
                 </div>
               </div>
             </div>
@@ -105,7 +115,9 @@
                     <i class="bi bi-ticket-perforated-fill"></i>
                   </div>
                   <div class="stat-info">
-                    <div class="stat-value">{{ usuario()?.cantidadTickets || 0 }}</div>
+                    <div class="stat-value">
+                      {{ usuario()?.cantidadTickets || 0 }}
+                    </div>
                     <div class="stat-label">Tickets comprados</div>
                   </div>
                 </div>
@@ -115,7 +127,9 @@
                     <i class="bi bi-calendar-check-fill"></i>
                   </div>
                   <div class="stat-info">
-                    <div class="stat-value">{{ usuario()?.cantidadEventos || 0 }}</div>
+                    <div class="stat-value">
+                      {{ usuario()?.cantidadEventos || 0 }}
+                    </div>
                     <div class="stat-label">Eventos asistidos</div>
                   </div>
                 </div>
@@ -125,20 +139,22 @@
                     <i class="bi bi-star-fill"></i>
                   </div>
                   <div class="stat-info">
-                    <div class="stat-value">{{ usuario()?.cantidadAtracciones || 0 }}</div>
+                    <div class="stat-value">
+                      {{ usuario()?.cantidadAtracciones || 0 }}
+                    </div>
                     <div class="stat-label">Atracciones visitadas</div>
                   </div>
                 </div>
               </div>
             </div>
 
-        
             <div class="actions-section mt-5">
               <div class="d-flex flex-column flex-md-row gap-3">
                 <button
                   type="button"
                   class="btn btn-outline-primary flex-grow-1"
-                  routerLink="/home">
+                  routerLink="/home"
+                >
                   <i class="bi bi-arrow-left me-2"></i>
                   Volver al inicio
                 </button>
@@ -146,7 +162,8 @@
                 <button
                   type="button"
                   class="btn btn-primary flex-grow-1"
-                  routerLink="/modificar-usuario">
+                  routerLink="/modificar-usuario"
+                >
                   <i class="bi bi-pencil-square me-2"></i>
                   Modificar Usuario
                 </button>
@@ -154,21 +171,23 @@
                 <button
                   type="button"
                   class="btn btn-danger flex-grow-1"
-                  (click)="logout()">
+                  (click)="logout()"
+                >
                   <i class="bi bi-box-arrow-right me-2"></i>
                   Cerrar sesión
                 </button>
               </div>
             </div>
-
           </div>
         </div>
 
         <div *ngIf="usuario() && !isLoading()" class="info-alert mt-4">
           <i class="bi bi-info-circle-fill me-2"></i>
-          <span>Tu información está protegida y no será compartida con terceros.</span>
+          <span
+            >Tu información está protegida y no será compartida con
+            terceros.</span
+          >
         </div>
-
       </div>
     </div>
   </div>

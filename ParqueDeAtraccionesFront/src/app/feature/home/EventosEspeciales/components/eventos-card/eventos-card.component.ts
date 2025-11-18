@@ -1,4 +1,11 @@
-import { Component, Input, Output, EventEmitter, inject, signal  } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  inject,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EventoTematicoResponse } from '../../../../../shared/eventoTematico/models/eventoTematico.models';
 import { RoleService } from '../../../../../shared/Rol/Rol.service';
@@ -8,13 +15,12 @@ import { RoleService } from '../../../../../shared/Rol/Rol.service';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './eventos-card.component.html',
-  styleUrls: ['./eventos-card.component.css']
+  styleUrls: ['./eventos-card.component.css'],
 })
-
 export class EventosCardComponent {
   @Input({ required: true }) evento!: EventoTematicoResponse;
   @Output() delete = new EventEmitter<EventoTematicoResponse>();
-  
+
   private roleService = inject(RoleService);
 
   esAdministrador = signal<boolean>(false);
@@ -24,8 +30,8 @@ export class EventosCardComponent {
     this.verificarRolAdministrador();
   }
 
-  toggle(): void { 
-    this.expanded = !this.expanded; 
+  toggle(): void {
+    this.expanded = !this.expanded;
   }
 
   private verificarRolAdministrador(): void {
@@ -33,8 +39,8 @@ export class EventosCardComponent {
   }
 
   get atraccionesVisibles(): string[] {
-    if (this.expanded) return this.evento.atracciones.map(a => a.nombre);
-    return this.evento.atracciones.slice(0, 6).map(a => a.nombre);
+    if (this.expanded) return this.evento.atracciones.map((a) => a.nombre);
+    return this.evento.atracciones.slice(0, 6).map((a) => a.nombre);
   }
 
   get hayMas(): boolean {
@@ -47,7 +53,10 @@ export class EventosCardComponent {
 
   get horaFormateada(): string {
     const fecha = new Date(this.evento.fechaHora);
-    return fecha.toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit' });
+    return fecha.toLocaleTimeString('es-UY', {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
   }
 
   onDelete(): void {

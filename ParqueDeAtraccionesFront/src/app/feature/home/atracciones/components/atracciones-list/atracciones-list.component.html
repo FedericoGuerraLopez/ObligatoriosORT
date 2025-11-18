@@ -2,7 +2,12 @@
   <div class="header d-flex align-items-center justify-content-between">
     <div class="d-flex align-items-center gap-2">
       <h2 class="m-0">Atracciones</h2>
-      <button *ngIf="esAdministrador()"class="btn-add" title="Agregar atracción" routerLink="/agregar-atraccion">
+      <button
+        *ngIf="esAdministrador()"
+        class="btn-add"
+        title="Agregar atracción"
+        routerLink="/agregar-atraccion"
+      >
         <i class="bi bi-plus-lg"></i>
       </button>
     </div>
@@ -31,7 +36,8 @@
           [atraccion]="a"
           (delete)="eliminarAtraccion($event)"
           (edit)="verIncidencias($event)"
-          (modify)="modificarAtraccion($event)">
+          (modify)="modificarAtraccion($event)"
+        >
         </app-atraccion-card>
       </div>
     </ng-container>
@@ -59,15 +65,17 @@
           [routerLink]="['/crear-incidencia']"
           [queryParams]="{
             atraccionId: atraccionSeleccionada()?.id,
-            nombre: atraccionSeleccionada()?.nombre
-          }">
+            nombre: atraccionSeleccionada()?.nombre,
+          }"
+        >
           <i class="bi bi-plus-lg me-1"></i>
           Crear Incidencia
         </button>
         <button
           type="button"
           class="btn btn-outline-secondary btn-sm"
-          (click)="cerrarIncidencias()">
+          (click)="cerrarIncidencias()"
+        >
           <i class="bi bi-x-lg me-1"></i>
           Cerrar
         </button>
@@ -75,5 +83,7 @@
     </div>
   </div>
 
-  <app-incidencia-list [atraccionId]="atraccionSeleccionada()?.id"></app-incidencia-list>
+  <app-incidencia-list
+    [atraccionId]="atraccionSeleccionada()?.id"
+  ></app-incidencia-list>
 </div>

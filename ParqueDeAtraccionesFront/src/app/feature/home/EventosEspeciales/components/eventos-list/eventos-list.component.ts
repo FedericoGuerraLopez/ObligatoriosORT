@@ -11,17 +11,15 @@ import { RoleService } from '../../../../../shared/Rol/Rol.service';
   standalone: true,
   imports: [CommonModule, EventosCardComponent, RouterLink],
   templateUrl: './eventos-list.component.html',
-  styleUrls: ['./eventos-list.component.css']
+  styleUrls: ['./eventos-list.component.css'],
 })
 export class EventosListComponent implements OnInit {
-
   private roleService = inject(RoleService);
   esAdministrador = signal<boolean>(false);
-  
+
   constructor(public eventoService: EventosService) {
     effect(() => {
       const eventos = this.eventoService.eventos();
-      console.log('Eventos cargados:', eventos);
     });
   }
 
@@ -39,7 +37,7 @@ export class EventosListComponent implements OnInit {
       alert('ERROR: No se pudo obtener el ID del evento');
       return;
     }
-    
+
     if (confirm(`¿Estás seguro de que deseas eliminar "${evento.nombre}"?`)) {
       this.eventoService.eliminarEvento(evento.id).subscribe({
         next: () => {
@@ -48,7 +46,7 @@ export class EventosListComponent implements OnInit {
         },
         error: (error) => {
           alert(`Error al eliminar: ${error.message || 'Error desconocido'}`);
-        }
+        },
       });
     }
   }

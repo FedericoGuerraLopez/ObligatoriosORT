@@ -1,6 +1,6 @@
 :root {
-  --color-primary: #0077B6;
-  --color-accent: #90E0EF;
+  --color-primary: #0077b6;
+  --color-accent: #90e0ef;
   --color-surface: #fff;
   --color-text: #222;
   --color-success: #10b981;
@@ -14,7 +14,11 @@
 }
 
 .header {
-  background: linear-gradient(135deg, rgba(0, 119, 182, 0.03), rgba(144, 224, 239, 0.08));
+  background: linear-gradient(
+    135deg,
+    rgba(0, 119, 182, 0.03),
+    rgba(144, 224, 239, 0.08)
+  );
   border-radius: 20px;
   padding: 1.75rem 2rem;
   margin-bottom: 2rem;
@@ -30,7 +34,7 @@
 }
 
 .count {
-  font-size: .9rem;
+  font-size: 0.9rem;
   color: #64748b;
   font-weight: 500;
 }
@@ -41,9 +45,9 @@
   background: white;
   padding: 0.5rem 1rem;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   margin-top: 0.5rem;
-  border: 1px solid rgba(0,0,0,.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .saldo strong {
@@ -63,8 +67,8 @@
   background: var(--color-surface);
   border-radius: 20px;
   padding: 1.5rem;
-  box-shadow: 0 4px 16px rgba(0,0,0,.04);
-  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.06);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -74,7 +78,7 @@
 }
 
 .punto-card::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -87,7 +91,7 @@
 
 .punto-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   border-color: rgba(0, 119, 182, 0.2);
 }
 

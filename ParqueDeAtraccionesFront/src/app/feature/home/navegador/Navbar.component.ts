@@ -8,7 +8,7 @@ import { RoleService } from '../../../shared/Rol/Rol.service';
   standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './Navbar.component.html',
-  styleUrls: ['./Navbar.component.css']
+  styleUrls: ['./Navbar.component.css'],
 })
 export class NavbarComponent {
   private roleService = inject(RoleService);
@@ -17,7 +17,7 @@ export class NavbarComponent {
   esVisitante = signal<boolean>(false);
   esOperador = signal<boolean>(false);
   esAdministrador = signal<boolean>(false);
-  
+
   ngOnInit(): void {
     this.verificarRolVisitante();
     this.verificarRolAdministrador();

@@ -1,20 +1,22 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { FechaHoraResponse, FechaHoraRequest } from '../models/fecha-hora.models';
-
-const BASE_URL = 'http://localhost:5082/FechaHoras';
+import {
+  FechaHoraResponse,
+  FechaHoraRequest,
+} from '../models/fecha-hora.models';
+import { environment } from '../../../shared/enviroment';
 
 @Injectable({ providedIn: 'root' })
 export class FechaHoraService {
-
+  private apiUrl = `${environment.apiUrl}/FechaHora`;
   private http = inject(HttpClient);
 
   obtener(): Observable<FechaHoraResponse> {
-    return this.http.get<FechaHoraResponse>(BASE_URL);
+    return this.http.get<FechaHoraResponse>(this.apiUrl);
   }
 
   configurar(req: FechaHoraRequest): Observable<void> {
-    return this.http.post<void>(BASE_URL, req);
+    return this.http.post<void>(this.apiUrl, req);
   }
 }

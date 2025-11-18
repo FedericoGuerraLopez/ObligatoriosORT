@@ -10,7 +10,7 @@ import { RoleService } from '../../../shared/Rol/Rol.service';
   standalone: true,
   imports: [CommonModule, NavbarComponent],
   templateUrl: './ranking.component.html',
-  styleUrls: ['./ranking.component.css']
+  styleUrls: ['./ranking.component.css'],
 })
 export class RankingComponent {
   private rankingService = inject(RankingService);
@@ -43,10 +43,11 @@ export class RankingComponent {
         this.isLoading.set(false);
       },
       error: (err) => {
-        console.error('Error al obtener ranking:', err);
-        this.error.set('Error al cargar el ranking. Por favor, intenta nuevamente.');
+        this.error.set(
+          'Error al cargar el ranking. Por favor, intenta nuevamente.',
+        );
         this.isLoading.set(false);
-      }
+      },
     });
   }
 
@@ -55,7 +56,7 @@ export class RankingComponent {
       weekday: 'long',
       year: 'numeric',
       month: 'long',
-      day: 'numeric'
+      day: 'numeric',
     }).format(fecha);
   }
 

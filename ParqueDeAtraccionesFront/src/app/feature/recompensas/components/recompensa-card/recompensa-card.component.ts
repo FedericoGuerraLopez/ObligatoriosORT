@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, Output, inject, signal } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  inject,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Recompensa } from '../../models/recompensa.models';
 import { RoleService } from '../../../../shared/Rol/Rol.service';
@@ -8,7 +15,7 @@ import { RoleService } from '../../../../shared/Rol/Rol.service';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './recompensa-card.component.html',
-  styleUrls: ['./recompensa-card.component.css']
+  styleUrls: ['./recompensa-card.component.css'],
 })
 export class RecompensaCardComponent {
   @Input({ required: true }) recompensa!: Recompensa;
@@ -18,7 +25,7 @@ export class RecompensaCardComponent {
   private roleService = inject(RoleService);
 
   esVisitante = signal<boolean>(false);
-  
+
   ngOnInit(): void {
     this.verificarRolVisitante();
   }

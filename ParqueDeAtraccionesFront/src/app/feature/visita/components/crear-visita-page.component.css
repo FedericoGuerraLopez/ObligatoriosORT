@@ -1,24 +1,31 @@
 :root {
-  --color-primary: #0077B6;
-  --color-accent:  #90E0EF;
-  --color-text:    #222222;
+  --color-primary: #0077b6;
+  --color-accent: #90e0ef;
+  --color-text: #222222;
   --radius: 16px;
 }
 
 .visit-page {
   min-height: calc(100dvh - 70px);
   padding: 24px;
-  background: linear-gradient(135deg, #CAF0F8 0%, #ADE8F4 20%, #F6F6F6 60%);
+  background: linear-gradient(135deg, #caf0f8 0%, #ade8f4 20%, #f6f6f6 60%);
   position: relative;
 }
 
 .visit-page::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    radial-gradient(circle at 20% 50%, rgba(0, 119, 182, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(144, 224, 239, 0.08) 0%, transparent 50%);
+  background-image: radial-gradient(
+      circle at 20% 50%,
+      rgba(0, 119, 182, 0.08) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(144, 224, 239, 0.08) 0%,
+      transparent 50%
+    );
   pointer-events: none;
 }
 
@@ -30,21 +37,25 @@
   border-radius: var(--radius);
   background: #ffffff;
   box-shadow:
-    0 2px 8px rgba(0,0,0,.04),
-    0 8px 24px rgba(0, 119, 182, .08),
-    0 16px 48px rgba(0,0,0,.06);
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(0, 119, 182, 0.08),
+    0 16px 48px rgba(0, 0, 0, 0.06);
   z-index: 1;
   animation: visitFadeInUp 0.45s ease-out;
 }
 
 .visit-card::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  background: linear-gradient(
+    90deg,
+    var(--color-primary) 0%,
+    var(--color-accent) 100%
+  );
   border-radius: var(--radius) var(--radius) 0 0;
 }
 
@@ -108,7 +119,7 @@ select.form-select {
 
 select.form-select:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 .25rem rgba(0, 119, 182, .15);
+  box-shadow: 0 0 0 0.25rem rgba(0, 119, 182, 0.15);
   outline: 0;
 }
 
@@ -133,7 +144,7 @@ select.form-select:focus {
 
 .btn.btn-primary.visit-btn,
 button[type="submit"].btn.btn-primary.visit-btn {
-  background: linear-gradient(135deg, #0077B6, #005a8d) !important;
+  background: linear-gradient(135deg, #0077b6, #005a8d) !important;
   border: none !important;
   color: white !important;
   box-shadow: 0 2px 8px rgba(0, 119, 182, 0.3);
@@ -182,8 +193,14 @@ button[type="submit"].btn.btn-primary.visit-btn i {
 }
 
 @keyframes visitFadeInUp {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 576px) {

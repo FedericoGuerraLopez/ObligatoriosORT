@@ -18,7 +18,7 @@
 .page-header h1 {
   font-size: 2.5rem;
   font-weight: bold;
-  color: #0077B6;
+  color: #0077b6;
   margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
@@ -27,7 +27,7 @@
 }
 
 .page-header h1 i {
-  color: #F6CCA0;
+  color: #f6cca0;
   font-size: 3rem;
 }
 
@@ -42,7 +42,7 @@
 }
 
 .btn-generar-ranking {
-  background: linear-gradient(135deg, #0077B6 0%, #00B4D8 100%);
+  background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
   color: white;
   border: none;
   padding: 1rem 2.5rem;
@@ -84,15 +84,19 @@
   width: 50px;
   height: 50px;
   border: 4px solid #f3f3f3;
-  border-top: 4px solid #0077B6;
+  border-top: 4px solid #0077b6;
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin: 0 auto 1rem;
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .error-message {
@@ -127,7 +131,7 @@
 }
 
 .fecha-ranking {
-  background: linear-gradient(135deg, #0077B6 0%, #00B4D8 100%);
+  background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
   color: white;
   padding: 1rem 1.5rem;
   border-radius: 12px;
@@ -154,13 +158,13 @@
 
 .no-ranking i {
   font-size: 5rem;
-  color: #0077B6;
+  color: #0077b6;
   opacity: 0.3;
   margin-bottom: 1rem;
 }
 
 .no-ranking h3 {
-  color: #0077B6;
+  color: #0077b6;
   margin-bottom: 0.5rem;
 }
 
@@ -190,21 +194,21 @@
 .ranking-item:hover {
   transform: translateX(5px);
   box-shadow: 0 4px 12px rgba(0, 119, 182, 0.1);
-  border-color: #0077B6;
+  border-color: #0077b6;
 }
 
 .ranking-item.medalla-oro {
-  border-color: #FFD700;
+  border-color: #ffd700;
   background: linear-gradient(to right, rgba(255, 215, 0, 0.05), white);
 }
 
 .ranking-item.medalla-plata {
-  border-color: #C0C0C0;
+  border-color: #c0c0c0;
   background: linear-gradient(to right, rgba(192, 192, 192, 0.05), white);
 }
 
 .ranking-item.medalla-bronce {
-  border-color: #CD7F32;
+  border-color: #cd7f32;
   background: linear-gradient(to right, rgba(205, 127, 50, 0.05), white);
 }
 
@@ -219,7 +223,7 @@
 .numero-posicion {
   font-size: 1.5rem;
   font-weight: bold;
-  color: #0077B6;
+  color: #0077b6;
 }
 
 .medalla {
@@ -244,7 +248,7 @@
 
 .usuario-nombre i {
   font-size: 1.5rem;
-  color: #0077B6;
+  color: #0077b6;
 }
 
 .usuario-email {
@@ -257,13 +261,13 @@
 
 .usuario-email i {
   font-size: 1rem;
-  color: #00B4D8;
+  color: #00b4d8;
 }
 
 .usuario-puntos {
   text-align: center;
   padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #0077B6 0%, #00B4D8 100%);
+  background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
   border-radius: 12px;
   color: white;
   min-width: 100px;
@@ -290,7 +294,7 @@
 .podio-section h2 {
   text-align: center;
   font-size: 2rem;
-  color: #0077B6;
+  color: #0077b6;
   margin-bottom: 2rem;
   display: flex;
   align-items: center;
@@ -299,7 +303,7 @@
 }
 
 .podio-section h2 i {
-  color: #F6CCA0;
+  color: #f6cca0;
 }
 
 .podio {
@@ -328,20 +332,20 @@
 
 .primer-lugar {
   grid-column: 2;
-  border: 3px solid #FFD700;
+  border: 3px solid #ffd700;
   background: linear-gradient(to bottom, rgba(255, 215, 0, 0.1), white);
   padding-top: 3rem;
 }
 
 .segundo-lugar {
   grid-column: 1;
-  border: 3px solid #C0C0C0;
+  border: 3px solid #c0c0c0;
   background: linear-gradient(to bottom, rgba(192, 192, 192, 0.1), white);
 }
 
 .tercer-lugar {
   grid-column: 3;
-  border: 3px solid #CD7F32;
+  border: 3px solid #cd7f32;
   background: linear-gradient(to bottom, rgba(205, 127, 50, 0.1), white);
 }
 
@@ -360,7 +364,7 @@
 
 .podio-usuario i {
   font-size: 3rem;
-  color: #0077B6;
+  color: #0077b6;
   margin-bottom: 0.5rem;
 }
 
@@ -373,13 +377,13 @@
 .podio-usuario p {
   font-size: 1.5rem;
   font-weight: bold;
-  color: #0077B6;
+  color: #0077b6;
 }
 
 .podio-numero {
   font-size: 3rem;
   font-weight: bold;
-  color: #0077B6;
+  color: #0077b6;
   opacity: 0.2;
   margin-top: 1rem;
 }

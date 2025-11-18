@@ -27,7 +27,8 @@
       (click)="canjear.emit(recompensa); $event.stopPropagation()"
       [disabled]="recompensa.cantidadDisponible <= 0"
       [title]="
-        recompensa.cantidadDisponible <= 0 ? 'Sin stock' : 'Canjear recompensa'"
+        recompensa.cantidadDisponible <= 0 ? 'Sin stock' : 'Canjear recompensa'
+      "
       type="button"
     >
       <i class="bi bi-gift-fill me-1"></i>

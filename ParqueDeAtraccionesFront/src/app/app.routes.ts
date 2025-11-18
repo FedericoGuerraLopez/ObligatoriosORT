@@ -23,6 +23,7 @@ import { RankingComponent } from './feature/rankingDiario/components/ranking.com
 import { Pagina404Component } from './feature/pagina404/pagina404.component';
 import { VisitasActivasPageComponent } from './feature/visita/pages/visitas-activas-page.component';
 import { PuntuacionHistorialListComponent } from './feature/puntuacion-historial/components/puntuacion-historial-list/puntuacion-historial-list.component';
+import { operadorOAdminGuard } from './core/guards/operador-admin.guard';
 
 
 export const routes: Routes = [
@@ -42,10 +43,11 @@ export const routes: Routes = [
   { path: 'historial', component: PuntuacionHistorialListComponent, canActivate: [visitanteGuard] },
   { path: 'mi-actividad', component: MiActividadComponent, canActivate: [visitanteGuard] },
 
-  { path: 'crear-incidencia', component: IncidenciaFormComponent, canActivate: [operadorGuard] },
   { path: 'visitas/activas', component: VisitasActivasPageComponent, canActivate: [operadorGuard] },
   { path: 'recompensas/crear', component: CrearRecompensaPageComponent, canActivate: [operadorGuard] },
   { path: 'visitas/crear', component: CrearVisitaPageComponent, canActivate: [operadorGuard] },
+
+  { path: 'crear-incidencia', component: IncidenciaFormComponent, canActivate: [operadorOAdminGuard] },
 
   { path: 'usuarios', component: UsuariosListComponent, canActivate: [administradorGuard] },
   { path: 'crear-usuario', component: CrearUsuarioComponent, canActivate: [administradorGuard] },

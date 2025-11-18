@@ -4,26 +4,33 @@
   <div class="container py-5">
     <div class="row justify-content-center">
       <div class="col-12 col-lg-10">
-        
         <div class="page-header mb-4">
           <h1 class="display-5 fw-bold text-primary">
             <i class="bi bi-door-open me-2"></i>
             Visitas Activas
           </h1>
           <p class="text-muted">
-            Seleccioná un usuario para ver las visitas que aún no marcaron salida y registrarlas.
+            Seleccioná un usuario para ver las visitas que aún no marcaron
+            salida y registrarlas.
           </p>
         </div>
 
         <div class="card shadow-sm mb-4">
           <div class="card-body p-4">
-            <form class="row g-3 align-items-end" [formGroup]="filtroForm" (ngSubmit)="buscarVisitas()">
+            <form
+              class="row g-3 align-items-end"
+              [formGroup]="filtroForm"
+              (ngSubmit)="buscarVisitas()"
+            >
               <div class="col-12 col-md-8">
                 <label class="form-label fw-semibold">
                   <i class="bi bi-person-circle me-2"></i>
                   Seleccionar Usuario
                 </label>
-                <select class="form-select form-select-lg" formControlName="usuarioId">
+                <select
+                  class="form-select form-select-lg"
+                  formControlName="usuarioId"
+                >
                   <option value="">Elegir usuario...</option>
                   <option *ngFor="let u of usuarios" [value]="u.id">
                     {{ u.nombre }} {{ u.apellido }} ({{ u.email }})
@@ -39,17 +46,29 @@
               </div>
             </form>
 
-            <div *ngIf="mensajeExito" class="alert alert-success mt-3 d-flex align-items-center" role="alert">
+            <div
+              *ngIf="mensajeExito"
+              class="alert alert-success mt-3 d-flex align-items-center"
+              role="alert"
+            >
               <i class="bi bi-check-circle-fill me-2 fs-5"></i>
               <div>{{ mensajeExito }}</div>
             </div>
 
-            <div *ngIf="mensajeError" class="alert alert-danger mt-3 d-flex align-items-center" role="alert">
+            <div
+              *ngIf="mensajeError"
+              class="alert alert-danger mt-3 d-flex align-items-center"
+              role="alert"
+            >
               <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
               <div>{{ mensajeError }}</div>
             </div>
 
-            <div *ngIf="error" class="alert alert-warning mt-3 d-flex align-items-center" role="alert">
+            <div
+              *ngIf="error"
+              class="alert alert-warning mt-3 d-flex align-items-center"
+              role="alert"
+            >
               <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
               <div>{{ error }}</div>
             </div>
@@ -57,7 +76,11 @@
         </div>
 
         <div *ngIf="isLoading" class="text-center py-5">
-          <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+          <div
+            class="spinner-border text-primary"
+            role="status"
+            style="width: 3rem; height: 3rem"
+          >
             <span class="visually-hidden">Cargando...</span>
           </div>
           <p class="mt-3 text-muted fw-semibold">Cargando visitas activas...</p>
@@ -79,10 +102,15 @@
               </div>
               <div class="card-body p-4">
                 <div class="row g-4">
-                  <div class="col-12 col-md-6 col-lg-4" *ngFor="let v of visitas">
+                  <div
+                    class="col-12 col-md-6 col-lg-4"
+                    *ngFor="let v of visitas"
+                  >
                     <div class="visita-card">
                       <div class="visita-header">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div
+                          class="d-flex justify-content-between align-items-start mb-3"
+                        >
                           <div class="flex-grow-1">
                             <div class="visita-badge mb-2">
                               <i class="bi bi-star-fill me-1"></i>
@@ -92,16 +120,18 @@
                               {{ v.atraccionId }}
                             </h6>
                           </div>
-                          <i class="bi bi-ticket-perforated-fill display-4 text-primary opacity-25"></i>
+                          <i
+                            class="bi bi-ticket-perforated-fill display-4 text-primary opacity-25"
+                          ></i>
                         </div>
                       </div>
 
                       <div class="visita-body">
                         <div class="visita-info">
                           <i class="bi bi-calendar3 me-2"></i>
-                          <span>{{ v.fechaVisita | date:'short' }}</span>
+                          <span>{{ v.fechaVisita | date: "short" }}</span>
                         </div>
-                        
+
                         <div class="visita-estado-badge">
                           <i class="bi bi-clock-fill me-2"></i>
                           Dentro de la atracción
@@ -112,7 +142,8 @@
                         <button
                           type="button"
                           class="btn btn-success w-100 btn-salida"
-                          (click)="marcarSalida(v)">
+                          (click)="marcarSalida(v)"
+                        >
                           <i class="bi bi-box-arrow-right me-2"></i>
                           Marcar Salida
                         </button>
@@ -134,7 +165,6 @@
             </div>
           </ng-template>
         </ng-container>
-
       </div>
     </div>
   </div>

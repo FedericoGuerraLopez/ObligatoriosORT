@@ -1,11 +1,21 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, Validators, FormGroup, FormControl } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  Validators,
+  FormGroup,
+  FormControl,
+} from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 
 import { NavbarComponent } from '../../home/navegador/Navbar.component';
 import { VisitaService } from '../services/visita.service';
-import { Usuario, Atraccion, CrearVisitaRequest } from '../models/visita.models';
+import {
+  Usuario,
+  Atraccion,
+  CrearVisitaRequest,
+} from '../models/visita.models';
 import { FechaHoraService } from '../../fecha-hora/services/fecha-hora.service';
 
 type CrearVisitaForm = FormGroup<{
@@ -18,10 +28,9 @@ type CrearVisitaForm = FormGroup<{
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, NavbarComponent],
   templateUrl: './crear-visita-page.component.html',
-  styleUrls: ['./crear-visita-page.component.css']
+  styleUrls: ['./crear-visita-page.component.css'],
 })
 export class CrearVisitaPageComponent implements OnInit {
-
   private fb = inject(FormBuilder);
   private svc = inject(VisitaService);
   private fechaSvc = inject(FechaHoraService);
@@ -35,7 +44,7 @@ export class CrearVisitaPageComponent implements OnInit {
 
   form: CrearVisitaForm = this.fb.nonNullable.group({
     usuarioId: this.fb.nonNullable.control('', Validators.required),
-    atraccionId: this.fb.nonNullable.control('', Validators.required)
+    atraccionId: this.fb.nonNullable.control('', Validators.required),
   });
 
   ngOnInit(): void {
@@ -43,19 +52,19 @@ export class CrearVisitaPageComponent implements OnInit {
     this.cargarAtracciones();
 
     this.fechaSvc.obtener().subscribe({
-      next: r => this.fechaActual = r.fechaHora
+      next: (r) => (this.fechaActual = r.fechaHora),
     });
   }
 
   cargarUsuarios(): void {
     this.svc.obtenerUsuarios().subscribe({
-      next: u => this.usuarios = u
+      next: (u) => (this.usuarios = u),
     });
   }
 
   cargarAtracciones(): void {
     this.svc.obtenerAtracciones().subscribe({
-      next: a => this.atracciones = a
+      next: (a) => (this.atracciones = a),
     });
   }
 
@@ -72,7 +81,7 @@ export class CrearVisitaPageComponent implements OnInit {
 
     const req: CrearVisitaRequest = {
       usuarioId: v.usuarioId,
-      atraccionId: v.atraccionId
+      atraccionId: v.atraccionId,
     };
 
     this.svc.crear(req).subscribe({
@@ -82,14 +91,16 @@ export class CrearVisitaPageComponent implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         if (err.status === 403) {
-          this.mensajeError = 'No tenés permiso para crear una visita. Solo los usuarios con rol de Operador pueden realizar esta acción.';
+          this.mensajeError =
+            'No tenés permiso para crear una visita. Solo los usuarios con rol de Operador pueden realizar esta acción.';
         } else {
-          const msg = typeof err.error === 'string' && err.error
-            ? err.error
-            : 'No se pudo crear la visita. Verificá usuario, atracción, edad, tickets y rol del operador.';
+          const msg =
+            typeof err.error === 'string' && err.error
+              ? err.error
+              : 'No se pudo crear la visita. Verificá usuario, atracción, edad, tickets y rol del operador.';
           this.mensajeError = msg;
         }
-      }
+      },
     });
   }
 }

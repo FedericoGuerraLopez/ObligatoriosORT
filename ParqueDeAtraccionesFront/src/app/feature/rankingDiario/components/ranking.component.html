@@ -2,20 +2,22 @@
 
 <div class="ranking-page">
   <div class="ranking-container">
-    
     <div class="page-header">
       <h1>
         <i class="bi bi-trophy-fill"></i>
         Ranking Diario
       </h1>
-      <p class="subtitle">Descubre quiénes son los visitantes con más puntos del día</p>
+      <p class="subtitle">
+        Descubre quiénes son los visitantes con más puntos del día
+      </p>
     </div>
 
     <div *ngIf="esAdministrador()" class="action-section">
-      <button 
+      <button
         class="btn-generar-ranking"
         (click)="generarRanking()"
-        [disabled]="isLoading()">
+        [disabled]="isLoading()"
+      >
         <i class="bi bi-arrow-clockwise" [class.spinning]="isLoading()"></i>
         <span *ngIf="!isLoading()">Generar Ranking Diario</span>
         <span *ngIf="isLoading()">Generando...</span>
@@ -32,8 +34,10 @@
       {{ error() }}
     </div>
 
-    <div *ngIf="rankingGenerado() && !isLoading() && !error()" class="ranking-content">
-      
+    <div
+      *ngIf="rankingGenerado() && !isLoading() && !error()"
+      class="ranking-content"
+    >
       <div class="fecha-ranking">
         <i class="bi bi-calendar-check"></i>
         <span>{{ formatearFecha(fechaRanking()!) }}</span>
@@ -46,11 +50,11 @@
       </div>
 
       <div *ngIf="usuarios().length > 0" class="ranking-list">
-        <div 
+        <div
           *ngFor="let usuario of usuarios(); let i = index"
           class="ranking-item"
-          [ngClass]="obtenerColorPosicion(i + 1)">
-          
+          [ngClass]="obtenerColorPosicion(i + 1)"
+        >
           <div class="posicion">
             <span class="numero-posicion">{{ i + 1 }}</span>
             <span class="medalla">{{ obtenerMedalla(i + 1) }}</span>
@@ -112,8 +116,6 @@
           </div>
         </div>
       </div>
-
     </div>
-
   </div>
 </div>

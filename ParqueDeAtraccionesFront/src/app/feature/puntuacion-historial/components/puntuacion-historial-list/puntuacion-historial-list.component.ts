@@ -7,12 +7,11 @@ import { NavbarComponent } from '../../../home/navegador/Navbar.component';
 @Component({
   selector: 'app-puntuacion-historial-list',
   standalone: true,
-  imports: [CommonModule,NavbarComponent],
+  imports: [CommonModule, NavbarComponent],
   templateUrl: './puntuacion-historial-list.component.html',
-  styleUrls: ['./puntuacion-historial-list.component.css']
+  styleUrls: ['./puntuacion-historial-list.component.css'],
 })
 export class PuntuacionHistorialListComponent implements OnInit {
-
   private svc = inject(PuntuacionHistorialService);
 
   items: PuntuacionHistorial[] = [];
@@ -27,8 +26,8 @@ export class PuntuacionHistorialListComponent implements OnInit {
 
   cargarSaldo(): void {
     this.svc.obtenerSaldo().subscribe({
-      next: s => this.saldoTotal = s.total,
-      error: () => {}
+      next: (s) => (this.saldoTotal = s.total),
+      error: () => {},
     });
   }
 
@@ -37,14 +36,14 @@ export class PuntuacionHistorialListComponent implements OnInit {
     this.error = null;
 
     this.svc.obtenerHistorial().subscribe({
-      next: historial => {
+      next: (historial) => {
         this.items = historial;
         this.isLoading = false;
       },
       error: () => {
         this.error = 'No se pudo cargar el historial de puntos.';
         this.isLoading = false;
-      }
+      },
     });
   }
 

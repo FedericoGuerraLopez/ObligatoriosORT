@@ -4,7 +4,6 @@ import { Router } from '@angular/router';
 
 export const operadorOAdminGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
-
   const token = localStorage.getItem('sessionString');
   const rolesString = localStorage.getItem('userRoles');
 

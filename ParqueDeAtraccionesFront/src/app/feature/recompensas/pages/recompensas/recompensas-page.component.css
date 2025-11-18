@@ -1,6 +1,6 @@
 :root {
-  --color-primary: #0077B6;
-  --color-accent: #90E0EF;
+  --color-primary: #0077b6;
+  --color-accent: #90e0ef;
   --color-surface: #ffffff;
   --color-text: #222;
 }
@@ -56,7 +56,7 @@
 
 button.btn-add,
 button[class*="btn-add"] {
-  background-color: #0077B6 !important;
+  background-color: #0077b6 !important;
 }
 
 button.btn-add i,

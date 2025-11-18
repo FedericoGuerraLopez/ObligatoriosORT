@@ -1,4 +1,3 @@
-
 export interface PuntuacionHistorial {
   fechaHora: string;
   origen: string;

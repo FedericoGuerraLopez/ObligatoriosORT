@@ -1,4 +1,13 @@
-import { Component, Input, Output, EventEmitter, signal, OnInit, OnDestroy, inject } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  signal,
+  OnInit,
+  OnDestroy,
+  inject,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Incidencia } from '../../models/incidencia.models';
 import { IncidenciaService } from '../../services/incidencia.service';
@@ -9,7 +18,7 @@ import { FechaHoraService } from '../../../fecha-hora/services/fecha-hora.servic
   standalone: true,
   imports: [CommonModule],
   templateUrl: './incidencia-card.component.html',
-  styleUrls: ['./incidencia-card.component.css']
+  styleUrls: ['./incidencia-card.component.css'],
 })
 export class IncidenciaCardComponent implements OnInit, OnDestroy {
   @Input({ required: true }) incidencia!: Incidencia;
@@ -42,7 +51,7 @@ export class IncidenciaCardComponent implements OnInit, OnDestroy {
       },
       error: () => {
         this.fechaSistema.set(new Date());
-      }
+      },
     });
   }
 
@@ -93,9 +102,8 @@ export class IncidenciaCardComponent implements OnInit, OnDestroy {
       },
       error: (error) => {
         this.eliminando.set(false);
-        console.error('Error al eliminar incidencia:', error);
         alert('Error al eliminar la incidencia: ' + error.message);
-      }
+      },
     });
   }
 }
