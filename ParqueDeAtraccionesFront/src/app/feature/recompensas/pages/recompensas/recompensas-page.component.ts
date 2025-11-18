@@ -40,6 +40,8 @@ export class RecompensasPageComponent implements OnInit {
   mensajeExito: string | null = null;
   mensajeError: string | null = null;
   esOperador = signal<boolean>(false);
+  esAdmin = signal<boolean>(false);
+  esOperadorOAdmin = this.esAdmin || this.esOperador
 
   formCanje: CanjeForm = this.fb.nonNullable.group({
     usuarioId: this.fb.nonNullable.control('', {
@@ -49,6 +51,7 @@ export class RecompensasPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.verificarRolOperador();
+    this.verificarRolAdministrador();
     const id = this.getUsuarioIdFromStorage();
     this.formCanje.controls.usuarioId.setValue(id);
     this.cargar();
@@ -56,6 +59,10 @@ export class RecompensasPageComponent implements OnInit {
 
   private verificarRolOperador(): void {
     this.esOperador.set(this.roleService.esOperador());
+  }
+
+  private verificarRolAdministrador(): void {
+    this.esAdmin.set(this.roleService.esAdministrador());
   }
 
   private getUsuarioIdFromStorage(): string {

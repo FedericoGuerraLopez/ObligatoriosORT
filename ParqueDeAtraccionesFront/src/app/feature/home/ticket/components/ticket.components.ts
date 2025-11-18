@@ -12,6 +12,7 @@ import { TicketService } from '../services/ticket.service';
 import { EventoTematicoResponse } from '../../../../shared/eventoTematico/models/eventoTematico.models';
 import { TicketRequest } from '../models/ticket.model';
 import { RoleService } from '../../../../shared/Rol/Rol.service';
+import { FechaHoraService } from '../../../fecha-hora/services/fecha-hora.service';
 
 type TipoEntrada = 'General' | 'Evento Especial';
 
@@ -33,8 +34,9 @@ export class TicketComponent implements OnInit {
   private ticketService = inject(TicketService);
   private fb = inject(FormBuilder);
   private roleService = inject(RoleService);
+  private fechaHoraService = inject(FechaHoraService);
 
-  hoy = new Date().toISOString().slice(0, 10);
+  hoy = signal<string>('');
 
   eventos = computed(() => this.eventosService.eventos());
   selectedEvento = signal<EventoTematicoResponse | null>(null);
@@ -92,6 +94,19 @@ export class TicketComponent implements OnInit {
   ngOnInit(): void {
     this.verificarRolVisitante();
     this.eventosService.cargarEventos();
+    this.cargarFechaSistema();
+  }
+
+  private cargarFechaSistema(): void {
+    this.fechaHoraService.obtener().subscribe({
+      next: (res) => {
+        const fechaSistema = new Date(res.fechaHora);
+        this.hoy.set(fechaSistema.toISOString().slice(0, 10));
+      },
+      error: () => {
+        this.hoy.set(new Date().toISOString().slice(0, 10));
+      },
+    });
   }
 
   private verificarRolVisitante(): void {
@@ -157,12 +172,12 @@ export class TicketComponent implements OnInit {
             (e) => e.id === this.form.controls.eventoId.value,
           );
           this.compraOk.set(
-            `✅ Entrada comprada para "${evento?.nombre}" el ${new Date(evento!.fechaHora).toLocaleDateString()}. Código QR: ${qrCode}`,
+            ` Entrada comprada para "${evento?.nombre}" el ${new Date(evento!.fechaHora).toLocaleDateString()}. Código QR: ${qrCode}`,
           );
         } else {
           const fecha = this.form.controls.fecha.value;
           this.compraOk.set(
-            `✅ Entrada general comprada para el ${fecha}. Código QR: ${qrCode}`,
+            ` Entrada general comprada para el ${fecha}. Código QR: ${qrCode}`,
           );
         }
         this.form.reset({

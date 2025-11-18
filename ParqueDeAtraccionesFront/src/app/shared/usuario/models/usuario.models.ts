@@ -51,8 +51,18 @@ export interface RolResponse {
   Puntuacion?: number;
 }
 
+export interface EventoTicketResponse {
+  id: string;
+  nombre: string;
+  fechaHora: string;
+  aforo: number;
+  costoAdicional: number;
+}
+
 export interface TicketResponse {
-  codigoQR?: string;
+  tipo: string;
+  fecha: string;
+  evento?: EventoTicketResponse;
 }
 
 export interface UsuarioResponse {
