@@ -37,20 +37,20 @@ export class ConfigurarFechaHoraPageComponent implements OnInit {
   loading = signal(false);
 
   minFecha = '';
+  private fechaSistema: Date = new Date();
 
   form: FechaHoraForm = this.fb.nonNullable.group({
     fecha: this.fb.nonNullable.control('', {
-      validators: [Validators.required, this.fechaFuturaValidator],
+      validators: [Validators.required],
     }),
   });
 
   ngOnInit(): void {
-    this.setMinFecha();
     this.cargarHora();
   }
 
   private setMinFecha(): void {
-    const now = new Date();
+    const now = this.fechaSistema;
 
     const year = now.getFullYear();
     const month = (now.getMonth() + 1).toString().padStart(2, '0');
@@ -61,23 +61,37 @@ export class ConfigurarFechaHoraPageComponent implements OnInit {
     this.minFecha = `${year}-${month}-${day}T${hours}:${minutes}`;
   }
 
-  private fechaFuturaValidator(
+  private fechaFuturaValidator = (
     control: AbstractControl,
-  ): ValidationErrors | null {
+  ): ValidationErrors | null => {
     const value = control.value as string | null;
     if (!value) {
       return null;
     }
 
     const seleccionada = new Date(value);
-    const ahora = new Date();
+    const ahora = new Date(this.fechaSistema.getTime() - 60000);
 
-    return seleccionada > ahora ? null : { fechaPasada: true };
-  }
+    return seleccionada >= ahora ? null : { fechaPasada: true };
+  };
 
   cargarHora(): void {
     this.svc.obtener().subscribe({
-      next: (res) => (this.horaActual = res),
+      next: (res) => {
+        this.horaActual = res;
+        this.fechaSistema = new Date(res.fechaHora);
+        this.setMinFecha();
+        
+        this.form.controls.fecha.addValidators(this.fechaFuturaValidator);
+        this.form.controls.fecha.updateValueAndValidity();
+      },
+      error: () => {
+        
+        this.fechaSistema = new Date();
+        this.setMinFecha();
+        this.form.controls.fecha.addValidators(this.fechaFuturaValidator);
+        this.form.controls.fecha.updateValueAndValidity();
+      },
     });
   }
 
