@@ -8,6 +8,7 @@ public class VisitaResponseTest
     [TestMethod]
     public void ConstructorNoVacio_CreaVisitaResponseCorrectamente()
     {
+        // pa probar
         var visitaId = Guid.NewGuid();
         var usuarioId = Guid.NewGuid();
         var atraccionId = Guid.NewGuid();
