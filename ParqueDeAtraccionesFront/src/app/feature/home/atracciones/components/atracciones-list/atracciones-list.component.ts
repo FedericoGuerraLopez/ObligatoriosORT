@@ -1,10 +1,11 @@
-import { Component, OnInit, effect, signal } from '@angular/core';
+import { Component, OnInit, effect, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
 import { AtraccionCardComponent } from '../atracciones-card/atracciones-card.component';
 import { Atraccion } from '../../../../../shared/atraccion/models/atraccion.models';
 import { AtraccionService } from '../../services/atraccion.service';
 import { IncidenciaListComponent } from '../../../../incidencias/components/incidencia-list/incidencia-list.component';
+import { RoleService } from '../../../../../shared/Rol/Rol.service';
 
 @Component({
   selector: 'app-atracciones-list',
@@ -14,7 +15,10 @@ import { IncidenciaListComponent } from '../../../../incidencias/components/inci
   styleUrls: ['./atracciones-list.component.css']
 })
 export class AtraccionesListComponent implements OnInit {
+  private roleService = inject(RoleService);
+
   atraccionSeleccionada = signal<Atraccion | null>(null);
+  esAdministrador = signal<boolean>(false);
 
   constructor(
     public atraccionService: AtraccionService,
@@ -26,7 +30,12 @@ export class AtraccionesListComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.verificarRolAdministrador();
     this.atraccionService.cargarAtracciones();
+  }
+
+  private verificarRolAdministrador(): void {
+    this.esAdministrador.set(this.roleService.esAdministrador());
   }
 
   eliminarAtraccion(atraccion: Atraccion): void {

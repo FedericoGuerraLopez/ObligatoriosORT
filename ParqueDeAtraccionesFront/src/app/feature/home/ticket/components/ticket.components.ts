@@ -5,6 +5,7 @@ import { EventosService } from '../../EventosEspeciales/services/eventosTematico
 import { TicketService } from '../services/ticket.service';
 import { EventoTematicoResponse } from '../../../../shared/eventoTematico/models/eventoTematico.models';
 import { TicketRequest } from '../models/ticket.model';
+import { RoleService } from '../../../../shared/Rol/Rol.service';
 
 type TipoEntrada = 'General' | 'Evento Especial';
 
@@ -25,6 +26,7 @@ export class TicketComponent implements OnInit {
   private eventosService = inject(EventosService);
   private ticketService = inject(TicketService);
   private fb = inject(FormBuilder);
+  private roleService = inject(RoleService);
 
   hoy = new Date().toISOString().slice(0, 10);
 
@@ -33,6 +35,7 @@ export class TicketComponent implements OnInit {
   compraOk = signal<string | null>(null);
   errorMsg = signal<string | null>(null);
   comprando = signal<boolean>(false);
+  esVisitante = signal<boolean>(false);
 
   form: FormGroup<TicketFormControls>;
 
@@ -41,6 +44,8 @@ export class TicketComponent implements OnInit {
     const ev = this.eventos().find(e => e.id === id);
     return ev ? Math.max(0, ev.aforo) : 0;
   });
+
+  
 
   constructor() {
     this.form = this.fb.nonNullable.group({
@@ -80,8 +85,14 @@ export class TicketComponent implements OnInit {
     });
   }
 
+
   ngOnInit(): void {
+    this.verificarRolVisitante();
     this.eventosService.cargarEventos();
+  }
+  
+  private verificarRolVisitante(): void {
+    this.esVisitante.set(this.roleService.esVisitante());
   }
 
   comprar() {

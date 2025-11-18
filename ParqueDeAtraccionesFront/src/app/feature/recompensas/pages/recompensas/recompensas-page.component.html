@@ -4,7 +4,7 @@
   <div class="header d-flex align-items-center justify-content-between">
     <div class="d-flex align-items-center gap-2">
       <h2 class="m-0">Recompensas</h2>
-      <button class="btn-add" title="Agregar recompensa" routerLink="/recompensas/crear">
+      <button *ngIf="esOperador()" class="btn-add" title="Agregar recompensa" routerLink="/recompensas/crear">
         <i class="bi bi-plus-lg"></i>
       </button>
     </div>

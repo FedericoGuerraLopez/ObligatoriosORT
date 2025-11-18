@@ -2,7 +2,7 @@
   <div class="header d-flex align-items-center justify-content-between">
     <div class="d-flex align-items-center gap-2">
       <h2 class="m-0">Atracciones</h2>
-      <button class="btn-add" title="Agregar atracción" routerLink="/agregar-atraccion">
+      <button *ngIf="esAdministrador()"class="btn-add" title="Agregar atracción" routerLink="/agregar-atraccion">
         <i class="bi bi-plus-lg"></i>
       </button>
     </div>

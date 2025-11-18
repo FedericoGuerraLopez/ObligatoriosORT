@@ -5,6 +5,7 @@ import { AuthService } from '../auth/services/auth.service';
 import { UsuarioService } from '../../shared/usuario/servicios/usuario.servicio';
 import { Usuario } from '../../shared/usuario/models/usuario.models';
 import { PuntuacionHistorialListComponent } from '../puntuacion-historial/components/puntuacion-historial-list/puntuacion-historial-list.component';
+import { RoleService } from '../../shared/Rol/Rol.service';
 
 @Component({
   selector: 'app-perfil',
@@ -17,15 +18,22 @@ export class PerfilComponent implements OnInit {
   usuario = signal<Usuario | null>(null);
   isLoading = signal<boolean>(true);
   error = signal<string | null>(null);
+  esVisitante = signal<boolean>(false);
 
   constructor(
     private authService: AuthService,
     private usuarioService: UsuarioService,
-    private router: Router
+    private router: Router,
+    private roleService: RoleService
   ) {}
 
   ngOnInit(): void {
+    this.verificarRolVisitante();
     this.cargarDatosUsuario();
+  }
+
+  private verificarRolVisitante(): void {
+    this.esVisitante.set(this.roleService.esVisitante());
   }
 
   cargarDatosUsuario(): void {

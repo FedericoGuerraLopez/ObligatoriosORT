@@ -81,7 +81,7 @@
           </div>
         </div>
 
-        <button class="btn-cambiar" (click)="abrirModal()">
+        <button *ngIf="esAdministrador()" class="btn-cambiar" (click)="abrirModal()">
           <i class="bi bi-arrow-repeat"></i>
           Cambiar Estrategia
         </button>

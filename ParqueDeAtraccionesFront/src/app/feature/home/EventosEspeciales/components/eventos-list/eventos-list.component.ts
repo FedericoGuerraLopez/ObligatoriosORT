@@ -1,9 +1,10 @@
-import { Component, OnInit, effect } from '@angular/core';
+import { Component, OnInit, effect, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { EventosCardComponent } from '../eventos-card/eventos-card.component';
 import { EventosService } from '../../services/eventosTematicos.service';
 import { EventoTematicoResponse } from '../../../../../shared/eventoTematico/models/eventoTematico.models';
+import { RoleService } from '../../../../../shared/Rol/Rol.service';
 
 @Component({
   selector: 'app-eventos-list',
@@ -13,6 +14,9 @@ import { EventoTematicoResponse } from '../../../../../shared/eventoTematico/mod
   styleUrls: ['./eventos-list.component.css']
 })
 export class EventosListComponent implements OnInit {
+
+  private roleService = inject(RoleService);
+  esAdministrador = signal<boolean>(false);
   
   constructor(public eventoService: EventosService) {
     effect(() => {
@@ -22,7 +26,12 @@ export class EventosListComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.verificarRolAdministrador();
     this.eventoService.cargarEventos();
+  }
+
+  private verificarRolAdministrador(): void {
+    this.esAdministrador.set(this.roleService.esAdministrador());
   }
 
   eliminarEvento(evento: EventoTematicoResponse): void {

@@ -11,7 +11,7 @@
       <p class="subtitle">Descubre quiénes son los visitantes con más puntos del día</p>
     </div>
 
-    <div class="action-section">
+    <div *ngIf="esAdministrador()" class="action-section">
       <button 
         class="btn-generar-ranking"
         (click)="generarRanking()"

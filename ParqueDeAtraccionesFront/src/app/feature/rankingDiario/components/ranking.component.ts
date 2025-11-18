@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RankingService } from '../services/ranking.service';
 import { RankingUsuario } from '../models/ranking';
 import { NavbarComponent } from '../../home/navegador/Navbar.component';
+import { RoleService } from '../../../shared/Rol/Rol.service';
 
 @Component({
   selector: 'app-ranking',
@@ -13,11 +14,21 @@ import { NavbarComponent } from '../../home/navegador/Navbar.component';
 })
 export class RankingComponent {
   private rankingService = inject(RankingService);
+  private roleService = inject(RoleService);
   usuarios = signal<RankingUsuario[]>([]);
   fechaRanking = signal<Date | null>(null);
   isLoading = signal(false);
   error = signal<string | null>(null);
   rankingGenerado = signal(false);
+  esAdministrador = signal<boolean>(false);
+
+  ngOnInit(): void {
+    this.verificarRolAdministrador();
+  }
+
+  private verificarRolAdministrador(): void {
+    this.esAdministrador.set(this.roleService.esAdministrador());
+  }
 
   generarRanking(): void {
     this.isLoading.set(true);

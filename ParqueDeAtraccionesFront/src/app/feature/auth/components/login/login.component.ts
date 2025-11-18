@@ -54,7 +54,7 @@ export class LoginComponent {
           localStorage.setItem('sessionString', response.sessionString);
           localStorage.setItem('usuarioId', response.usuarioId);
           localStorage.setItem('userRoles', JSON.stringify(response.roles));
-          this.successMessage.set('Â¡Login exitoso! Redirigiendo a Home...');
+          this.successMessage.set('¡Login exitoso! Redirigiendo a Home...');
           this.form.reset();
 
           setTimeout(() => {

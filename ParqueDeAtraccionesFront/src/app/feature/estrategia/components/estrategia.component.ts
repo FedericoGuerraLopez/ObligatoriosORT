@@ -6,6 +6,7 @@ import { EstrategiaService } from '../services/estrategia.servicio';
 import { AtraccionService } from '../../../feature/home/atracciones/services/atraccion.service';
 import { EstrategiaResponse, EstrategiaTipo, EstrategiaRequest, PluginInfo } from '../models/estrategia';
 import { Atraccion } from '../../../shared/atraccion/models/atraccion.models';
+import { RoleService } from '../../../shared/Rol/Rol.service';
 
 @Component({
   selector: 'app-estrategia',
@@ -17,6 +18,7 @@ import { Atraccion } from '../../../shared/atraccion/models/atraccion.models';
 export class EstrategiaComponent implements OnInit {
   private estrategiaService = inject(EstrategiaService);
   private atraccionService = inject(AtraccionService);
+  private roleService = inject(RoleService);
 
   estrategiaActiva = signal<EstrategiaResponse | null>(null);
   mostrarModal = signal(false);
@@ -27,6 +29,7 @@ export class EstrategiaComponent implements OnInit {
   ventanaMinutos = signal(15);
   cargando = signal(false);
   error = signal('');
+  esAdministrador = signal<boolean>(false);
   
 
   pluginsDisponibles = signal<PluginInfo[]>([]);
@@ -69,9 +72,14 @@ export class EstrategiaComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.verificarRolAdministrador();
     this.cargarEstrategiaActiva();
     this.cargarAtracciones();
     this.cargarPlugins(); 
+  }
+
+  private verificarRolAdministrador(): void {
+    this.esAdministrador.set(this.roleService.esAdministrador());
   }
 
   cargarEstrategiaActiva(): void {

@@ -13,11 +13,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         Authorization: token
       }
     });
-    
-    console.log('Interceptor: Agregando token a petición:', req.url);
     return next(clonedRequest);
   }
-  
-  console.log('Interceptor: No hay token disponible para:', req.url);
+
   return next(req);
 };

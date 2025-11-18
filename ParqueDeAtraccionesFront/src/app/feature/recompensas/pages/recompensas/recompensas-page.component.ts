@@ -1,12 +1,12 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, FormGroup, FormControl } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-
 import { RecompensasService } from '../../services/recompensa.service';
 import { Recompensa, CanjeRequest } from '../../models/recompensa.models';
 import { RecompensaCardComponent } from '../../components/recompensa-card/recompensa-card.component';
 import { NavbarComponent } from '../../../home/navegador/Navbar.component';
+import { RoleService } from '../../../../shared/Rol/Rol.service';
 
 type CanjeForm = FormGroup<{ usuarioId: FormControl<string>; }>;
 
@@ -20,22 +20,30 @@ type CanjeForm = FormGroup<{ usuarioId: FormControl<string>; }>;
 export class RecompensasPageComponent implements OnInit {
   private fb = inject(FormBuilder);
   private svc = inject(RecompensasService);
+  private roleService = inject(RoleService);
 
   recompensas: Recompensa[] = [];
   cargando = false;
   error: string | null = null;
-
   mensajeExito: string | null = null;
   mensajeError: string | null = null;
+  esOperador = signal<boolean>(false);
+
+  
 
   formCanje: CanjeForm = this.fb.nonNullable.group({
     usuarioId: this.fb.nonNullable.control('', { validators: [Validators.required] })
   });
 
   ngOnInit(): void {
+    this.verificarRolOperador();
     const id = this.getUsuarioIdFromStorage();
     this.formCanje.controls.usuarioId.setValue(id);
     this.cargar();
+  }
+  
+  private verificarRolOperador(): void {
+    this.esOperador.set(this.roleService.esOperador());
   }
 
   private getUsuarioIdFromStorage(): string {

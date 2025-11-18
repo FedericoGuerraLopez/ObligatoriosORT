@@ -39,7 +39,7 @@
           >
         </li>
 
-        <li class="nav-item">
+        <li *ngIf="esOperador()" class="nav-item">
           <a
             class="nav-link px-4"
             routerLink="/visitas/crear"
@@ -49,7 +49,7 @@
           >
         </li>
 
-        <li class="nav-item">
+        <li *ngIf="esOperador()" class="nav-item">
           <a
             class="nav-link px-4"
             routerLink="/visitas/activas"
@@ -60,7 +60,7 @@
           </a>
         </li>
 
-        <li class="nav-item">
+        <li *ngIf="esAdministrador()" class="nav-item">
           <a
             class="nav-link px-4"
             routerLink="/reporte-uso"
@@ -71,7 +71,7 @@
           </a>
         </li>
 
-        <li class="nav-item">
+        <li *ngIf="esVisitante()" class="nav-item">
           <a
             class="nav-link px-4"
             routerLink="/historial"
@@ -110,7 +110,7 @@
             >Estrategia</a
           >
         </li>
-        <li class="nav-item">
+        <li *ngIf="esAdministrador()" class="nav-item">
           <a
             class="nav-link px-4"
             routerLink="/usuarios"
@@ -120,7 +120,7 @@
           >
         </li>
 
-        <li class="nav-item">
+        <li *ngIf="esVisitante()" class="nav-item">
           <a
             class="nav-link px-4"
             routerLink="/mi-actividad"

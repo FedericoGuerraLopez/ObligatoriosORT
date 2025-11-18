@@ -10,10 +10,9 @@ export const authGuard: CanActivateFn = (route, state) => {
   const isAuthenticated = authService.isUserLogged();
 
   if (isAuthenticated) {
-    console.log('Guard: Usuario autenticado, permitiendo acceso a:', state.url);
     return true;
-  } else {
-    console.log('Guard: Usuario no autenticado, redirigiendo a /login');
+  } 
+  else {
     router.navigate(['/login']);
     return false;
   }

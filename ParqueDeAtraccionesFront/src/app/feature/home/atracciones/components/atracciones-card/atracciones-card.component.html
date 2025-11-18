@@ -31,6 +31,7 @@
     </ul>
 
     <button
+      *ngIf="esOperador()"
       class="btn-edit"
       (click)="onEdit(); $event.stopPropagation()"
       title="Menu de incidencias de la atracción"
@@ -40,6 +41,7 @@
     </button>
 
     <button
+      *ngIf="esAdministrador()"
       class="btn-modify"
       (click)="onModify(); $event.stopPropagation()"
       title="Modificar Atraccion"
@@ -49,6 +51,7 @@
     </button>
 
     <button 
+      *ngIf="esAdministrador()"
       class="btn-delete" 
       (click)="onDelete(); $event.stopPropagation()"
       title="Eliminar atracción"

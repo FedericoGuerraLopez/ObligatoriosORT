@@ -1,6 +1,7 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Recompensa } from '../../models/recompensa.models';
+import { RoleService } from '../../../../shared/Rol/Rol.service';
 
 @Component({
   selector: 'app-recompensa-card',
@@ -13,4 +14,16 @@ export class RecompensaCardComponent {
   @Input({ required: true }) recompensa!: Recompensa;
   @Output() canjear = new EventEmitter<Recompensa>();
   @Output() eliminar = new EventEmitter<Recompensa>();
+
+  private roleService = inject(RoleService);
+
+  esVisitante = signal<boolean>(false);
+  
+  ngOnInit(): void {
+    this.verificarRolVisitante();
+  }
+
+  private verificarRolVisitante(): void {
+    this.esVisitante.set(this.roleService.esVisitante());
+  }
 }

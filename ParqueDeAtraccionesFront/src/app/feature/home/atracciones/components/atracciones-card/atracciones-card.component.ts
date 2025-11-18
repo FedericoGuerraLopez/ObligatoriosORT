@@ -1,6 +1,7 @@
 import { Component, Input, Output, EventEmitter, OnInit, signal, inject } from '@angular/core';
 import { Atraccion } from '../../../../../shared/atraccion/models/atraccion.models';
 import { AtraccionService } from '../../services/atraccion.service';
+import { RoleService } from '../../../../../shared/Rol/Rol.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -17,13 +18,26 @@ export class AtraccionCardComponent implements OnInit {
   @Output() modify = new EventEmitter<Atraccion>();
 
   private atraccionService = inject(AtraccionService);
+  private roleService = inject(RoleService);
 
   aforoActual = signal<number | null>(null);
   capacidadRestante = signal<number | null>(null);
   cargandoAforo = signal<boolean>(false);
+  esAdministrador = signal<boolean>(false);
+  esOperador = signal<boolean>(false);
 
   ngOnInit(): void {
+    this.verificarRolAdministrador();
+    this.verificarRolOperador();
     this.cargarDatosAforo();
+  }
+
+  private verificarRolOperador(): void{
+    this.esOperador.set(this.roleService.esOperador());
+  }
+
+  private verificarRolAdministrador(): void {
+    this.esAdministrador.set(this.roleService.esAdministrador());
   }
 
   private cargarDatosAforo(): void {

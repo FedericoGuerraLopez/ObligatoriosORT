@@ -1,6 +1,7 @@
-import { Component, Input, Output, EventEmitter  } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject, signal  } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EventoTematicoResponse } from '../../../../../shared/eventoTematico/models/eventoTematico.models';
+import { RoleService } from '../../../../../shared/Rol/Rol.service';
 
 @Component({
   selector: 'app-eventos-card',
@@ -13,11 +14,22 @@ import { EventoTematicoResponse } from '../../../../../shared/eventoTematico/mod
 export class EventosCardComponent {
   @Input({ required: true }) evento!: EventoTematicoResponse;
   @Output() delete = new EventEmitter<EventoTematicoResponse>();
+  
+  private roleService = inject(RoleService);
 
+  esAdministrador = signal<boolean>(false);
   expanded = false;
+
+  ngOnInit(): void {
+    this.verificarRolAdministrador();
+  }
 
   toggle(): void { 
     this.expanded = !this.expanded; 
+  }
+
+  private verificarRolAdministrador(): void {
+    this.esAdministrador.set(this.roleService.esAdministrador());
   }
 
   get atraccionesVisibles(): string[] {

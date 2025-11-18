@@ -16,18 +16,22 @@ export const operadorGuard: CanActivateFn = (route, state) => {
 
   try {
     const roles: string[] = JSON.parse(rolesString);
-    const tieneRolOperador = roles.some(rol => rol.toLowerCase() === 'operadordeatracciones');
+    const tieneRolOperador = roles.some(rol => {
+      const rolNormalizado = rol.toLowerCase().trim();
+      return rolNormalizado === 'operador' || 
+             rolNormalizado === 'operadordeatracciones' ||
+             rolNormalizado === 'roloperadordeatracciones' ||
+             rolNormalizado.includes('operador');
+    });
 
     if (tieneRolOperador) {
-      console.log('Guard Operador: Usuario tiene rol de Operador de Atracciones, permitiendo acceso a:', state.url);
       return true;
-    } else {
-      console.log('Guard Operador: Usuario no tiene rol de Operador de Atracciones, redirigiendo a /home');
+    } 
+    else {
       router.navigate(['/home']);
       return false;
     }
   } catch (error) {
-    console.error('Guard Operador: Error al parsear roles:', error);
     router.navigate(['/login']);
     return false;
   }
