@@ -26,6 +26,7 @@ public class EstrategiaPuntuacionController(
     }
 
     [HttpPut("activa")]
+    [FiltroAutorizacion(typeof(RolAdministrador))]
     public IActionResult CambiarEstrategiaActiva([FromBody] EstrategiaPuntuacionRequest req)
     {
         if(req.TipoEstrategia == "PorCombo")
@@ -33,7 +34,8 @@ public class EstrategiaPuntuacionController(
             var atracciones = req.AtraccionesIds!
                 .Select(atraccionServicio.ObtenerAtraccion)
                 .Where(a => a != null)
-                .ToList()!;
+                .Cast<Atraccion>()
+                .ToList();
 
             var puntos = req.PuntosBonificacion ?? 120;
             var ventana = req.VentanaMinutos ?? 15;

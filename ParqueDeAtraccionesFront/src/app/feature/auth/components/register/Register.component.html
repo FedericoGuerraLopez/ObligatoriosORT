@@ -52,19 +52,36 @@
 
         <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
           <div class="mb-3">
-            <label for="fullName" class="form-label">Nombre completo</label>
+            <label for="nombre" class="form-label">Nombre</label>
             <input
-              id="fullName"
+              id="nombre"
               type="text"
               class="form-control"
-              [class.is-invalid]="isInvalid('fullName')"
-              placeholder="Juan Pérez"
-              formControlName="fullName"
-              autocomplete="name"
+              [class.is-invalid]="isInvalid('nombre')"
+              placeholder="Juan"
+              formControlName="nombre"
+              autocomplete="given-name"
               required
             />
-            <div class="invalid-feedback" *ngIf="isInvalid('fullName')">
-              El nombre debe tener al menos 3 caracteres.
+            <div class="invalid-feedback" *ngIf="isInvalid('nombre')">
+              El nombre debe tener entre 3 y 10 caracteres.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="apellido" class="form-label">Apellido</label>
+            <input
+              id="apellido"
+              type="text"
+              class="form-control"
+              [class.is-invalid]="isInvalid('apellido')"
+              placeholder="Pérez"
+              formControlName="apellido"
+              autocomplete="family-name"
+              required
+            />
+            <div class="invalid-feedback" *ngIf="isInvalid('apellido')">
+              El apellido debe tener entre 3 y 10 caracteres.
             </div>
           </div>
 
@@ -185,36 +202,6 @@
             </div>
             <div class="invalid-feedback d-block" *ngIf="passwordsDoNotMatch">
               Las contraseñas no coinciden.
-            </div>
-          </div>
-
-          <div class="mb-4">
-            <div class="form-check">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                id="acceptTerms"
-                formControlName="acceptTerms"
-                [class.is-invalid]="
-                  f.acceptTerms.invalid &&
-                  (f.acceptTerms.dirty || f.acceptTerms.touched)
-                "
-              />
-              <label class="form-check-label" for="acceptTerms">
-                Acepto los
-                <a href="/terminos" class="link-secondary" target="_blank"
-                  >términos y condiciones</a
-                >
-              </label>
-            </div>
-            <div
-              class="invalid-feedback d-block"
-              *ngIf="
-                f.acceptTerms.invalid &&
-                (f.acceptTerms.dirty || f.acceptTerms.touched)
-              "
-            >
-              Debés aceptar los términos y condiciones.
             </div>
           </div>
 

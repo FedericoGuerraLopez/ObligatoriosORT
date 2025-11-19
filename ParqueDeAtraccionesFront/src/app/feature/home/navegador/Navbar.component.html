@@ -81,7 +81,7 @@
           >
         </li>
 
-        <li class="nav-item">
+        <li *ngIf="esAdministrador()" class="nav-item">
           <a
             class="nav-link px-4"
             routerLink="/ranking"

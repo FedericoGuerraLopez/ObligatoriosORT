@@ -4,12 +4,11 @@ import { NavbarComponent } from '../../home/navegador/Navbar.component';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../shared/enviroment';
 import { UsuarioResponse } from '../../../shared/usuario/models/usuario.models';
-import { 
-  TicketDetallado, 
-  Atraccion, 
-  Evento, 
-  Ticket,
-  VisitaBackend 
+import {
+  TicketDetallado,
+  Atraccion,
+  Evento,
+  VisitaBackend
 } from '../models/miActividad.model';
 type SeccionActividad = 'tickets' | 'atracciones' | 'eventos';
 
@@ -56,11 +55,18 @@ export class MiActividadComponent implements OnInit {
       next: (usuarioResponse) => {
 
         if (usuarioResponse.tickets && Array.isArray(usuarioResponse.tickets)) {
-          const ticketsProcesados: Ticket[] = usuarioResponse.tickets.map(
+          const ticketsProcesados: TicketDetallado[] = usuarioResponse.tickets.map(
             (ticket) => ({
-              codigoQR: ticket.codigoQR || 'Sin código QR',
-              tipo: 'General',
-              fechaVisita: new Date().toISOString(),
+              codigoQR: 'Sin código QR',
+              tipo: ticket.tipo || 'General',
+              fechaVisita: ticket.fecha,
+              evento: ticket.evento ? {
+                id: ticket.evento.id,
+                nombre: ticket.evento.nombre,
+                fechaHora: ticket.evento.fechaHora,
+                aforo: ticket.evento.aforo,
+                costoAdicional: ticket.evento.costoAdicional,
+              } : undefined,
             }),
           );
           this.tickets.set(ticketsProcesados);

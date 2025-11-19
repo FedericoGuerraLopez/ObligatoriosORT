@@ -37,7 +37,9 @@ export class AtraccionCardComponent implements OnInit {
   ngOnInit(): void {
     this.verificarRolAdministrador();
     this.verificarRolOperador();
-    this.cargarDatosAforo();
+    if (this.esOperador()) {
+      this.cargarDatosAforoYCapacidadRestante();
+    }
   }
 
   private verificarRolOperador(): void {
@@ -48,7 +50,7 @@ export class AtraccionCardComponent implements OnInit {
     this.esAdministrador.set(this.roleService.esAdministrador());
   }
 
-  private cargarDatosAforo(): void {
+  private cargarDatosAforoYCapacidadRestante(): void {
     if (!this.atraccion.id) return;
 
     this.cargandoAforo.set(true);

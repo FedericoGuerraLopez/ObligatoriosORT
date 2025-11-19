@@ -9,7 +9,7 @@ import { environment } from '../../../shared/enviroment';
 
 @Injectable({ providedIn: 'root' })
 export class FechaHoraService {
-  private apiUrl = `${environment.apiUrl}/FechaHora`;
+  private apiUrl = `${environment.apiUrl}/FechaHoras`;
   private http = inject(HttpClient);
 
   obtener(): Observable<FechaHoraResponse> {

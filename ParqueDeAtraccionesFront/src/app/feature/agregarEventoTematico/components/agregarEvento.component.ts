@@ -29,7 +29,7 @@ export class AgregarEventoComponent implements OnInit {
 
   ngOnInit() {
     this.eventoForm = this.fb.group({
-      nombre: ['', [Validators.required, Validators.minLength(3)]],
+      nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(25)]],
       fechaHora: ['', Validators.required],
       aforo: [1, [Validators.required, Validators.min(1)]],
       costoAdicional: [1, [Validators.required, Validators.min(1)]],
