@@ -55,7 +55,7 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
     }
 
     [HttpGet("ranking-dia")]
-    [FiltroAutorizacion(typeof(RolAdministrador), typeof(RolVisitante))]
+    [FiltroAutorizacion(typeof(RolAdministrador))]
     public IActionResult ObtenerTop10VisitantesDelDia()
     {
         List<UsuarioResponse> response = usuarioServicio.ObtenerTop10VisitantesDelDia()

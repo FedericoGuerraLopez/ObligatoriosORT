@@ -101,10 +101,17 @@ export class TicketComponent implements OnInit {
     this.fechaHoraService.obtener().subscribe({
       next: (res) => {
         const fechaSistema = new Date(res.fechaHora);
-        this.hoy.set(fechaSistema.toISOString().slice(0, 10));
+        const year = fechaSistema.getFullYear();
+        const month = String(fechaSistema.getMonth() + 1).padStart(2, '0');
+        const day = String(fechaSistema.getDate()).padStart(2, '0');
+        this.hoy.set(`${year}-${month}-${day}`);
       },
       error: () => {
-        this.hoy.set(new Date().toISOString().slice(0, 10));
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        this.hoy.set(`${year}-${month}-${day}`);
       },
     });
   }
