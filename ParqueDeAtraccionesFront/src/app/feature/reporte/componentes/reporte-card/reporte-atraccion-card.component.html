@@ -1,0 +1,21 @@
+<div class="reporte-card">
+  <div class="card-icon">
+    <i class="bi bi-stars"></i>
+  </div>
+
+  <div class="card-content">
+    <h5 class="atraccion-nombre">{{ reporte.nombreAtraccion }}</h5>
+    <p class="atraccion-id text-muted mb-0">
+      <i class="bi bi-hash"></i>
+      {{ reporte.atraccionId }}
+    </p>
+  </div>
+
+  <div class="card-stats">
+    <div class="stats-number">{{ reporte.cantidadVisitas }}</div>
+    <div class="stats-label">
+      <i class="bi bi-people-fill me-1"></i>
+      {{ reporte.cantidadVisitas === 1 ? "visita" : "visitas" }}
+    </div>
+  </div>
+</div>
