@@ -142,26 +142,6 @@ namespace DataAccess.Migrations
                     b.ToTable("Canjes", (string)null);
                 });
 
-            modelBuilder.Entity("Dominio.EstrategiaPuntuacion", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Discriminator")
-                        .IsRequired()
-                        .HasMaxLength(21)
-                        .HasColumnType("nvarchar(21)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("EstrategiaActiva");
-
-                    b.HasDiscriminator().HasValue("EstrategiaPuntuacion");
-
-                    b.UseTphMappingStrategy();
-                });
-
             modelBuilder.Entity("Dominio.EventoTematico", b =>
                 {
                     b.Property<Guid>("Id")
@@ -258,6 +238,23 @@ namespace DataAccess.Migrations
                     b.HasIndex("UsuarioId", "FechaHora");
 
                     b.ToTable("PuntuacionHistorial", (string)null);
+                });
+
+            modelBuilder.Entity("Dominio.PuntuacionPorCombo", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("PuntosBonificacion")
+                        .HasColumnType("int");
+
+                    b.Property<int>("VentanaMinutos")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PuntuacionPorCombo");
                 });
 
             modelBuilder.Entity("Dominio.Recompensa", b =>
@@ -475,19 +472,6 @@ namespace DataAccess.Migrations
                     b.HasIndex("UsuarioNfc");
 
                     b.ToTable("UsuarioRol");
-                });
-
-            modelBuilder.Entity("Dominio.PuntuacionPorCombo", b =>
-                {
-                    b.HasBaseType("Dominio.EstrategiaPuntuacion");
-
-                    b.Property<int>("PuntosBonificacion")
-                        .HasColumnType("int");
-
-                    b.Property<int>("VentanaMinutos")
-                        .HasColumnType("int");
-
-                    b.HasDiscriminator().HasValue("PuntuacionPorCombo");
                 });
 
             modelBuilder.Entity("Dominio.RolAdministrador", b =>

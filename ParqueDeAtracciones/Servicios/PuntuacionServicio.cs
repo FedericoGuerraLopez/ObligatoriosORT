@@ -167,11 +167,33 @@ public class PuntuacionServicio(
             throw new InvalidOperationException("Configuración de PorCombo inválida.");
         }
 
+        if(config.AtraccionesIds == null || config.AtraccionesIds.Count == 0)
+        {
+            throw new InvalidOperationException("La configuración de PorCombo debe incluir al menos una atracción.");
+        }
+
         var atracciones = config.AtraccionesIds
-            .Select(atraccionServicio.ObtenerAtraccion)
+            .Select(id =>
+            {
+                try
+                {
+                    return atraccionServicio.ObtenerAtraccion(id);
+                }
+                catch
+                {
+                    return null;
+                }
+            })
             .Where(a => a != null)
             .Cast<Atraccion>()
             .ToList();
+
+        if(atracciones.Count == 0)
+        {
+            throw new InvalidOperationException(
+                "No se pudieron cargar las atracciones del combo. " +
+                "Verifica que las atracciones configuradas existan en la base de datos.");
+        }
 
         return new PuntuacionPorCombo(
             config.PuntosBonificacion,

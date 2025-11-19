@@ -29,20 +29,6 @@ namespace DataAccess.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "EstrategiaActiva",
-                columns: table => new
-                {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Discriminator = table.Column<string>(type: "nvarchar(21)", maxLength: 21, nullable: false),
-                    PuntosBonificacion = table.Column<int>(type: "int", nullable: true),
-                    VentanaMinutos = table.Column<int>(type: "int", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_EstrategiaActiva", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "EstrategiaActivaConfig",
                 columns: table => new
                 {
@@ -83,6 +69,19 @@ namespace DataAccess.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_FechaHoraConfigurada", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "PuntuacionPorCombo",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    PuntosBonificacion = table.Column<int>(type: "int", nullable: false),
+                    VentanaMinutos = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PuntuacionPorCombo", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -167,30 +166,6 @@ namespace DataAccess.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "PuntuacionPorComboAtracciones",
-                columns: table => new
-                {
-                    AtraccionesId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    PuntuacionPorComboId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_PuntuacionPorComboAtracciones", x => new { x.AtraccionesId, x.PuntuacionPorComboId });
-                    table.ForeignKey(
-                        name: "FK_PuntuacionPorComboAtracciones_Atracciones_AtraccionesId",
-                        column: x => x.AtraccionesId,
-                        principalTable: "Atracciones",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_PuntuacionPorComboAtracciones_EstrategiaActiva_PuntuacionPorComboId",
-                        column: x => x.PuntuacionPorComboId,
-                        principalTable: "EstrategiaActiva",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "EventoTematicoAtraccion",
                 columns: table => new
                 {
@@ -210,6 +185,30 @@ namespace DataAccess.Migrations
                         name: "FK_EventoTematicoAtraccion_EventosTematicos_EventoTematicoId",
                         column: x => x.EventoTematicoId,
                         principalTable: "EventosTematicos",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "PuntuacionPorComboAtracciones",
+                columns: table => new
+                {
+                    AtraccionesId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    PuntuacionPorComboId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PuntuacionPorComboAtracciones", x => new { x.AtraccionesId, x.PuntuacionPorComboId });
+                    table.ForeignKey(
+                        name: "FK_PuntuacionPorComboAtracciones_Atracciones_AtraccionesId",
+                        column: x => x.AtraccionesId,
+                        principalTable: "Atracciones",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_PuntuacionPorComboAtracciones_PuntuacionPorCombo_PuntuacionPorComboId",
+                        column: x => x.PuntuacionPorComboId,
+                        principalTable: "PuntuacionPorCombo",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -501,7 +500,7 @@ namespace DataAccess.Migrations
                 name: "Recompensas");
 
             migrationBuilder.DropTable(
-                name: "EstrategiaActiva");
+                name: "PuntuacionPorCombo");
 
             migrationBuilder.DropTable(
                 name: "Sesiones");

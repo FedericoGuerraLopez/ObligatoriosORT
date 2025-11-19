@@ -10,8 +10,8 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
         List<Atraccion>? atracciones = null)
     {
         PuntosBonificacion = puntosBonificacion;
-        Atracciones = atracciones;
         VentanaMinutos = ventanaMinutos;
+        Atracciones = atracciones;
     }
 
     public PuntuacionPorCombo()
@@ -23,7 +23,7 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     public int PuntosBonificacion
     {
         get => _puntosBonificacion;
-        private set
+        set
         {
             if(value <= 0)
             {
@@ -37,7 +37,7 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     public List<Atraccion>? Atracciones
     {
         get => _atracciones;
-        private set
+        set
         {
             if(value == null || value.Count == 0)
             {
@@ -51,7 +51,7 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
     public int VentanaMinutos
     {
         get => _ventanaMinutos;
-        private set
+        set
         {
             if(value <= 0)
             {
@@ -67,7 +67,12 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
         ArgumentNullException.ThrowIfNull(usuario);
         ArgumentNullException.ThrowIfNull(atraccion);
 
-        if(!Atracciones!.Any(a => a.Id == atraccion.Id))
+        if(Atracciones == null || Atracciones.Count == 0)
+        {
+            throw new InvalidOperationException("La estrategia PorCombo no tiene atracciones configuradas");
+        }
+
+        if(!Atracciones.Any(a => a.Id == atraccion.Id))
         {
             return 0;
         }
@@ -79,22 +84,35 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
             throw new ArgumentException("El usuario debe ser visitante");
         }
 
-        DateTime ahora = DateTime.Now;
+        DateTime ahora = ObtenerFechaHoraActual();
         DateTime ventanaInicio = ahora.AddMinutes(-VentanaMinutos);
 
-        var visitasRecientes = visitante.Visita!
+        var visitasRecientes = usuario.Visitas
             .Where(v => v.FechaVisita >= ventanaInicio && v.FechaVisita <= ahora)
             .ToList();
 
-        var atraccionesDelComboVisitadas = Atracciones!
+        Console.WriteLine($"[PuntuacionPorCombo] Atracción actual: {atraccion.Id}");
+        Console.WriteLine($"[PuntuacionPorCombo] Total visitas del usuario: {usuario.Visitas.Count}");
+        Console.WriteLine($"[PuntuacionPorCombo] Visitas recientes en ventana: {visitasRecientes.Count}");
+        Console.WriteLine($"[PuntuacionPorCombo] Ventana de tiempo: {ventanaInicio:yyyy-MM-dd HH:mm:ss} a {ahora:yyyy-MM-dd HH:mm:ss}");
+
+        foreach(var v in visitasRecientes)
+        {
+            Console.WriteLine($"[PuntuacionPorCombo]   - Visita a atracción {v.AtraccionId} en {v.FechaVisita:yyyy-MM-dd HH:mm:ss}");
+        }
+
+        var otrasAtraccionesDelComboVisitadas = Atracciones
             .Where(a => a.Id != atraccion.Id)
             .Count(a => visitasRecientes.Any(v => v.AtraccionId == a.Id));
 
-        if(atraccionesDelComboVisitadas == Atracciones!.Count - 1)
+        var atraccionesDelComboVisitadas = otrasAtraccionesDelComboVisitadas + 1;
+
+        if(atraccionesDelComboVisitadas == Atracciones.Count)
         {
             return PuntosBonificacion;
         }
 
+        Console.WriteLine($"[PuntuacionPorCombo] Combo incompleto, retornando 0 puntos");
         return 0;
     }
 }
