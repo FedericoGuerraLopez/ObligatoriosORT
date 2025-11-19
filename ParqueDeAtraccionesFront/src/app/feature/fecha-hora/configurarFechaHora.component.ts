@@ -23,8 +23,8 @@ type FechaHoraForm = FormGroup<{
   selector: 'app-configurar-fecha-hora-page',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, NavbarComponent],
-  templateUrl: './ConfigurarFechaHora.component.html',
-  styleUrls: ['./ConfigurarFechaHora.component.css'],
+  templateUrl: './configurarFechaHora.component.html',
+  styleUrls: ['./configurarFechaHora.component.css'],
 })
 export class ConfigurarFechaHoraPageComponent implements OnInit {
   private fb = inject(FormBuilder);

@@ -10,8 +10,8 @@ import {
   EstrategiaRequest,
   PluginInfo,
 } from './modelos/estrategia.modelo';
-import { Atraccion } from '../../shared/atraccion/models/atraccion.models'; 
-import { RoleService } from '../../shared/Rol/Rol.service';
+import { Atraccion } from '../../shared/atraccion/modelos/atraccion.models'; 
+import { RoleService } from '../../shared/Rol/servicios/Rol.service';
 
 @Component({
   selector: 'app-estrategia',

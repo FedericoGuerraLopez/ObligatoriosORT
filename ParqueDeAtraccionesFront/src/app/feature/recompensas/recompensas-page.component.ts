@@ -12,7 +12,7 @@ import { RecompensasService } from './servicios/recompensa.service';
 import { CanjeRequest, Recompensa } from './modelos/recompensa.models';
 import { RecompensaCardComponent } from './componentes/recompensa-card/recompensa-card.component';
 import { NavbarComponent } from '../home/componentes/navegador/Navbar.component';
-import { RoleService } from '../../shared/Rol/Rol.service';
+import { RoleService } from '../../shared/Rol/servicios/Rol.service';
 
 type CanjeForm = FormGroup<{ usuarioId: FormControl<string> }>;
 

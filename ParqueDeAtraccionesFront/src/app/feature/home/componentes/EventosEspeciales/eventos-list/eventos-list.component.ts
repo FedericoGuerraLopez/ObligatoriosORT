@@ -3,8 +3,8 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { EventosCardComponent } from '../eventos-card/eventos-card.component';
 import { EventosService } from '../services/eventosTematicos.service';
-import { EventoTematicoResponse } from '../../../../../shared/eventoTematico/models/eventoTematico.models';
-import { RoleService } from '../../../../../shared/Rol/Rol.service';
+import { EventoTematicoResponse } from '../../../../../shared/eventoTematico/modelos/eventoTematico.models';
+import { RoleService } from '../../../../../shared/Rol/servicios/Rol.service';
 
 @Component({
   selector: 'app-eventos-list',

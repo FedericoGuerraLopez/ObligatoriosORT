@@ -9,9 +9,9 @@ import {
 } from '@angular/forms';
 import { EventosService } from '../EventosEspeciales/services/eventosTematicos.service';
 import { TicketService } from './services/ticket.service';
-import { EventoTematicoResponse } from '../../../../shared/eventoTematico/models/eventoTematico.models';
+import { EventoTematicoResponse } from '../../../../shared/eventoTematico/modelos/eventoTematico.models';
 import { TicketRequest } from './models/ticket.model'; 
-import { RoleService } from '../../../../shared/Rol/Rol.service';
+import { RoleService } from '../../../../shared/Rol/servicios/Rol.service';
 import { FechaHoraService } from '../../../fecha-hora/servicios/fechaHora.servicio';
 
 type TipoEntrada = 'General' | 'Evento Especial';

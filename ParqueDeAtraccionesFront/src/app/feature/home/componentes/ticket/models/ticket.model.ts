@@ -1,4 +1,4 @@
-import { EventoTematicoResponse } from "../../../../../shared/eventoTematico/models/eventoTematico.models";
+import { EventoTematicoResponse } from "../../../../../shared/eventoTematico/modelos/eventoTematico.models";
 
 export interface TicketRequest {
   tipo: string;

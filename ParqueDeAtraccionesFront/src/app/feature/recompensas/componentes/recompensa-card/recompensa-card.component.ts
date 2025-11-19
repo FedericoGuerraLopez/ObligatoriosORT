@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Recompensa } from '../../modelos/recompensa.models';
-import { RoleService } from '../../../../shared/Rol/Rol.service';
+import { RoleService } from '../../../../shared/Rol/servicios/Rol.service';
 
 @Component({
   selector: 'app-recompensa-card',

@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RankingService } from './servicios/ranking.service';
 import { RankingUsuario } from './modelos/ranking';
 import { NavbarComponent } from '../home/componentes/navegador/Navbar.component';
-import { RoleService } from '../../shared/Rol/Rol.service';
+import { RoleService } from '../../shared/Rol/servicios/Rol.service';
 
 @Component({
   selector: 'app-ranking',

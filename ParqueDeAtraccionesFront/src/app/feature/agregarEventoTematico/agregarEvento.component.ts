@@ -4,8 +4,8 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 import { EventosService } from '../home/componentes/EventosEspeciales/services/eventosTematicos.service';
 import { AtraccionService } from '../home/componentes/atracciones/services/atraccion.service';
-import { EventoTematicoRequest } from '../../shared/eventoTematico/models/eventoTematico.models';
-import { AtraccionResponse } from '../../shared/atraccion/models/atraccion.models';
+import { EventoTematicoRequest } from '../../shared/eventoTematico/modelos/eventoTematico.models';
+import { AtraccionResponse } from '../../shared/atraccion/modelos/atraccion.models';
 
 @Component({
   selector: 'app-agregar-evento',

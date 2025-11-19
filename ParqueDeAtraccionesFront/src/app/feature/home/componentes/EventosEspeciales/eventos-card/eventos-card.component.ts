@@ -7,8 +7,8 @@ import {
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { EventoTematicoResponse } from '../../../../../shared/eventoTematico/models/eventoTematico.models';
-import { RoleService } from '../../../../../shared/Rol/Rol.service';
+import { EventoTematicoResponse } from '../../../../../shared/eventoTematico/modelos/eventoTematico.models';
+import { RoleService } from '../../../../../shared/Rol/servicios/Rol.service';
 
 @Component({
   selector: 'app-eventos-card',

@@ -26,22 +26,22 @@ export class AuthService {
       catchError((error: HttpErrorResponse) => {
         this.isLoading.set(false);
 
-        let errorMessage = 'OcurriÃ³ un error iniciar sesiÃ³n';
+        let errorMessage = 'Ocurrió un error iniciar sesión';
 
         const backendError = this.extractErrorMessage(error);
 
         if (error.status === 400) {
           errorMessage =
             backendError ||
-            'Datos invÃ¡lidos. Verifica la informaciÃ³n ingresada.';
+            'Datos invÃ¡lidos. Verifica la información ingresada.';
         } else if (error.status === 409) {
           errorMessage = backendError || '';
         } else if (error.status === 500) {
           errorMessage =
-            backendError || 'Error en el servidor. IntÃ©ntalo mÃ¡s tarde.';
+            backendError || 'Error en el servidor. Intente más tarde.';
         } else if (error.status === 0) {
           errorMessage =
-            'No se pudo conectar con el servidor. Verifica tu conexiÃ³n.';
+            'No se pudo conectar con el servidor. Verifica tu conexión.';
         } else if (backendError) {
           errorMessage = backendError;
         }

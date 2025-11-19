@@ -1,7 +1,7 @@
 import { Component, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { RoleService } from '../../../../shared/Rol/Rol.service';
+import { RoleService } from '../../../../shared/Rol/servicios/Rol.service';
 
 @Component({
   selector: 'app-navbar',

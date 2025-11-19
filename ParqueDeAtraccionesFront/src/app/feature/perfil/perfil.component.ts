@@ -4,7 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../autenticacion/servicios/auth.service';
 import { UsuarioService } from '../../shared/usuario/servicios/usuario.servicio';
 import { Usuario } from '../../shared/usuario/models/usuario.models';
-import { RoleService } from '../../shared/Rol/Rol.service';
+import { RoleService } from '../../shared/Rol/servicios/Rol.service';
 
 @Component({
   selector: 'app-perfil',

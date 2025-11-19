@@ -1,4 +1,4 @@
-import { AtraccionResponse } from '../../atraccion/models/atraccion.models';
+import { AtraccionResponse } from '../../atraccion/modelos/atraccion.models';
 
 export interface EventoTematicoRequest {
   nombre: string;

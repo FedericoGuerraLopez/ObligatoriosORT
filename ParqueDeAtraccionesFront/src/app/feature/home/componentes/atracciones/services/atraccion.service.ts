@@ -5,7 +5,7 @@ import { environment } from '../../../../../shared/enviroment';
 import {
   AtraccionResponse,
   AtraccionRequest,
-} from '../../../../../shared/atraccion/models/atraccion.models';
+} from '../../../../../shared/atraccion/modelos/atraccion.models';
 import { Incidencia } from '../../../../../shared/incidencia/modelos/incidencia.models';
 
 @Injectable({

@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReporteUsoAtraccion } from '../models/reporte-uso-atracciones.models';
+import { ReporteUsoAtraccion } from '../../modelos/reporte-uso-atracciones.models';
 
 @Component({
   selector: 'app-reporte-atraccion-card',

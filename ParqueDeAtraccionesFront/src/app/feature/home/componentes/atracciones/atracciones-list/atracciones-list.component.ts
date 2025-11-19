@@ -2,10 +2,10 @@ import { Component, OnInit, effect, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
 import { AtraccionCardComponent } from '../atracciones-card/atracciones-card.component';
-import { Atraccion } from '../../../../../shared/atraccion/models/atraccion.models';
+import { Atraccion } from '../../../../../shared/atraccion/modelos/atraccion.models';
 import { AtraccionService } from '../services/atraccion.service';
 import { IncidenciaListComponent } from '../../incidencia/incidencia-list/incidencia-list.component';
-import { RoleService } from '../../../../../shared/Rol/Rol.service';
+import { RoleService } from '../../../../../shared/Rol/servicios/Rol.service';
 
 @Component({
   selector: 'app-atracciones-list',

@@ -7,9 +7,9 @@ import {
   signal,
   inject,
 } from '@angular/core';
-import { Atraccion } from '../../../../../shared/atraccion/models/atraccion.models';
+import { Atraccion } from '../../../../../shared/atraccion/modelos/atraccion.models';
 import { AtraccionService } from '../services/atraccion.service';
-import { RoleService } from '../../../../../shared/Rol/Rol.service'; 
+import { RoleService } from '../../../../../shared/Rol/servicios/Rol.service'; 
 import { CommonModule } from '@angular/common';
 
 @Component({

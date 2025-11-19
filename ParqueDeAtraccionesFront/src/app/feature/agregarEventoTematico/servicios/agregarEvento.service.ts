@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../shared/enviroment';
-import { EventoTematicoRequest } from '../../../shared/eventoTematico/models/eventoTematico.models';
+import { EventoTematicoRequest } from '../../../shared/eventoTematico/modelos/eventoTematico.models';
 
 @Injectable({
   providedIn: 'root'
