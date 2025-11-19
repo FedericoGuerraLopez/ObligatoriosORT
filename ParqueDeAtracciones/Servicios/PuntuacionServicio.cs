@@ -161,18 +161,28 @@ public class PuntuacionServicio(
             throw new InvalidOperationException("Configuración de PorCombo no encontrada.");
         }
 
-        var config = JsonSerializer.Deserialize<ComboConfig>(json);
-        if(config == null)
+        using var doc = JsonDocument.Parse(json);
+        var root = doc.RootElement;
+
+        if(!root.TryGetProperty("PuntosBonificacion", out var puntosBonificacionElement) ||
+           !root.TryGetProperty("VentanaMinutos", out var ventanaMinutosElement) ||
+           !root.TryGetProperty("AtraccionesIds", out var atraccionesIdsElement))
         {
             throw new InvalidOperationException("Configuración de PorCombo inválida.");
         }
 
-        if(config.AtraccionesIds == null || config.AtraccionesIds.Count == 0)
+        var puntosBonificacion = puntosBonificacionElement.GetInt32();
+        var ventanaMinutos = ventanaMinutosElement.GetInt32();
+        var atraccionesIds = atraccionesIdsElement.EnumerateArray()
+            .Select(e => e.GetGuid())
+            .ToList();
+
+        if(atraccionesIds.Count == 0)
         {
             throw new InvalidOperationException("La configuración de PorCombo debe incluir al menos una atracción.");
         }
 
-        var atracciones = config.AtraccionesIds
+        var atracciones = atraccionesIds
             .Select(id =>
             {
                 try
@@ -196,15 +206,8 @@ public class PuntuacionServicio(
         }
 
         return new PuntuacionPorCombo(
-            config.PuntosBonificacion,
-            config.VentanaMinutos,
+            puntosBonificacion,
+            ventanaMinutos,
             atracciones);
-    }
-
-    private sealed class ComboConfig
-    {
-        public int PuntosBonificacion { get; set; }
-        public int VentanaMinutos { get; set; }
-        public List<Guid> AtraccionesIds { get; set; } = [];
     }
 }
