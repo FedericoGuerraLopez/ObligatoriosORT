@@ -12,6 +12,18 @@ public class UsuarioResponse
         Email = usuario.Correo;
         Roles = ConvertirRolARolResponse(usuario.Roles);
         Tickets = ConvertirTicketResponse(usuario.Tickets);
+        Puntos = 0;
+    }
+
+    public UsuarioResponse(Usuario usuario, int puntos)
+    {
+        Id = usuario.Nfc;
+        Nombre = usuario.Nombre;
+        Apellido = usuario.Apellido;
+        Email = usuario.Correo;
+        Roles = ConvertirRolARolResponse(usuario.Roles);
+        Tickets = ConvertirTicketResponse(usuario.Tickets);
+        Puntos = puntos;
     }
 
     public Guid Id { get; set; }
@@ -20,6 +32,7 @@ public class UsuarioResponse
     public string? Email { get; set; }
     public List<RolResponse> Roles { get; set; }
     public List<TicketResponse> Tickets { get; set; }
+    public int Puntos { get; set; }
 
     private List<RolResponse> ConvertirRolARolResponse(List<Rol> roles)
     {

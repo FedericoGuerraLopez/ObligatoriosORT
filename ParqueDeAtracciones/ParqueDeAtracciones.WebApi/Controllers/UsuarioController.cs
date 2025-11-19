@@ -59,7 +59,7 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
     public IActionResult ObtenerTop10VisitantesDelDia()
     {
         List<UsuarioResponse> response = usuarioServicio.ObtenerTop10VisitantesDelDia()
-            .ConvertAll(u => new UsuarioResponse(u));
+            .ConvertAll(x => new UsuarioResponse(x.Usuario, x.Puntos));
         return Ok(response);
     }
 
