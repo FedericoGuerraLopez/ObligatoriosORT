@@ -1,0 +1,25 @@
+<app-navbar></app-navbar>
+
+<div class="reporte-wrapper">
+  <div class="container">
+    <div class="header mb-4">
+      <h2 class="page-title">
+        <i class="bi bi-graph-up-arrow me-2"></i>
+        Uso de Atracciones
+      </h2>
+      <p class="page-subtitle text-muted">
+        Consultá las estadísticas de visitas por atracción en un rango de fechas
+      </p>
+    </div>
+
+    <app-seleccionar-rango-fechas
+      (rangoSeleccionado)="onRangoSeleccionado($event)"
+    ></app-seleccionar-rango-fechas>
+
+    <app-reporte-atracciones-list
+      [items]="items"
+      [isLoading]="isLoading"
+      [error]="error"
+    ></app-reporte-atracciones-list>
+  </div>
+</div>

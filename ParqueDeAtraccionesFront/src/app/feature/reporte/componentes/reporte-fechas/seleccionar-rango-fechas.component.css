@@ -1,0 +1,102 @@
+:root {
+  --color-primary: #0077b6;
+  --color-accent: #90e0ef;
+  --color-surface: #ffffff;
+  --color-text: #222;
+}
+
+.filtro-card {
+  border: none;
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.filtro-titulo {
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+}
+
+.filtro-titulo i {
+  color: var(--color-accent);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.form-control {
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  padding: 0.6rem 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.2rem rgba(0, 119, 182, 0.15);
+}
+
+.btn.btn-primary,
+button[type="submit"].btn.btn-primary {
+  background: linear-gradient(135deg, #0077b6, #005a8d) !important;
+  border: none !important;
+  color: white !important;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 119, 182, 0.3);
+}
+
+.btn.btn-primary:hover:not(:disabled),
+button[type="submit"].btn.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #005a8d, #004466) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 119, 182, 0.4);
+  color: white !important;
+}
+
+.btn.btn-primary:disabled,
+button[type="submit"].btn.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn.btn-primary i,
+button[type="submit"].btn.btn-primary i,
+.btn.btn-primary .spinner-border,
+button[type="submit"].btn.btn-primary .spinner-border {
+  color: white !important;
+}
+
+.alert {
+  border-radius: 12px;
+  border: none;
+}
+
+.alert-warning {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+@media (max-width: 768px) {
+  .card-body {
+    padding: 1.5rem !important;
+  }
+
+  .btn.btn-primary,
+  button[type="submit"].btn.btn-primary {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+}
