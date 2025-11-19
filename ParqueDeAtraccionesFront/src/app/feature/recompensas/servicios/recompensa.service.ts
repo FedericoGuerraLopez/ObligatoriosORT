@@ -6,7 +6,7 @@ import {
   CrearRecompensaRequest,
   CanjeRequest,
 } from '../modelos/recompensa.models';
-import { environment } from '../../../shared/enviroment';
+import { environment } from '../../../../enviroments/environment';
 @Injectable({ providedIn: 'root' })
 export class RecompensasService {
   constructor(private http: HttpClient) {}

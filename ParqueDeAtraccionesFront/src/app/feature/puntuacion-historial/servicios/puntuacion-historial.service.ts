@@ -5,7 +5,7 @@ import {
   PuntuacionHistorial,
   SaldoResponse,
 } from '../modelos/puntuacion-historial.models';
-import { environment } from '../../../shared/enviroment';
+import { environment } from '../../../../enviroments/environment';
 
 
 @Injectable({ providedIn: 'root' })

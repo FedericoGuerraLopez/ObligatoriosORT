@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, catchError, tap, throwError } from 'rxjs';
 import { Incidencia, IncidenciaRequest } from '../../../shared/incidencia/modelos/incidencia.models';
-import { environment } from '../../../shared/enviroment';
+import { environment } from '../../../../enviroments/environment';
 
 @Injectable({
   providedIn: 'root',

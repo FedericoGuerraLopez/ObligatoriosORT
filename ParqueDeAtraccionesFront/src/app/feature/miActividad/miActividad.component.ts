@@ -2,7 +2,7 @@ import { Component, OnInit, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NavbarComponent } from '../home/componentes/navegador/Navbar.component';
 import { HttpClient } from '@angular/common/http';
-import { environment } from '../../shared/enviroment';
+import { environment } from '../../../enviroments/environment';
 import { UsuarioResponse } from '../../shared/usuario/models/usuario.models';
 import {
   TicketDetallado,

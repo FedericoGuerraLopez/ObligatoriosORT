@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ReporteUsoAtraccion } from '../modelos/reporte-uso-atracciones.models';
-import { environment } from '../../../shared/enviroment';
+import { environment } from '../../../../enviroments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class ReporteUsoAtraccionesService {
