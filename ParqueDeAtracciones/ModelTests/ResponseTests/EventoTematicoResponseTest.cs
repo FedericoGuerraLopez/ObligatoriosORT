@@ -7,26 +7,68 @@ namespace ModelTests.ResponseTests;
 public class EventoTematicoResponseTest
 {
     [TestMethod]
-    public void ConstructorNoNulo_CreaCorrectamente()
+    public void ConstructorCompleto_CreaResponseCorrectamente()
     {
-        var nombre = "Evento Hombre percha";
-        DateTime fechaHora = DateTime.Today;
-        var costoAdicional = 333;
-        var aforo = 321;
-        var eventos = new EventoTematico(nombre, fechaHora, aforo, costoAdicional);
-        var atraccion = new List<Atraccion>();
-        eventos.Atracciones = atraccion;
+        var id = Guid.NewGuid();
+        var nombre = "Halloween";
+        var fecha = new DateTime(2025, 10, 31, 20, 0, 0);
+        var aforo = 200;
+        var costo = 150;
 
-        var resultado = new EventosTematicosResponse(eventos);
+        var atraccion1 = new Atraccion("A1", "Simulador", 10, 5, 10, "Desc1");
+        var atraccion2 = new Atraccion("A2", "Simulador", 12, 3, 8, "Desc2");
 
-        resultado.Nombre = nombre;
-        resultado.FechaHora = fechaHora;
-        resultado.CostoAdicional = costoAdicional;
-        resultado.Aforo = aforo;
-        Assert.AreEqual(nombre, resultado.Nombre);
-        Assert.AreEqual(fechaHora, resultado.FechaHora);
-        Assert.AreEqual(costoAdicional, resultado.CostoAdicional);
-        Assert.AreEqual(aforo, resultado.Aforo);
-        Assert.IsNotNull(resultado.Atracciones);
+        var evento = new EventoTematico
+        {
+            Id = id,
+            Nombre = nombre,
+            FechaHora = fecha,
+            Aforo = aforo,
+            CostoAdicional = costo,
+            Atracciones = [atraccion1, atraccion2]
+        };
+
+        var response = new EventosTematicosResponse(evento);
+
+        Assert.AreEqual(id, response.Id);
+        Assert.AreEqual(nombre, response.Nombre);
+        Assert.AreEqual(fecha, response.FechaHora);
+        Assert.AreEqual(aforo, response.Aforo);
+        Assert.AreEqual(costo, response.CostoAdicional);
+        Assert.AreEqual(2, response.Atracciones.Count);
+        Assert.AreEqual(atraccion1.Id, response.Atracciones[0].Id);
+        Assert.AreEqual(atraccion2.Id, response.Atracciones[1].Id);
+    }
+
+    [TestMethod]
+    public void Setters_PermiteModificarPropiedades()
+    {
+        var evento = new EventoTematico { Atracciones = [] };
+
+        var response = new EventosTematicosResponse(evento);
+
+        var nuevoId = Guid.NewGuid();
+        var nuevoNombre = "Navidad";
+        var nuevaFecha = new DateTime(2025, 12, 24, 18, 0, 0);
+        var nuevoAforo = 300;
+        var nuevoCosto = 200;
+        var nuevasAtracciones = new List<AtraccionResponse>
+        {
+            new AtraccionResponse(new Atraccion("X", "Simulador", 5, 1, 2, "d"))
+        };
+
+        response.Id = nuevoId;
+        response.Nombre = nuevoNombre;
+        response.FechaHora = nuevaFecha;
+        response.Aforo = nuevoAforo;
+        response.CostoAdicional = nuevoCosto;
+        response.Atracciones = nuevasAtracciones;
+
+        Assert.AreEqual(nuevoId, response.Id);
+        Assert.AreEqual(nuevoNombre, response.Nombre);
+        Assert.AreEqual(nuevaFecha, response.FechaHora);
+        Assert.AreEqual(nuevoAforo, response.Aforo);
+        Assert.AreEqual(nuevoCosto, response.CostoAdicional);
+        Assert.AreEqual(nuevasAtracciones, response.Atracciones);
     }
 }
