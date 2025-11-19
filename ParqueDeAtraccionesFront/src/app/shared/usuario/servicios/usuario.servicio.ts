@@ -151,6 +151,10 @@ export class UsuarioService {
       usuario.cantidadTickets = usuarioResponse.tickets.length;
     }
 
+    if (usuarioResponse.visitas && Array.isArray(usuarioResponse.visitas)) {
+      usuario.cantidadAtracciones = usuarioResponse.visitas.length;
+    }
+
     if (usuarioResponse.roles && usuarioResponse.roles.length > 0) {
       const rolesArray: string[] = [];
 
@@ -162,10 +166,6 @@ export class UsuarioService {
           usuario.edad = this.calcularEdad(fechaNac);
           usuario.membership = rolResponse.membresia;
           usuario.puntuacion = rolResponse.puntuacion;
-
-          if (rolResponse.visita && Array.isArray(rolResponse.visita)) {
-            usuario.cantidadAtracciones = rolResponse.visita.length;
-          }
         } else if (rolResponse.nombre.toLowerCase().includes('administrador')) {
           rolesArray.push('Administrador');
         } else if (rolResponse.nombre.toLowerCase().includes('operador')) {
@@ -283,6 +283,9 @@ export class UsuarioService {
             errorMessage =
               backendError ||
               'Datos inválidos. Verifica la información ingresada.';
+          } else if (error.status === 403) {
+            errorMessage =
+              'No puede modificar su perfil debido a que no tienes rol de Visitante.';
           } else if (error.status === 404) {
             errorMessage = backendError || 'Usuario no encontrado.';
           } else if (error.status === 500) {

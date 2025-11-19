@@ -120,7 +120,7 @@ public class UsuarioServicio(
         throw new InvalidOperationException("El usuario no posee un ticket válido para esta atracción y fecha.");
     }
 
-    public List<Usuario> ObtenerTop10VisitantesDelDia()
+    public List<(Usuario Usuario, int Puntos)> ObtenerTop10VisitantesDelDia()
     {
         DateTime hoyInicio = fechaHora.ObtenerAhora().Date;
         DateTime hoyFin = hoyInicio.AddDays(1);
@@ -139,7 +139,7 @@ public class UsuarioServicio(
             .Where(x => x.PuntosDelDia > 0)
             .OrderByDescending(x => x.PuntosDelDia)
             .Take(10)
-            .Select(x => x.Usuario)
+            .Select(x => (x.Usuario, x.PuntosDelDia))
             .ToList();
 
         return visitantesConPuntosDelDia;

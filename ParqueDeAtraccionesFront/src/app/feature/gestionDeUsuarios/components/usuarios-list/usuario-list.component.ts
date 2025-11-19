@@ -4,7 +4,7 @@ import { RouterModule } from '@angular/router';
 import { UsuarioCardComponent } from '../usuarios-card/usuario-card.component';
 import { UsuarioService } from '../../../../shared/usuario/servicios/usuario.servicio';
 import { Usuario } from '../../../../shared/usuario/models/usuario.models';
-import { NavbarComponent } from '../../../home/navegador/Navbar.component';
+import { NavbarComponent } from '../../../home/componentes/navegador/Navbar.component';
 
 @Component({
   selector: 'app-usuarios-list',

@@ -1,0 +1,54 @@
+:root {
+  --color-primary: #0077b6;
+  --color-accent: #90e0ef;
+  --color-surface: #ffffff;
+  --color-text: #222;
+}
+
+.reporte-wrapper {
+  padding: 2rem 1rem;
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(
+    135deg,
+    rgba(144, 224, 239, 0.05),
+    rgba(0, 119, 182, 0.05)
+  );
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+}
+
+.page-title {
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-title i {
+  color: var(--color-accent);
+}
+
+.page-subtitle {
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .reporte-wrapper {
+    padding: 1rem;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+  }
+}

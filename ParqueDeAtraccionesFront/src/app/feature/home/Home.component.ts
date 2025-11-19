@@ -1,11 +1,11 @@
 import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NavbarComponent } from './navegador/Navbar.component';
-import { AtraccionesListComponent } from './atracciones/components/atracciones-list/atracciones-list.component';
-import { EventosListComponent } from './EventosEspeciales/components/eventos-list/eventos-list.component';
-import { TicketComponent } from './ticket/components/ticket.components';
-import { FechaHoraService } from '../fecha-hora/services/fecha-hora.service';
-import { FechaHoraResponse } from '../fecha-hora/models/fecha-hora.models';
+import { NavbarComponent } from './componentes/navegador/Navbar.component';
+import { AtraccionesListComponent } from './componentes/atracciones/atracciones-list/atracciones-list.component';
+import { EventosListComponent } from './componentes/EventosEspeciales/eventos-list/eventos-list.component';
+import { TicketComponent } from './componentes/ticket/ticket.components';
+import { FechaHoraService } from '../fecha-hora/servicios/fechaHora.servicio';
+import { FechaHoraResponse } from '../fecha-hora/modelos/fechaHora.modelo';
 
 @Component({
   selector: 'app-home',
