@@ -105,7 +105,7 @@ public class UsuarioControllerTest
     [TestMethod]
     public void ObtenerTop10VisitantesDelDia_LlamaCorrectamenteAlServicio_RetornaOk()
     {
-        var listaUsuarios = new List<Usuario>();
+        var listaUsuarios = new List<(Usuario Usuario, int Puntos)>();
         _usuarioServicioMock.Setup(s => s.ObtenerTop10VisitantesDelDia()).Returns(listaUsuarios);
 
         IActionResult respuesta = _controllerUsuario.ObtenerTop10VisitantesDelDia();
