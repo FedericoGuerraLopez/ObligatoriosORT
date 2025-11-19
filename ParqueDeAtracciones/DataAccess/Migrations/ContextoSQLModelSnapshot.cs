@@ -398,7 +398,7 @@ namespace DataAccess.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("AtraccionId")
+                    b.Property<Guid?>("AtraccionId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("FechaVisita")
@@ -576,8 +576,7 @@ namespace DataAccess.Migrations
                     b.HasOne("Dominio.Atraccion", null)
                         .WithMany()
                         .HasForeignKey("AtraccionId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Dominio.RolVisitante", null)
                         .WithMany("Visita")

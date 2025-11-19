@@ -220,7 +220,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             e.HasKey(v => v.Id);
 
             e.Property(v => v.UsuarioId).IsRequired();
-            e.Property(v => v.AtraccionId).IsRequired();
+            e.Property(v => v.AtraccionId).IsRequired(false);
             e.Property(v => v.FechaVisita).IsRequired();
             e.Property(v => v.Puntuacion).IsRequired();
             e.Property(v => v.Salio).IsRequired().HasDefaultValue(false);
@@ -236,7 +236,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             e.HasOne<Atraccion>()
                 .WithMany()
                 .HasForeignKey(v => v.AtraccionId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.SetNull);
         });
 
         // ========================

@@ -344,7 +344,7 @@ namespace DataAccess.Migrations
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     UsuarioId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    AtraccionId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    AtraccionId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     Puntuacion = table.Column<int>(type: "int", nullable: false),
                     FechaVisita = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Salio = table.Column<bool>(type: "bit", nullable: false, defaultValue: false),
@@ -358,7 +358,7 @@ namespace DataAccess.Migrations
                         column: x => x.AtraccionId,
                         principalTable: "Atracciones",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.SetNull);
                     table.ForeignKey(
                         name: "FK_Visitas_Roles_RolVisitanteId",
                         column: x => x.RolVisitanteId,

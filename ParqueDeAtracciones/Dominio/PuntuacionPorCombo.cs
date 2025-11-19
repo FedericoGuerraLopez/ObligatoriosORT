@@ -91,16 +91,6 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
             .Where(v => v.FechaVisita >= ventanaInicio && v.FechaVisita <= ahora)
             .ToList();
 
-        Console.WriteLine($"[PuntuacionPorCombo] Atracción actual: {atraccion.Id}");
-        Console.WriteLine($"[PuntuacionPorCombo] Total visitas del usuario: {usuario.Visitas.Count}");
-        Console.WriteLine($"[PuntuacionPorCombo] Visitas recientes en ventana: {visitasRecientes.Count}");
-        Console.WriteLine($"[PuntuacionPorCombo] Ventana de tiempo: {ventanaInicio:yyyy-MM-dd HH:mm:ss} a {ahora:yyyy-MM-dd HH:mm:ss}");
-
-        foreach(var v in visitasRecientes)
-        {
-            Console.WriteLine($"[PuntuacionPorCombo]   - Visita a atracción {v.AtraccionId} en {v.FechaVisita:yyyy-MM-dd HH:mm:ss}");
-        }
-
         var otrasAtraccionesDelComboVisitadas = Atracciones
             .Where(a => a.Id != atraccion.Id)
             .Count(a => visitasRecientes.Any(v => v.AtraccionId == a.Id));
@@ -112,7 +102,6 @@ public class PuntuacionPorCombo : EstrategiaPuntuacion
             return PuntosBonificacion;
         }
 
-        Console.WriteLine($"[PuntuacionPorCombo] Combo incompleto, retornando 0 puntos");
         return 0;
     }
 }
