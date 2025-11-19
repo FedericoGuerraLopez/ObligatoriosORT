@@ -26,6 +26,7 @@ public class EstrategiaPuntuacionController(
     }
 
     [HttpPut("activa")]
+    [FiltroAutorizacion(typeof(RolAdministrador))]
     public IActionResult CambiarEstrategiaActiva([FromBody] EstrategiaPuntuacionRequest req)
     {
         if(req.TipoEstrategia == "PorCombo")
