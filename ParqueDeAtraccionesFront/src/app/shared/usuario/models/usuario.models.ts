@@ -71,6 +71,7 @@ export interface UsuarioResponse {
   email: string;
   roles: RolResponse[];
   tickets: TicketResponse[];
+  visitas: VisitaUsuario[];
 }
 
 export interface Usuario {
