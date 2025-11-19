@@ -63,7 +63,7 @@ public class PuntuacionServicio(
             {
                 PuntosBonificacion = combo.PuntosBonificacion,
                 VentanaMinutos = combo.VentanaMinutos,
-                AtraccionesIds = combo.Atracciones?.Select(a => a.Id).ToList() ?? new List<Guid>()
+                AtraccionesIds = combo.Atracciones?.Select(a => a.Id).ToList() ?? []
             });
         }
         else if(tipoEstrategia == "PuntuacionPorAtraccion")
