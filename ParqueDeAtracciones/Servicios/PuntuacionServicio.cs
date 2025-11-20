@@ -154,7 +154,7 @@ public class PuntuacionServicio(
         return estrategia;
     }
 
-    public EstrategiaPuntuacion CargarEstrategiaPorCombo(string? json)
+    private EstrategiaPuntuacion CargarEstrategiaPorCombo(string? json)
     {
         if(string.IsNullOrEmpty(json))
         {

@@ -532,15 +532,138 @@ public class PuntuacionServicioTest
 
     [TestMethod]
     [ExpectedException(typeof(InvalidOperationException))]
-    public void CargarEstrategiaPorCombo_JsonNull_TiraExcepcion()
+    public void CargarEstrategiaPorCombo_JsonVacio_TiraExcepcion()
     {
-        _puntuacionServicio.CargarEstrategiaPorCombo(null);
+        var config = new EstrategiaActivaConfig
+        {
+            TipoEstrategia = "PorCombo",
+            IdentificadorEstrategia = "PorCombo",
+            ConfiguracionJson = string.Empty
+        };
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerConfigEstrategiaActiva()).Returns(config);
+        _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
+
+        _puntuacionServicio.ObtenerEstrategiaActiva();
     }
 
     [TestMethod]
     [ExpectedException(typeof(InvalidOperationException))]
-    public void CargarEstrategiaPorCombo_JsonVacio_TiraExcepcion()
+    public void CargarEstrategiaPorCombo_JsonNull_TiraExcepcion()
     {
-        _puntuacionServicio.CargarEstrategiaPorCombo(string.Empty);
+        var config = new EstrategiaActivaConfig
+        {
+            TipoEstrategia = "PorCombo",
+            IdentificadorEstrategia = "PorCombo",
+            ConfiguracionJson = null
+        };
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerConfigEstrategiaActiva()).Returns(config);
+        _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
+
+        _puntuacionServicio.ObtenerEstrategiaActiva();
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void CargarEstrategiaPorCombo_JsonSinPropiedades_TiraExcepcion()
+    {
+        var config = new EstrategiaActivaConfig
+        {
+            TipoEstrategia = "PorCombo",
+            IdentificadorEstrategia = "PorCombo",
+            ConfiguracionJson = "{}"
+        };
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerConfigEstrategiaActiva()).Returns(config);
+        _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
+
+        _puntuacionServicio.ObtenerEstrategiaActiva();
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void CargarEstrategiaPorCombo_JsonSinPuntosBonificacion_TiraExcepcion()
+    {
+        var atraccionId = Guid.NewGuid();
+        var config = new EstrategiaActivaConfig
+        {
+            TipoEstrategia = "PorCombo",
+            IdentificadorEstrategia = "PorCombo",
+            ConfiguracionJson = $@"{{
+                ""VentanaMinutos"": 20,
+                ""AtraccionesIds"": [""{atraccionId}""]
+            }}"
+        };
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerConfigEstrategiaActiva()).Returns(config);
+        _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
+
+        _puntuacionServicio.ObtenerEstrategiaActiva();
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void CargarEstrategiaPorCombo_ArrayAtraccionesVacio_TiraExcepcion()
+    {
+        var config = new EstrategiaActivaConfig
+        {
+            TipoEstrategia = "PorCombo",
+            IdentificadorEstrategia = "PorCombo",
+            ConfiguracionJson = @"{
+                ""PuntosBonificacion"": 100,
+                ""VentanaMinutos"": 20,
+                ""AtraccionesIds"": []
+            }"
+        };
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerConfigEstrategiaActiva()).Returns(config);
+        _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
+
+        _puntuacionServicio.ObtenerEstrategiaActiva();
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void CargarEstrategiaPorCombo_TodasAtraccionesNoExisten_TiraExcepcion()
+    {
+        var atraccionId1 = Guid.NewGuid();
+        var atraccionId2 = Guid.NewGuid();
+        var config = new EstrategiaActivaConfig
+        {
+            TipoEstrategia = "PorCombo",
+            IdentificadorEstrategia = "PorCombo",
+            ConfiguracionJson = $@"{{
+                ""PuntosBonificacion"": 100,
+                ""VentanaMinutos"": 20,
+                ""AtraccionesIds"": [""{atraccionId1}"", ""{atraccionId2}""]
+            }}"
+        };
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerConfigEstrategiaActiva()).Returns(config);
+        _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
+        _atraccionServicio.Setup(a => a.ObtenerAtraccion(atraccionId1))
+            .Throws(new InvalidOperationException("No existe"));
+        _atraccionServicio.Setup(a => a.ObtenerAtraccion(atraccionId2))
+            .Throws(new InvalidOperationException("No existe"));
+
+        _puntuacionServicio.ObtenerEstrategiaActiva();
+    }
+
+    [TestMethod]
+    public void ObtenerEstrategiaActiva_TipoDesconocido_RetornaDefault()
+    {
+        var config = new EstrategiaActivaConfig
+        {
+            TipoEstrategia = "TipoInexistente",
+            IdentificadorEstrategia = "Inexistente"
+        };
+
+        _puntuacionRepositorio.Setup(r => r.ObtenerConfigEstrategiaActiva()).Returns(config);
+        _reloj.Setup(r => r.ObtenerAhora()).Returns(DateTime.Now);
+
+        var resultado = _puntuacionServicio.ObtenerEstrategiaActiva();
+
+        Assert.IsInstanceOfType(resultado, typeof(PuntuacionPorAtraccion));
     }
 }
