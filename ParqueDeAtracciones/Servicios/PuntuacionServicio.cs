@@ -156,7 +156,7 @@ public class PuntuacionServicio(
 
     public EstrategiaPuntuacion CargarEstrategiaPorCombo(string? json)
     {
-        if(string.IsNull(json))
+        if(string.IsNullOrEmpty(json))
         {
             throw new InvalidOperationException("Configuración de PorCombo no encontrada.");
         }
