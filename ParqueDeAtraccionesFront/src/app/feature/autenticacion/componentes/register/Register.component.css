@@ -397,3 +397,20 @@ button[type="submit"].btn-primary {
     color: white;
   }
 }
+
+.form-label.disabled-label {
+  color: #9ca3af !important;
+  opacity: 0.7;
+}
+
+.form-control.disabled-input {
+  background-color: #f5f5f5 !important;
+  cursor: not-allowed !important;
+  color: #6c757d !important;
+}
+
+.form-control.disabled-input:focus {
+  background-color: #f5f5f5 !important;
+  border-color: #d0d0d0 !important;
+  box-shadow: none !important;
+}

@@ -39,7 +39,7 @@ export class RegisterComponent {
         password: ['', [Validators.required, Validators.minLength(6)]],
         confirmPassword: ['', [Validators.required]],
         birthDate: [''],
-        nivelMembresia: ['Estándar', [Validators.required]],
+        nivelMembresia: ['Estándar - Acceso estándar al parque', [Validators.required]],
       },
       {
         validators: this.passwordMatchValidator,
@@ -92,7 +92,7 @@ export class RegisterComponent {
         {
           Nombre: 'RolVisitante',
           Fecha: formData.birthDate || null,
-          NivelMembresia: formData.nivelMembresia,
+          NivelMembresia: 'Estándar',
         },
       ],
       ticketsIds: null,
