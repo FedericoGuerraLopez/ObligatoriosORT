@@ -197,7 +197,7 @@ public class RepoVisitaTest
         _visita1!.Salio = false;
         _repoVisita!.Crear(_visita1);
 
-        var existe = _repoVisita.ExisteVisitaActiva(_visita1.UsuarioId, _visita1.AtraccionId);
+        var existe = _repoVisita.ExisteVisitaActiva(_visita1.UsuarioId, _visita1.AtraccionId!.Value);
 
         Assert.IsTrue(existe, "Debe indicar que existe una visita activa para ese usuario/atracción.");
     }
@@ -237,7 +237,7 @@ public class RepoVisitaTest
         _visita1.Salio = true;
         _repoVisita.Actualizar(_visita1);
 
-        var existe = _repoVisita.ExisteVisitaActiva(_visita1.UsuarioId, _visita1.AtraccionId);
+        var existe = _repoVisita.ExisteVisitaActiva(_visita1.UsuarioId, _visita1.AtraccionId!.Value);
 
         Assert.IsFalse(existe);
     }

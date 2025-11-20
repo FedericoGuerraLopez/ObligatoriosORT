@@ -117,29 +117,17 @@
           </div>
 
           <div class="mb-3">
-            <label for="nivelMembresia" class="form-label"
+            <label for="nivelMembresia" class="form-label disabled-label"
               >Nivel de Membresía</label
             >
-            <select
+            <input
               id="nivelMembresia"
-              class="form-select"
+              type="text"
+              class="form-control disabled-input"
               formControlName="nivelMembresia"
-              [class.is-invalid]="isInvalid('nivelMembresia')"
-              required
-            >
-              <option value="Estándar">
-                Estándar - Acceso estándar al parque
-              </option>
-              <option value="Premium">
-                Premium - Acceso prioritario + beneficios
-              </option>
-              <option value="VIP">
-                VIP - Acceso completo + experiencias exclusivas
-              </option>
-            </select>
-            <div class="invalid-feedback" *ngIf="isInvalid('nivelMembresia')">
-              Seleccioná un nivel de membresía.
-            </div>
+              value="Estándar - Acceso estándar al parque"
+              readonly
+            />
           </div>
 
           <div class="mb-3">

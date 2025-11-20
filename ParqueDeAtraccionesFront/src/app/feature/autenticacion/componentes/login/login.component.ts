@@ -6,6 +6,7 @@ import { AuthService } from '../../servicios/auth.service';
 import { UsuarioLoginRequest } from '../../../../shared/usuario/models/usuario.models';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { environment } from '../../../../shared/enviroment';
 
 @Component({
   selector: 'app-login',
@@ -22,6 +23,7 @@ export class LoginComponent {
   modalAbierto = signal(false);
   nuevaFecha = '';
   form;
+  private apiUrl = `${environment.apiUrl}`
 
   constructor(
     private fb: FormBuilder,
@@ -95,7 +97,7 @@ export class LoginComponent {
   guardarFecha(): void {
     if (!this.nuevaFecha) return;
 
-    fetch('http://localhost:5082/FechaHoras', {
+    fetch(`${this.apiUrl}/FechaHoras`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ fecha: this.nuevaFecha }),
