@@ -534,6 +534,6 @@ public class PuntuacionServicioTest
     [ExpectedException(typeof(InvalidOperationException))]
     public void CargarEstrategiaPorCombo_JsonNull_TiraExcepcion()
     {
-        var result = _puntuacionServicio.CargarEstrategiaPorCombo(null);
+        _puntuacionServicio.CargarEstrategiaPorCombo(null);
     }
 }
