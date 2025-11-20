@@ -152,12 +152,9 @@ export class TicketComponent implements OnInit {
         return;
       }
 
-      const fechaEventoStr = evento.fechaHora.split('T')[0];
-      const fechaEvento = new Date(fechaEventoStr + 'T12:00:00').toISOString();
-
       ticketRequest = {
         tipo: tipo,
-        fechaVisita: fechaEvento,
+        fechaVisita: evento.fechaHora,
         eventoTematicoId: eventoId,
       };
     } else {
@@ -196,9 +193,8 @@ export class TicketComponent implements OnInit {
         this.comprando.set(false);
       },
       error: (err) => {
-        this.errorMsg.set(
-          'Error al crear el ticket. Por favor, intenta nuevamente.',
-        );
+        const errorMessage = err.error?.message || 'Error al crear el ticket. Por favor, intenta nuevamente.';
+        this.errorMsg.set(errorMessage);
         this.comprando.set(false);
       },
     });
