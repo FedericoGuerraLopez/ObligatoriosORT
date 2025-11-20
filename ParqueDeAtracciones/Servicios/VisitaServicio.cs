@@ -174,6 +174,7 @@ public class VisitaServicio(
         {
             var atraccion = atraccionServicio.ObtenerAtraccion(visita.AtraccionId.Value);
             atraccion!.AforoActual = Math.Max(0, atraccion.AforoActual - 1);
+            atraccionServicio.ModificarAtraccion(visita.AtraccionId.Value, atraccion);
         }
     }
 }
