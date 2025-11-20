@@ -529,4 +529,11 @@ public class PuntuacionServicioTest
         _puntuacionRepositorio.Verify(r => r.ActualizarSaldo(userId, 0), Times.Once);
         _puntuacionRepositorio.Verify(r => r.GuardarCambios(), Times.Once);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void CargarEstrategiaPorCombo_JsonNull_TiraExcepcion()
+    {
+        var result = _puntuacionServicio.CargarEstrategiaPorCombo(null);
+    }
 }
