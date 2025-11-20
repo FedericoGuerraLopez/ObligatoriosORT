@@ -1,0 +1,86 @@
+:root {
+  --color-primary: #0077b6;
+  --color-accent: #90e0ef;
+}
+
+.eventos-wrapper {
+  padding: 1rem 0;
+}
+
+.header h2 {
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+.count {
+  font-size: 0.95rem;
+}
+
+.eventos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.empty-state {
+  padding: 2.25rem 1rem;
+  color: #6c757d;
+  border: 2px dashed rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(144, 224, 239, 0.08), transparent);
+}
+
+.btn-add {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: white;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: 0 2px 8px rgba(0, 119, 182, 0.2);
+}
+
+.btn-add:hover {
+  background: #005a8c;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 119, 182, 0.3);
+}
+
+.btn-add:active {
+  transform: scale(0.95);
+}
+
+.atracciones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.empty-state {
+  padding: 2.5rem 1rem;
+  color: #6c757d;
+  border: 2px dashed rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(144, 224, 239, 0.08), transparent);
+}
+
+.btn-add i {
+  color: #0077b6;
+  transition: color 0.2s ease;
+}
+
+.btn-add:hover i {
+  color: #fff;
+}

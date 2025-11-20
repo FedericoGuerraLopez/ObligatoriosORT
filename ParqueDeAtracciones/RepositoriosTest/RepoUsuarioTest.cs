@@ -14,7 +14,6 @@ public class RepoUsuarioTest
     private string? _correo1;
     private string? _correo2;
 
-    // ===== Campos de datos (definidos afuera, valores en TestInitialize) =====
     private string? _nombre1;
 
     private string? _nombre2;
@@ -189,7 +188,6 @@ public class RepoUsuarioTest
         _repoUsuario!.CrearUsuario(_u1!);
         _repoUsuario!.CrearUsuario(_u2!);
 
-        // Intentar cambiar el correo del usuario1 a uno que ya usa usuario2
         var modificado = new Usuario(_u1!.Nombre!, _u1!.Apellido!, _correo2!, _u1!.Contrasena!);
         _repoUsuario!.ModificarUsuario(_u1!.Nfc, modificado);
     }

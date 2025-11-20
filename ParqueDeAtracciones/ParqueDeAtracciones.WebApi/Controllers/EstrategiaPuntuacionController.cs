@@ -7,10 +7,14 @@ using Servicios.Interfaces;
 
 namespace ParqueDeAtracciones.WebApi.Controllers;
 
+[ApiController]
+[Route("estrategiapuntuacion")]
 public class EstrategiaPuntuacionController(
     IPuntuacionServicio puntuacionServicio,
     IAtraccionServicio atraccionServicio,
-    IUsuarioServicio usuarioServicio) : Controller
+    IUsuarioServicio usuarioServicio,
+    IEstrategiaLogic loader
+) : Controller
 {
     [HttpGet("activa")]
     [FiltroAutenticacion]
@@ -30,13 +34,28 @@ public class EstrategiaPuntuacionController(
             var atracciones = req.AtraccionesIds!
                 .Select(atraccionServicio.ObtenerAtraccion)
                 .Where(a => a != null)
-                .ToList()!;
+                .Cast<Atraccion>()
+                .ToList();
 
             var puntos = req.PuntosBonificacion ?? 120;
             var ventana = req.VentanaMinutos ?? 15;
 
             var estrategia = new PuntuacionPorCombo(puntos, ventana, atracciones);
             puntuacionServicio.CambiarEstrategiaActiva(estrategia);
+        }
+        else if(!string.IsNullOrEmpty(req.PluginTypeFullName))
+        {
+            var estrategias = loader.GetAllEstrategias();
+
+            var estrategiaPlugin = estrategias
+                .FirstOrDefault(e => e.GetType().FullName == req.PluginTypeFullName);
+
+            if(estrategiaPlugin == null)
+            {
+                return BadRequest($"No se encontró el plugin {req.PluginTypeFullName}");
+            }
+
+            puntuacionServicio.CambiarEstrategiaActiva(estrategiaPlugin);
         }
         else
         {
@@ -49,11 +68,22 @@ public class EstrategiaPuntuacionController(
     [HttpPost("otorgar-puntos")]
     public IActionResult OtorgarPuntos([FromBody] EstrategiaPuntuacionRequest req)
     {
-        var puntos = puntuacionServicio.OtorgarPuntos(atraccionServicio.ObtenerAtraccion(req.AtraccionId!.Value),
+        var puntos = puntuacionServicio.OtorgarPuntos(
+            atraccionServicio.ObtenerAtraccion(req.AtraccionId!.Value),
             usuarioServicio.ObtenerUsuarioPorID(req.UsuarioId!.Value));
 
         var resp = new EstrategiaPuntuacionResponse { Puntos = puntos };
 
         return Ok(resp);
+    }
+
+    [HttpGet("plugins")]
+    public IActionResult ListarPlugins()
+    {
+        var estrategias = loader.GetAllEstrategias()
+            .Select(e => new { e.Nombre, TypeFullName = e.GetType().FullName })
+            .ToList();
+
+        return Ok(estrategias);
     }
 }

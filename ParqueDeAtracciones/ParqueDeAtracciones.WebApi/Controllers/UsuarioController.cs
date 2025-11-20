@@ -12,9 +12,10 @@ namespace ParqueDeAtracciones.WebApi.Controllers;
 public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio visitaServicio) : ControllerBase
 {
     [HttpPost]
+    [FiltroAutorizacion(typeof(RolAdministrador))]
     public IActionResult CrearUsuario([FromBody] UsuarioRequest usuario)
     {
-        Guid id = usuarioServicio.CrearUsuario(usuario.ToEntity(), usuario.TicketsIds);
+        Guid id = usuarioServicio.CrearUsuario(usuario.ToEntity());
         return Created(string.Empty, id);
     }
 
@@ -27,7 +28,6 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
     }
 
     [HttpGet("{idUsuario}")]
-    [FiltroAutenticacion]
     public IActionResult ObtenerUsuario([FromRoute] Guid idUsuario)
     {
         var usuarioResponse = new UsuarioResponse(usuarioServicio.ObtenerUsuarioPorID(idUsuario));
@@ -55,11 +55,18 @@ public class UsuarioController(IUsuarioServicio usuarioServicio, IVisitaServicio
     }
 
     [HttpGet("ranking-dia")]
-    [FiltroAutorizacion(typeof(RolAdministrador), typeof(RolVisitante))]
+    [FiltroAutorizacion(typeof(RolAdministrador))]
     public IActionResult ObtenerTop10VisitantesDelDia()
     {
         List<UsuarioResponse> response = usuarioServicio.ObtenerTop10VisitantesDelDia()
-            .ConvertAll(u => new UsuarioResponse(u));
+            .ConvertAll(x => new UsuarioResponse(x.Usuario, x.Puntos));
         return Ok(response);
+    }
+
+    [HttpPost("autoregistro")]
+    public IActionResult RegistrarVisitante([FromBody] UsuarioRequest req)
+    {
+        var id = usuarioServicio.RegistrarVisitante(req);
+        return Created(string.Empty, id);
     }
 }

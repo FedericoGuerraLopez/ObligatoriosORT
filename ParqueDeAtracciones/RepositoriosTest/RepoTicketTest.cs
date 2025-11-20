@@ -64,23 +64,23 @@ public class RepoTicketTest
     public void ObtenerAtraccion_CuandoExisteAtraccionConEseID_RetornaLaAtraccionConSusDatosCorrectos()
     {
         _repoTicket?.CrearTicket(_ticket!);
-        Ticket? ticket = _repoTicket?.ObtenerTicketPorQr(_ticket!.Id);
+        Ticket? ticket = _repoTicket?.ObtenerTicketPorQr(_ticket!.CodigoQR);
         Assert.IsNotNull(ticket);
-        Assert.AreEqual(ticket.Id, _ticket!.Id);
+        Assert.AreEqual(ticket.CodigoQR, _ticket!.CodigoQR);
     }
 
     [TestMethod]
     public void ExisteTicket_CuandoTicketExiste_EntoncesRetornaTrue()
     {
         _repoTicket?.CrearTicket(_ticket!);
-        var resultado = _repoTicket?.ExisteTicket(_ticket!.Id);
+        var resultado = _repoTicket?.ExisteTicket(_ticket!.CodigoQR);
         Assert.IsTrue(resultado);
     }
 
     [TestMethod]
     public void ExisteTicket_CuandoTicketNoExiste_EntoncesRetornaFalse()
     {
-        var resultado = _repoTicket?.ExisteTicket(_ticket!.Id);
+        var resultado = _repoTicket?.ExisteTicket(_ticket!.CodigoQR);
         Assert.IsFalse(resultado);
     }
 

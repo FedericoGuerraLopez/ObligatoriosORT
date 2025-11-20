@@ -1,5 +1,6 @@
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
+using Modelos.Request;
 using Moq;
 using Servicios;
 using Servicios.Interfaces;
@@ -23,8 +24,7 @@ public class UsuarioServicioTest
         _ticketServicioMock = new Mock<ITicketServicio>(MockBehavior.Strict);
         _usuarioServicio = new UsuarioServicio(
             _usuarioRepositorioMock.Object,
-            _fechaHoraMock.Object,
-            _ticketServicioMock.Object);
+            _fechaHoraMock.Object);
         _usuario = new Usuario();
     }
 
@@ -35,7 +35,8 @@ public class UsuarioServicioTest
         _usuario.Correo = "correo@gmail.com";
         _usuarioRepositorioMock.Setup(r => r.EmailEnUso(_usuario.Correo)).Returns(false);
         _usuarioRepositorioMock.Setup(r => r.CrearUsuario(_usuario)).Returns(idUsuarioEsperado);
-        Guid idRecibido = _usuarioServicio.CrearUsuario(_usuario, null);
+        Guid idRecibido = _usuarioServicio.CrearUsuario(_usuario);
+
         Assert.AreEqual(idUsuarioEsperado, idRecibido);
         _usuarioRepositorioMock.Verify(r => r.CrearUsuario(_usuario), Times.Once);
         _usuarioRepositorioMock.Verify(r => r.EmailEnUso(_usuario.Correo), Times.Once);
@@ -46,7 +47,7 @@ public class UsuarioServicioTest
     {
         _usuario.Correo = "correo@gmail.com";
         _usuarioRepositorioMock.Setup(r => r.EmailEnUso(_usuario.Correo)).Returns(true);
-        Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.CrearUsuario(_usuario, null));
+        Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.CrearUsuario(_usuario));
         _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
         _usuarioRepositorioMock.Verify(r => r.EmailEnUso(_usuario.Correo), Times.Once);
     }
@@ -54,43 +55,7 @@ public class UsuarioServicioTest
     [TestMethod]
     public void AgregarUsuario_CuandoElUsuarioEsNull_EntoncesLanzaExcepcion()
     {
-        Assert.ThrowsException<ArgumentNullException>(() => _usuarioServicio.CrearUsuario(null!, null));
-        _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
-    }
-
-    [TestMethod]
-    public void CrearUsuario_ConTicketsValidos_SeAgreganCorrectamente()
-    {
-        var idUsuarioEsperado = Guid.NewGuid();
-        var ticketId1 = Guid.NewGuid();
-        var ticketId2 = Guid.NewGuid();
-        var ticketsIds = new List<Guid> { ticketId1, ticketId2 };
-        var ticket1 = new Ticket("General", DateTime.Now, null);
-        var ticket2 = new Ticket("General", DateTime.Now, null);
-        _usuario.Correo = "correo@gmail.com";
-        _usuarioRepositorioMock.Setup(r => r.EmailEnUso(_usuario.Correo)).Returns(false);
-        _ticketServicioMock.Setup(s => s.ObtenerTicketPorQr(ticketId1)).Returns(ticket1);
-        _ticketServicioMock.Setup(s => s.ObtenerTicketPorQr(ticketId2)).Returns(ticket2);
-        _usuarioRepositorioMock.Setup(r => r.CrearUsuario(_usuario)).Returns(idUsuarioEsperado);
-        Guid id = _usuarioServicio.CrearUsuario(_usuario, ticketsIds);
-        Assert.AreEqual(idUsuarioEsperado, id);
-        Assert.AreEqual(2, _usuario.Tickets.Count);
-        _ticketServicioMock.Verify(s => s.ObtenerTicketPorQr(ticketId1), Times.Once);
-        _ticketServicioMock.Verify(s => s.ObtenerTicketPorQr(ticketId2), Times.Once);
-    }
-
-    [TestMethod]
-    public void CrearUsuario_ConTicketInexistente_LanzaExcepcion()
-    {
-        var ticketIdInexistente = Guid.NewGuid();
-        var ticketsIds = new List<Guid> { ticketIdInexistente };
-        _usuario.Correo = "correo@gmail.com";
-        _usuarioRepositorioMock.Setup(r => r.EmailEnUso(_usuario.Correo)).Returns(false);
-        _ticketServicioMock.Setup(s => s.ObtenerTicketPorQr(ticketIdInexistente))
-            .Throws(new InvalidOperationException("El ticket no existe"));
-        InvalidOperationException excepcion = Assert.ThrowsException<InvalidOperationException>(() =>
-            _usuarioServicio.CrearUsuario(_usuario, ticketsIds));
-        Assert.IsTrue(excepcion.Message.Contains("no existe en el sistema"));
+        Assert.ThrowsException<ArgumentNullException>(() => _usuarioServicio.CrearUsuario(null!));
         _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
     }
 
@@ -101,7 +66,7 @@ public class UsuarioServicioTest
         _usuario.Correo = "correo@gmail.com";
         _usuarioRepositorioMock.Setup(r => r.EmailEnUso(_usuario.Correo)).Returns(false);
         _usuarioRepositorioMock.Setup(r => r.CrearUsuario(_usuario)).Returns(idUsuarioEsperado);
-        Guid id = _usuarioServicio.CrearUsuario(_usuario, null);
+        Guid id = _usuarioServicio.CrearUsuario(_usuario);
         Assert.AreEqual(idUsuarioEsperado, id);
         Assert.AreEqual(0, _usuario.Tickets.Count);
     }
@@ -176,7 +141,8 @@ public class UsuarioServicioTest
         Assert.AreEqual(usuarioExistente.Nombre, usuarioNuevo.Nombre);
         Assert.AreEqual(usuarioExistente.Apellido, usuarioNuevo.Apellido);
         Assert.AreEqual(usuarioExistente.Contrasena, usuarioNuevo.Contrasena);
-        Assert.AreEqual(usuarioExistente.Roles, usuarioNuevo.Roles);
+        Assert.AreEqual(1, usuarioExistente.Roles.Count);
+        Assert.IsInstanceOfType(usuarioExistente.Roles[0], typeof(RolAdministrador));
         _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(nfcUser), Times.Once);
         _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(nfcUser), Times.Once);
         _usuarioRepositorioMock.Verify(r => r.ModificarUsuario(nfcUser, usuarioExistente), Times.Once);
@@ -311,7 +277,7 @@ public class UsuarioServicioTest
 
         _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns([usuario]);
 
-        List<Usuario> resultado = _usuarioServicio.ObtenerTop10VisitantesDelDia();
+        var resultado = _usuarioServicio.ObtenerTop10VisitantesDelDia();
 
         Assert.IsNotNull(resultado);
         Assert.AreEqual(0, resultado.Count);
@@ -339,7 +305,7 @@ public class UsuarioServicioTest
 
         _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns([usuario]);
 
-        List<Usuario> resultado = _usuarioServicio.ObtenerTop10VisitantesDelDia();
+        var resultado = _usuarioServicio.ObtenerTop10VisitantesDelDia();
 
         Assert.IsNotNull(resultado);
         Assert.AreEqual(0, resultado.Count);
@@ -366,21 +332,15 @@ public class UsuarioServicioTest
 
         _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns(usuarios);
 
-        List<Usuario> resultado = _usuarioServicio.ObtenerTop10VisitantesDelDia();
+        var resultado = _usuarioServicio.ObtenerTop10VisitantesDelDia();
 
         Assert.AreEqual(10, resultado.Count);
 
-        var primerUsuario = resultado[0];
-        var puntosPrimero = primerUsuario.Visitas
-            .Where(v => v.FechaVisita >= hoy.Date && v.FechaVisita < hoy.Date.AddDays(1))
-            .Sum(v => v.Puntuacion);
-        Assert.AreEqual(150, puntosPrimero);
+        var primero = resultado[0];
+        Assert.AreEqual(150, primero.Puntos);
 
-        var ultimoUsuario = resultado[9];
-        var puntosUltimo = ultimoUsuario.Visitas
-            .Where(v => v.FechaVisita >= hoy.Date && v.FechaVisita < hoy.Date.AddDays(1))
-            .Sum(v => v.Puntuacion);
-        Assert.AreEqual(60, puntosUltimo);
+        var ultimo = resultado[9];
+        Assert.AreEqual(60, ultimo.Puntos);
     }
 
     [TestMethod]
@@ -403,14 +363,160 @@ public class UsuarioServicioTest
 
         _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarios()).Returns([usuario]);
 
-        List<Usuario> resultado = _usuarioServicio.ObtenerTop10VisitantesDelDia();
+        var resultado = _usuarioServicio.ObtenerTop10VisitantesDelDia();
 
         Assert.AreEqual(1, resultado.Count);
+        Assert.AreEqual(150, resultado[0].Puntos);
+    }
 
-        var puntosDelDia = resultado[0].Visitas
-            .Where(v => v.FechaVisita >= hoy.Date && v.FechaVisita < hoy.Date.AddDays(1))
-            .Sum(v => v.Puntuacion);
+    [TestMethod]
+    public void RegistrarVisitante_CuandoRequestEsNull_EntoncesLanzaArgumentNullException()
+    {
+        Assert.ThrowsException<ArgumentNullException>(() => _usuarioServicio.RegistrarVisitante(null!));
+        _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
+    }
 
-        Assert.AreEqual(150, puntosDelDia);
+    [TestMethod]
+    public void RegistrarVisitante_CuandoRolNoEsVisitante_EntoncesLanzaInvalidOperationException()
+    {
+        var req = new Modelos.Request.UsuarioRequest(
+            "Juan",
+            "Perez",
+            "juan@example.com",
+            "Pass123!",
+            [new RolRequest("RolAdministrador", null, null)],
+            null);
+
+        Assert.ThrowsException<InvalidOperationException>(() => _usuarioServicio.RegistrarVisitante(req));
+        _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Never);
+    }
+
+    [TestMethod]
+    public void RegistrarVisitante_ConRolVisitante_EntoncesCreaUsuarioYDevuelveId()
+    {
+        var req = new Modelos.Request.UsuarioRequest(
+            "Ana",
+            "García",
+            "ana@example.com",
+            "ClaveFuerte1!",
+            [new RolRequest("RolVisitante", new DateTime(2000, 5, 10), "VIP")],
+            [Guid.NewGuid()]);
+
+        var idEsperado = Guid.NewGuid();
+
+        _usuarioRepositorioMock.Setup(r => r.EmailEnUso("ana@example.com")).Returns(false);
+        _usuarioRepositorioMock.Setup(r => r.CrearUsuario(It.IsAny<Usuario>())).Returns(idEsperado);
+
+        var id = _usuarioServicio.RegistrarVisitante(req);
+
+        Assert.AreEqual(idEsperado, id);
+        _usuarioRepositorioMock.Verify(r => r.EmailEnUso("ana@example.com"), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.CrearUsuario(It.IsAny<Usuario>()), Times.Once);
+        _ticketServicioMock.Verify(s => s.ObtenerTicketPorQr(It.IsAny<Guid>()), Times.Never);
+    }
+
+    [TestMethod]
+    public void ExisteUsuario_CuandoElUsuarioExiste_EntoncesDevuelveTrue()
+    {
+        var usuarioId = Guid.NewGuid();
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(true);
+
+        var resultado = _usuarioServicio.ExisteUsuario(usuarioId);
+
+        Assert.IsTrue(resultado);
+
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
+    }
+
+    [TestMethod]
+    public void ExisteUsuario_CuandoElUsuarioNoExiste_EntoncesDevuelveFalse()
+    {
+        var usuarioId = Guid.NewGuid();
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(usuarioId)).Returns(false);
+
+        var resultado = _usuarioServicio.ExisteUsuario(usuarioId);
+
+        Assert.IsFalse(resultado);
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(usuarioId), Times.Once);
+    }
+
+    [TestMethod]
+    public void ModificarUsuario_CuandoAmbosTienenRolVisitante_ActualizaFechaNacimiento()
+    {
+        var idUsuario = Guid.NewGuid();
+        var fechaOriginal = new DateTime(2010, 1, 1);
+        var fechaNueva = new DateTime(2000, 5, 10);
+
+        var rolVisitanteExistente = new RolVisitante(fechaOriginal, "VIP");
+        var usuarioExistente = new Usuario("Juan", "Perez", "juan@test.com", "Pass123!");
+        usuarioExistente.AgregarRol(rolVisitanteExistente);
+
+        var rolVisitanteNuevo = new RolVisitante(fechaNueva, "VIP");
+        var usuarioNuevo = new Usuario("Juan", "Perez", "juan@test.com", "Pass123!");
+        usuarioNuevo.Roles = [rolVisitanteNuevo];
+
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(idUsuario)).Returns(true);
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(idUsuario)).Returns(usuarioExistente);
+        _usuarioRepositorioMock.Setup(r => r.ModificarUsuario(idUsuario, usuarioExistente));
+
+        _usuarioServicio.ModificarUsuario(idUsuario, usuarioNuevo);
+
+        Assert.AreEqual(fechaNueva, rolVisitanteExistente.FechaNacimiento);
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(idUsuario), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(idUsuario), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ModificarUsuario(idUsuario, usuarioExistente), Times.Once);
+    }
+
+    [TestMethod]
+    public void ModificarUsuario_CuandoSoloNuevoTieneRolVisitante_NoModificaRolesExistentes()
+    {
+        var idUsuario = Guid.NewGuid();
+
+        var usuarioExistente = new Usuario("Maxi", "Gomez", "maxi@test.com", "Pass123!")
+        {
+            Roles = [new RolAdministrador()]
+        };
+
+        var rolVisitanteNuevo = new RolVisitante(new DateTime(2000, 1, 1), "VIP");
+        var usuarioNuevo = new Usuario("Maxi", "Gomez", "maxi@test.com", "Pass123!") { Roles = [rolVisitanteNuevo] };
+
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(idUsuario)).Returns(true);
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(idUsuario)).Returns(usuarioExistente);
+        _usuarioRepositorioMock.Setup(r => r.ModificarUsuario(idUsuario, usuarioExistente));
+
+        _usuarioServicio.ModificarUsuario(idUsuario, usuarioNuevo);
+
+        Assert.AreEqual(1, usuarioExistente.Roles.Count);
+        Assert.IsInstanceOfType(usuarioExistente.Roles[0], typeof(RolAdministrador));
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(idUsuario), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(idUsuario), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ModificarUsuario(idUsuario, usuarioExistente), Times.Once);
+    }
+
+    [TestMethod]
+    public void ModificarUsuario_CuandoSoloExistenteTieneRolVisitante_NoCambiaFechaNacimiento()
+    {
+        var idUsuario = Guid.NewGuid();
+        var fechaOriginal = new DateTime(2010, 1, 1);
+
+        var rolVisitanteExistente = new RolVisitante(fechaOriginal, "VIP");
+        var usuarioExistente = new Usuario("Juan", "Perez", "juan@test.com", "Pass123!");
+        usuarioExistente.AgregarRol(rolVisitanteExistente);
+
+        var usuarioNuevo = new Usuario("Juan", "Perez", "juan@test.com", "Pass123!")
+        {
+            Roles = [new RolAdministrador()]
+        };
+
+        _usuarioRepositorioMock.Setup(r => r.ExisteUsuario(idUsuario)).Returns(true);
+        _usuarioRepositorioMock.Setup(r => r.ObtenerUsuarioPorID(idUsuario)).Returns(usuarioExistente);
+        _usuarioRepositorioMock.Setup(r => r.ModificarUsuario(idUsuario, usuarioExistente));
+
+        _usuarioServicio.ModificarUsuario(idUsuario, usuarioNuevo);
+
+        Assert.AreEqual(fechaOriginal, rolVisitanteExistente.FechaNacimiento);
+        _usuarioRepositorioMock.Verify(r => r.ExisteUsuario(idUsuario), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ObtenerUsuarioPorID(idUsuario), Times.Once);
+        _usuarioRepositorioMock.Verify(r => r.ModificarUsuario(idUsuario, usuarioExistente), Times.Once);
     }
 }

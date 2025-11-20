@@ -1,26 +1,21 @@
 using DataAccess.Repositorios.Interfaces;
 using Dominio;
+using Modelos.Request;
 using Servicios.Interfaces;
 
 namespace Servicios;
 
 public class UsuarioServicio(
     IRepoUsuario usuarioRepositorio,
-    IFechaHoraServicio fechaHora,
-    ITicketServicio ticketServicio) : IUsuarioServicio
+    IFechaHoraServicio fechaHora) : IUsuarioServicio
 {
-    public Guid CrearUsuario(Usuario usuario, List<Guid>? ticketsIds)
+    public Guid CrearUsuario(Usuario usuario)
     {
         ArgumentNullException.ThrowIfNull(usuario);
 
         if(usuario.Correo != null && usuarioRepositorio.EmailEnUso(usuario.Correo))
         {
             throw new InvalidOperationException("El email ya existe");
-        }
-
-        if(ticketsIds != null && ticketsIds.Count > 0)
-        {
-            ValidarYAgregarTickets(usuario, ticketsIds);
         }
 
         return usuarioRepositorio.CrearUsuario(usuario);
@@ -37,8 +32,25 @@ public class UsuarioServicio(
         usuarioAModificar.Nombre = usuario.Nombre;
         usuarioAModificar.Apellido = usuario.Apellido;
         usuarioAModificar.Contrasena = usuario.Contrasena;
-        usuarioAModificar.Roles = usuario.Roles;
+        ActualizarRolesInteligente(usuarioAModificar, usuario.Roles);
         usuarioRepositorio.ModificarUsuario(id, usuarioAModificar);
+    }
+
+    private void ActualizarRolesInteligente(Usuario usuarioExistente, List<Rol> rolesRecibidos)
+    {
+        var visitanteRecibido = rolesRecibidos.OfType<RolVisitante>().FirstOrDefault();
+        if(visitanteRecibido == null)
+        {
+            return;
+        }
+
+        var visitanteExistente = usuarioExistente.Roles.OfType<RolVisitante>().FirstOrDefault();
+        if(visitanteExistente == null)
+        {
+            return;
+        }
+
+        visitanteExistente.FechaNacimiento = visitanteRecibido.FechaNacimiento;
     }
 
     public Usuario ObtenerUsuarioPorID(Guid id)
@@ -54,6 +66,11 @@ public class UsuarioServicio(
     public List<Usuario> ObtenerUsuarios()
     {
         return usuarioRepositorio.ObtenerUsuarios();
+    }
+
+    public bool ExisteUsuario(Guid idUsuario)
+    {
+        return usuarioRepositorio.ExisteUsuario(idUsuario);
     }
 
     public bool TieneTicketValidoParaAtraccion(Guid usuarioId, Guid atraccionId)
@@ -73,7 +90,7 @@ public class UsuarioServicio(
 
         foreach(Ticket ticket in usuario.Tickets)
         {
-            if(ticket.Tipo == "General")
+            if(ticket.TipoEntrada == "General")
             {
                 if(ticket.FechaDeVisita == default || ticket.FechaDeVisita.Date == ahora.Date)
                 {
@@ -81,7 +98,7 @@ public class UsuarioServicio(
                 }
             }
 
-            if(ticket.Tipo == "Evento Especial")
+            if(ticket.TipoEntrada == "Evento Especial")
             {
                 if(ticket.EventoTematico != null)
                 {
@@ -103,7 +120,7 @@ public class UsuarioServicio(
         throw new InvalidOperationException("El usuario no posee un ticket válido para esta atracción y fecha.");
     }
 
-    public List<Usuario> ObtenerTop10VisitantesDelDia()
+    public List<(Usuario Usuario, int Puntos)> ObtenerTop10VisitantesDelDia()
     {
         DateTime hoyInicio = fechaHora.ObtenerAhora().Date;
         DateTime hoyFin = hoyInicio.AddDays(1);
@@ -122,28 +139,23 @@ public class UsuarioServicio(
             .Where(x => x.PuntosDelDia > 0)
             .OrderByDescending(x => x.PuntosDelDia)
             .Take(10)
-            .Select(x => x.Usuario)
+            .Select(x => (x.Usuario, x.PuntosDelDia))
             .ToList();
 
         return visitantesConPuntosDelDia;
     }
 
-    private void ValidarYAgregarTickets(Usuario usuario, List<Guid> ticketsIds)
+    public Guid RegistrarVisitante(UsuarioRequest req)
     {
-        foreach(Guid ticketId in ticketsIds)
-        {
-            Ticket ticketReal;
-            try
-            {
-                ticketReal = ticketServicio.ObtenerTicketPorQr(ticketId);
-            }
-            catch(InvalidOperationException)
-            {
-                throw new InvalidOperationException(
-                    $"El ticket con ID {ticketId} no existe en el sistema.");
-            }
+        ArgumentNullException.ThrowIfNull(req);
 
-            usuario.AgregarTicket(ticketReal);
+        if(req.Roles is null || req.Roles.Count != 1 ||
+           !string.Equals(req.Roles[0].Nombre, "RolVisitante", StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException("Solo se permite registrarse como visitante.");
         }
+
+        var usuario = req.ToEntity();
+        return CrearUsuario(usuario);
     }
 }

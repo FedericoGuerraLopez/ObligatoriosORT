@@ -1,0 +1,121 @@
+<app-navbar></app-navbar>
+
+<div class="ranking-page">
+  <div class="ranking-container">
+    <div class="page-header">
+      <h1>
+        <i class="bi bi-trophy-fill"></i>
+        Ranking Diario
+      </h1>
+      <p class="subtitle">
+        Descubre quiénes son los visitantes con más puntos del día
+      </p>
+    </div>
+
+    <div *ngIf="esAdministrador()" class="action-section">
+      <button
+        class="btn-generar-ranking"
+        (click)="generarRanking()"
+        [disabled]="isLoading()"
+      >
+        <i class="bi bi-arrow-clockwise" [class.spinning]="isLoading()"></i>
+        <span *ngIf="!isLoading()">Generar Ranking Diario</span>
+        <span *ngIf="isLoading()">Generando...</span>
+      </button>
+    </div>
+
+    <div *ngIf="isLoading()" class="loading-container">
+      <div class="spinner"></div>
+      <p>Cargando ranking...</p>
+    </div>
+
+    <div *ngIf="error() && !isLoading()" class="error-message">
+      <i class="bi bi-exclamation-circle-fill"></i>
+      {{ error() }}
+    </div>
+
+    <div
+      *ngIf="rankingGenerado() && !isLoading() && !error()"
+      class="ranking-content"
+    >
+      <div class="fecha-ranking">
+        <i class="bi bi-calendar-check"></i>
+        <span>{{ formatearFecha(fechaRanking()!) }}</span>
+      </div>
+
+      <div *ngIf="usuarios().length === 0" class="no-ranking">
+        <i class="bi bi-emoji-frown"></i>
+        <h3>No hay visitantes en el ranking de hoy</h3>
+        <p>Aún no se han registrado puntos para el día de hoy.</p>
+      </div>
+
+      <div *ngIf="usuarios().length > 0" class="ranking-list">
+        <div
+          *ngFor="let usuario of usuarios(); let i = index"
+          class="ranking-item"
+          [ngClass]="obtenerColorPosicion(i + 1)"
+        >
+          <div class="posicion">
+            <span class="numero-posicion">{{ i + 1 }}</span>
+            <span class="medalla">{{ obtenerMedalla(i + 1) }}</span>
+          </div>
+
+          <div class="usuario-info">
+            <div class="usuario-nombre">
+              <i class="bi bi-person-circle"></i>
+              <span>{{ usuario.nombre }} {{ usuario.apellido }}</span>
+            </div>
+            <div class="usuario-email">
+              <i class="bi bi-envelope"></i>
+              <span>{{ usuario.email }}</span>
+            </div>
+          </div>
+
+          <div class="usuario-puntos">
+            <div class="puntos-valor">{{ usuario.puntos }}</div>
+            <div class="puntos-label">puntos</div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="usuarios().length >= 3" class="podio-section">
+        <h2>
+          <i class="bi bi-star-fill"></i>
+          Podio del Día
+        </h2>
+        <div class="podio">
+          <div class="podio-lugar segundo-lugar">
+            <div class="podio-medalla">🥈</div>
+            <div class="podio-usuario">
+              <i class="bi bi-person-circle"></i>
+              <h3>{{ usuarios()[1].nombre }} {{ usuarios()[1].apellido }}</h3>
+              <p>{{ usuarios()[1].puntos }} puntos</p>
+            </div>
+            <div class="podio-numero">2</div>
+          </div>
+
+          <div class="podio-lugar primer-lugar">
+            <div class="podio-corona">👑</div>
+            <div class="podio-medalla">🥇</div>
+            <div class="podio-usuario">
+              <i class="bi bi-person-circle"></i>
+              <h3>{{ usuarios()[0].nombre }} {{ usuarios()[0].apellido }}</h3>
+              <p>{{ usuarios()[0].puntos }} puntos</p>
+            </div>
+            <div class="podio-numero">1</div>
+          </div>
+
+          <div class="podio-lugar tercer-lugar">
+            <div class="podio-medalla">🥉</div>
+            <div class="podio-usuario">
+              <i class="bi bi-person-circle"></i>
+              <h3>{{ usuarios()[2].nombre }} {{ usuarios()[2].apellido }}</h3>
+              <p>{{ usuarios()[2].puntos }} puntos</p>
+            </div>
+            <div class="podio-numero">3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

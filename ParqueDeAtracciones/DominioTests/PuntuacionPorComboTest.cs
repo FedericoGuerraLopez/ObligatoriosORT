@@ -11,7 +11,6 @@ public class PuntuacionPorComboTest
     private Atraccion? _atraccion3;
     private Atraccion? _atraccion4;
     private List<Atraccion>? _atraccionesCombo;
-    private int _cantidadIncidencias;
     private int _capacidadMaxima;
     private string? _descripcion;
     private int _edadMinima;
@@ -42,7 +41,6 @@ public class PuntuacionPorComboTest
         _capacidadMaxima = 15;
         _aforoActual = 5;
         _descripcion = "cosa epica de minecraft";
-        _cantidadIncidencias = 0;
 
         _usuario = new Usuario("Juan", "Perez", "juan@gmail.com", "Password123!");
         _rolVisitante = new RolVisitante(DateTime.Now.AddYears(-20), "Estándar");
@@ -51,13 +49,13 @@ public class PuntuacionPorComboTest
         _usuarioNoVisitante = new Usuario();
 
         _atraccion1 = new Atraccion(_nombreAtraccion1, _tipoAtraccion1, _edadMinima, _aforoActual, _capacidadMaxima,
-            _descripcion, _cantidadIncidencias);
+            _descripcion);
         _atraccion2 = new Atraccion(_nombreAtraccion2, _tipoAtraccion2, _edadMinima, _aforoActual, _capacidadMaxima,
-            _descripcion, _cantidadIncidencias);
+            _descripcion);
         _atraccion3 = new Atraccion(_nombreAtraccion3, _tipoAtraccion3, _edadMinima, _aforoActual, _capacidadMaxima,
-            _descripcion, _cantidadIncidencias);
+            _descripcion);
         _atraccion4 = new Atraccion(_nombreAtraccion4, _tipoAtraccion4, _edadMinima, _aforoActual, _capacidadMaxima,
-            _descripcion, _cantidadIncidencias);
+            _descripcion);
 
         _atraccionesCombo = [_atraccion1!, _atraccion2!, _atraccion3!];
     }
@@ -164,8 +162,8 @@ public class PuntuacionPorComboTest
         var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
         DateTime ahora = DateTime.Now;
 
-        _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-10)));
-        _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion2!.Id, ahora.AddMinutes(-5)));
+        _usuario!.Visitas.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-10)));
+        _usuario!.Visitas.Add(new Visita(_usuario!.Nfc, _atraccion2!.Id, ahora.AddMinutes(-5)));
 
         var puntos = estrategia.CalcularPuntuacion(_atraccion4!, _usuario!);
 
@@ -178,8 +176,8 @@ public class PuntuacionPorComboTest
         var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
         DateTime ahora = DateTime.Now;
 
-        _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-20)));
-        _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion2!.Id, ahora.AddMinutes(-18)));
+        _usuario!.Visitas.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-20)));
+        _usuario!.Visitas.Add(new Visita(_usuario!.Nfc, _atraccion2!.Id, ahora.AddMinutes(-18)));
 
         var puntos = estrategia.CalcularPuntuacion(_atraccion3!, _usuario!);
 
@@ -200,8 +198,8 @@ public class PuntuacionPorComboTest
         var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
         DateTime ahora = DateTime.Now;
 
-        _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-10)));
-        _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion2!.Id, ahora.AddMinutes(-5)));
+        _usuario!.Visitas.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-10)));
+        _usuario!.Visitas.Add(new Visita(_usuario!.Nfc, _atraccion2!.Id, ahora.AddMinutes(-5)));
 
         var puntos = estrategia.CalcularPuntuacion(_atraccion3!, _usuario!);
 
@@ -214,9 +212,8 @@ public class PuntuacionPorComboTest
         var estrategia = new PuntuacionPorCombo(100, 15, _atraccionesCombo!);
         DateTime ahora = DateTime.Now;
 
-        _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-10))); // Dentro
-        _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion2!.Id, ahora.AddMinutes(-20))); // Fuera
-
+        _usuario!.Visitas.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-10)));
+        _usuario!.Visitas.Add(new Visita(_usuario!.Nfc, _atraccion2!.Id, ahora.AddMinutes(-20)));
         var puntos = estrategia.CalcularPuntuacion(_atraccion3!, _usuario!);
 
         Assert.AreEqual(0, puntos);
@@ -229,7 +226,7 @@ public class PuntuacionPorComboTest
         var estrategia = new PuntuacionPorCombo(150, 20, comboChico);
         DateTime ahora = DateTime.Now;
 
-        _rolVisitante!.Visita!.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-5)));
+        _usuario!.Visitas.Add(new Visita(_usuario!.Nfc, _atraccion1!.Id, ahora.AddMinutes(-5)));
 
         var puntos = estrategia.CalcularPuntuacion(_atraccion2!, _usuario!);
 

@@ -1,0 +1,165 @@
+<div class="login-page d-flex align-items-center justify-content-center">
+  <div class="card login-card shadow">
+    <div class="card-body p-4 p-md-5">
+      <div class="text-center mb-4">
+        <div class="d-flex flex-column align-items-center mt-4">
+          <i class="bi bi-ticket-perforated ticket-icon"></i>
+          <div class="brand-name-container">
+            <h1 class="brand-name">
+              <span class="brand-name-part primary">DivORTilandia</span>
+              <span class="brand-name-part accent">Parque Virtual</span>
+            </h1>
+            <div class="brand-underline"></div>
+          </div>
+        </div>
+
+        <p class="brand-tagline">Tu aventura comienza aquí</p>
+      </div>
+
+      <div class="login-section">
+        <h2 class="login-title">Iniciar sesión</h2>
+        <p class="login-subtitle">
+          Accedé para gestionar tus entradas y atracciones.
+        </p>
+
+        <div
+          class="alert alert-success alert-dismissible fade show"
+          role="alert"
+          *ngIf="successMessage()"
+        >
+          <i class="bi bi-check-circle-fill me-2"></i>
+          {{ successMessage() }}
+          <button
+            type="button"
+            class="btn-close"
+            (click)="successMessage.set(null)"
+            aria-label="Cerrar"
+          ></button>
+        </div>
+
+        <div
+          class="alert alert-danger alert-dismissible fade show"
+          role="alert"
+          *ngIf="errorMessage()"
+        >
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          {{ errorMessage() }}
+          <button
+            type="button"
+            class="btn-close"
+            (click)="errorMessage.set(null)"
+            aria-label="Cerrar"
+          ></button>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <div class="mb-3">
+            <label for="Correo" class="form-label">Correo electrónico</label>
+            <input
+              id="Correo"
+              type="email"
+              class="form-control"
+              [class.is-invalid]="isInvalid('Correo')"
+              placeholder="usuario@correo.com"
+              formControlName="Correo"
+              autocomplete="email"
+              required
+            />
+            <div class="invalid-feedback" *ngIf="isInvalid('Correo')">
+              Ingresá un correo válido.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="Contrasena" class="form-label">Contraseña</label>
+            <div class="input-group">
+              <input
+                id="Contrasena"
+                [type]="showPassword() ? 'text' : 'password'"
+                class="form-control"
+                [class.is-invalid]="isInvalid('Contrasena')"
+                placeholder="Tu contraseña"
+                formControlName="Contrasena"
+                autocomplete="current-password"
+                required
+                minlength="6"
+              />
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                (click)="togglePassword()"
+                [attr.aria-pressed]="showPassword()"
+                aria-label="Mostrar u ocultar contraseña"
+              >
+                <span *ngIf="!showPassword()">Mostrar</span>
+                <span *ngIf="showPassword()">Ocultar</span>
+              </button>
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="isInvalid('Contrasena')"
+              >
+                La contraseña debe tener al menos 6 caracteres.
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary w-100 d-flex align-items-center justify-content-center"
+            [disabled]="form.invalid || loading()"
+          >
+            <span
+              class="spinner-border spinner-border-sm me-2"
+              *ngIf="loading()"
+              role="status"
+              aria-hidden="true"
+            ></span>
+            Entrar
+          </button>
+        </form>
+
+        <button
+          type="button"
+          class="btn btn-outline-primary w-100"
+          routerLink="/registro"
+        >
+          Crear cuenta
+        </button>
+
+        <div class="text-center mt-3">
+          <button type="button" class="btn-settime" (click)="abrirConfig()">
+            <i class="bi bi-clock-history me-1"></i>
+            Configurar fecha y hora
+          </button>
+        </div>
+
+        <div class="time-modal-backdrop" *ngIf="modalAbierto()">
+          <div class="time-modal shadow">
+            <h3 class="modal-title">Configurar fecha</h3>
+
+            <input
+              type="datetime-local"
+              class="form-control modal-input"
+              [(ngModel)]="nuevaFecha"
+            />
+
+            <div class="modal-actions mt-3">
+              <button
+                class="btn btn-primary w-100 mb-2"
+                (click)="guardarFecha()"
+              >
+                Guardar
+              </button>
+              <button
+                class="btn btn-outline-primary w-100"
+                (click)="cerrarConfig()"
+              >
+                Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

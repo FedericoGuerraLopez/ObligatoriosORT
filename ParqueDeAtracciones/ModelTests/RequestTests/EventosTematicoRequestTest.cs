@@ -14,7 +14,9 @@ public class EventosTematicoRequestTest
         var costoAdicional = 333;
         var aforo = 321;
         var atraccionesIds = new List<Guid> { Guid.NewGuid(), Guid.NewGuid() };
+
         var resultado = new EventosTematicosRequest(nombre, fechaHora, aforo, costoAdicional, atraccionesIds);
+
         Assert.AreEqual(nombre, resultado.Nombre);
         Assert.AreEqual(fechaHora, resultado.FechaHora);
         Assert.AreEqual(costoAdicional, resultado.CostoAdicional);
@@ -32,7 +34,9 @@ public class EventosTematicoRequestTest
         var aforo = 321;
         var atraccionesIds = new List<Guid> { Guid.NewGuid() };
         var evento = new EventosTematicosRequest(nombre, fechaHora, aforo, costoAdicional, atraccionesIds);
+
         EventoTematico resultado = evento.ToEntity();
+
         Assert.AreEqual(nombre, resultado.Nombre);
         Assert.AreEqual(fechaHora, resultado.FechaHora);
         Assert.AreEqual(costoAdicional, resultado.CostoAdicional);
@@ -45,9 +49,29 @@ public class EventosTematicoRequestTest
     public void Constructor_ConListaVaciaDeAtracciones_CreaCorrectamente()
     {
         var nombre = "Evento sin atracciones";
+
         var request = new EventosTematicosRequest(nombre, DateTime.Today, 100, 50, []);
+
         Assert.AreEqual(nombre, request.Nombre);
         Assert.IsNotNull(request.AtraccionesIds);
         Assert.AreEqual(0, request.AtraccionesIds.Count);
+    }
+
+    [TestMethod]
+    public void EventosTematicosRequest_CuandoUsoSetters_EntoncesAsignaCorrectamente()
+    {
+        var request = new EventosTematicosRequest("a", DateTime.Today, 1, 1, []);
+
+        request.Nombre = "Renuncia de Peirano";
+        request.FechaHora = new DateTime(2025, 10, 31);
+        request.Aforo = 500;
+        request.CostoAdicional = 150;
+        request.AtraccionesIds = [Guid.NewGuid(), Guid.NewGuid()];
+
+        Assert.AreEqual("Renuncia de Peirano", request.Nombre);
+        Assert.AreEqual(new DateTime(2025, 10, 31), request.FechaHora);
+        Assert.AreEqual(500, request.Aforo);
+        Assert.AreEqual(150, request.CostoAdicional);
+        Assert.AreEqual(2, request.AtraccionesIds.Count);
     }
 }

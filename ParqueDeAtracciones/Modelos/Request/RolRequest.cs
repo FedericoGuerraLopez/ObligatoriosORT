@@ -1,7 +1,10 @@
+using System.Text.Json.Serialization;
+
 namespace Modelos.Request;
 
 public class RolRequest
 {
+    [JsonConstructor]
     public RolRequest()
     {
     }

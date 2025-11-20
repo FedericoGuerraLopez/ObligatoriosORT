@@ -14,13 +14,9 @@ public class RepoVisitaTest
     private DateTime _fecha1;
     private DateTime _fecha2;
     private RepoVisita? _repoVisita;
-
-    // ===== Campos de datos =====
     private Guid _usuario1;
     private Guid _usuario2;
-
     private Visita? _visita1;
-    private Visita? _visita2;
 
     [TestInitialize]
     public void Inicializar()
@@ -35,9 +31,7 @@ public class RepoVisitaTest
         _atraccion2 = Guid.NewGuid();
         _fecha1 = new DateTime(2025, 10, 10, 12, 0, 0, DateTimeKind.Utc);
         _fecha2 = new DateTime(2025, 12, 31, 18, 30, 0, DateTimeKind.Utc);
-
         _visita1 = new Visita(_usuario1, _atraccion1, _fecha1);
-        _visita2 = new Visita(_usuario2, _atraccion2, _fecha2);
     }
 
     [TestCleanup]
@@ -54,7 +48,7 @@ public class RepoVisitaTest
         Visita obtenida = _repoVisita.ObtenerPorId(id);
 
         Assert.IsNotNull(obtenida);
-        Assert.AreEqual(_visita1!.Id, obtenida!.Id);
+        Assert.AreEqual(_visita1!.Id, obtenida.Id);
         Assert.AreEqual(_visita1!.UsuarioId, obtenida.UsuarioId);
         Assert.AreEqual(_visita1!.AtraccionId, obtenida.AtraccionId);
         Assert.AreEqual(_visita1!.FechaVisita, obtenida.FechaVisita);
@@ -110,7 +104,6 @@ public class RepoVisitaTest
     [TestMethod]
     public void ObtenerEntre_CuandoHayVisitasEnElRango_DevuelveSoloLasDelRango()
     {
-        // Arrange
         var usuarioId = Guid.NewGuid();
         var atraccionId = Guid.NewGuid();
 
@@ -139,16 +132,14 @@ public class RepoVisitaTest
             }
         };
 
-        _contexto.Visitas.AddRange(visitas);
-        _contexto.SaveChanges();
+        _contexto?.Visitas.AddRange(visitas);
+        _contexto?.SaveChanges();
 
         var desde = new DateTime(2025, 01, 01);
         var hasta = new DateTime(2025, 01, 31);
 
-        // Act
-        List<Visita> result = _repoVisita.ObtenerEntre(desde, hasta);
+        List<Visita> result = _repoVisita!.ObtenerEntre(desde, hasta);
 
-        // Assert
         Assert.IsNotNull(result);
         Assert.AreEqual(2, result.Count, "Deben devolverse solo las visitas dentro del rango.");
         Assert.IsTrue(result.All(v => v.FechaVisita >= desde && v.FechaVisita <= hasta));
@@ -157,23 +148,20 @@ public class RepoVisitaTest
     [TestMethod]
     public void ObtenerEntre_CuandoNoHayVisitasEnElRango_DevuelveListaVacia()
     {
-        // Arrange
         var visitas = new List<Visita>
         {
             new() { Id = Guid.NewGuid(), FechaVisita = new DateTime(2024, 12, 31) },
             new() { Id = Guid.NewGuid(), FechaVisita = new DateTime(2025, 02, 02) }
         };
 
-        _contexto.Visitas.AddRange(visitas);
+        _contexto!.Visitas.AddRange(visitas);
         _contexto.SaveChanges();
 
         var desde = new DateTime(2025, 01, 01);
         var hasta = new DateTime(2025, 01, 31);
 
-        // Act
-        List<Visita> result = _repoVisita.ObtenerEntre(desde, hasta);
+        List<Visita> result = _repoVisita!.ObtenerEntre(desde, hasta);
 
-        // Assert
         Assert.IsNotNull(result);
         Assert.AreEqual(0, result.Count, "Debe devolver lista vacía si no hay visitas en el rango.");
     }
@@ -181,20 +169,17 @@ public class RepoVisitaTest
     [TestMethod]
     public void ObtenerEntre_CuandoFechasCoincidenExactamenteConVisita_DevuelveLasCoincidentes()
     {
-        // Arrange
         var fechaExacta = new DateTime(2025, 03, 15);
         var visitaExacta = new Visita { Id = Guid.NewGuid(), FechaVisita = fechaExacta };
 
-        _contexto.Visitas.Add(visitaExacta);
+        _contexto!.Visitas.Add(visitaExacta);
         _contexto.SaveChanges();
 
         var desde = new DateTime(2025, 03, 15);
         var hasta = new DateTime(2025, 03, 15);
 
-        // Act
-        List<Visita> result = _repoVisita.ObtenerEntre(desde, hasta);
+        List<Visita> result = _repoVisita!.ObtenerEntre(desde, hasta);
 
-        // Assert
         Assert.AreEqual(1, result.Count, "Debe incluir la visita que cae exactamente en los límites del rango.");
         Assert.AreEqual(fechaExacta, result.First().FechaVisita);
     }
@@ -203,35 +188,28 @@ public class RepoVisitaTest
     [ExpectedException(typeof(ArgumentNullException))]
     public void Actualizar_CuandoVisitaEsNull_EntoncesLanzaArgumentNullException()
     {
-        // Act
         _repoVisita!.Actualizar(null!);
     }
 
     [TestMethod]
     public void ExisteVisitaActiva_CuandoHayVisitaSinSalida_EntoncesRetornaTrue()
     {
-        // Arrange: visita activa (Salio = false por defecto)
         _visita1!.Salio = false;
         _repoVisita!.Crear(_visita1);
 
-        // Act
-        var existe = _repoVisita.ExisteVisitaActiva(_visita1.UsuarioId, _visita1.AtraccionId);
+        var existe = _repoVisita.ExisteVisitaActiva(_visita1.UsuarioId, _visita1.AtraccionId!.Value);
 
-        // Assert
         Assert.IsTrue(existe, "Debe indicar que existe una visita activa para ese usuario/atracción.");
     }
 
     [TestMethod]
     public void ExisteVisitaActiva_CuandoNoHayVisitas_EntoncesRetornaFalse()
     {
-        // Arrange: no inserto nada para ese par usuario/atracción
         var usuarioId = Guid.NewGuid();
         var atraccionId = Guid.NewGuid();
 
-        // Act
         var existe = _repoVisita!.ExisteVisitaActiva(usuarioId, atraccionId);
 
-        // Assert
         Assert.IsFalse(existe, "Sin visitas creadas no debe existir visita activa.");
     }
 
@@ -259,7 +237,7 @@ public class RepoVisitaTest
         _visita1.Salio = true;
         _repoVisita.Actualizar(_visita1);
 
-        var existe = _repoVisita.ExisteVisitaActiva(_visita1.UsuarioId, _visita1.AtraccionId);
+        var existe = _repoVisita.ExisteVisitaActiva(_visita1.UsuarioId, _visita1.AtraccionId!.Value);
 
         Assert.IsFalse(existe);
     }

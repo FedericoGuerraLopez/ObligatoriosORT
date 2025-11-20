@@ -18,7 +18,6 @@ public class FechaHoraController(IFechaHoraServicio fechaHoraServicio) : Control
         DateTime now = FechaHoraServicio.ObtenerAhora();
         var dto = new FechaHoraResponse
         {
-            // Pasamos DateTime a string con formato ISO local (sin segundos)
             FechaHora = now.ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture),
             EsConfigurada = FechaHoraServicio.LaHoraEsConfigurada()
         };

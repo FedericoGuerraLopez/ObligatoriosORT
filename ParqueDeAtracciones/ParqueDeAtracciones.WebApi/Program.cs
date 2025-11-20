@@ -8,20 +8,28 @@ WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ContextoSQL>(opts =>
     opts.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Add services to the container.
-
 builder.Services.AddControllers(options => options.Filters.Add<FiltroExcepcion>());
-
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 
 builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddServices(builder.Configuration);
-WebApplication app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngular", policy =>
+    {
+        policy.WithOrigins(
+                "http://localhost:4200",
+                "http://localhost:4201")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
+WebApplication app = builder.Build();
 
 if(app.Environment.IsDevelopment())
 {
@@ -29,6 +37,8 @@ if(app.Environment.IsDevelopment())
 
     app.UseSwaggerUI();
 }
+
+app.UseCors("AllowAngular");
 
 app.UseHttpsRedirection();
 

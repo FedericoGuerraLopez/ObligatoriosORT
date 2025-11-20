@@ -1,0 +1,33 @@
+<div class="eventos-wrapper">
+  <div class="header d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-2">
+      <h2 class="m-0">Eventos Temáticos</h2>
+      <button
+        *ngIf="esAdministrador()"
+        class="btn-add"
+        title="Agregar evento"
+        routerLink="/agregar-evento"
+      >
+        <i class="bi bi-plus-lg"></i>
+      </button>
+    </div>
+    <span class="count text-muted">{{ items.length }} en total</span>
+  </div>
+
+  <ng-container *ngIf="items.length; else empty">
+    <div class="eventos-grid">
+      <app-eventos-card
+        *ngFor="let evento of items"
+        [evento]="evento"
+        (delete)="eliminarEvento($event)"
+      ></app-eventos-card>
+    </div>
+  </ng-container>
+
+  <ng-template #empty>
+    <div class="empty-state text-center">
+      <i class="bi bi-calendar2-week fs-1 d-block mb-2"></i>
+      <p class="mb-0">No hay eventos programados por ahora.</p>
+    </div>
+  </ng-template>
+</div>

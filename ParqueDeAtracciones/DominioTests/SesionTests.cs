@@ -45,7 +45,6 @@ public class SesionTests
     {
         var s = new Sesion();
 
-        // Por el nuevo diseño, el ctor por defecto NO setea Token ni UsuarioId
         Assert.AreEqual(Guid.Empty, s.Token);
         Assert.AreEqual(Guid.Empty, s.UsuarioId);
         Assert.IsNotNull(s.Roles);

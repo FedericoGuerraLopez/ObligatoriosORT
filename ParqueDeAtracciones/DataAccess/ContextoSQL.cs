@@ -12,12 +12,15 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
     public DbSet<EventoTematico> EventosTematicos { get; set; }
     public DbSet<Ticket> Tickets { get; set; }
     public DbSet<FechaHoraConfigurada> FechasHoraConfiguradas { get; set; } = default!;
-
-    public DbSet<EstrategiaPuntuacion> EstrategiaActiva { get; set; } = default!;
+    public DbSet<EstrategiaActivaConfig> EstrategiaActivaConfigs { get; set; } = default!;
     public DbSet<Sesion>? Sesiones { get; set; }
     public DbSet<Rol> Roles { get; set; } = default!;
     public DbSet<Usuario> Usuarios { get; set; } = default!;
     public DbSet<Visita> Visitas { get; set; } = default!;
+    public DbSet<PuntuacionHistorial> PuntuacionHistorial { get; set; } = null!;
+    public DbSet<Recompensa> Recompensas { get; set; } = null!;
+    public DbSet<Canje> Canjes { get; set; } = null!;
+    public DbSet<Incidencia> Incidencias { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -33,8 +36,13 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             entity.Property(e => e.Tipo).HasMaxLength(25).IsRequired();
             entity.Property(e => e.Descripcion).HasMaxLength(100).IsRequired();
             entity.Property(e => e.EdadMinima).IsRequired();
-            entity.Property(e => e.CantidadIncidencias).IsRequired();
+            entity.Property(e => e.CapacidadMaxima).IsRequired();
             entity.Property(e => e.AforoActual).IsRequired();
+
+            entity.HasMany(a => a.Incidencias)
+                .WithOne()
+                .HasForeignKey(i => i.AtraccionId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
 
         // ========================
@@ -48,7 +56,6 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             entity.Property(e => e.Aforo).IsRequired();
             entity.Property(e => e.CostoAdicional).IsRequired();
 
-            // EventoTematico <-> Atraccion (muchos a muchos)
             entity.HasMany(e => e.Atracciones)
                 .WithMany()
                 .UsingEntity<Dictionary<string, object>>(
@@ -70,11 +77,10 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
         // ========================
         modelBuilder.Entity<Ticket>(entity =>
         {
-            entity.HasKey(t => t.Id);
-            entity.Property(t => t.Tipo).IsRequired();
+            entity.HasKey(t => t.CodigoQR);
+            entity.Property(t => t.TipoEntrada).IsRequired();
             entity.Property(t => t.FechaDeVisita).IsRequired();
 
-            // Ticket -> EventoTematico (muchos a uno, nullable)
             entity.HasOne(t => t.EventoTematico)
                 .WithMany()
                 .HasForeignKey("EventoTematicoId")
@@ -97,38 +103,21 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
         // ========================
         // ESTRATEGIA PUNTUACION (TPH)
         // ========================
-        modelBuilder.Entity<EstrategiaPuntuacion>(b =>
+        modelBuilder.Entity<EstrategiaActivaConfig>(entity =>
         {
-            b.ToTable("EstrategiaActiva");
-            b.HasKey(e => e.Id);
-            b.HasDiscriminator<string>("Tipo")
-                .HasValue<PuntuacionPorAtraccion>("PorAtraccion")
-                .HasValue<PuntuacionPorEvento>("PorEvento")
-                .HasValue<PuntuacionPorCombo>("PorCombo");
+            entity.ToTable("EstrategiaActivaConfig");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Id).ValueGeneratedNever();
+            entity.Property(x => x.TipoEstrategia).HasMaxLength(20).IsRequired();
+            entity.Property(x => x.IdentificadorEstrategia).HasMaxLength(500).IsRequired();
+            entity.Property(x => x.ConfiguracionJson).HasMaxLength(4000);
+            entity.Property(x => x.ActualizadoEn).IsRequired();
         });
 
-        // Configuración específica para PuntuacionPorEvento
-        modelBuilder.Entity<PuntuacionPorEvento>(b =>
-        {
-            b.Property(e => e.PuntosBase)
-                .HasField("_puntosBase")
-                .IsRequired();
-
-            b.Property(e => e.Multiplicador)
-                .HasField("_multiplicador")
-                .IsRequired();
-        });
-
-        // Configuración específica para PuntuacionPorCombo
         modelBuilder.Entity<PuntuacionPorCombo>(b =>
         {
-            b.Property(e => e.PuntosBonificacion)
-                .HasField("_puntosBonificacion")
-                .IsRequired();
-
-            b.Property(e => e.VentanaMinutos)
-                .HasField("_ventanaMinutos")
-                .IsRequired();
+            b.Property(e => e.PuntosBonificacion).HasField("_puntosBonificacion").IsRequired();
+            b.Property(e => e.VentanaMinutos).HasField("_ventanaMinutos").IsRequired();
 
             b.HasMany(e => e.Atracciones)
                 .WithMany()
@@ -155,9 +144,7 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
         {
             entity.Property(r => r.FechaNacimiento).IsRequired();
             entity.Property(r => r.NivelMembresia).HasMaxLength(20).IsRequired();
-
-            // **IMPORTANTE**: Ya NO mapeamos RolVisitante -> Visita.
-            // Se eliminó el HasMany(r => r.Visita) y cualquier FK "RolVisitanteId".
+            entity.Property(r => r.Puntuacion).IsRequired().HasDefaultValue(0);
         });
 
         // ========================
@@ -169,7 +156,6 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             e.Property(s => s.UsuarioId).IsRequired();
             e.Property(s => s.Token).IsRequired();
 
-            // Sesion <-> Roles (muchos a muchos)
             e.HasMany(s => s.Roles)
                 .WithMany()
                 .UsingEntity<Dictionary<string, object>>(
@@ -199,7 +185,6 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
 
             entity.HasIndex(u => u.Correo).IsUnique();
 
-            // Usuario <-> Roles (muchos a muchos)
             entity.HasMany(u => u.Roles)
                 .WithMany()
                 .UsingEntity<Dictionary<string, object>>(
@@ -215,13 +200,11 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
                         .HasForeignKey("UsuarioNfc")
                         .OnDelete(DeleteBehavior.Cascade));
 
-            // Usuario -> Tickets (uno a muchos)
             entity.HasMany(u => u.Tickets)
                 .WithOne()
                 .HasForeignKey("UsuarioId")
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Usuario -> Visitas (uno a muchos)  **NUEVO**
             entity.HasMany(u => u.Visitas)
                 .WithOne()
                 .HasForeignKey(v => v.UsuarioId)
@@ -237,27 +220,106 @@ public class ContextoSQL(DbContextOptions<ContextoSQL> options) : DbContext(opti
             e.HasKey(v => v.Id);
 
             e.Property(v => v.UsuarioId).IsRequired();
-            e.Property(v => v.AtraccionId).IsRequired();
+            e.Property(v => v.AtraccionId).IsRequired(false);
             e.Property(v => v.FechaVisita).IsRequired();
             e.Property(v => v.Puntuacion).IsRequired();
-            e.Property(v => v.Salio)
-                .IsRequired()
-                .HasDefaultValue(false);
+            e.Property(v => v.Salio).IsRequired().HasDefaultValue(false);
 
             e.HasIndex(v => new { v.UsuarioId, v.FechaVisita });
             e.HasIndex(v => v.AtraccionId);
 
-            // Visita -> Usuario (muchos a uno) apuntando a la colección Usuario.Visitas
             e.HasOne<Usuario>()
                 .WithMany(u => u.Visitas)
                 .HasForeignKey(v => v.UsuarioId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Visita -> Atraccion (muchos a uno)
             e.HasOne<Atraccion>()
                 .WithMany()
                 .HasForeignKey(v => v.AtraccionId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        // ========================
+        // RECOMPENSA
+        // ========================
+        modelBuilder.Entity<Recompensa>(e =>
+        {
+            e.ToTable("Recompensas");
+            e.HasKey(r => r.Id);
+
+            e.Property(r => r.Nombre).HasMaxLength(50).IsRequired();
+            e.Property(r => r.Descripcion).HasMaxLength(200).IsRequired();
+            e.Property(r => r.CostoPuntos).IsRequired();
+            e.Property(r => r.CantidadDisponible).IsRequired();
+            e.Property(r => r.NivelMembresiaRequerido).HasMaxLength(20).IsRequired(false);
+
+            e.HasIndex(r => r.Nombre).IsUnique();
+        });
+
+        // ========================
+        // CANJE
+        // ========================
+        modelBuilder.Entity<Canje>(e =>
+        {
+            e.ToTable("Canjes");
+            e.HasKey(c => c.Id);
+
+            e.Property(c => c.UsuarioId).IsRequired();
+            e.Property(c => c.RecompensaId).IsRequired();
+            e.Property(c => c.Fecha).IsRequired();
+            e.Property(c => c.PuntosDebitados).IsRequired();
+
+            e.HasIndex(c => new { c.UsuarioId, c.Fecha });
+
+            e.HasOne<Usuario>()
+                .WithMany()
+                .HasForeignKey(c => c.UsuarioId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            e.HasOne<Recompensa>()
+                .WithMany()
+                .HasForeignKey(c => c.RecompensaId)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // ========================
+        // PUNTUACION HISTORIAL
+        // ========================
+        modelBuilder.Entity<PuntuacionHistorial>(e =>
+        {
+            e.ToTable("PuntuacionHistorial");
+            e.HasKey(p => p.Id);
+
+            e.Property(p => p.UsuarioId).IsRequired();
+            e.Property(p => p.FechaHora).IsRequired();
+            e.Property(p => p.Origen).HasMaxLength(30).IsRequired();
+            e.Property(p => p.Detalle).HasMaxLength(100).IsRequired();
+            e.Property(p => p.Puntos).IsRequired();
+            e.Property(p => p.EstrategiaNombre).HasMaxLength(30).IsRequired();
+
+            e.HasIndex(p => p.UsuarioId);
+            e.HasIndex(p => new { p.UsuarioId, p.FechaHora });
+
+            e.HasOne<Usuario>()
+                .WithMany()
+                .HasForeignKey(p => p.UsuarioId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // ========================
+        // INCIDENCIA
+        // ========================
+        modelBuilder.Entity<Incidencia>(e =>
+        {
+            e.HasKey(i => i.Id);
+            e.Property(i => i.Nombre).HasMaxLength(50).IsRequired();
+            e.Property(i => i.Descripcion).HasMaxLength(200).IsRequired();
+            e.Property(i => i.Duracion).IsRequired();
+            e.Property(i => i.FechaHoraInicio).IsRequired();
+            e.Property(i => i.AtraccionId).IsRequired();
+
+            e.HasIndex(i => i.AtraccionId);
+            e.HasIndex(i => new { i.AtraccionId, i.FechaHoraInicio });
         });
     }
 }

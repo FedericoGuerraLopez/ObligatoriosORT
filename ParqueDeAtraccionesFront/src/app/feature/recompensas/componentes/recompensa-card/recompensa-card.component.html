@@ -1,0 +1,38 @@
+<div class="card recompensa-card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+      <h5 class="card-title mb-0 fw-bold">{{ recompensa.nombre }}</h5>
+      <span class="badge puntos-badge">
+        <i class="bi bi-star-fill me-1"></i>{{ recompensa.costoPuntos }} pts
+      </span>
+    </div>
+
+    <p class="card-text text-muted mb-3">{{ recompensa.descripcion }}</p>
+
+    <ul class="list-unstyled mb-0 small">
+      <li>
+        <i class="bi bi-box-seam-fill"></i>
+        Stock disponible: <strong>{{ recompensa.cantidadDisponible }}</strong>
+      </li>
+      <li>
+        <i class="bi bi-award-fill"></i>
+        Membresía requerida:
+        <strong>{{ recompensa.nivelMembresiaRequerido || "Ninguna" }}</strong>
+      </li>
+    </ul>
+
+    <button
+      *ngIf="esVisitante()"
+      class="btn-canjear"
+      (click)="canjear.emit(recompensa); $event.stopPropagation()"
+      [disabled]="recompensa.cantidadDisponible <= 0"
+      [title]="
+        recompensa.cantidadDisponible <= 0 ? 'Sin stock' : 'Canjear recompensa'
+      "
+      type="button"
+    >
+      <i class="bi bi-gift-fill me-1"></i>
+      {{ recompensa.cantidadDisponible <= 0 ? "Sin stock" : "Canjear" }}
+    </button>
+  </div>
+</div>

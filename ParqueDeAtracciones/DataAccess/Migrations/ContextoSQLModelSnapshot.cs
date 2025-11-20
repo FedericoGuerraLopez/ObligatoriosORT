@@ -37,6 +37,33 @@ namespace DataAccess.Migrations
                     b.ToTable("PuntuacionPorComboAtracciones", (string)null);
                 });
 
+            modelBuilder.Entity("DataAccess.EstrategiaActivaConfig", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ConfiguracionJson")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<string>("IdentificadorEstrategia")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("TipoEstrategia")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EstrategiaActivaConfig", (string)null);
+                });
+
             modelBuilder.Entity("DataAccess.FechaHoraConfigurada", b =>
                 {
                     b.Property<int>("Id")
@@ -60,9 +87,6 @@ namespace DataAccess.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("AforoActual")
-                        .HasColumnType("int");
-
-                    b.Property<int>("CantidadIncidencias")
                         .HasColumnType("int");
 
                     b.Property<int>("CapacidadMaxima")
@@ -91,24 +115,31 @@ namespace DataAccess.Migrations
                     b.ToTable("Atracciones");
                 });
 
-            modelBuilder.Entity("Dominio.EstrategiaPuntuacion", b =>
+            modelBuilder.Entity("Dominio.Canje", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("Tipo")
-                        .IsRequired()
-                        .HasMaxLength(21)
-                        .HasColumnType("nvarchar(21)");
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PuntosDebitados")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("RecompensaId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("UsuarioId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
-                    b.ToTable("EstrategiaActiva", (string)null);
+                    b.HasIndex("RecompensaId");
 
-                    b.HasDiscriminator<string>("Tipo").HasValue("EstrategiaPuntuacion");
+                    b.HasIndex("UsuarioId", "Fecha");
 
-                    b.UseTphMappingStrategy();
+                    b.ToTable("Canjes", (string)null);
                 });
 
             modelBuilder.Entity("Dominio.EventoTematico", b =>
@@ -134,6 +165,130 @@ namespace DataAccess.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("EventosTematicos");
+                });
+
+            modelBuilder.Entity("Dominio.Incidencia", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AtraccionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("Duracion")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("FechaHoraInicio")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AtraccionId");
+
+                    b.HasIndex("AtraccionId", "FechaHoraInicio");
+
+                    b.ToTable("Incidencias");
+                });
+
+            modelBuilder.Entity("Dominio.PuntuacionHistorial", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Detalle")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("EstrategiaNombre")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<DateTime>("FechaHora")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Origen")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<int>("Puntos")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("UsuarioId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.HasIndex("UsuarioId", "FechaHora");
+
+                    b.ToTable("PuntuacionHistorial", (string)null);
+                });
+
+            modelBuilder.Entity("Dominio.PuntuacionPorCombo", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("PuntosBonificacion")
+                        .HasColumnType("int");
+
+                    b.Property<int>("VentanaMinutos")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PuntuacionPorCombo");
+                });
+
+            modelBuilder.Entity("Dominio.Recompensa", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("CantidadDisponible")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CostoPuntos")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("NivelMembresiaRequerido")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nombre")
+                        .IsUnique();
+
+                    b.ToTable("Recompensas", (string)null);
                 });
 
             modelBuilder.Entity("Dominio.Rol", b =>
@@ -177,7 +332,7 @@ namespace DataAccess.Migrations
 
             modelBuilder.Entity("Dominio.Ticket", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<Guid>("CodigoQR")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
@@ -187,14 +342,14 @@ namespace DataAccess.Migrations
                     b.Property<DateTime>("FechaDeVisita")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Tipo")
+                    b.Property<string>("TipoEntrada")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid?>("UsuarioId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.HasKey("Id");
+                    b.HasKey("CodigoQR");
 
                     b.HasIndex("EventoTematicoId");
 
@@ -243,7 +398,7 @@ namespace DataAccess.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("AtraccionId")
+                    b.Property<Guid?>("AtraccionId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("FechaVisita")
@@ -319,39 +474,6 @@ namespace DataAccess.Migrations
                     b.ToTable("UsuarioRol");
                 });
 
-            modelBuilder.Entity("Dominio.PuntuacionPorAtraccion", b =>
-                {
-                    b.HasBaseType("Dominio.EstrategiaPuntuacion");
-
-                    b.HasDiscriminator().HasValue("PorAtraccion");
-                });
-
-            modelBuilder.Entity("Dominio.PuntuacionPorCombo", b =>
-                {
-                    b.HasBaseType("Dominio.EstrategiaPuntuacion");
-
-                    b.Property<int>("PuntosBonificacion")
-                        .HasColumnType("int");
-
-                    b.Property<int>("VentanaMinutos")
-                        .HasColumnType("int");
-
-                    b.HasDiscriminator().HasValue("PorCombo");
-                });
-
-            modelBuilder.Entity("Dominio.PuntuacionPorEvento", b =>
-                {
-                    b.HasBaseType("Dominio.EstrategiaPuntuacion");
-
-                    b.Property<double>("Multiplicador")
-                        .HasColumnType("float");
-
-                    b.Property<int>("PuntosBase")
-                        .HasColumnType("int");
-
-                    b.HasDiscriminator().HasValue("PorEvento");
-                });
-
             modelBuilder.Entity("Dominio.RolAdministrador", b =>
                 {
                     b.HasBaseType("Dominio.Rol");
@@ -379,7 +501,9 @@ namespace DataAccess.Migrations
                         .HasColumnType("nvarchar(20)");
 
                     b.Property<int>("Puntuacion")
-                        .HasColumnType("int");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
 
                     b.HasDiscriminator().HasValue("RolVisitante");
                 });
@@ -395,6 +519,39 @@ namespace DataAccess.Migrations
                     b.HasOne("Dominio.PuntuacionPorCombo", null)
                         .WithMany()
                         .HasForeignKey("PuntuacionPorComboId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Dominio.Canje", b =>
+                {
+                    b.HasOne("Dominio.Recompensa", null)
+                        .WithMany()
+                        .HasForeignKey("RecompensaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Dominio.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Dominio.Incidencia", b =>
+                {
+                    b.HasOne("Dominio.Atraccion", null)
+                        .WithMany("Incidencias")
+                        .HasForeignKey("AtraccionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Dominio.PuntuacionHistorial", b =>
+                {
+                    b.HasOne("Dominio.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -419,8 +576,7 @@ namespace DataAccess.Migrations
                     b.HasOne("Dominio.Atraccion", null)
                         .WithMany()
                         .HasForeignKey("AtraccionId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Dominio.RolVisitante", null)
                         .WithMany("Visita")
@@ -476,6 +632,11 @@ namespace DataAccess.Migrations
                         .HasForeignKey("UsuarioNfc")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Dominio.Atraccion", b =>
+                {
+                    b.Navigation("Incidencias");
                 });
 
             modelBuilder.Entity("Dominio.Usuario", b =>

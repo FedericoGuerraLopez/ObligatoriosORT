@@ -3,59 +3,64 @@ using DataAccess.Repositorios.Interfaces;
 using Dominio;
 using Moq;
 using Servicios;
+using Servicios.Interfaces;
 
 namespace ServiciosTest;
 
 [TestClass]
 public class SesionServicioTest
 {
+    private Mock<IRepoSesion> mockRepoSesion = null!;
+    private Mock<IUsuarioServicio> mockUsuarioServicio = null!;
+    private Usuario usuarioBase = null!;
+    private Guid tokenBase;
+    [TestInitialize]
+    public void OnInitialize()
+    {
+        mockRepoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
+        mockUsuarioServicio = new Mock<IUsuarioServicio>(MockBehavior.Strict);
+
+        usuarioBase = new Usuario("Ana", "Perez", "ana@x.com", "Passw0rd!");
+        tokenBase = Guid.NewGuid();
+    }
+
     [TestMethod]
     public void Autenticar_Valido_CreaSesionYDevuelveTokenYRoles()
     {
-        // Arrange
-        var u = new Usuario("Ana", "Perez", "ana@x.com", "Passw0rd!");
-        u.AgregarRol(new RolVisitante());
-        u.AgregarRol(new RolAdministrador());
+        usuarioBase.AgregarRol(new RolVisitante());
+        usuarioBase.AgregarRol(new RolAdministrador());
 
-        var repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
-        repoUsuario.Setup(r => r.ObtenerUsuarios()).Returns([u]);
+        mockUsuarioServicio.Setup(r => r.ObtenerUsuarios()).Returns([usuarioBase]);
 
-        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
-        repoSesion.Setup(r => r.Crear(It.Is<Sesion>(s =>
-            s.UsuarioId == u.Nfc &&
+        mockRepoSesion.Setup(r => r.Crear(It.Is<Sesion>(s =>
+            s.UsuarioId == usuarioBase.Nfc &&
             s.Token != Guid.Empty &&
             s.Roles.Count == 2 &&
-            s.Roles.Any(r => r.Nombre == "RolVisitante") &&
-            s.Roles.Any(r => r.Nombre == "RolAdministrador"))));
+            s.Roles.Any(rol => rol.Nombre == "RolVisitante") &&
+            s.Roles.Any(rol => rol.Nombre == "RolAdministrador"))));
 
-        var svc = new SesionServicio(repoUsuario.Object, repoSesion.Object);
+        var servicio = new SesionServicio(mockRepoSesion.Object, mockUsuarioServicio.Object);
 
-        // Act
-        Sesion sesion = svc.Autenticar("ana@x.com", "Passw0rd!");
+        Sesion sesion = servicio.Autenticar("ana@x.com", "Passw0rd!");
 
-        // Assert
         Assert.IsNotNull(sesion);
-        Assert.AreEqual(u.Nfc, sesion.UsuarioId);
+        Assert.AreEqual(usuarioBase.Nfc, sesion.UsuarioId);
         Assert.AreNotEqual(Guid.Empty, sesion.Token);
         Assert.AreEqual(2, sesion.Roles.Count);
         Assert.IsTrue(sesion.Roles.Any(r => r.Nombre == "RolVisitante"));
         Assert.IsTrue(sesion.Roles.Any(r => r.Nombre == "RolAdministrador"));
-
-        repoUsuario.VerifyAll();
-        repoSesion.VerifyAll();
+        mockUsuarioServicio.VerifyAll();
+        mockRepoSesion.VerifyAll();
     }
 
     [TestMethod]
     [ExpectedException(typeof(InvalidCredentialException))]
     public void Autenticar_EmailInexistente_LanzaInvalidCredentialException()
     {
-        // Arrange
-        var repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
-        repoUsuario.Setup(r => r.ObtenerUsuarios()).Returns([]);
+        mockUsuarioServicio.Setup(r => r.ObtenerUsuarios()).Returns([]);
 
-        var svc = new SesionServicio(repoUsuario.Object, Mock.Of<IRepoSesion>());
+        var svc = new SesionServicio(Mock.Of<IRepoSesion>(), mockUsuarioServicio.Object);
 
-        // Act
         svc.Autenticar("no@x.com", "Passw0rd!");
     }
 
@@ -63,224 +68,161 @@ public class SesionServicioTest
     [ExpectedException(typeof(InvalidCredentialException))]
     public void Autenticar_PasswordIncorrecta_LanzaInvalidCredentialException()
     {
-        // Arrange
-        var u = new Usuario("Ana", "Perez", "ana@x.com", "Correcta1!");
-        u.AgregarRol(
-            new RolVisitante()); // Tiene rol, pero la password no coincide => usuario null en el FirstOrDefault
+        var usuarioConOtraPassword = new Usuario("Ana", "Perez", "ana2@x.com", "Correcta1!");
+        usuarioConOtraPassword.AgregarRol(new RolVisitante());
 
-        var repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
-        repoUsuario.Setup(r => r.ObtenerUsuarios()).Returns([u]);
+        mockUsuarioServicio.Setup(r => r.ObtenerUsuarios()).Returns([usuarioBase]);
+        var servicio = new SesionServicio(Mock.Of<IRepoSesion>(), mockUsuarioServicio.Object);
 
-        var svc = new SesionServicio(repoUsuario.Object, Mock.Of<IRepoSesion>());
-
-        // Act
-        svc.Autenticar("ana@x.com", "Passw0rd!"); // distinta
+        servicio.Autenticar("ana2@x.com", "Passw0rd!");
     }
 
     [TestMethod]
     [ExpectedException(typeof(InvalidOperationException))]
     public void Autenticar_UsuarioSinRoles_LanzaInvalidOperationException()
     {
-        // Arrange
-        var u = new Usuario("Ana", "Perez", "ana@x.com", "Passw0rd!");
+        mockUsuarioServicio.Setup(r => r.ObtenerUsuarios()).Returns([usuarioBase]);
 
-        var repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
-        repoUsuario.Setup(r => r.ObtenerUsuarios()).Returns([u]);
+        var servicio = new SesionServicio(mockRepoSesion.Object, mockUsuarioServicio.Object);
 
-        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict); // no debería llamarse Crear()
-
-        var svc = new SesionServicio(repoUsuario.Object, repoSesion.Object);
-
-        // Act
-        svc.Autenticar("ana@x.com", "Passw0rd!");
+        servicio.Autenticar("ana@x.com", "Passw0rd!");
     }
 
     [TestMethod]
     public void Logout_Valido_EliminaSesion()
     {
-        // Arrange
-        var token = Guid.NewGuid();
         var sesion = new Sesion
         {
-            Token = token,
+            Token = tokenBase,
             UsuarioId = Guid.NewGuid(),
             Roles = [new RolVisitante()]
         };
 
-        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
-        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesion);
-        repoSesion.Setup(r => r.Eliminar(sesion));
+        mockRepoSesion.Setup(r => r.ObtenerPorToken(tokenBase)).Returns(sesion);
+        mockRepoSesion.Setup(r => r.Eliminar(sesion));
 
-        var svc = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
+        var servicio = new SesionServicio(mockRepoSesion.Object, Mock.Of<IUsuarioServicio>());
+        servicio.Logout(tokenBase);
 
-        // Act
-        svc.Logout(token);
-
-        // Assert
-        repoSesion.VerifyAll();
+        mockRepoSesion.VerifyAll();
     }
 
     [TestMethod]
     [ExpectedException(typeof(KeyNotFoundException))]
     public void Logout_TokenInexistente_LanzaKeyNotFoundException()
     {
-        // Arrange
-        var token = Guid.NewGuid();
-        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
-        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns((Sesion?)null);
+        mockRepoSesion.Setup(r => r.ObtenerPorToken(tokenBase)).Returns((Sesion?)null);
 
-        var svc = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
+        var servicio = new SesionServicio(mockRepoSesion.Object, Mock.Of<IUsuarioServicio>());
 
-        // Act
-        svc.Logout(token);
+        servicio.Logout(tokenBase);
     }
 
     [TestMethod]
     public void EsValida_DevuelveTrue_CuandoLaSesionExiste()
     {
-        // Arrange
-        var token = Guid.NewGuid();
         var sesionEnRepo = new Sesion
         {
-            Token = token,
+            Token = tokenBase,
             UsuarioId = Guid.NewGuid(),
             Roles = [new RolVisitante()]
         };
 
-        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
-        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesionEnRepo);
+        mockRepoSesion.Setup(r => r.ObtenerPorToken(tokenBase)).Returns(sesionEnRepo);
+        var servicio = new SesionServicio(mockRepoSesion.Object, Mock.Of<IUsuarioServicio>());
+        var esValida = servicio.EsValida(tokenBase);
 
-        var servicio = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
-
-        // Act
-        var esValida = servicio.EsValida(token);
-
-        // Assert
         Assert.IsTrue(esValida);
-        repoSesion.VerifyAll();
+        mockRepoSesion.VerifyAll();
     }
 
     [TestMethod]
     public void EsValida_DevuelveFalse_CuandoLaSesionNoExiste()
     {
-        // Arrange
-        var token = Guid.NewGuid();
-        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
-        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns((Sesion?)null);
+        mockRepoSesion.Setup(r => r.ObtenerPorToken(tokenBase)).Returns((Sesion?)null);
 
-        var servicio = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
+        var servicio = new SesionServicio(mockRepoSesion.Object, Mock.Of<IUsuarioServicio>());
+        var esValida = servicio.EsValida(tokenBase);
 
-        // Act
-        var esValida = servicio.EsValida(token);
-
-        // Assert
         Assert.IsFalse(esValida);
-        repoSesion.VerifyAll();
+        mockRepoSesion.VerifyAll();
     }
 
     [TestMethod]
     public void ObtenerRolesPorSession_DevuelveListaDeRoles_CuandoLaSesionExiste()
     {
-        // Arrange
-        var token = Guid.NewGuid();
         var sesionEnRepo = new Sesion
         {
-            Token = token,
+            Token = tokenBase,
             UsuarioId = Guid.NewGuid(),
             Roles = [new RolAdministrador(), new RolVisitante()]
         };
 
-        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
-        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesionEnRepo);
+        mockRepoSesion.Setup(r => r.ObtenerPorToken(tokenBase)).Returns(sesionEnRepo);
 
-        var servicio = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
+        var servicio = new SesionServicio(mockRepoSesion.Object, Mock.Of<IUsuarioServicio>());
 
-        // Act
-        List<string> roles = servicio.ObtenerRolesPorSession(token);
+        List<string> roles = servicio.ObtenerRolesPorSession(tokenBase);
 
-        // Assert
         Assert.IsNotNull(roles);
         Assert.AreEqual(2, roles.Count);
         CollectionAssert.Contains(roles, "RolAdministrador");
         CollectionAssert.Contains(roles, "RolVisitante");
-        repoSesion.VerifyAll();
+        mockRepoSesion.VerifyAll();
     }
 
     [TestMethod]
     [ExpectedException(typeof(UnauthorizedAccessException))]
     public void ObtenerRolesPorSession_TokenInexistente_LanzaUnauthorized()
     {
-        // Arrange
-        var token = Guid.NewGuid();
         var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
-        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns((Sesion?)null);
+        repoSesion.Setup(r => r.ObtenerPorToken(tokenBase)).Returns((Sesion?)null);
 
-        var servicio = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
+        var servicio = new SesionServicio(repoSesion.Object, Mock.Of<IUsuarioServicio>());
 
-        // Act
-        servicio.ObtenerRolesPorSession(token);
+        servicio.ObtenerRolesPorSession(tokenBase);
     }
 
     [TestMethod]
     public void ObtenerUsuarioIdPorToken_TokenValido_DevuelveUsuario()
     {
-        // Arrange
-        var token = Guid.NewGuid();
         var usuarioId = Guid.NewGuid();
-        var sesion = new Sesion { Token = token, UsuarioId = usuarioId, Roles = [new RolVisitante()] };
+        var sesion = new Sesion { Token = tokenBase, UsuarioId = usuarioId, Roles = [new RolVisitante()] };
         var usuario = new Usuario("Ana", "Perez", "ana@x.com", "Passw0rd!") { Nfc = usuarioId };
 
-        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
-        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesion);
+        mockRepoSesion.Setup(r => r.ObtenerPorToken(tokenBase)).Returns(sesion);
+        mockUsuarioServicio.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
+        var servicio = new SesionServicio(mockRepoSesion.Object, mockUsuarioServicio.Object);
+        Usuario result = servicio.ObtenerUsuarioPorToken(tokenBase);
 
-        var repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
-        repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns(usuario);
-
-        var servicio = new SesionServicio(repoUsuario.Object, repoSesion.Object);
-
-        // Act
-        Usuario result = servicio.ObtenerUsuarioIdPorToken(token);
-
-        // Assert
         Assert.IsNotNull(result);
         Assert.AreEqual(usuario, result);
-        repoSesion.VerifyAll();
-        repoUsuario.VerifyAll();
+        mockRepoSesion.VerifyAll();
+        mockUsuarioServicio.VerifyAll();
     }
 
     [TestMethod]
     [ExpectedException(typeof(UnauthorizedAccessException))]
     public void ObtenerUsuarioIdPorToken_TokenInexistente_LanzaUnauthorized()
     {
-        // Arrange
-        var token = Guid.NewGuid();
-        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
-        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns((Sesion?)null);
+        mockRepoSesion.Setup(r => r.ObtenerPorToken(tokenBase)).Returns((Sesion?)null);
 
-        var servicio = new SesionServicio(Mock.Of<IRepoUsuario>(), repoSesion.Object);
+        var servicio = new SesionServicio(mockRepoSesion.Object, Mock.Of<IUsuarioServicio>());
 
-        // Act
-        servicio.ObtenerUsuarioIdPorToken(token);
+        servicio.ObtenerUsuarioPorToken(tokenBase);
     }
 
     [TestMethod]
     [ExpectedException(typeof(KeyNotFoundException))]
     public void ObtenerUsuarioIdPorToken_SesionSinUsuario_LanzaNotFound()
     {
-        // Arrange
-        var token = Guid.NewGuid();
         var usuarioId = Guid.NewGuid();
-        var sesion = new Sesion { Token = token, UsuarioId = usuarioId, Roles = [new RolVisitante()] };
+        var sesion = new Sesion { Token = tokenBase, UsuarioId = usuarioId, Roles = [new RolVisitante()] };
+        mockRepoSesion.Setup(r => r.ObtenerPorToken(tokenBase)).Returns(sesion);
 
-        var repoSesion = new Mock<IRepoSesion>(MockBehavior.Strict);
-        repoSesion.Setup(r => r.ObtenerPorToken(token)).Returns(sesion);
+        mockUsuarioServicio.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns((Usuario?)null);
+        var servicio = new SesionServicio(mockRepoSesion.Object, Mock.Of<IUsuarioServicio>());
 
-        var repoUsuario = new Mock<IRepoUsuario>(MockBehavior.Strict);
-        repoUsuario.Setup(r => r.ObtenerUsuarioPorID(usuarioId)).Returns((Usuario?)null);
-
-        var servicio = new SesionServicio(repoUsuario.Object, repoSesion.Object);
-
-        // Act
-        servicio.ObtenerUsuarioIdPorToken(token);
+        servicio.ObtenerUsuarioPorToken(tokenBase);
     }
 }

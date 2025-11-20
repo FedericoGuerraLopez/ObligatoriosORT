@@ -19,14 +19,13 @@ public static class ParqueDeAtraccionesFactory
         serviceCollection.AddScoped<IFechaHoraServicio>(sp =>
             new FechaHoraServicio(
                 sp.GetRequiredService<IRepoFechaHora>(),
-                () => DateTime.Now)); // FechaHoraPorDefecto
+                () => DateTime.Now));
 
         serviceCollection.AddScoped<IAtraccionServicio, AtraccionServicio>();
         serviceCollection.AddScoped<IEventosTematicosServicio, EventosTematicosServicio>();
         serviceCollection.AddScoped<IFechaHoraServicio, FechaHoraServicio>();
         serviceCollection.AddScoped<ISesionServicio, SesionServicio>();
 
-        // Repos
         serviceCollection.AddScoped<IRepoFechaHora, RepoFechaHora>();
         serviceCollection.AddScoped<IRepoAtraccion, RepoAtraccion>();
         serviceCollection.AddScoped<IRepoEventoTematico, RepoEventoTematico>();
@@ -35,11 +34,12 @@ public static class ParqueDeAtraccionesFactory
         serviceCollection.AddScoped<IRepoTicket, RepoTicket>();
         serviceCollection.AddScoped<IRepoSesion, RepoSesion>();
         serviceCollection.AddScoped<IRepoPuntuacion, RepoPuntuacion>();
+        serviceCollection.AddScoped<IRepoRecompensa, RepoRecompensa>();
+        serviceCollection.AddScoped<IRepoCanje, RepoCanje>();
+        serviceCollection.AddScoped<IRepoIncidencia, RepoIncidencia>();
 
-        // Infra
         serviceCollection.AddSingleton<Func<DateTime>>(() => DateTime.UtcNow);
 
-        // Servicios
         serviceCollection.AddScoped<IFechaHoraServicio, FechaHoraServicio>();
         serviceCollection.AddScoped<IAtraccionServicio, AtraccionServicio>();
         serviceCollection.AddScoped<IEventosTematicosServicio, EventosTematicosServicio>();
@@ -48,6 +48,9 @@ public static class ParqueDeAtraccionesFactory
         serviceCollection.AddScoped<IVisitaServicio, VisitaServicio>();
         serviceCollection.AddScoped<ITicketServicio, TicketServicio>();
         serviceCollection.AddScoped<IPuntuacionServicio, PuntuacionServicio>();
+        serviceCollection.AddScoped<IRecompensaServicio, RecompensaServicio>();
+        serviceCollection.AddScoped<IIncidenciaServicio, IncidenciaServicio>();
+        serviceCollection.AddScoped<IEstrategiaLogic, EstrategiaLogic>();
 
         serviceCollection.AddDbContext<ContextoSQL>(options =>
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));

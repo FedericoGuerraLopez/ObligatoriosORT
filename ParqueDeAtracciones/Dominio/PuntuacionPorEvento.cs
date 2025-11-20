@@ -42,11 +42,11 @@ public class PuntuacionPorEvento : EstrategiaPuntuacion
             return false;
         }
 
-        DateTime hoy = DateTime.Today;
+        DateTime hoy = ObtenerFechaHoraActual().Date;
 
         foreach(Ticket? ticket in usuario.Tickets)
         {
-            if(ticket.Tipo != "Evento Especial")
+            if(ticket.TipoEntrada != "Evento Especial")
             {
                 continue;
             }

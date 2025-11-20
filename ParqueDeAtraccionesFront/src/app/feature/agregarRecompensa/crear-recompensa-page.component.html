@@ -1,0 +1,199 @@
+<app-navbar></app-navbar>
+
+<div class="crear-recompensa-wrapper">
+  <div class="container">
+    <div class="header mb-4">
+      <h2 class="page-title">
+        <i class="bi bi-gift-fill me-2"></i>
+        Nueva Recompensa
+      </h2>
+      <p class="page-subtitle text-muted">
+        Creá una nueva recompensa para que los visitantes puedan canjear con sus
+        puntos
+      </p>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <div
+          class="alert alert-success alert-dismissible fade show d-flex align-items-center"
+          *ngIf="mensajeExito"
+          role="alert"
+        >
+          <i class="bi bi-check-circle-fill me-2"></i>
+          {{ mensajeExito }}
+          <button
+            type="button"
+            class="btn-close"
+            (click)="mensajeExito = ''"
+            aria-label="Cerrar"
+          ></button>
+        </div>
+
+        <div
+          class="alert alert-danger alert-dismissible fade show d-flex align-items-center"
+          *ngIf="mensajeError"
+          role="alert"
+        >
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          {{ mensajeError }}
+          <button
+            type="button"
+            class="btn-close"
+            (click)="mensajeError = ''"
+            aria-label="Cerrar"
+          ></button>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="crear()" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="nombre" class="form-label">
+                Nombre de la recompensa
+                <span class="text-danger">*</span>
+              </label>
+              <input
+                id="nombre"
+                type="text"
+                class="form-control"
+                [class.is-invalid]="isInvalid('nombre')"
+                placeholder="Ej: Entrada VIP, Descuento 50%, Merchandising exclusivo"
+                formControlName="nombre"
+                autocomplete="off"
+                required
+                maxlength="80"
+              />
+              <div class="invalid-feedback" *ngIf="isInvalid('nombre')">
+                El nombre es obligatorio (máximo 80 caracteres)
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="costoPuntos" class="form-label">
+                Costo en puntos
+                <span class="text-danger">*</span>
+              </label>
+              <input
+                id="costoPuntos"
+                type="number"
+                class="form-control"
+                [class.is-invalid]="isInvalid('costoPuntos')"
+                placeholder="Ej: 100"
+                formControlName="costoPuntos"
+                min="0"
+                required
+              />
+              <div class="invalid-feedback" *ngIf="isInvalid('costoPuntos')">
+                El costo debe ser un número positivo
+              </div>
+              <small class="form-text text-muted">
+                <i class="bi bi-star-fill text-warning"></i>
+                Puntos necesarios para canjear esta recompensa
+              </small>
+            </div>
+
+            <div class="col-12">
+              <label for="descripcion" class="form-label">
+                Descripción
+                <span class="text-danger">*</span>
+              </label>
+              <textarea
+                id="descripcion"
+                class="form-control"
+                [class.is-invalid]="isInvalid('descripcion')"
+                placeholder="Describe los beneficios y detalles de esta recompensa..."
+                formControlName="descripcion"
+                rows="4"
+                required
+                maxlength="500"
+              ></textarea>
+              <div class="invalid-feedback" *ngIf="isInvalid('descripcion')">
+                La descripción es obligatoria (máximo 500 caracteres)
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="cantidadDisponible" class="form-label">
+                Cantidad disponible (stock)
+                <span class="text-danger">*</span>
+              </label>
+              <input
+                id="cantidadDisponible"
+                type="number"
+                class="form-control"
+                [class.is-invalid]="isInvalid('cantidadDisponible')"
+                placeholder="Ej: 50"
+                formControlName="cantidadDisponible"
+                min="1"
+                required
+              />
+              <div
+                class="invalid-feedback"
+                *ngIf="isInvalid('cantidadDisponible')"
+              >
+                Debe haber al menos 1 unidad disponible
+              </div>
+              <small class="form-text text-muted">
+                <i class="bi bi-box-seam-fill text-primary"></i>
+                Unidades disponibles para canje
+              </small>
+            </div>
+
+            <div class="col-md-6">
+              <label for="nivelMembresiaRequerido" class="form-label">
+                Nivel de membresía requerido
+                <span class="text-danger">*</span>
+              </label>
+              <select
+                id="nivelMembresiaRequerido"
+                class="form-select"
+                [class.is-invalid]="isInvalid('nivelMembresiaRequerido')"
+                formControlName="nivelMembresiaRequerido"
+                required
+              >
+                <option *ngFor="let n of niveles" [value]="n">{{ n }}</option>
+              </select>
+              <div
+                class="invalid-feedback"
+                *ngIf="isInvalid('nivelMembresiaRequerido')"
+              >
+                Seleccioná un nivel de membresía
+              </div>
+              <small class="form-text text-muted">
+                <i class="bi bi-award-fill text-primary"></i>
+                Elegí "Ninguno" si cualquier visitante puede canjearla
+              </small>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 justify-content-end mt-4">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              routerLink="/recompensas"
+              [disabled]="loading()"
+            >
+              <i class="bi bi-x-lg me-1"></i>
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="btn btn-primary d-flex align-items-center"
+              [disabled]="form.invalid || loading()"
+            >
+              <span
+                class="spinner-border spinner-border-sm me-2"
+                *ngIf="loading()"
+                role="status"
+                aria-hidden="true"
+              >
+              </span>
+              <i class="bi bi-check-lg me-1" *ngIf="!loading()"></i>
+              {{ loading() ? "Creando..." : "Crear Recompensa" }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

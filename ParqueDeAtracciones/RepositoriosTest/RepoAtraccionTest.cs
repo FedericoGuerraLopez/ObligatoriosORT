@@ -10,7 +10,6 @@ public class RepoAtraccionTest
     private int _aforoActual;
     private Atraccion? _atraccion;
     private Atraccion? _atraccion2;
-    private int _cantidadIncidencias;
     private int _capacidadMaxima;
     private InMemoryContextoSQLFactory? _contextFactory;
     private ContextoSQL? _contexto;
@@ -33,12 +32,11 @@ public class RepoAtraccionTest
         _capacidadMaxima = 15;
         _aforoActual = 5;
         _descripcion = "Parkour de minecraft";
-        _cantidadIncidencias = 0;
 
         _atraccion = new Atraccion(_nombreAtraccion, _tipoAtraccion, _edadMinima, _aforoActual, _capacidadMaxima,
-            _descripcion, _cantidadIncidencias);
+            _descripcion);
         _atraccion2 = new Atraccion(_nombreAtraccion, _tipoAtraccion, _edadMinima, _aforoActual, _capacidadMaxima,
-            _descripcion, _cantidadIncidencias);
+            _descripcion);
     }
 
     [TestCleanup]
@@ -110,7 +108,6 @@ public class RepoAtraccionTest
         Assert.IsNotNull(resultado);
         Assert.AreEqual(resultado.Id, _atraccion!.Id);
         Assert.AreEqual(resultado.Nombre, _atraccion!.Nombre);
-        Assert.AreEqual(resultado.CantidadIncidencias, _atraccion!.CantidadIncidencias);
         Assert.AreEqual(resultado.AforoActual, _atraccion!.AforoActual);
         Assert.AreEqual(resultado.Descripcion, _atraccion!.Descripcion);
         Assert.AreEqual(resultado.Tipo, _atraccion!.Tipo);
@@ -162,8 +159,7 @@ public class RepoAtraccionTest
             Descripcion = "Descripción original",
             EdadMinima = 10,
             CapacidadMaxima = 20,
-            AforoActual = 5,
-            CantidadIncidencias = 0
+            AforoActual = 5
         };
 
         var id = _repoAtraccion!.AgregarAtraccion(atraccion);
@@ -175,8 +171,7 @@ public class RepoAtraccionTest
             Descripcion = "Nueva descripción",
             EdadMinima = 12,
             CapacidadMaxima = 30,
-            AforoActual = 10,
-            CantidadIncidencias = 2
+            AforoActual = 10
         };
 
         _repoAtraccion.ModificarAtraccion(id, modificada);
@@ -187,7 +182,6 @@ public class RepoAtraccionTest
         Assert.AreEqual(12, resultado.EdadMinima);
         Assert.AreEqual(30, resultado.CapacidadMaxima);
         Assert.AreEqual(10, resultado.AforoActual);
-        Assert.AreEqual(2, resultado.CantidadIncidencias);
     }
 
     [TestMethod]

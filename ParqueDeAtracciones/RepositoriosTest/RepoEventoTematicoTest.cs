@@ -13,13 +13,10 @@ public class RepoEventoTematicoTest
     private ContextoSQL? _contexto;
     private int _costo1;
     private int _costo2;
-
     private EventoTematico? _evento1;
     private EventoTematico? _evento2;
     private DateTime _fechaEvento1;
     private DateTime _fechaEvento2;
-
-    // ===== Campos de datos (definidos afuera, valores en TestInitialize) =====
     private string? _nombreEvento1;
     private string? _nombreEvento2;
     private RepoEventoTematico? _repoEvento;
@@ -66,7 +63,7 @@ public class RepoEventoTematicoTest
     public void AgregarEventoTematico_CuandoYaExisteEventoConEseID_EntoncesTiraExcepcion()
     {
         _repoEvento!.AgregarEventoTematico(_evento1!);
-        _repoEvento!.AgregarEventoTematico(_evento1!); // mismo Id
+        _repoEvento!.AgregarEventoTematico(_evento1!);
     }
 
     [TestMethod]
@@ -75,7 +72,6 @@ public class RepoEventoTematicoTest
     {
         _repoEvento!.AgregarEventoTematico(_evento1!);
 
-        // Distinto Id pero mismo nombre
         var otroMismoNombre = new EventoTematico(_nombreEvento1!, _fechaEvento2, _aforo2, _costo2);
         _repoEvento!.AgregarEventoTematico(otroMismoNombre);
     }
@@ -189,8 +185,8 @@ public class RepoEventoTematicoTest
         {
             Atracciones =
             [
-                new Atraccion("A1", "Simulador", 5, 0, 10, "Desc", 0),
-                new Atraccion("A2", "Simulador", 8, 0, 12, "Desc", 0)
+                new Atraccion("A1", "Simulador", 5, 0, 10, "Desc"),
+                new Atraccion("A2", "Simulador", 8, 0, 12, "Desc")
             ]
         };
         repo.AgregarEventoTematico(ev);

@@ -1,0 +1,73 @@
+<div class="card filtro-card shadow-sm mb-4">
+  <div class="card-body p-4">
+    <h5 class="filtro-titulo mb-3">
+      <i class="bi bi-calendar-range me-2"></i>
+      Seleccionar rango de fechas
+    </h5>
+
+    <form [formGroup]="filtroForm" (ngSubmit)="buscar()" novalidate>
+      <div class="row g-3">
+        <div class="col-md-5">
+          <label for="desde" class="form-label">
+            Fecha desde
+            <span class="text-danger">*</span>
+          </label>
+          <input
+            id="desde"
+            type="date"
+            class="form-control"
+            formControlName="desde"
+            required
+          />
+        </div>
+
+        <div class="col-md-5">
+          <label for="hasta" class="form-label">
+            Fecha hasta
+            <span class="text-danger">*</span>
+          </label>
+          <input
+            id="hasta"
+            type="date"
+            class="form-control"
+            formControlName="hasta"
+            required
+          />
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+          <button
+            type="submit"
+            class="btn btn-primary w-100"
+            [disabled]="filtroForm.invalid || isLoading"
+          >
+            <span
+              class="spinner-border spinner-border-sm me-2"
+              *ngIf="isLoading"
+              role="status"
+              aria-hidden="true"
+            >
+            </span>
+            <i class="bi bi-search me-1" *ngIf="!isLoading"></i>
+            {{ isLoading ? "Buscando..." : "Filtrar" }}
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <div
+      *ngIf="errorFechas"
+      class="alert alert-warning alert-dismissible fade show mt-3"
+      role="alert"
+    >
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      {{ errorFechas }}
+      <button
+        type="button"
+        class="btn-close"
+        (click)="errorFechas = null"
+        aria-label="Cerrar"
+      ></button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+<div class="usuario-card">
+  <div class="card-header">
+    <div class="usuario-avatar">
+      <i class="bi bi-person-circle"></i>
+    </div>
+    <div class="usuario-info">
+      <h3 class="usuario-nombre">
+        {{ usuario.nombre }} {{ usuario.apellido }}
+      </h3>
+      <span class="usuario-email">
+        <i class="bi bi-envelope me-1"></i>{{ usuario.email }}
+      </span>
+    </div>
+  </div>
+
+  <div class="card-body">
+    @if (usuario.edad) {
+      <div class="info-row">
+        <span class="info-label">
+          <i class="bi bi-calendar3 me-1"></i>Edad:
+        </span>
+        <span class="info-value">{{ usuario.edad }} años</span>
+      </div>
+    }
+
+    <div class="info-row">
+      <span class="info-label">
+        <i class="bi bi-person-badge me-1"></i>Roles:
+      </span>
+      <div class="roles-container">
+        @if (usuario.roles && usuario.roles.length > 0) {
+          @for (rol of usuario.roles; track rol) {
+            <span class="badge" [ngClass]="getRolBadgeClassByName(rol)">
+              <i class="{{ getRolIconByName(rol) }} me-1"></i>
+              {{ rol }}
+            </span>
+          }
+        } @else {
+          <span class="badge badge-default">Sin roles</span>
+        }
+      </div>
+    </div>
+
+    @if (usuario.membership) {
+      <div class="info-row">
+        <span class="info-label">
+          <i class="bi bi-award me-1"></i>Membresía:
+        </span>
+        <span class="badge" [ngClass]="getMembershipBadgeClass()">
+          <i class="{{ getMembershipIcon() }} me-1"></i>
+          {{ usuario.membership }}
+        </span>
+      </div>
+    }
+
+    @if (usuario.puntuacion !== undefined && usuario.puntuacion !== null) {
+      <div class="info-row">
+        <span class="info-label"> <i class="bi bi-coin me-1"></i>Puntos: </span>
+        <span class="info-value puntos">{{ usuario.puntuacion }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="card-footer">
+    <div class="user-email-footer">
+      <i class="bi bi-envelope-fill me-1"></i>
+      <span>{{ usuario.email }}</span>
+    </div>
+  </div>
+</div>

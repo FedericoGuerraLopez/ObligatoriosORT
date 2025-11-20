@@ -10,7 +10,6 @@ public class PuntuacionPorAtraccionTests
     private Atraccion? _atraccionMontana;
     private Atraccion? _atraccionSimulador;
     private Atraccion? _atraccionZonaInteractiva;
-    private int _cantidadIncidencias;
     private int _capacidadMaxima;
     private string? _descripcion;
     private int _edadMinima;
@@ -33,17 +32,16 @@ public class PuntuacionPorAtraccionTests
         _capacidadMaxima = 15;
         _aforoActual = 5;
         _descripcion = "Montaña rusa de minecraft";
-        _cantidadIncidencias = 0;
 
         _atraccionMontana = new Atraccion(_nombreAtraccion, _tipoMontana, _edadMinima, _aforoActual, _capacidadMaxima,
-            _descripcion, _cantidadIncidencias);
+            _descripcion);
         _atraccionSimulador = new Atraccion(_nombreAtraccion, _tipoSim, _edadMinima, _aforoActual, _capacidadMaxima,
-            _descripcion, _cantidadIncidencias);
+            _descripcion);
         _atraccionEspectaculo = new Atraccion(_nombreAtraccion, _tipoEsp, _edadMinima, _aforoActual, _capacidadMaxima,
-            _descripcion, _cantidadIncidencias);
+            _descripcion);
         _atraccionZonaInteractiva = new Atraccion(_nombreAtraccion, _tipoZonaInt, _edadMinima, _aforoActual,
             _capacidadMaxima,
-            _descripcion, _cantidadIncidencias);
+            _descripcion);
 
         _usuario = new Usuario();
     }

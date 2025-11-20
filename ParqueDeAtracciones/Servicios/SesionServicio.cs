@@ -5,11 +5,11 @@ using Servicios.Interfaces;
 
 namespace Servicios;
 
-public class SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion) : ISesionServicio
+public class SesionServicio(IRepoSesion repoSesion, IUsuarioServicio usuarioServicio) : ISesionServicio
 {
     public Sesion Autenticar(string correo, string contrasena)
     {
-        Usuario? usuario = repoUsuario.ObtenerUsuarios()
+        Usuario? usuario = usuarioServicio.ObtenerUsuarios()
             .FirstOrDefault(u => u.Correo == correo && u.Contrasena == contrasena);
 
         if(usuario is null)
@@ -36,23 +36,23 @@ public class SesionServicio(IRepoUsuario repoUsuario, IRepoSesion repoSesion) : 
         return sesion.Roles.Select(r => r.Nombre).ToList();
     }
 
-    public void Logout(Guid guid)
+    public void Logout(Guid token)
     {
-        Sesion sesion = repoSesion.ObtenerPorToken(guid) ?? throw new KeyNotFoundException("Sesión no encontrada");
+        Sesion sesion = repoSesion.ObtenerPorToken(token) ?? throw new KeyNotFoundException("Sesión no encontrada");
         repoSesion.Eliminar(sesion);
     }
 
     public bool EsValida(Guid token)
     {
-        return repoSesion.ObtenerPorToken(token) is not null;
+        return repoSesion?.ObtenerPorToken(token) is not null;
     }
 
-    public Usuario ObtenerUsuarioIdPorToken(Guid tokenParseado)
+    public Usuario ObtenerUsuarioPorToken(Guid tokenParseado)
     {
         Sesion sesion = repoSesion.ObtenerPorToken(tokenParseado) ??
                         throw new UnauthorizedAccessException("Sesión no encontrada para el token");
 
-        Usuario usuario = repoUsuario.ObtenerUsuarioPorID(sesion.UsuarioId);
+        Usuario usuario = usuarioServicio.ObtenerUsuarioPorID(sesion.UsuarioId);
         if(usuario == null)
         {
             throw new KeyNotFoundException("Usuario no encontrado para la sesión");

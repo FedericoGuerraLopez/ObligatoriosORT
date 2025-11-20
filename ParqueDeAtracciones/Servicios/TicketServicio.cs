@@ -6,14 +6,14 @@ namespace Servicios;
 
 public class TicketServicio(
     IRepoTicket repoTicket,
-    IRepoUsuario repoUsuario,
+    IUsuarioServicio usuarioServicio,
     ISesionServicio sesionServicio,
     IEventosTematicosServicio eventosTematicosServicio) : ITicketServicio
 {
     public Guid CrearTicketParaUsuarioAutenticado(Ticket ticket, Guid? eventoTematicoId, Guid token)
     {
         ArgumentNullException.ThrowIfNull(ticket);
-        Usuario usuario = ObtenerYValidarUsuarioAutenticado(token);
+        Usuario usuario = ObtenerUsuarioAutenticado(token);
         ValidarYCompletarTicket(ticket, eventoTematicoId);
         Guid ticketId = PersistirTicket(ticket);
         AsociarTicketAUsuario(ticket, usuario);
@@ -35,11 +35,11 @@ public class TicketServicio(
         return repoTicket.ObtenerTickets();
     }
 
-    private Usuario ObtenerYValidarUsuarioAutenticado(Guid token)
+    private Usuario ObtenerUsuarioAutenticado(Guid token)
     {
-        Usuario usuario = sesionServicio.ObtenerUsuarioIdPorToken(token);
+        Usuario usuario = sesionServicio.ObtenerUsuarioPorToken(token);
 
-        if(!repoUsuario.ExisteUsuario(usuario.Nfc))
+        if(!usuarioServicio.ExisteUsuario(usuario.Nfc))
         {
             throw new KeyNotFoundException("No se encontró el usuario");
         }
@@ -49,11 +49,11 @@ public class TicketServicio(
 
     private void ValidarYCompletarTicket(Ticket ticket, Guid? eventoTematicoId)
     {
-        if(ticket.Tipo == "Evento Especial")
+        if(ticket.TipoEntrada == "Evento Especial")
         {
             ValidarYAsignarEventoEspecial(ticket, eventoTematicoId);
         }
-        else if(ticket.Tipo == "General")
+        else if(ticket.TipoEntrada == "General")
         {
             ValidarTicketGeneral(ticket, eventoTematicoId);
         }
@@ -121,8 +121,8 @@ public class TicketServicio(
 
     private void AsociarTicketAUsuario(Ticket ticket, Usuario usuario)
     {
-        Usuario usuarioActualizado = repoUsuario.ObtenerUsuarioPorID(usuario.Nfc);
+        Usuario usuarioActualizado = usuarioServicio.ObtenerUsuarioPorID(usuario.Nfc);
         usuarioActualizado.AgregarTicket(ticket);
-        repoUsuario.ModificarUsuario(usuario.Nfc, usuarioActualizado);
+        usuarioServicio.ModificarUsuario(usuario.Nfc, usuarioActualizado);
     }
 }

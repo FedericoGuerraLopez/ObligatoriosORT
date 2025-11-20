@@ -7,28 +7,27 @@ namespace Servicios;
 public class VisitaServicio(
     IRepoVisita repo,
     IFechaHoraServicio fechaHora,
-    IRepoUsuario repoUsuario,
-    IRepoAtraccion repoAtraccion,
     IUsuarioServicio usuarioServicio,
+    IAtraccionServicio atraccionServicio,
     IPuntuacionServicio puntuacionServicio)
     : IVisitaServicio
 {
     public Guid CrearVisita(Guid usuarioId, Guid atraccionId)
     {
-        if(!repoUsuario.ExisteUsuario(usuarioId))
+        if(!usuarioServicio.ExisteUsuario(usuarioId))
         {
             throw new KeyNotFoundException("Usuario no encontrado");
         }
 
-        if(!repoAtraccion.ExisteAtraccion(atraccionId))
+        if(!atraccionServicio.ExisteAtraccion(atraccionId))
         {
             throw new KeyNotFoundException("Atracción no encontrada");
         }
 
-        Atraccion? atraccion = repoAtraccion.ObtenerAtraccion(atraccionId);
-        Usuario usuario = repoUsuario.ObtenerUsuarioPorID(usuarioId);
+        Atraccion? atraccion = atraccionServicio.ObtenerAtraccion(atraccionId);
+        Usuario usuario = usuarioServicio.ObtenerUsuarioPorID(usuarioId);
 
-        if(atraccion!.CantidadIncidencias > 0)
+        if(atraccionServicio.TieneIncidenciasActivas(atraccionId))
         {
             throw new InvalidOperationException("La atracción tiene incidencias activas y no admite ingresos.");
         }
@@ -65,7 +64,7 @@ public class VisitaServicio(
 
         usuarioServicio.TieneTicketValidoParaAtraccion(usuarioId, atraccionId);
 
-        var puntosGanados = puntuacionServicio.OtorgarPuntos(atraccion!, usuario);
+        var puntosGanados = puntuacionServicio.OtorgarPuntos(atraccion, usuario);
 
         var visita = new Visita
         {
@@ -76,11 +75,23 @@ public class VisitaServicio(
         };
         visita.Puntuacion = puntosGanados;
 
-        usuario.Visitas ??= [];
         usuario.Visitas.Add(visita);
-        atraccion.AforoActual = atraccion.AforoActual + 1;
+        atraccion.AforoActual += 1;
+        var visitaId = repo.Crear(visita);
+        try
+        {
+            puntuacionServicio.RegistrarEvento(
+                usuarioId,
+                origen: "Visita",
+                detalle: atraccion.Nombre,
+                puntos: puntosGanados,
+                estrategiaNombre: puntuacionServicio.ObtenerEstrategiaActiva().Nombre);
+        }
+        catch
+        {
+        }
 
-        return repo.Crear(visita);
+        return visitaId;
     }
 
     public Visita ObtenerVisita(Guid id)
@@ -96,7 +107,7 @@ public class VisitaServicio(
 
     public List<Visita> ObtenerVisitasPorUsuario(Guid usuarioId)
     {
-        if(!repoUsuario.ExisteUsuario(usuarioId))
+        if(!usuarioServicio.ExisteUsuario(usuarioId))
         {
             throw new KeyNotFoundException("Usuario no encontrado");
         }
@@ -123,12 +134,23 @@ public class VisitaServicio(
 
         foreach(var c in conteos)
         {
-            Atraccion? atr = repoAtraccion.ObtenerAtraccion(c.AtraccionId);
+            if(c.AtraccionId == null)
+            {
+                reportes.Add(new Reporte
+                {
+                    AtraccionId = Guid.Empty,
+                    NombreAtraccion = "(Atracción eliminada)",
+                    CantidadVisitas = c.Cantidad
+                });
+                continue;
+            }
+
+            Atraccion? atr = atraccionServicio.ObtenerAtraccion(c.AtraccionId.Value);
             var nombre = atr?.Nombre ?? "(Atracción no disponible)";
 
             reportes.Add(new Reporte
             {
-                AtraccionId = c.AtraccionId,
+                AtraccionId = c.AtraccionId.Value,
                 NombreAtraccion = nombre,
                 CantidadVisitas = c.Cantidad
             });
@@ -147,7 +169,12 @@ public class VisitaServicio(
 
         visita.MarcarSalida();
         repo.Actualizar(visita);
-        var atr = repoAtraccion.ObtenerAtraccion(visita.AtraccionId);
-        atr.AforoActual = Math.Max(0, atr.AforoActual - 1);
+
+        if(visita.AtraccionId.HasValue)
+        {
+            var atraccion = atraccionServicio.ObtenerAtraccion(visita.AtraccionId.Value);
+            atraccion!.AforoActual = Math.Max(0, atraccion.AforoActual - 1);
+            atraccionServicio.ModificarAtraccion(visita.AtraccionId.Value, atraccion);
+        }
     }
 }

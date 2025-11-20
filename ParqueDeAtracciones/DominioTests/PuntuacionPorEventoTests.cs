@@ -8,7 +8,6 @@ public class PuntuacionPorEventoTests
     private int _aforoActual;
     private Atraccion? _atraccionEnEvento;
     private Atraccion? _atraccionFueraDeEvento;
-    private int _cantidadIncidencias;
     private int _capacidadMaxima;
     private string? _descripcion;
     private int _edadMinima;
@@ -31,11 +30,10 @@ public class PuntuacionPorEventoTests
         _capacidadMaxima = 15;
         _aforoActual = 5;
         _descripcion = "Montaña rusa de minecraft";
-        _cantidadIncidencias = 0;
         _hoy = DateTime.Today;
 
         _eventoHoy = new EventoTematico("Halloween Terror", _hoy, 100, 500);
-        _atraccionEnEvento = new Atraccion("Cucarachas", "Espectaculo", 12, 15, 50, "Terror extremo", 0);
+        _atraccionEnEvento = new Atraccion("Cucarachas", "Espectaculo", 12, 15, 50, "Terror extremo");
         _eventoHoy.AgregarAtraccion(_atraccionEnEvento);
 
         _eventoOtroDia = new EventoTematico(
@@ -50,12 +48,11 @@ public class PuntuacionPorEventoTests
             5,
             10,
             25,
-            "Esta el omnitrix te juro",
-            0);
+            "Esta el omnitrix te juro");
         _eventoOtroDia.AgregarAtraccion(atraccionEvento2);
 
         _atraccionFueraDeEvento = new Atraccion(_nombreAtraccion, _tipoMontana, _edadMinima, _aforoActual,
-            _capacidadMaxima, _descripcion, _cantidadIncidencias);
+            _capacidadMaxima, _descripcion);
 
         _ticketGeneral = new Ticket("General", _hoy, null);
         _ticketEventoHoy = new Ticket("Evento Especial", _hoy, _eventoHoy);

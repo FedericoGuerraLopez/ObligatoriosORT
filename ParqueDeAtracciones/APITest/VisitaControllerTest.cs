@@ -27,13 +27,13 @@ public class VisitaControllerTest
     [TestMethod]
     public void CrearVisita_LlamaCorrectamenteAlServicio_EntoncesRetornaCreadoCorrectamente()
     {
-        var ret = Guid.NewGuid();
-        _visitaMock.Setup(s => s.CrearVisita(_visitaRequest.UsuarioId, _visitaRequest.AtraccionId)).Returns(ret);
+        var retorno = Guid.NewGuid();
+        _visitaMock.Setup(s => s.CrearVisita(_visitaRequest.UsuarioId, _visitaRequest.AtraccionId)).Returns(retorno);
 
-        IActionResult? controllerResponde = _controllerVisita.CrearVisita(_visitaRequest);
-        IActionResult? result = controllerResponde;
+        IActionResult controllerResponse = _controllerVisita.CrearVisita(_visitaRequest);
+        IActionResult resultado = controllerResponse;
 
-        Assert.IsInstanceOfType(result, typeof(CreatedResult));
+        Assert.IsInstanceOfType(resultado, typeof(CreatedResult));
     }
 
     [TestMethod]
@@ -42,24 +42,21 @@ public class VisitaControllerTest
         var id = Guid.NewGuid();
         _visitaMock.Setup(s => s.ObtenerVisita(id)).Returns(_visita);
 
-        IActionResult? controllerResponde = _controllerVisita.ObtenerVisita(id);
-        var result = controllerResponde as ObjectResult;
+        IActionResult controllerResponse = _controllerVisita.ObtenerVisita(id);
+        var resultado = controllerResponse as ObjectResult;
 
-        Assert.IsInstanceOfType(result, typeof(OkObjectResult));
+        Assert.IsInstanceOfType(resultado, typeof(OkObjectResult));
     }
 
     [TestMethod]
     public void MarcarSalida_LlamaCorrectamenteAlServicio_EntoncesRetornaNoContent()
     {
-        // Arrange
         var visitaId = Guid.NewGuid();
         _visitaMock.Setup(s => s.MarcarSalida(visitaId));
 
-        // Act
-        IActionResult? controllerResponde = _controllerVisita.MarcarSalida(visitaId);
+        IActionResult controllerResponse = _controllerVisita.MarcarSalida(visitaId);
 
-        // Assert
-        Assert.IsInstanceOfType(controllerResponde, typeof(NoContentResult));
+        Assert.IsInstanceOfType(controllerResponse, typeof(NoContentResult));
         _visitaMock.Verify(s => s.MarcarSalida(visitaId), Times.Once);
     }
 }

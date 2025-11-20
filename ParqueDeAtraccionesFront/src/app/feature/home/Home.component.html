@@ -1,0 +1,22 @@
+<app-navbar></app-navbar>
+
+<main class="main-content">
+  <div class="container">
+    <section class="hero-section">
+      <div class="hero-icon">🎢</div>
+      <h1 class="hero-title">Bienvenido a DivORTilandia</h1>
+      <p class="hero-subtitle">
+        Disfruta de las mejores atracciones y experiencias únicas.
+      </p>
+
+      <div *ngIf="horaActual" class="fh-display mt-3">
+        <span class="fh-clock-icon">🕒</span>
+        <span class="fh-clock-text">{{ horaActual.fechaHora }}</span>
+      </div>
+    </section>
+
+    <app-ticket></app-ticket>
+    <app-atracciones-list></app-atracciones-list>
+    <app-eventos-list></app-eventos-list>
+  </div>
+</main>
