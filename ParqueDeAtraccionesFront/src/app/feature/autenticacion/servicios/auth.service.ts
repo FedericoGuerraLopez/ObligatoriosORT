@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, catchError, tap, throwError } from 'rxjs';
 import { LoginResponse, UsuarioLoginRequest } from '../../../shared/usuario/models/usuario.models';
-import { environment } from '../../../shared/enviroment';
+import { environment } from '../../../../enviroments/environment';
 
 @Injectable({
   providedIn: 'root',

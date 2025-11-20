@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../../../shared/enviroment';
+import { environment } from '../../../../../../enviroments/environment';
 import { TicketRequest, TicketResponse } from '../models/ticket.model';
 
 @Injectable({

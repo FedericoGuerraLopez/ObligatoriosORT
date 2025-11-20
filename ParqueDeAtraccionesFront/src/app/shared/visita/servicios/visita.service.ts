@@ -7,7 +7,7 @@ import {
   Usuario,
   Visita,
 } from '../modelos/visita.models';
-import { environment } from '../../enviroment';
+import { environment } from '../../../../enviroments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class VisitaService {

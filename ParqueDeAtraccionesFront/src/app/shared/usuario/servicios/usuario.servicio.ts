@@ -7,7 +7,7 @@ import {
   UsuarioResponse,
   Usuario,
 } from '../models/usuario.models';
-import { environment } from '../../enviroment';
+import { environment } from '../../../../enviroments/environment';
 
 @Injectable({
   providedIn: 'root',

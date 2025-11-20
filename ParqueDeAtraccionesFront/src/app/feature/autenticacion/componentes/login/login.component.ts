@@ -6,7 +6,7 @@ import { AuthService } from '../../servicios/auth.service';
 import { UsuarioLoginRequest } from '../../../../shared/usuario/models/usuario.models';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { environment } from '../../../../shared/enviroment';
+import { environment } from '../../../../../enviroments/environment';
 
 @Component({
   selector: 'app-login',
@@ -23,7 +23,7 @@ export class LoginComponent {
   modalAbierto = signal(false);
   nuevaFecha = '';
   form;
-  private apiUrl = `${environment.apiUrl}`
+  private apiUrl = `${environment.apiUrl}`;
 
   constructor(
     private fb: FormBuilder,

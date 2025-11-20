@@ -5,7 +5,7 @@ import {
   FechaHoraResponse,
   FechaHoraRequest,
 } from '../modelos/fechaHora.modelo';
-import { environment } from '../../../shared/enviroment';
+import { environment } from '../../../../enviroments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class FechaHoraService {
