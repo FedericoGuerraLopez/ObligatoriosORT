@@ -536,4 +536,11 @@ public class PuntuacionServicioTest
     {
         _puntuacionServicio.CargarEstrategiaPorCombo(null);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void CargarEstrategiaPorCombo_JsonVacio_TiraExcepcion()
+    {
+        _puntuacionServicio.CargarEstrategiaPorCombo(string.Empty);
+    }
 }
