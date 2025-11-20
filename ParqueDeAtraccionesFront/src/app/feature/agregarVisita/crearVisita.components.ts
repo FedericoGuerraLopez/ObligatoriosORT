@@ -27,8 +27,8 @@ type CrearVisitaForm = FormGroup<{
   selector: 'app-crear-visita-page',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, NavbarComponent],
-  templateUrl: './CrearVisita.component.html',
-  styleUrls: ['./CrearVisita.component.css'],
+  templateUrl: './crearVisita.component.html',
+  styleUrls: ['./crearVisita.component.css'],
 })
 export class CrearVisitaPageComponent implements OnInit {
   private fb = inject(FormBuilder);
@@ -72,6 +72,16 @@ export class CrearVisitaPageComponent implements OnInit {
     this.mensajeExito = '';
     this.mensajeError = '';
 
+    if (!this.form.value.usuarioId) {
+      this.mensajeError = 'Debe seleccionar un usuario.';
+      return;
+    }
+
+    if (!this.form.value.atraccionId) {
+      this.mensajeError = 'Debe seleccionar una atracción.';
+      return;
+    }
+
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -94,11 +104,28 @@ export class CrearVisitaPageComponent implements OnInit {
           this.mensajeError =
             'No tenés permiso para crear una visita. Solo los usuarios con rol de Operador pueden realizar esta acción.';
         } else {
-          const msg =
-            typeof err.error === 'string' && err.error
-              ? err.error
-              : 'No se pudo crear la visita. Verificá usuario, atracción, edad, tickets y rol del operador.';
-          this.mensajeError = msg;
+          let errorMessage =
+            'No se pudo crear la visita. Verificá usuario, atracción, edad, tickets y rol del operador.';
+
+          if (err.error) {
+            if (typeof err.error === 'object' && err.error.message) {
+              errorMessage = err.error.message;
+            } 
+            else if (typeof err.error === 'string') {
+              try {
+                const parsedError = JSON.parse(err.error);
+                if (parsedError.message) {
+                  errorMessage = parsedError.message;
+                } else {
+                  errorMessage = err.error;
+                }
+              } catch (e) {
+                errorMessage = err.error;
+              }
+            }
+          }
+
+          this.mensajeError = errorMessage;
         }
       },
     });

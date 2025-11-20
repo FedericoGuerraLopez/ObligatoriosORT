@@ -161,28 +161,53 @@ public class PuntuacionServicio(
             throw new InvalidOperationException("Configuración de PorCombo no encontrada.");
         }
 
-        var config = JsonSerializer.Deserialize<ComboConfig>(json);
-        if(config == null)
+        using var doc = JsonDocument.Parse(json);
+        var root = doc.RootElement;
+
+        if(!root.TryGetProperty("PuntosBonificacion", out var puntosBonificacionElement) ||
+           !root.TryGetProperty("VentanaMinutos", out var ventanaMinutosElement) ||
+           !root.TryGetProperty("AtraccionesIds", out var atraccionesIdsElement))
         {
             throw new InvalidOperationException("Configuración de PorCombo inválida.");
         }
 
-        var atracciones = config.AtraccionesIds
-            .Select(atraccionServicio.ObtenerAtraccion)
+        var puntosBonificacion = puntosBonificacionElement.GetInt32();
+        var ventanaMinutos = ventanaMinutosElement.GetInt32();
+        var atraccionesIds = atraccionesIdsElement.EnumerateArray()
+            .Select(e => e.GetGuid())
+            .ToList();
+
+        if(atraccionesIds.Count == 0)
+        {
+            throw new InvalidOperationException("La configuración de PorCombo debe incluir al menos una atracción.");
+        }
+
+        var atracciones = atraccionesIds
+            .Select(id =>
+            {
+                try
+                {
+                    return atraccionServicio.ObtenerAtraccion(id);
+                }
+                catch
+                {
+                    return null;
+                }
+            })
             .Where(a => a != null)
             .Cast<Atraccion>()
             .ToList();
 
-        return new PuntuacionPorCombo(
-            config.PuntosBonificacion,
-            config.VentanaMinutos,
-            atracciones);
-    }
+        if(atracciones.Count == 0)
+        {
+            throw new InvalidOperationException(
+                "No se pudieron cargar las atracciones del combo. " +
+                "Verifica que las atracciones configuradas existan en la base de datos.");
+        }
 
-    private sealed class ComboConfig
-    {
-        public int PuntosBonificacion { get; set; }
-        public int VentanaMinutos { get; set; }
-        public List<Guid> AtraccionesIds { get; set; } = [];
+        return new PuntuacionPorCombo(
+            puntosBonificacion,
+            ventanaMinutos,
+            atracciones);
     }
 }

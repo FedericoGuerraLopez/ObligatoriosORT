@@ -533,12 +533,14 @@ public class VisitaServicioTest
         _repoMock.Setup(r => r.ObtenerPorId(visitaId)).Returns(visita);
         _repoMock.Setup(r => r.Actualizar(visita));
         _servicioAtraccion.Setup(a => a.ObtenerAtraccion(atraccionId)).Returns(atr);
+        _servicioAtraccion.Setup(a => a.ModificarAtraccion(atraccionId, atr));
         _servicio.MarcarSalida(visitaId);
         Assert.AreEqual(4, atr.AforoActual);
 
         _repoMock.Verify(r => r.ObtenerPorId(visitaId), Times.Once);
         _repoMock.Verify(r => r.Actualizar(visita), Times.Once);
         _servicioAtraccion.Verify(a => a.ObtenerAtraccion(atraccionId), Times.Once);
+        _servicioAtraccion.Verify(a => a.ModificarAtraccion(atraccionId, atr), Times.Once);
         _repoMock.VerifyNoOtherCalls();
         _servicioAtraccion.VerifyNoOtherCalls();
     }
@@ -555,12 +557,14 @@ public class VisitaServicioTest
         _repoMock.Setup(r => r.ObtenerPorId(visitaId)).Returns(visita);
         _repoMock.Setup(r => r.Actualizar(visita));
         _servicioAtraccion.Setup(a => a.ObtenerAtraccion(atraccionId)).Returns(atr);
+        _servicioAtraccion.Setup(a => a.ModificarAtraccion(atraccionId, atr));
         _servicio.MarcarSalida(visitaId);
         Assert.AreEqual(0, atr.AforoActual);
 
         _repoMock.Verify(r => r.ObtenerPorId(visitaId), Times.Once);
         _repoMock.Verify(r => r.Actualizar(visita), Times.Once);
         _servicioAtraccion.Verify(a => a.ObtenerAtraccion(atraccionId), Times.Once);
+        _servicioAtraccion.Verify(a => a.ModificarAtraccion(atraccionId, atr), Times.Once);
         _repoMock.VerifyNoOtherCalls();
         _servicioAtraccion.VerifyNoOtherCalls();
     }
@@ -577,10 +581,12 @@ public class VisitaServicioTest
         _repoMock.Setup(r => r.ObtenerPorId(visitaId)).Returns(visita);
         _repoMock.Setup(r => r.Actualizar(visita));
         _servicioAtraccion.Setup(a => a.ObtenerAtraccion(atraccionId)).Returns(atr);
+        _servicioAtraccion.Setup(a => a.ModificarAtraccion(atraccionId, atr));
         _servicio.MarcarSalida(visitaId);
 
         _repoMock.Verify(r => r.ObtenerPorId(visitaId), Times.Once);
         _repoMock.Verify(r => r.Actualizar(visita), Times.Once);
         _servicioAtraccion.Verify(a => a.ObtenerAtraccion(atraccionId), Times.Once);
+        _servicioAtraccion.Verify(a => a.ModificarAtraccion(atraccionId, atr), Times.Once);
     }
 }

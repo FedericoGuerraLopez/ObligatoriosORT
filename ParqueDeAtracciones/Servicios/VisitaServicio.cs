@@ -134,12 +134,23 @@ public class VisitaServicio(
 
         foreach(var c in conteos)
         {
-            Atraccion? atr = atraccionServicio.ObtenerAtraccion(c.AtraccionId);
+            if(c.AtraccionId == null)
+            {
+                reportes.Add(new Reporte
+                {
+                    AtraccionId = Guid.Empty,
+                    NombreAtraccion = "(Atracción eliminada)",
+                    CantidadVisitas = c.Cantidad
+                });
+                continue;
+            }
+
+            Atraccion? atr = atraccionServicio.ObtenerAtraccion(c.AtraccionId.Value);
             var nombre = atr?.Nombre ?? "(Atracción no disponible)";
 
             reportes.Add(new Reporte
             {
-                AtraccionId = c.AtraccionId,
+                AtraccionId = c.AtraccionId.Value,
                 NombreAtraccion = nombre,
                 CantidadVisitas = c.Cantidad
             });
@@ -158,7 +169,12 @@ public class VisitaServicio(
 
         visita.MarcarSalida();
         repo.Actualizar(visita);
-        var atraccion = atraccionServicio.ObtenerAtraccion(visita.AtraccionId);
-        atraccion!.AforoActual = Math.Max(0, atraccion.AforoActual - 1);
+
+        if(visita.AtraccionId.HasValue)
+        {
+            var atraccion = atraccionServicio.ObtenerAtraccion(visita.AtraccionId.Value);
+            atraccion!.AforoActual = Math.Max(0, atraccion.AforoActual - 1);
+            atraccionServicio.ModificarAtraccion(visita.AtraccionId.Value, atraccion);
+        }
     }
 }

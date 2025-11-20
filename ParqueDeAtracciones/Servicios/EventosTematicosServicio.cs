@@ -54,7 +54,6 @@ public class EventosTematicosServicio(IRepoEventoTematico repoEventoTematico, IA
                 $"No hay cupos disponibles para el evento '{evento.Nombre}'.");
         }
 
-        evento.ReducirAforo();
         repoEventoTematico.DecrementarAforoEvento(eventoId);
     }
 

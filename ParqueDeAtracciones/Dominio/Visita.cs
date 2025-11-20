@@ -54,9 +54,9 @@ public class Visita
         }
     }
 
-    public Guid AtraccionId
+    public Guid? AtraccionId
     {
-        get => (Guid)_atraccionId!;
+        get => _atraccionId;
         set
         {
             if(value == Guid.Empty)
